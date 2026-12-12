@@ -1,7 +1,24 @@
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import PageHeading from './components/PageHeading'
+import SiteLayout from './layouts/SiteLayout'
+import { siteRoutes } from './routes/siteRoutes'
+
 export default function App() {
   return (
-    <main className="grid min-h-screen place-items-center bg-slate-950 p-6 text-slate-100">
-      <h1 className="text-center text-4xl font-bold">React + Tailwind CSS</h1>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          {siteRoutes.map(({ path, Component }) => (
+            <Route key={path} path={path} element={<Component />} />
+          ))}
+          <Route path="*" element={(
+            <>
+              <PageHeading>Page not found</PageHeading>
+              <Link to="/" className="mt-4 inline-block text-sky-300 underline">Return home</Link>
+            </>
+          )} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

@@ -1,0 +1,1096 @@
+.cap-page {
+  --cap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cap-fast: 180ms;
+  --cap-base: 420ms;
+  --cap-slow: 720ms;
+  --cap-stagger: 80ms;
+  --cap-ink: 248 250 252;
+  --cap-muted: 148 163 184;
+  --cap-line: 30 41 59;
+  --cap-accent: 125 211 252;
+  --cap-panel: 8 15 28;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  overflow-x: visible;
+  color: rgb(var(--cap-ink));
+}
+
+.cap-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cap-focus:focus-visible {
+  outline: 2px solid rgb(var(--cap-accent));
+  outline-offset: 3px;
+}
+
+.cap-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--cap-accent));
+}
+
+.cap-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(88svh, 48rem);
+  display: grid;
+  align-items: end;
+  padding: 2.5rem 0 3.5rem;
+  overflow: visible;
+  background: transparent;
+}
+
+.cap-hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 42rem;
+  padding-bottom: 0.5rem;
+}
+
+.cap-hero-title {
+  margin: 1.1rem 0 0;
+  min-height: 2.4em;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: rgb(var(--cap-ink));
+}
+
+.cap-word {
+  display: inline-block;
+  margin-right: 0.28em;
+}
+
+.cap-word.is-emphasis {
+  color: rgb(125 211 252);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .cap-word.is-emphasis {
+    background-image: linear-gradient(
+      110deg,
+      rgb(186 230 253),
+      rgb(56 189 248) 46%,
+      rgb(125 211 252) 78%,
+      rgb(186 230 253)
+    );
+    background-size: 180% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+.cap-hero-body {
+  margin: 1.5rem 0 0;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: rgb(203 213 225);
+}
+
+.cap-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  padding: 0 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--cap-accent));
+  background: transparent;
+  color: rgb(var(--cap-accent));
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cap-hero-cta:hover {
+  color: rgb(186 230 253);
+}
+
+.cap-cta-arrow {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform var(--cap-fast) var(--cap-ease);
+}
+
+.cap-hero-cta:hover .cap-cta-arrow,
+.cap-hero-cta:focus-visible .cap-cta-arrow {
+  transform: translateY(0.2rem);
+}
+
+.cap-atmosphere {
+  --px: 0;
+  --py: 0;
+  --scroll: 0;
+  position: absolute;
+  inset: -14% -2% -20%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 68% at 44% 38%,
+    #000 8%,
+    rgb(0 0 0 / 0.58) 42%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 68% at 44% 38%,
+    #000 8%,
+    rgb(0 0 0 / 0.58) 42%,
+    transparent 70%
+  );
+}
+
+.cap-layer {
+  position: absolute;
+  inset: -8%;
+  transform: translate3d(
+    calc(var(--px) * var(--depth-x, 8px)),
+    calc(var(--py) * var(--depth-y, 8px) + var(--scroll) * var(--depth-scroll, 18px)),
+    0
+  );
+}
+
+.cap-layer-back {
+  --depth-x: 6px;
+  --depth-y: 5px;
+  --depth-scroll: 22px;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgb(14 116 144 / 0.2), transparent 48%),
+    radial-gradient(ellipse at 82% 78%, rgb(30 64 175 / 0.14), transparent 52%);
+}
+
+.cap-layer-mid {
+  --depth-x: 12px;
+  --depth-y: 10px;
+  --depth-scroll: 12px;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgb(148 163 184 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 38%, #000 12%, transparent 72%);
+}
+
+.cap-layer-near {
+  --depth-x: 18px;
+  --depth-y: 14px;
+  --depth-scroll: 6px;
+}
+
+.cap-orbit {
+  position: absolute;
+  border: 1px solid rgb(125 211 252 / 0.16);
+  border-radius: 999px;
+}
+
+.cap-orbit-a {
+  width: 22rem;
+  height: 22rem;
+  right: 4%;
+  top: 12%;
+}
+
+.cap-orbit-b {
+  width: 14rem;
+  height: 14rem;
+  right: 16%;
+  top: 28%;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-kicker {
+  animation: cap-fade 0.5s var(--cap-ease) both;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word {
+  animation: cap-word-in 0.62s var(--cap-ease) both;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(1) {
+  animation-delay: 0.18s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(2) {
+  animation-delay: 0.28s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(3) {
+  animation-delay: 0.52s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(4) {
+  animation-delay: 0.64s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(5) {
+  animation-delay: 0.82s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(6) {
+  animation-delay: 0.94s;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word.is-emphasis {
+  animation:
+    cap-word-in 0.62s var(--cap-ease) both,
+    cap-gradient-shift 8s linear 1.4s infinite;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(1).is-emphasis {
+  animation-delay: 0.18s, 1.4s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(2).is-emphasis {
+  animation-delay: 0.28s, 1.4s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(4).is-emphasis {
+  animation-delay: 0.64s, 1.4s;
+}
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-word:nth-child(6).is-emphasis {
+  animation-delay: 0.94s, 1.4s;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-hero-body {
+  animation: cap-rise 0.7s var(--cap-ease) 1.35s both;
+}
+
+.cap-hero[data-motion='ready'][data-entered='true'] .cap-hero-cta {
+  animation: cap-rise 0.55s var(--cap-ease) 1.58s both;
+}
+
+.cap-deliver,
+.cap-engage {
+  position: relative;
+}
+
+.cap-section-heading {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.cap-section-body {
+  margin: 1.1rem 0 0;
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgb(203 213 225);
+}
+
+.cap-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.cap-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 18rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid rgb(var(--cap-line));
+  background: rgb(var(--cap-panel));
+  transform: translateY(0);
+  transition:
+    transform var(--cap-fast) var(--cap-ease),
+    border-color var(--cap-fast) ease,
+    background-color var(--cap-fast) ease;
+}
+
+.cap-tile:hover,
+.cap-tile:focus-within {
+  transform: translateY(-2px);
+  border-color: rgb(125 211 252 / 0.42);
+}
+
+.cap-tile.is-expanded {
+  border-color: rgb(125 211 252 / 0.55);
+  background: rgb(10 20 36);
+}
+
+.cap-tile-toggle {
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cap-tile-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cap-tile-number {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgb(var(--cap-accent));
+}
+
+.cap-tile-indicator {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--cap-muted));
+}
+
+.cap-tile-category {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: rgb(148 163 184);
+}
+
+.cap-tile-title {
+  margin: 0.35rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.cap-visual {
+  position: relative;
+  height: 8.5rem;
+  margin: 1rem 0 0.9rem;
+  overflow: hidden;
+}
+
+.cap-tile.is-expanded .cap-visual {
+  height: 11.5rem;
+}
+
+.cap-visual svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cap-tile-description {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgb(203 213 225);
+}
+
+.cap-tile-bullets {
+  margin: 0.7rem 0 0;
+  padding: 0 0 0 1.1rem;
+  color: rgb(186 198 214);
+}
+
+.cap-tile-bullets li + li {
+  margin-top: 0.28rem;
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-tile {
+  animation: cap-rise 0.5s var(--cap-ease) both;
+  animation-delay: calc(var(--stagger, 0) * var(--cap-stagger));
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-tile:hover,
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-tile:focus-within {
+  transform: translateY(-2px);
+}
+
+.cap-engage-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.cap-engage-pin {
+  min-height: 0;
+}
+
+.cap-engage-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cap-engage-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.cap-stage-cycle {
+  position: relative;
+  min-height: 8.5rem;
+}
+
+.cap-stage-card {
+  padding: 1.1rem 0 1.2rem;
+  border-top: 1px solid rgb(var(--cap-line));
+}
+
+.cap-stage-card:not(.is-active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cap-stage-card.is-active {
+  opacity: 1;
+}
+
+.cap-stage-number {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--cap-accent));
+}
+
+.cap-stage-title {
+  margin: 0.4rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cap-stage-body {
+  margin: 0.55rem 0 0;
+  max-width: 34rem;
+  line-height: 1.65;
+  color: rgb(203 213 225);
+}
+
+.cap-progress {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+}
+
+.cap-progress-btn {
+  width: 2.6rem;
+  height: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: rgb(51 65 85);
+  cursor: pointer;
+}
+
+.cap-progress-btn.is-active {
+  background: rgb(var(--cap-accent));
+}
+
+.cap-engage-visual {
+  min-height: 16rem;
+  border: 0;
+  background: transparent;
+}
+
+.cap-engage-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+}
+
+.cap-node {
+  fill: rgb(15 23 42);
+  stroke: rgb(148 163 184 / 0.7);
+  stroke-width: 1.2;
+}
+
+.cap-node.is-live {
+  fill: rgb(224 242 254);
+  stroke: rgb(186 230 253);
+  filter: drop-shadow(0 0 6px rgb(56 189 248 / 0.9));
+}
+
+.cap-link.is-live {
+  stroke: rgb(125 211 252 / 0.95);
+  filter: drop-shadow(0 0 3px rgb(56 189 248 / 0.65));
+}
+
+.cap-link {
+  fill: none;
+  stroke: rgb(100 116 139 / 0.7);
+  stroke-width: 1.3;
+}
+
+.cap-pulse {
+  fill: rgb(125 211 252);
+}
+
+.cap-visual[data-active='true'] .cap-flow {
+  stroke-dasharray: 6 8;
+  animation: cap-dash 8s linear infinite;
+}
+
+@keyframes cap-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cap-word-in {
+  from {
+    transform: translateY(0.28em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cap-rise {
+  from {
+    transform: translateY(0.45rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cap-gradient-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 180% 50%; }
+}
+
+@keyframes cap-dash {
+  to { stroke-dashoffset: -56; }
+}
+
+@media (min-width: 768px) {
+  .cap-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cap-tile {
+    grid-column: span 3;
+    min-height: 22rem;
+  }
+
+  .cap-tile.is-expanded {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cap-tile:not(.is-expanded) {
+    grid-column: span 2;
+  }
+}
+
+.cap-page[data-mode='cinematic'] .cap-engage-pin {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+
+.cap-page[data-mode='cinematic'] .cap-engage-layout {
+  grid-template-columns: minmax(16rem, 0.92fr) minmax(18rem, 1.08fr);
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.cap-page[data-mode='cinematic'] .cap-engage-copy {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.cap-page[data-mode='cinematic'] .cap-stage-card.is-active,
+.cap-page[data-mode='stacked'] .cap-stage-card.is-active,
+.cap-page[data-mode='reduced'] .cap-stage-card.is-active {
+  opacity: 1;
+}
+
+.cap-page[data-mode='stacked'] .cap-engage-stage,
+.cap-page[data-mode='reduced'] .cap-engage-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.cap-page[data-mode='reduced'] .cap-stage-card.is-active {
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .cap-hero {
+    min-height: auto;
+    padding: 1.5rem 0 2.5rem;
+    align-items: start;
+  }
+
+  .cap-atmosphere {
+    inset: -10% 0 -14%;
+    -webkit-mask-image: radial-gradient(
+      ellipse 78% 74% at 40% 62%,
+      #000 10%,
+      rgb(0 0 0 / 0.5) 46%,
+      transparent 74%
+    );
+    mask-image: radial-gradient(
+      ellipse 78% 74% at 40% 62%,
+      #000 10%,
+      rgb(0 0 0 / 0.5) 46%,
+      transparent 74%
+    );
+  }
+
+  .cap-orbit-a,
+  .cap-orbit-b {
+    display: none;
+  }
+
+  .cap-layer-mid {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-page *,
+  .cap-page *::before,
+  .cap-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cap-word,
+  .cap-hero-body,
+  .cap-hero-cta,
+  .cap-kicker,
+  .cap-tile {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cap-layer {
+    transform: none !important;
+  }
+
+  .cap-tile:hover,
+  .cap-tile:focus-within {
+    transform: none !important;
+  }
+}
+
+.cap-page[data-mode='reduced'] .cap-word,
+.cap-page[data-mode='reduced'] .cap-hero-body,
+.cap-page[data-mode='reduced'] .cap-hero-cta,
+.cap-page[data-mode='reduced'] .cap-kicker,
+.cap-page[data-mode='reduced'] .cap-tile {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.cap-page[data-mode='reduced'] .cap-layer {
+  transform: none;
+}
+
+/* =====================================================================
+   Cinematic layer: "control room at night"
+   Cool cyan key light from upper-left, glass monitors, diagrams as light.
+   ===================================================================== */
+
+.cap-deliver,
+.cap-engage-pin {
+  position: relative;
+  isolation: isolate;
+}
+
+.cap-keylight {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  top: -7rem;
+  width: 64%;
+  height: 30rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 32% 42%, rgb(56 189 248 / 0.11), transparent 62%),
+    radial-gradient(ellipse at 70% 60%, rgb(30 64 175 / 0.08), transparent 66%);
+  filter: blur(12px);
+}
+
+.cap-keylight-engage {
+  left: auto;
+  right: -8%;
+  top: 8%;
+  width: 62%;
+  height: 84%;
+  background: radial-gradient(ellipse at 50% 50%, rgb(14 116 144 / 0.16), transparent 64%);
+}
+
+.cap-deliver .cap-kicker {
+  margin-bottom: 1rem;
+}
+
+/* ---------- glass monitor tiles ---------- */
+
+.cap-bento {
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.cap-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 0.12);
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.35rem 1.5rem;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(14 116 144 / 0.1), transparent 60%),
+    linear-gradient(180deg, rgb(12 20 36 / 0.92), rgb(6 11 22 / 0.96));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 28px 56px -28px rgb(0 0 0 / 0.85);
+  transition:
+    translate var(--cap-base) var(--cap-ease),
+    opacity var(--cap-base) ease,
+    filter var(--cap-base) ease,
+    border-color var(--cap-base) ease,
+    box-shadow var(--cap-base) ease;
+}
+
+/* pointer-follow spotlight */
+.cap-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(125 211 252 / 0.1), transparent 45%);
+  transition: opacity var(--cap-base) ease;
+}
+
+/* top edge catch-light */
+.cap-tile::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(125 211 252 / 0.45), transparent);
+  opacity: 0.35;
+  transition: opacity var(--cap-base) ease;
+}
+
+.cap-tile:hover,
+.cap-tile:focus-within,
+.cap-tile.is-expanded {
+  border-color: rgb(125 211 252 / 0.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 32px 64px -28px rgb(8 145 178 / 0.35);
+}
+
+.cap-tile:hover,
+.cap-tile:focus-within {
+  translate: 0 -4px;
+}
+
+.cap-tile:hover::before,
+.cap-tile:focus-within::before,
+.cap-tile.is-expanded::before,
+.cap-tile:hover::after,
+.cap-tile:focus-within::after,
+.cap-tile.is-expanded::after {
+  opacity: 1;
+}
+
+/* focus shift: the rest of the room dims while one monitor is in use */
+@media (hover: hover) {
+  .cap-bento:has(.cap-tile:hover) .cap-tile:not(:hover):not(:focus-within):not(.is-expanded) {
+    opacity: 0.55;
+    filter: saturate(0.6);
+  }
+}
+
+.cap-tile-indicator {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgb(148 163 184 / 0.25);
+  border-radius: 999px;
+  transition: color var(--cap-fast) ease, border-color var(--cap-fast) ease;
+}
+
+.cap-tile:hover .cap-tile-indicator,
+.cap-tile-toggle:focus-visible .cap-tile-indicator,
+.cap-tile.is-expanded .cap-tile-indicator {
+  color: rgb(var(--cap-accent));
+  border-color: rgb(125 211 252 / 0.5);
+}
+
+.cap-tile-title {
+  color: rgb(var(--cap-ink));
+}
+
+/* ---------- diagrams as the light source ---------- */
+
+.cap-visual {
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 50% 50%, rgb(14 116 144 / 0.12), transparent 70%);
+}
+
+.cap-visual svg {
+  transition: filter var(--cap-base) ease;
+}
+
+.cap-tile:hover .cap-visual svg,
+.cap-tile:focus-within .cap-visual svg,
+.cap-tile.is-expanded .cap-visual svg {
+  filter: drop-shadow(0 0 6px rgb(56 189 248 / 0.45));
+}
+
+.cap-node {
+  fill: rgb(8 15 28);
+  stroke: rgb(125 211 252 / 0.45);
+  stroke-width: 1.4;
+  transition:
+    stroke var(--cap-base) ease,
+    cx var(--cap-slow) var(--cap-ease),
+    cy var(--cap-slow) var(--cap-ease),
+    x var(--cap-slow) var(--cap-ease),
+    y var(--cap-slow) var(--cap-ease);
+}
+
+.cap-link {
+  stroke: rgb(125 211 252 / 0.28);
+  transition: stroke var(--cap-base) ease;
+}
+
+.cap-tile:hover .cap-node,
+.cap-tile:focus-within .cap-node,
+.cap-node.is-live {
+  stroke: rgb(125 211 252 / 0.95);
+}
+
+.cap-tile:hover .cap-link,
+.cap-tile:focus-within .cap-link,
+.cap-link.is-live {
+  stroke: rgb(125 211 252 / 0.75);
+}
+
+.cap-pulse {
+  fill: rgb(186 230 253);
+}
+
+/* ---------- reveal: monitors power on, then diagrams wipe in ---------- */
+
+.cap-page[data-motion='ready'][data-bento-revealed='false'] :is(.cap-deliver .cap-kicker, .cap-deliver .cap-section-heading, .cap-deliver .cap-section-body, .cap-tile) {
+  opacity: 0;
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-deliver .cap-kicker {
+  animation: cap-focus-in 0.7s var(--cap-ease) backwards;
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-deliver .cap-section-heading {
+  animation: cap-focus-in 1s var(--cap-ease) 0.1s backwards;
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-deliver .cap-section-body {
+  animation: cap-focus-in 0.9s var(--cap-ease) 0.3s backwards;
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-tile {
+  animation: cap-power-on 0.95s var(--cap-ease) backwards;
+  animation-delay: calc(0.4s + var(--stagger, 0) * 0.09s);
+}
+
+.cap-page[data-motion='ready'][data-bento-revealed='true'] .cap-visual {
+  animation: cap-wipe 1.1s var(--cap-ease) backwards;
+  animation-delay: calc(0.75s + var(--stagger, 0) * 0.09s);
+}
+
+/* ---------- How we engage: lit stage with a slow camera push ---------- */
+
+.cap-engage-visual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(125 211 252 / 0.14);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgb(14 116 144 / 0.24), transparent 60%),
+    linear-gradient(rgb(148 163 184 / 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgb(148 163 184 / 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    rgb(6 11 22);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 90px rgb(2 6 23 / 0.9),
+    0 48px 96px -48px rgb(8 145 178 / 0.4);
+}
+
+.cap-engage-visual::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(125 211 252 / 0.5), transparent);
+}
+
+.cap-engage-visual svg {
+  transform-origin: 50% 46%;
+  transition: transform 1.2s var(--cap-ease);
+}
+
+/* close-up on the single constraint, then pull back as the system connects */
+.cap-engage-visual[data-stage='0'] svg { transform: scale(1.14); }
+.cap-engage-visual[data-stage='1'] svg { transform: scale(1.05); }
+.cap-engage-visual[data-stage='2'] svg { transform: scale(1); }
+
+.cap-engage-visual .cap-node.is-live {
+  filter: drop-shadow(0 0 6px rgb(56 189 248 / 0.65));
+}
+
+.cap-engage-visual .cap-link {
+  animation: cap-fade 0.8s ease backwards;
+}
+
+.cap-engage-visual .cap-pulse {
+  animation: cap-twinkle 2.4s ease-in-out infinite;
+}
+
+.cap-stage-card {
+  border-top-color: rgb(125 211 252 / 0.22);
+}
+
+.cap-page:not([data-mode='reduced']) .cap-stage-card.is-active {
+  animation: cap-focus-in 0.7s var(--cap-ease) backwards;
+}
+
+.cap-progress-btn {
+  border-radius: 999px;
+  background: rgb(51 65 85 / 0.7);
+  transition: width var(--cap-base) var(--cap-ease), background-color var(--cap-base) ease, box-shadow var(--cap-base) ease;
+}
+
+.cap-progress-btn.is-active {
+  width: 4.2rem;
+  background: rgb(var(--cap-accent));
+  box-shadow: 0 0 14px rgb(56 189 248 / 0.55);
+}
+
+@keyframes cap-focus-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes cap-power-on {
+  0% {
+    opacity: 0;
+    transform: translateY(1.75rem) scale(0.97);
+    filter: brightness(0.4) blur(4px);
+  }
+  60% {
+    opacity: 1;
+    filter: brightness(1.15) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cap-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes cap-twinkle {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- narrow screens: tighter monitors, keep focal diagram ---------- */
+
+@media (max-width: 767px) {
+  .cap-tile {
+    min-height: 0;
+  }
+
+  .cap-visual {
+    height: 7rem;
+  }
+
+  .cap-keylight {
+    left: -30%;
+    width: 120%;
+    height: 22rem;
+  }
+
+  .cap-keylight-engage {
+    right: -20%;
+    width: 120%;
+    top: 30%;
+    height: 50%;
+  }
+
+  .cap-engage-visual,
+  .cap-engage-visual svg {
+    min-height: 13rem;
+  }
+}
+
+/* static fallbacks */
+.cap-page[data-mode='reduced'] :is(.cap-tile, .cap-visual, .cap-engage-visual svg, .cap-stage-card, .cap-deliver .cap-section-heading, .cap-deliver .cap-section-body) {
+  opacity: 1;
+  animation: none;
+  transition: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-deliver .cap-kicker,
+  .cap-deliver .cap-section-heading,
+  .cap-deliver .cap-section-body,
+  .cap-visual {
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  .cap-tile:hover,
+  .cap-tile:focus-within {
+    translate: none !important;
+  }
+
+  .cap-engage-visual svg {
+    transform: none !important;
+  }
+}
