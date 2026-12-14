@@ -1,0 +1,370 @@
+/* Hero intro (left box): claymorphism surfaces + a one-time cinematic entrance.
+   Base styles are the finished state; animations only play the way in, so
+   reduced motion simply removes them. Prefix: hi- */
+
+.hi-stage {
+  --hi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hi-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Layered light: two soft blooms that settle in like a camera finding focus. */
+.hi-stage::before,
+.hi-stage::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  animation: hi-glow-in 2.4s var(--hi-ease) both;
+}
+
+.hi-stage::before {
+  top: -18%;
+  left: -12%;
+  width: 70%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(56 189 248 / 0.22), transparent 62%);
+}
+
+.hi-stage::after {
+  right: -20%;
+  bottom: -22%;
+  width: 75%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.2), transparent 64%);
+  animation-delay: 0.15s;
+}
+
+/* Clay card */
+.hi-card {
+  position: relative;
+  max-width: 44rem;
+  border-radius: 2.25rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: linear-gradient(150deg, #15306a 0%, #0e2251 52%, #0a1a40 100%);
+  box-shadow:
+    22px 28px 56px rgb(1 6 20 / 0.62),
+    -12px -12px 32px rgb(59 130 246 / 0.07),
+    inset 7px 7px 16px rgb(147 197 253 / 0.16),
+    inset -12px -14px 26px rgb(2 8 26 / 0.55);
+  animation: hi-card-in 1.1s var(--hi-ease) 0.1s both;
+}
+
+/* Clay orbs: decorative depth on the card's corners. */
+.hi-orb {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 28%, #bae6fd 0%, #38bdf8 38%, #0369a1 100%);
+  box-shadow:
+    10px 14px 26px rgb(1 6 20 / 0.55),
+    inset -6px -8px 14px rgb(3 60 110 / 0.55),
+    inset 4px 5px 10px rgb(255 255 255 / 0.45);
+  animation: hi-orb-in 1s var(--hi-spring) both;
+}
+
+.hi-orb-a {
+  top: -1.4rem;
+  right: 2.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  animation-delay: 1.35s;
+}
+
+.hi-orb-b {
+  bottom: -1rem;
+  left: -1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: radial-gradient(circle at 32% 28%, #e0e7ff 0%, #818cf8 40%, #3730a3 100%);
+  animation-delay: 1.5s;
+}
+
+/* Kicker: clay pill with a signal dot */
+.hi-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(150deg, #1a3a7a, #12295c);
+  box-shadow:
+    6px 8px 16px rgb(1 6 20 / 0.5),
+    inset 3px 3px 6px rgb(147 197 253 / 0.18),
+    inset -4px -4px 8px rgb(2 8 26 / 0.45);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: hi-rise 0.8s var(--hi-ease) 0.3s both;
+}
+
+.hi-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 0 0 rgb(56 189 248 / 0.6);
+  animation: hi-ping 1.6s ease-out 1.2s 2;
+}
+
+/* Headline: masked, focus-pulled word reveal */
+.hi-title {
+  margin-top: 1.75rem;
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.hi-line {
+  display: block;
+}
+
+.hi-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.hi-word {
+  display: inline-block;
+  animation: hi-word-in 0.95s var(--hi-ease) both;
+  animation-delay: calc(0.45s + var(--i, 0) * 85ms);
+}
+
+.hi-accent {
+  background: linear-gradient(100deg, #7dd3fc 0%, #38bdf8 35%, #e0f2fe 50%, #38bdf8 65%, #818cf8 100%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    hi-word-in 0.95s var(--hi-ease) both,
+    hi-sheen 1.8s ease-in-out both;
+  animation-delay:
+    calc(0.45s + var(--i, 0) * 85ms),
+    calc(1.35s + var(--i, 0) * 70ms);
+}
+
+.hi-lede {
+  margin-top: 1.75rem;
+  max-width: 36rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f8fafc;
+  animation: hi-rise 0.9s var(--hi-ease) 1.05s both;
+}
+
+.hi-body {
+  margin-top: 1rem;
+  max-width: 34rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.7;
+  color: #cbd5e1;
+  animation: hi-rise 0.9s var(--hi-ease) 1.2s both;
+}
+
+.hi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  animation: hi-rise 0.9s var(--hi-ease) 1.35s both;
+}
+
+/* Clay buttons: lift on hover, press in on click */
+.hi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-radius: 1.1rem;
+  padding: 0.95rem 1.5rem;
+  font-weight: 700;
+  transition:
+    transform 220ms var(--hi-ease),
+    box-shadow 220ms var(--hi-ease),
+    filter 220ms ease;
+}
+
+.hi-btn:hover {
+  transform: translateY(-3px);
+}
+
+.hi-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.hi-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+.hi-btn-primary {
+  color: #04122b;
+  background: linear-gradient(150deg, #a5e4ff 0%, #38bdf8 50%, #0ea5e9 100%);
+  box-shadow:
+    10px 12px 24px rgb(1 6 20 / 0.55),
+    inset 3px 3px 7px rgb(255 255 255 / 0.6),
+    inset -5px -6px 12px rgb(3 105 161 / 0.5);
+}
+
+.hi-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    14px 18px 30px rgb(1 6 20 / 0.6),
+    inset 3px 3px 7px rgb(255 255 255 / 0.65),
+    inset -5px -6px 12px rgb(3 105 161 / 0.5);
+}
+
+.hi-btn-primary:active {
+  box-shadow:
+    4px 5px 10px rgb(1 6 20 / 0.5),
+    inset 5px 6px 12px rgb(3 105 161 / 0.55),
+    inset -2px -2px 5px rgb(255 255 255 / 0.4);
+}
+
+.hi-btn-ghost {
+  color: #fff;
+  background: linear-gradient(150deg, #1d3a78, #132a5e);
+  box-shadow:
+    10px 12px 24px rgb(1 6 20 / 0.55),
+    inset 3px 3px 7px rgb(147 197 253 / 0.2),
+    inset -5px -6px 12px rgb(2 8 26 / 0.5);
+}
+
+.hi-btn-ghost:hover {
+  box-shadow:
+    14px 18px 30px rgb(1 6 20 / 0.6),
+    inset 3px 3px 7px rgb(147 197 253 / 0.28),
+    inset -5px -6px 12px rgb(2 8 26 / 0.5);
+}
+
+.hi-btn-ghost:active {
+  box-shadow:
+    4px 5px 10px rgb(1 6 20 / 0.5),
+    inset 5px 6px 12px rgb(2 8 26 / 0.6),
+    inset -2px -2px 5px rgb(147 197 253 / 0.18);
+}
+
+.hi-arrow {
+  transition: transform 220ms var(--hi-ease);
+}
+
+.hi-btn:hover .hi-arrow {
+  transform: translateX(3px);
+}
+
+.hi-btn-primary:hover .hi-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 639px) {
+  .hi-card {
+    border-radius: 1.75rem;
+  }
+
+  .hi-orb-a {
+    right: 1.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .hi-orb-b {
+    display: none;
+  }
+}
+
+@keyframes hi-glow-in {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hi-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hi-orb-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hi-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hi-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em) rotate(2deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes hi-sheen {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes hi-ping {
+  from {
+    box-shadow: 0 0 0 0 rgb(56 189 248 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgb(56 189 248 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-stage *,
+  .hi-stage::before,
+  .hi-stage::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
