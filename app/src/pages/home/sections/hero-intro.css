@@ -8,6 +8,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  font-family: var(--font-sans);
 }
 
 /* Layered light: two soft blooms that settle in like a camera finding focus. */
@@ -41,7 +42,9 @@
 /* Content block: no card surface, the copy sits directly on the hero. */
 .hi-card {
   position: relative;
-  max-width: 44rem;
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
   animation: hi-card-in 1.1s var(--hi-ease) 0.1s both;
 }
 
@@ -51,9 +54,10 @@
   align-items: center;
   gap: 0.9rem;
   color: #7dd3fc;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
@@ -80,10 +84,11 @@
    baseline with a focus pull; "PROS" settles with a soft glow. */
 .hi-brand {
   margin-top: 1.5rem;
-  font-size: clamp(3rem, 5.6vw, 6.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 6.6vw, 7.75rem);
   font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   color: #fff;
 }
 
@@ -117,14 +122,14 @@
   display: block;
   width: min(9rem, 40%);
   height: 0.5rem;
-  margin-top: 1.1rem;
+  margin: 1.1rem auto 0;
   border-radius: 999px;
   background: linear-gradient(90deg, #7dd3fc, #38bdf8 55%, #818cf8);
   box-shadow:
     4px 6px 12px rgb(1 6 20 / 0.5),
     inset 2px 2px 3px rgb(255 255 255 / 0.5),
     inset -2px -2px 4px rgb(3 60 110 / 0.45);
-  transform-origin: left center;
+  transform-origin: center;
   animation: hi-rule-in 0.7s var(--hi-ease) 0.8s both;
 }
 
@@ -132,7 +137,8 @@
 .hi-title {
   --d0: 0.75s;
   margin-top: 1.5rem;
-  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.4vw, 3.1rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -191,9 +197,9 @@
 }
 
 .hi-lede {
-  margin-top: 1.75rem;
-  max-width: 36rem;
-  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  margin: 1.75rem auto 0;
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
   font-weight: 600;
   line-height: 1.35;
   color: #f8fafc;
@@ -201,9 +207,9 @@
 }
 
 .hi-body {
-  margin-top: 1rem;
-  max-width: 34rem;
-  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
   line-height: 1.7;
   color: #cbd5e1;
   animation: hi-rise 0.8s var(--hi-ease) 1.1s both;
@@ -212,6 +218,7 @@
 .hi-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin-top: 2.25rem;
   animation: hi-rise 0.8s var(--hi-ease) 1.2s both;
@@ -223,7 +230,8 @@
   align-items: center;
   gap: 0.85rem;
   border-radius: 1.1rem;
-  padding: 0.95rem 1.5rem;
+  padding: 1.05rem 1.7rem;
+  font-size: 1.08rem;
   font-weight: 700;
   transition:
     transform 220ms var(--hi-ease),
@@ -395,6 +403,43 @@
   to {
     background-position: 0% 50%;
   }
+}
+
+/* Scroll parallax (midground): as the hero scrolls away, the two light blooms
+   drift at different rates behind the fixed copy. Uses `translate`, so it
+   stacks with the entrance `transform`. Browsers without scroll-driven
+   animations keep the static layout. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hi-stage {
+      view-timeline: --hi-scroll block;
+    }
+
+    .hi-stage::before,
+    .hi-stage::after {
+      animation:
+        hi-glow-in 2.4s var(--hi-ease) both,
+        hi-drift-far linear both;
+      animation-timeline: auto, --hi-scroll;
+      animation-range: normal, exit 0% exit 100%;
+    }
+
+    .hi-stage::after {
+      animation-name: hi-glow-in, hi-drift-near;
+      animation-delay: 0.15s, 0s;
+    }
+  }
+}
+
+/* Far bloom trails the page (feels deeper); near bloom runs ahead slightly. */
+@keyframes hi-drift-far {
+  from { translate: 0 0; }
+  to { translate: 0 22%; }
+}
+
+@keyframes hi-drift-near {
+  from { translate: 0 0; }
+  to { translate: 0 -12%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

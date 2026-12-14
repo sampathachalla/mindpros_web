@@ -1,6 +1,7 @@
 import { Fragment, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { HeadingLevelContext } from '../../../components/PageHeading'
+import HeroBoard from './hero/HeroBoard'
 import './hero-intro.css'
 
 // Company name, split so "PROS" can carry the accent.
@@ -46,22 +47,20 @@ function Words({ text, start = 0, accent = false }) {
   ))
 }
 
-// Hero: two boxes. The left box (half the screen width) holds the intro copy;
-// the right box is an empty stage for the visual.
 export default function Hero() {
   const pageLevel = useContext(HeadingLevelContext)
   const TitleTag = pageLevel === 2 ? 'h3' : 'h2'
   const titleId = 'section-1.1-title'
 
   return (
-    // Negative margins cancel <main>'s px-6 py-12 lg:px-12 2xl:px-20 so the
-    // boxes run full-bleed and the left one is exactly 50% of the screen.
     <section
       id="section-1.1"
       aria-labelledby={titleId}
-      className="hero-section -mx-6 -mt-12 grid min-h-[min(100svh,52rem)] md:grid-cols-2 lg:-mx-12 2xl:-mx-20"
+      className="hero-section relative isolate -mx-6 -mt-12 grid min-w-0 overflow-hidden lg:-mx-12 lg:min-h-[min(100svh,46rem)] lg:grid-cols-2 2xl:-mx-20"
     >
-      <div className="hero-box-left hi-stage flex flex-col justify-center border border-slate-700 bg-gradient-to-br from-[#06112b] to-[#0b2147] px-6 py-16 sm:px-12 lg:px-14 xl:px-20">
+      {/* On wide screens the PCB board (HeroBoard) is the background of the whole
+          hero; this column sits on top with a scrim that keeps the copy readable. */}
+      <div className="hero-box-left hi-stage relative z-10 flex min-w-0 flex-col justify-center bg-gradient-to-br from-[#030a1c] to-[#061633] px-6 py-12 sm:px-12 lg:bg-[linear-gradient(90deg,rgb(3_9_26/0.98)_0%,rgb(3_9_26/0.95)_60%,rgb(3_9_26/0.7)_85%,rgb(3_9_26/0)_100%)] lg:px-8 lg:py-16 xl:px-14">
         <div className="hi-card">
           <p className="hi-kicker">
             <span className="hi-kicker-line" aria-hidden="true" />
@@ -109,10 +108,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div
-        className="hero-box-right min-h-80 border border-slate-700 bg-slate-900/60"
-        aria-hidden="true"
-      />
+      <HeroBoard />
     </section>
   )
 }
