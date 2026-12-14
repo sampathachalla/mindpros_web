@@ -64,8 +64,11 @@ export default function Hero() {
       <div className="hero-box-left hi-stage flex flex-col justify-center border border-slate-700 bg-gradient-to-br from-[#06112b] to-[#0b2147] px-6 py-16 sm:px-12 lg:px-14 xl:px-20">
         <div className="hi-card">
           <p className="hi-kicker">
-            <span className="hi-dot" aria-hidden="true" />
-            Enterprise + Public Sector
+            <span className="hi-kicker-line" aria-hidden="true" />
+            <span className="hi-kicker-text">
+              Enterprise <span className="hi-kicker-sep" aria-hidden="true">·</span>
+              <span className="sr-only">and</span> Public Sector
+            </span>
           </p>
 
           <TitleTag id={titleId} className="hi-brand">
