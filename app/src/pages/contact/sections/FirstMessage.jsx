@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { ArrowIcon, useHeadingTags } from '../../products/sections/shared'
-import { useReveal, useTilt } from '../../products/useProductsMotion'
+import { ArrowIcon, useHeadingTags } from '../contactKit'
+import { useReveal, useTilt } from '../useContactMotion'
 import { FIRST_MESSAGE, INFO_EMAIL, mailtoHref } from '../contactContent'
 import ContactIcon from './ContactIcon'
 
@@ -24,7 +24,7 @@ export default function FirstMessage() {
       data-motion={reducedMotion ? 'reduced' : 'ready'}
     >
       <div className="cm-copy">
-        <p className="pk-eyebrow">{FIRST_MESSAGE.label}</p>
+        <p className="ck-eyebrow">{FIRST_MESSAGE.label}</p>
         <SectionTag id="contact-first-message-title" className="cm-title">
           {FIRST_MESSAGE.headline}
         </SectionTag>
@@ -48,11 +48,11 @@ export default function FirstMessage() {
         onPointerMove={tilt.onPointerMove}
         onPointerLeave={tilt.onPointerLeave}
       >
-        <span className="po-light" aria-hidden="true" />
+        <span className="ck-light" aria-hidden="true" />
         <span className="cm-panel-icon">
           <ContactIcon name="edit" />
         </span>
-        <p className="pk-eyebrow">{FIRST_MESSAGE.panel.label}</p>
+        <p className="ck-eyebrow">{FIRST_MESSAGE.panel.label}</p>
         <ItemTag id="contact-draft-title" className="cm-panel-title">
           {FIRST_MESSAGE.panel.headline}
         </ItemTag>

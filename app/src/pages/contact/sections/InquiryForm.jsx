@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react'
-import { ArrowIcon, KineticText, useHeadingTags } from '../../products/sections/shared'
-import { useReveal } from '../../products/useProductsMotion'
+import { ArrowIcon, KineticText, useHeadingTags } from '../contactKit'
+import { useReveal } from '../useContactMotion'
 import {
   INFO_EMAIL,
   INQUIRY_FORM,
@@ -108,7 +108,7 @@ export default function InquiryForm() {
       data-motion={reducedMotion ? 'reduced' : 'ready'}
     >
       <div className="cf-copy">
-        <p className="pk-eyebrow">{INQUIRY_FORM.label}</p>
+        <p className="ck-eyebrow">{INQUIRY_FORM.label}</p>
         <SectionTag id="contact-inquiry-title" className="cf-title">
           <KineticText parts={INQUIRY_FORM.headline} accentIndex={-1} />
         </SectionTag>
@@ -203,7 +203,7 @@ export default function InquiryForm() {
         </Field>
 
         <div className="cf-actions">
-          <button type="submit" className="pk-button cf-submit">
+          <button type="submit" className="ck-button cf-submit">
             {INQUIRY_FORM.submit}
             <ArrowIcon />
           </button>

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { ArrowIcon, KineticText, useHeadingTags } from '../../products/sections/shared'
-import { usePageVisible, useReveal } from '../../products/useProductsMotion'
+import { ArrowIcon, KineticText, useHeadingTags } from '../contactKit'
+import { usePageVisible, useReveal } from '../useContactMotion'
 import { CONTACT_HERO, CONTACT_ROUTES_INTRO } from '../contactContent'
 
 export default function ContactHero() {
@@ -28,7 +28,7 @@ export default function ContactHero() {
       </div>
 
       <div className="ch-copy">
-        <p className="pk-eyebrow">{CONTACT_HERO.label}</p>
+        <p className="ck-eyebrow">{CONTACT_HERO.label}</p>
         <PageTag id="contact-hero-title" className="ch-title">
           <KineticText parts={CONTACT_HERO.lines} breakAfter />
         </PageTag>

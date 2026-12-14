@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { SectionIntro, useHeadingTags } from '../../products/sections/shared'
-import { useReveal, useTilt } from '../../products/useProductsMotion'
+import { SectionIntro, useHeadingTags } from '../contactKit'
+import { useReveal, useTilt } from '../useContactMotion'
 import { CONTACT_ROUTES, CONTACT_ROUTES_INTRO } from '../contactContent'
 import ContactIcon from './ContactIcon'
 
@@ -35,7 +35,7 @@ export default function ContactRoutes() {
               onPointerMove={tilt.onPointerMove}
               onPointerLeave={tilt.onPointerLeave}
             >
-              <span className="po-light" aria-hidden="true" />
+              <span className="ck-light" aria-hidden="true" />
               <span className="cr-icon">
                 <ContactIcon name={route.id} />
               </span>
