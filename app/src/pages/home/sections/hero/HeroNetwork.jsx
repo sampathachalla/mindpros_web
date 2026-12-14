@@ -1,15 +1,21 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer, RoundedBox } from '@react-three/drei'
+import { Environment, Lightformer, useTexture } from '@react-three/drei'
 import {
   ACESFilmicToneMapping,
+  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
   DoubleSide,
   SRGBColorSpace,
   Vector3,
 } from 'three'
 import { PILLARS } from './heroScenes'
+import coreChipUrl from '../../../../assets/hero/core-chip.webp'
+import talentServersUrl from '../../../../assets/hero/talent-servers.webp'
+
+useTexture.preload([coreChipUrl, talentServersUrl])
 
 const GL = {
   antialias: true,
@@ -23,26 +29,11 @@ const SEGMENTS = 18
 const RIBBON = 0.03
 
 const NODES = [
-  { id: 'talent', story: 0, position: [-1.22, 0.72, 0], port: [0.42, -0.02, 0.04], label: [0, 0.5, 0], socket: [-0.42, 0.08, 0.18] },
-  { id: 'build', story: 1, position: [1.22, 0.72, 0], port: [-0.42, -0.02, 0.04], label: [0, 0.5, 0], socket: [0.42, 0.08, 0.18] },
-  { id: 'operate', story: 2, position: [-1.22, -0.74, 0], port: [0.42, 0.04, 0.04], label: [0, -0.5, 0], socket: [-0.42, -0.16, 0.18] },
-  { id: 'govern', story: 3, position: [1.22, -0.74, 0], port: [-0.42, 0.04, 0.04], label: [0, -0.5, 0], socket: [0.42, -0.16, 0.18] },
+  { id: 'talent', story: 0, position: [-1.22, 0.72, 0], port: [0.56, -0.02, 0.04], label: [0, 0.6, 0], socket: [-0.42, 0.08, 0.18] },
+  { id: 'build', story: 1, position: [1.22, 0.72, 0], port: [-0.56, -0.02, 0.04], label: [0, 0.6, 0], socket: [0.42, 0.08, 0.18] },
+  { id: 'operate', story: 2, position: [-1.22, -0.74, 0], port: [0.56, 0.04, 0.04], label: [0, -0.6, 0], socket: [-0.42, -0.16, 0.18] },
+  { id: 'govern', story: 3, position: [1.22, -0.74, 0], port: [-0.56, 0.04, 0.04], label: [0, -0.6, 0], socket: [0.42, -0.16, 0.18] },
 ]
-
-function Ceramic() {
-  return (
-    <meshStandardMaterial
-      color="#c5d0dc"
-      roughness={0.58}
-      metalness={0.12}
-      envMapIntensity={0.4}
-    />
-  )
-}
-
-function Inset() {
-  return <meshStandardMaterial color="#101826" roughness={0.72} metalness={0.18} />
-}
 
 function Seam() {
   return (
@@ -56,19 +47,6 @@ function Seam() {
   )
 }
 
-function Plate() {
-  return (
-    <meshPhysicalMaterial
-      color="#d7e0ea"
-      roughness={0.42}
-      metalness={0.1}
-      clearcoat={0.22}
-      clearcoatRoughness={0.5}
-      envMapIntensity={0.45}
-    />
-  )
-}
-
 function Ground() {
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.36, 0]} renderOrder={0}>
@@ -78,251 +56,124 @@ function Ground() {
   )
 }
 
-function Bust() {
-  return (
-    <group>
-      <RoundedBox args={[0.2, 0.042, 0.078]} radius={0.012} smoothness={2} position={[0, 0.09, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      <RoundedBox args={[0.128, 0.15, 0.072]} radius={0.016} smoothness={2} position={[0, 0.01, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      <RoundedBox args={[0.088, 0.1, 0.078]} radius={0.02} smoothness={2} position={[0, 0.155, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      <mesh position={[0, 0.02, 0.04]} userData={{ seam: true }}>
-        <boxGeometry args={[0.028, 0.028, 0.008]} />
-        <Seam />
-      </mesh>
-    </group>
-  )
+// Soft radial glow shared by every rendered model (built once, lazily).
+let glowTexture = null
+function getGlowTexture() {
+  if (glowTexture) return glowTexture
+  const size = 128
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const context = canvas.getContext('2d')
+  const gradient = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  gradient.addColorStop(0, 'rgba(255,255,255,1)')
+  gradient.addColorStop(0.45, 'rgba(255,255,255,0.35)')
+  gradient.addColorStop(1, 'rgba(255,255,255,0)')
+  context.fillStyle = gradient
+  context.fillRect(0, 0, size, size)
+  glowTexture = new CanvasTexture(canvas)
+  return glowTexture
 }
 
-function TalentShape({ focusRef, hoverRef }) {
-  const people = useRef([])
-  const mix = useRef(0)
+const DEPTH_LAYERS = 8
 
-  useFrame((_, delta) => {
-    const focus = focusRef.current
-    const hot = focus === 0 || focus >= 4 || hoverRef.current === 'talent'
-    mix.current += ((hot ? 1 : 0) - mix.current) * Math.min(1, delta * 3.2)
-    const rest = [-0.24, 0, 0.24]
-    const formed = [-0.135, 0, 0.135]
-    people.current.forEach((group, index) => {
-      if (!group) return
-      const x = rest[index] + (formed[index] - rest[index]) * mix.current
-      group.position.x = x
-      group.position.y = (1 - mix.current) * (index === 1 ? 0 : -0.03)
-    })
-  })
-
-  return (
-    <group>
-      <Ground />
-      <RoundedBox args={[0.62, 0.04, 0.28]} radius={0.012} smoothness={2} position={[0, -0.2, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      {[0, 1, 2].map((index) => (
-        <group
-          key={index}
-          ref={(node) => {
-            people.current[index] = node
-          }}
-          position={[index === 0 ? -0.24 : index === 2 ? 0.24 : 0, index === 1 ? 0 : -0.03, index === 1 ? 0.04 : -0.02]}
-        >
-          <Bust />
-        </group>
-      ))}
-    </group>
-  )
+function prepareTexture(texture) {
+  texture.colorSpace = SRGBColorSpace
+  texture.anisotropy = 4
+  texture.needsUpdate = true
 }
 
-function BuildShape({ focusRef, hoverRef }) {
-  const card = useRef(null)
-  const chip = useRef(null)
-  const mix = useRef(0)
+// A rendered illustration turned into a 3D object: a lit front face, a stack
+// of darkened copies behind it that read as solid thickness when the rig turns,
+// and a glow that brightens and lifts the model when its node is active.
+function RenderModel({ src, width, depth = 0.07, isHot, base = 0, phase = 0 }) {
+  const texture = useTexture(src, prepareTexture)
+  const face = useRef(null)
+  const glow = useRef(null)
+  const body = useRef(null)
+  const mix = useRef(base)
+  const glowMap = useMemo(() => getGlowTexture(), [])
 
-  useFrame((_, delta) => {
-    const focus = focusRef.current
-    const hot = focus === 1 || focus >= 4 || hoverRef.current === 'build'
-    mix.current += ((hot ? 1 : 0) - mix.current) * Math.min(1, delta * 3.2)
-    if (card.current) card.current.position.x = 0.28 + (0.18 - 0.28) * mix.current
-    if (chip.current) chip.current.position.y = -0.28 + (-0.16 - -0.28) * mix.current
-  })
+  const aspect = texture.image ? texture.image.width / texture.image.height : 1
+  const height = width / aspect
 
-  return (
-    <group>
-      <Ground />
-      <RoundedBox args={[0.5, 0.34, 0.05]} radius={0.02} smoothness={2} position={[0, 0.02, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      {[0.09, 0.02, -0.06].map((y, index) => (
-        <mesh key={y} position={[-0.02, y, 0.03]}>
-          <boxGeometry args={[index === 2 ? 0.22 : 0.32, 0.018, 0.008]} />
-          <Inset />
-        </mesh>
-      ))}
-      <mesh position={[-0.12, -0.1, 0.03]} userData={{ seam: true }}>
-        <boxGeometry args={[0.1, 0.018, 0.008]} />
-        <Seam />
-      </mesh>
-      <group ref={card} position={[0.28, 0.04, 0.08]}>
-        <RoundedBox args={[0.2, 0.16, 0.04]} radius={0.012} smoothness={2}>
-          <Ceramic />
-        </RoundedBox>
-        <mesh position={[0, 0.02, 0.024]}>
-          <boxGeometry args={[0.12, 0.016, 0.006]} />
-          <Inset />
-        </mesh>
-        <mesh position={[0, -0.025, 0.024]} userData={{ seam: true }}>
-          <boxGeometry args={[0.08, 0.016, 0.006]} />
-          <Seam />
-        </mesh>
-      </group>
-      <group ref={chip} position={[0.02, -0.28, 0.04]}>
-        <RoundedBox args={[0.16, 0.07, 0.04]} radius={0.01} smoothness={2}>
-          <Ceramic />
-        </RoundedBox>
-      </group>
-    </group>
-  )
-}
-
-function OperateShape({ focusRef, hoverRef }) {
-  const packet = useRef(null)
-  const mix = useRef(0)
-  const clock = useRef(0)
-
-  useFrame((_, delta) => {
-    const focus = focusRef.current
-    const hot = focus === 2 || hoverRef.current === 'operate'
-    const steady = focus >= 4
-    mix.current += (((hot || steady) ? 1 : 0) - mix.current) * Math.min(1, delta * 2.4)
-    clock.current += delta
-    if (packet.current) {
-      const travel = hot ? (Math.sin(clock.current * 1.4) * 0.5 + 0.5) : mix.current
-      packet.current.position.y = -0.16 + travel * 0.32
+  useFrame((state, delta) => {
+    const target = Math.max(base, isHot() ? 1 : 0)
+    mix.current += (target - mix.current) * Math.min(1, delta * 3.2)
+    const m = mix.current
+    if (face.current) face.current.material.color.setScalar(0.72 + 0.28 * m)
+    if (glow.current) glow.current.material.opacity = 0.1 + 0.42 * m
+    if (body.current) {
+      body.current.position.y = Math.sin(state.clock.elapsedTime * 0.9 + phase) * 0.014 * m
+      body.current.position.z = 0.06 * m
     }
   })
 
   return (
     <group>
       <Ground />
-      <RoundedBox args={[0.34, 0.52, 0.22]} radius={0.018} smoothness={2}>
-        <Ceramic />
-      </RoundedBox>
-      {[0, 1, 2, 3].map((bay) => (
-        <mesh key={bay} position={[0, 0.16 - bay * 0.1, 0.112]}>
-          <boxGeometry args={[0.24, 0.032, 0.008]} />
-          <Inset />
+      <group ref={body}>
+        <mesh ref={glow} position={[0, 0, -depth - 0.05]} scale={[width * 1.45, height * 1.45, 1]} renderOrder={0} raycast={() => null}>
+          <planeGeometry />
+          <meshBasicMaterial
+            map={glowMap}
+            color="#3b8cff"
+            transparent
+            opacity={0.1}
+            depthWrite={false}
+            blending={AdditiveBlending}
+            toneMapped={false}
+          />
         </mesh>
-      ))}
-      {[0, 1, 2].map((lamp) => (
-        <mesh key={lamp} position={[0.2, 0.16 - lamp * 0.12, 0.114]} userData={{ seam: true, lamp: true, phase: lamp }}>
-          <boxGeometry args={[0.02, 0.02, 0.008]} />
-          <Seam />
-        </mesh>
-      ))}
-      <RoundedBox args={[0.16, 0.28, 0.16]} radius={0.014} smoothness={2} position={[0.32, -0.04, 0]}>
-        <Ceramic />
-      </RoundedBox>
-      <mesh position={[0.2, -0.04, 0]}>
-        <boxGeometry args={[0.1, 0.02, 0.02]} />
-        <Inset />
-      </mesh>
-      <group ref={packet} position={[0.32, -0.16, 0.09]}>
-        <mesh userData={{ seam: true }}>
-          <boxGeometry args={[0.07, 0.035, 0.03]} />
-          <Seam />
+        {Array.from({ length: DEPTH_LAYERS }, (_, index) => {
+          const layer = DEPTH_LAYERS - index
+          const shade = 0.18 + (index / DEPTH_LAYERS) * 0.22
+          return (
+            <mesh key={layer} position={[0, 0, (-depth * layer) / DEPTH_LAYERS]} renderOrder={1} raycast={() => null}>
+              <planeGeometry args={[width, height]} />
+              <meshBasicMaterial
+                map={texture}
+                color={[shade, shade, shade * 1.25]}
+                transparent
+                alphaTest={0.5}
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </mesh>
+          )
+        })}
+        <mesh ref={face} renderOrder={2}>
+          <planeGeometry args={[width, height]} />
+          <meshBasicMaterial map={texture} transparent alphaTest={0.02} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
     </group>
   )
 }
 
-function GovernShape({ focusRef, hoverRef }) {
-  const marks = useRef([])
-  const mix = useRef(0)
-
-  useFrame((_, delta) => {
-    const focus = focusRef.current
-    const hot = focus === 3 || focus >= 4 || hoverRef.current === 'govern'
-    mix.current += ((hot ? 1 : 0) - mix.current) * Math.min(1, delta * 3.2)
-    const rest = [-0.2, 0.05, 0.22]
-    const formed = [-0.16, 0, 0.16]
-    marks.current.forEach((mark, index) => {
-      if (!mark) return
-      mark.position.x = rest[index] + (formed[index] - rest[index]) * mix.current
-    })
-  })
-
+// Every discipline node uses the same server render; each lights up on its own story beat.
+function ServerShape({ node, focusRef, hoverRef }) {
   return (
-    <group>
-      <Ground />
-      <RoundedBox args={[0.34, 0.44, 0.04]} radius={0.008} smoothness={2} position={[-0.04, 0.04, -0.04]} rotation={[0, 0.2, 0.05]}>
-        <Inset />
-      </RoundedBox>
-      <RoundedBox args={[0.36, 0.46, 0.04]} radius={0.008} smoothness={2} position={[0.02, 0.02, 0.02]}>
-        <Ceramic />
-      </RoundedBox>
-      {[0.12, 0.05, -0.02].map((y, index) => (
-        <mesh key={y} position={[0.02, y, 0.05]}>
-          <boxGeometry args={[index === 2 ? 0.16 : 0.22, 0.012, 0.006]} />
-          <Inset />
-        </mesh>
-      ))}
-      <mesh position={[0.08, -0.08, 0.05]} userData={{ seam: true }}>
-        <boxGeometry args={[0.05, 0.05, 0.008]} />
-        <Seam />
-      </mesh>
-      <mesh position={[0, -0.3, 0]} rotation={[0, 0, 0]}>
-        <boxGeometry args={[0.5, 0.018, 0.018]} />
-        <Inset />
-      </mesh>
-      {[0, 1, 2].map((index) => (
-        <mesh
-          key={index}
-          ref={(node) => {
-            marks.current[index] = node
-          }}
-          position={[index === 0 ? -0.2 : index === 1 ? 0.05 : 0.22, -0.3, 0.02]}
-          userData={{ seam: true }}
-        >
-          <boxGeometry args={[0.055, 0.055, 0.03]} />
-          <Seam />
-        </mesh>
-      ))}
-    </group>
+    <RenderModel
+      src={talentServersUrl}
+      width={1.15}
+      phase={node.story * 1.3}
+      isHot={() => focusRef.current === node.story || focusRef.current >= 4 || hoverRef.current === node.id}
+    />
   )
 }
 
-const SHAPES = {
-  talent: TalentShape,
-  build: BuildShape,
-  operate: OperateShape,
-  govern: GovernShape,
-}
-
-function Core() {
+function Core({ focusRef }) {
   return (
     <group>
-      <Ground />
-      <RoundedBox args={[0.7, 0.08, 0.46]} radius={0.016} smoothness={2} position={[0, -0.18, 0]}>
-        <Plate />
-      </RoundedBox>
-      <RoundedBox args={[0.66, 0.08, 0.42]} radius={0.014} smoothness={2} position={[0, -0.05, 0]}>
-        <Plate />
-      </RoundedBox>
-      <RoundedBox args={[0.58, 0.075, 0.36]} radius={0.014} smoothness={2} position={[0, 0.08, 0]}>
-        <Plate />
-      </RoundedBox>
-      <RoundedBox args={[0.4, 0.05, 0.24]} radius={0.01} smoothness={2} position={[0, 0.18, 0]}>
-        <Plate />
-      </RoundedBox>
-      <mesh position={[0, 0, 0.2]} userData={{ seam: true, spine: true }}>
-        <boxGeometry args={[0.028, 0.4, 0.018]} />
-        <Seam />
-      </mesh>
+      <RenderModel
+        src={coreChipUrl}
+        width={0.92}
+        depth={0.09}
+        base={0.45}
+        phase={2.8}
+        isHot={() => focusRef.current >= 4}
+      />
       {NODES.map((node) => (
         <mesh key={node.id} position={node.socket} userData={{ seam: true, socket: node.id }}>
           <boxGeometry args={[0.07, 0.07, 0.05]} />
@@ -486,7 +337,13 @@ function LabelProjector({ anchorsRef, labelRefs }) {
   return null
 }
 
-const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, socketsRef, portsRef, onSelect, simple }) {
+// Per-frame easing tuned at 60fps. Scaling by elapsed time keeps the motion
+// the same speed on 30, 60, and 120Hz displays.
+function frameEase(perFrame, step) {
+  return 1 - Math.pow(1 - perFrame, step * 60)
+}
+
+const Field = memo(function Field({ focusRef, hoverRef, pointerRef, progressRef, anchorsRef, socketsRef, portsRef, onSelect, simple }) {
   const rig = useRef(null)
   const nodes = useRef([])
   const phaseRef = useRef(0)
@@ -496,14 +353,21 @@ const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, 
     const step = Math.min(delta, 0.05)
     time.current += step
     phaseRef.current = (phaseRef.current + step * 0.18) % 1
+    const rigEase = frameEase(0.06, step)
+    const nodeEase = frameEase(0.08, step)
 
     if (rig.current) {
       const px = pointerRef.current.x
       const py = pointerRef.current.y
-      const targetY = 0.12 + px * 0.06
-      const targetX = -0.08 + py * -0.04
-      rig.current.rotation.y += (targetY - rig.current.rotation.y) * 0.06
-      rig.current.rotation.x += (targetX - rig.current.rotation.x) * 0.06
+      // Scroll-linked camera move: a slow orbit and push-in across the story.
+      // Neutral (0.5) when there is no pinned story, so the rest pose is unchanged.
+      const story = progressRef ? progressRef.current : 0.5
+      const targetY = 0.12 + px * 0.06 + (story - 0.5) * 0.24
+      const targetX = -0.08 + py * -0.04 + (story - 0.5) * 0.06
+      const targetZ = (story - 0.5) * 0.3
+      rig.current.rotation.y += (targetY - rig.current.rotation.y) * rigEase
+      rig.current.rotation.x += (targetX - rig.current.rotation.x) * rigEase
+      rig.current.position.z += (targetZ - rig.current.position.z) * rigEase
     }
 
     const focus = focusRef.current
@@ -516,9 +380,9 @@ const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, 
       const hot = hover === node.id || (!connected && focus === node.story)
       const reached = connected || (focus >= 0 && focus >= node.story)
       const targetScale = hot ? 1.06 : connected ? 1 : 0.94
-      const scale = group.scale.x + (targetScale - group.scale.x) * 0.08
+      const scale = group.scale.x + (targetScale - group.scale.x) * nodeEase
       group.scale.set(scale, scale, scale)
-      group.position.z += ((hot ? 0.1 : 0) - group.position.z) * 0.08
+      group.position.z += ((hot ? 0.1 : 0) - group.position.z) * nodeEase
       const seam = hot ? 0.8 : reached ? 0.38 : 0.14
       easeSeam(group, seam, time.current, hot && node.id === 'operate')
     })
@@ -548,7 +412,7 @@ const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, 
   return (
     <group ref={rig} rotation={[-0.08, 0.12, 0]}>
       <group ref={(node) => { socketsRef.current.core = node }} scale={1.15}>
-        <Core />
+        <Core focusRef={focusRef} />
         <object3D ref={(node) => { anchorsRef.current[4] = node }} position={[0, -0.46, 0.1]} />
         {NODES.map((node) => (
           <object3D
@@ -559,7 +423,6 @@ const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, 
         ))}
       </group>
       {NODES.map((node, index) => {
-        const Shape = SHAPES[node.id]
         return (
           <group
             key={node.id}
@@ -578,7 +441,7 @@ const Field = memo(function Field({ focusRef, hoverRef, pointerRef, anchorsRef, 
               onSelect(node.story)
             }}
           >
-            <Shape focusRef={focusRef} hoverRef={hoverRef} />
+            <ServerShape node={node} focusRef={focusRef} hoverRef={hoverRef} />
             <object3D
               ref={(item) => { portsRef.current[node.id] = item }}
               position={node.port}
@@ -620,7 +483,7 @@ function prepareRenderer(gl) {
   gl.toneMappingExposure = 0.92
 }
 
-export default function HeroNetwork({ activeScene, onSelect, playing = true, simple = false }) {
+export default function HeroNetwork({ activeScene, progressRef, onSelect, playing = true, simple = false }) {
   const focusRef = useRef(activeScene)
   const hoverRef = useRef(null)
   const pointerRef = useRef({ x: 0, y: 0 })
@@ -677,16 +540,19 @@ export default function HeroNetwork({ activeScene, onSelect, playing = true, sim
         <directionalLight position={[3.4, 5.2, 4.2]} intensity={1.15} color="#f7f4ef" />
         <directionalLight position={[-4.2, 1.6, 3.2]} intensity={0.38} color="#d7e4f4" />
         <directionalLight position={[0.4, 1.4, -4.5]} intensity={0.42} color="#9ec4ea" />
-        <Field
-          focusRef={focusRef}
-          hoverRef={hoverRef}
-          pointerRef={pointerRef}
-          anchorsRef={anchorsRef}
-          socketsRef={socketsRef}
-          portsRef={portsRef}
-          onSelect={onSelect}
-          simple={simple}
-        />
+        <Suspense fallback={null}>
+          <Field
+            focusRef={focusRef}
+            hoverRef={hoverRef}
+            pointerRef={pointerRef}
+            progressRef={progressRef}
+            anchorsRef={anchorsRef}
+            socketsRef={socketsRef}
+            portsRef={portsRef}
+            onSelect={onSelect}
+            simple={simple}
+          />
+        </Suspense>
         <LabelProjector anchorsRef={anchorsRef} labelRefs={labelRefs} />
       </Canvas>
       <p className="sr-only">

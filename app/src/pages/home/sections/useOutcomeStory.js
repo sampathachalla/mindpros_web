@@ -16,6 +16,16 @@ function readMode() {
   return 'cinematic'
 }
 
+// A scene holds fully visible until FADE_START away from its center, then
+// eases out by FADE_END (the midpoint to its neighbour). The old 0.42 → 0.5
+// window was only 8% of a scene, so cards popped in and out.
+const FADE_START = 0.22
+const FADE_END = 0.5
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t)
+}
+
 function paintScenes(nodes, progress) {
   const count = nodes.length
   if (!count) return 0
@@ -28,11 +38,13 @@ function paintScenes(nodes, progress) {
     const delta = travel - index
     const dist = Math.abs(delta)
     let opacity = 0
-    if (dist <= 0.42) opacity = 1
-    else if (dist < 0.5) opacity = (0.5 - dist) / 0.08
-    const y = Math.max(-28, Math.min(28, delta * -36))
+    if (dist <= FADE_START) opacity = 1
+    else if (dist < FADE_END) opacity = smoothstep((FADE_END - dist) / (FADE_END - FADE_START))
+    const y = Math.max(-28, Math.min(28, delta * -56))
     const shown = opacity > 0.02
     node.style.opacity = opacity.toFixed(3)
+    node.style.setProperty('--scene-delta', Math.max(-1, Math.min(1, delta)).toFixed(3))
+    node.style.setProperty('--scene-focus', Math.max(0, 1 - dist * 2).toFixed(3))
     node.style.transform = shown
       ? `translate3d(0, ${y.toFixed(2)}px, 0)`
       : 'none'
@@ -63,6 +75,8 @@ function clearScenes(nodes) {
     node.style.visibility = ''
     node.style.pointerEvents = ''
     node.style.zIndex = ''
+    node.style.removeProperty('--scene-delta')
+    node.style.removeProperty('--scene-focus')
     node.removeAttribute('aria-hidden')
     node.dataset.played = 'true'
     node.dataset.live = 'false'
@@ -118,6 +132,13 @@ export default function useOutcomeStory(pinRef, sceneRefs) {
       pin: true,
       pinSpacing: true,
       scrub: 0.4,
+      // Rest on a scene, never on the dip between two of them.
+      snap: {
+        snapTo: 1 / Math.max(nodes().length - 1, 1),
+        duration: { min: 0.2, max: 0.6 },
+        delay: 0.08,
+        ease: 'power1.inOut',
+      },
       anticipatePin: 0,
       invalidateOnRefresh: true,
       onUpdate: (self) => sync(self.progress),

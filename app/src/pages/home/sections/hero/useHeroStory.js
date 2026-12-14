@@ -9,6 +9,17 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const CINEMATIC_QUERY = '(min-width: 768px) and (min-height: 640px)'
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
 
+// Hold the current scene until progress moves this far (as a share of one
+// scene) past a boundary, so small scroll jitter can't flip scenes back and forth.
+const SCENE_HYSTERESIS = 0.08
+
+function settleScene(progress, current, count) {
+  const raw = sceneFromProgress(progress, count)
+  if (raw === current || Math.abs(raw - current) > 1) return raw
+  const boundary = Math.max(raw, current) / count
+  return Math.abs(progress - boundary) < SCENE_HYSTERESIS / count ? current : raw
+}
+
 function readMode() {
   if (typeof window === 'undefined') return 'stacked'
   if (window.matchMedia(REDUCED_QUERY).matches) return 'reduced'
@@ -55,7 +66,7 @@ export default function useHeroStory({ pinRef, sceneRefs }) {
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         progressRef.current = self.progress
-        const next = sceneFromProgress(self.progress, STORY_COUNT)
+        const next = settleScene(self.progress, sceneRef.current, STORY_COUNT)
         if (sceneRef.current === next) return
         sceneRef.current = next
         setActiveScene(next)

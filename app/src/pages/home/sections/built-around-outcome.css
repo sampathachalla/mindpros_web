@@ -1103,6 +1103,26 @@
   animation: none;
 }
 
+/* Scroll owns opacity/transform in cinematic mode. The entrance animation
+   (0,4,0 via [data-played='true']) used to override the inline scroll values. */
+.outcome-root[data-mode='cinematic'] .outcome-card[data-played] {
+  animation: none;
+}
+
+/* Depth parallax: the visual travels farther than the copy as a scene passes. */
+.outcome-root[data-mode='cinematic'] .outcome-card[data-live] .outcome-card-stage {
+  transform: translate3d(0, calc(var(--scene-delta, 0) * -26px), 0)
+    scale(calc(1 + var(--scene-focus, 1) * 0.02));
+}
+
+.outcome-root[data-mode='cinematic'] .outcome-card[data-live] .outcome-card-copy {
+  transform: translate3d(0, calc(var(--scene-delta, 0) * 14px), 0);
+}
+
+.outcome-root[data-mode='cinematic'] .outcome-scene-intro .outcome-intro {
+  transform: translate3d(0, calc(var(--scene-delta, 0) * -18px), 0);
+}
+
 .outcome-root[data-mode='cinematic'] .outcome-card::before,
 .outcome-root[data-mode='cinematic'] .outcome-card-hit {
   display: none;

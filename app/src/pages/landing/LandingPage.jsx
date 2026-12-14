@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { HeadingLevelContext } from '../../components/PageHeading'
 import HomePage from '../home/HomePage'
 import CapabilitiesPage from '../capabilities/CapabilitiesPage'
@@ -21,7 +23,32 @@ const landingSections = [
   { id: 'section-9', label: 'Section 9', Page: ContactPage },
 ]
 
+// Each page owns its scroll pins. When several stack on one page, GSAP must
+// measure them top to bottom, or a pin is positioned without the spacing of
+// the pins above it. A trigger recreated later (e.g. a page switching motion
+// mode on resize) lands at the end of GSAP's list, so re-sort before each refresh.
+function useOrderedScrollTriggers() {
+  useEffect(() => {
+    const sortTriggers = () => ScrollTrigger.sort()
+    ScrollTrigger.addEventListener('refreshInit', sortTriggers)
+
+    let cancelled = false
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh()
+    })
+
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(frame)
+      ScrollTrigger.removeEventListener('refreshInit', sortTriggers)
+    }
+  }, [])
+}
+
 export default function LandingPage() {
+  useOrderedScrollTriggers()
+
   return (
     <HeadingLevelContext.Provider value={2}>
       <div className="flex flex-col">
