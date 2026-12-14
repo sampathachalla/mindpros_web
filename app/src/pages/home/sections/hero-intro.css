@@ -138,15 +138,22 @@
   --d0: 0.75s;
   margin-top: 1.5rem;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.4vw, 3.1rem);
+  /* Sized to the column so the whole tagline sits on one line on wide screens. */
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: #fff;
 }
 
+@media (min-width: 1024px) {
+  .hi-title {
+    white-space: nowrap;
+  }
+}
+
 .hi-line {
-  display: block;
+  display: inline;
 }
 
 .hi-mask {
@@ -198,8 +205,10 @@
 
 .hi-lede {
   margin: 1.75rem auto 0;
-  max-width: 40rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+  max-width: 100%;
+  /* Sized to the column so the line sets in two lines on wide screens. */
+  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+  text-wrap: balance;
   font-weight: 600;
   line-height: 1.35;
   color: #f8fafc;
@@ -208,8 +217,9 @@
 
 .hi-body {
   margin: 1rem auto 0;
-  max-width: 38rem;
-  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  max-width: 100%;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  text-wrap: balance;
   line-height: 1.7;
   color: #cbd5e1;
   animation: hi-rise 0.8s var(--hi-ease) 1.1s both;

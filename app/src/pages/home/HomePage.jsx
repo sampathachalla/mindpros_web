@@ -9,9 +9,9 @@ export default function HomePage() {
     <div className="flex flex-col">
       <div className="flex flex-col">
         <Hero />
+        <CompanyStatistics />
         <BuiltAroundOutcome />
         <ServicesOverview />
-        <CompanyStatistics />
         <BusinessCapabilities />
       </div>
     </div>

@@ -60,7 +60,7 @@ export default function Hero() {
     >
       {/* On wide screens the PCB board (HeroBoard) is the background of the whole
           hero; this column sits on top with a scrim that keeps the copy readable. */}
-      <div className="hero-box-left hi-stage relative z-10 flex min-w-0 flex-col justify-center bg-gradient-to-br from-[#030a1c] to-[#061633] px-6 py-12 sm:px-12 lg:bg-[linear-gradient(90deg,rgb(3_9_26/0.98)_0%,rgb(3_9_26/0.95)_60%,rgb(3_9_26/0.7)_85%,rgb(3_9_26/0)_100%)] lg:px-8 lg:py-16 xl:px-14">
+      <div className="hero-box-left hi-stage relative z-10 flex min-w-0 flex-col justify-center bg-gradient-to-br from-[#030a1c] to-[#061633] px-6 py-12 sm:px-12 lg:bg-[linear-gradient(90deg,rgb(3_9_26/0.98)_0%,rgb(3_9_26/0.95)_60%,rgb(3_9_26/0.7)_85%,rgb(3_9_26/0)_100%)] lg:px-8 lg:py-16 xl:px-10">
         <div className="hi-card">
           <p className="hi-kicker">
             <span className="hi-kicker-line" aria-hidden="true" />
@@ -79,7 +79,7 @@ export default function Hero() {
           <p className="hi-title">
             <span className="hi-line">
               <Words text="Technology that" />
-            </span>
+            </span>{' '}
             <span className="hi-line">
               <Words text="earns its place." start={2} accent />
             </span>

@@ -48,6 +48,11 @@
   isolation: isolate;
 }
 
+/* Directly under the hero: sit flush against it, no gap. */
+.hero-section + .home-stats-band {
+  margin-top: 0;
+}
+
 .home-stats-glow {
   position: absolute;
   inset: 10% 18%;
