@@ -38,49 +38,11 @@
   animation-delay: 0.15s;
 }
 
-/* Clay card */
+/* Content block: no card surface, the copy sits directly on the hero. */
 .hi-card {
   position: relative;
   max-width: 44rem;
-  border-radius: 2.25rem;
-  padding: clamp(1.75rem, 4vw, 3.25rem);
-  background: linear-gradient(150deg, #15306a 0%, #0e2251 52%, #0a1a40 100%);
-  box-shadow:
-    22px 28px 56px rgb(1 6 20 / 0.62),
-    -12px -12px 32px rgb(59 130 246 / 0.07),
-    inset 7px 7px 16px rgb(147 197 253 / 0.16),
-    inset -12px -14px 26px rgb(2 8 26 / 0.55);
   animation: hi-card-in 1.1s var(--hi-ease) 0.1s both;
-}
-
-/* Clay orbs: decorative depth on the card's corners. */
-.hi-orb {
-  pointer-events: none;
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(circle at 32% 28%, #bae6fd 0%, #38bdf8 38%, #0369a1 100%);
-  box-shadow:
-    10px 14px 26px rgb(1 6 20 / 0.55),
-    inset -6px -8px 14px rgb(3 60 110 / 0.55),
-    inset 4px 5px 10px rgb(255 255 255 / 0.45);
-  animation: hi-orb-in 1s var(--hi-spring) both;
-}
-
-.hi-orb-a {
-  top: -1.4rem;
-  right: 2.5rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  animation-delay: 1.95s;
-}
-
-.hi-orb-b {
-  bottom: -1rem;
-  left: -1rem;
-  width: 2.1rem;
-  height: 2.1rem;
-  background: radial-gradient(circle at 32% 28%, #e0e7ff 0%, #818cf8 40%, #3730a3 100%);
-  animation-delay: 2.1s;
 }
 
 /* Kicker: clay pill with a signal dot */
@@ -321,22 +283,6 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 639px) {
-  .hi-card {
-    border-radius: 1.75rem;
-  }
-
-  .hi-orb-a {
-    right: 1.25rem;
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .hi-orb-b {
-    display: none;
-  }
-}
-
 @keyframes hi-glow-in {
   from {
     opacity: 0;
@@ -352,17 +298,6 @@
   from {
     opacity: 0;
     transform: translateY(32px) scale(0.965);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hi-orb-in {
-  from {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.4);
   }
   to {
     opacity: 1;
