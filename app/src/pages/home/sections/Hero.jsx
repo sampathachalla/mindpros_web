@@ -3,6 +3,36 @@ import { Link } from 'react-router-dom'
 import { HeadingLevelContext } from '../../../components/PageHeading'
 import './hero-intro.css'
 
+// Company name, split so "PROS" can carry the accent.
+const BRAND = [
+  { text: 'Mind', accent: false },
+  { text: 'PROS', accent: true },
+]
+
+// Kinetic brand letters. Screen readers get the sr-only name instead of
+// letter-by-letter spans; --c staggers the reveal across the whole word.
+function Letters({ parts }) {
+  let count = 0
+  return (
+    <span className="hi-letters" aria-hidden="true">
+      {parts.map((part) =>
+        [...part.text].map((char) => {
+          const index = count++
+          return (
+            <span
+              key={`${char}-${index}`}
+              className={`hi-letter${part.accent ? ' hi-letter-accent' : ''}`}
+              style={{ '--c': index }}
+            >
+              {char}
+            </span>
+          )
+        }),
+      )}
+    </span>
+  )
+}
+
 // Each word sits in a mask so it can rise into view; --i staggers the reveal.
 function Words({ text, start = 0, accent = false }) {
   return text.split(' ').map((word, index) => (
@@ -38,17 +68,23 @@ export default function Hero() {
 
           <p className="hi-kicker">
             <span className="hi-dot" aria-hidden="true" />
-            MindPROS Inc. — Enterprise + Public Sector
+            Enterprise + Public Sector
           </p>
 
-          <TitleTag id={titleId} className="hi-title">
+          <TitleTag id={titleId} className="hi-brand">
+            <span className="sr-only">MindPROS</span>
+            <Letters parts={BRAND} />
+          </TitleTag>
+          <span className="hi-brand-rule" aria-hidden="true" />
+
+          <p className="hi-title">
             <span className="hi-line">
               <Words text="Technology that" />
             </span>
             <span className="hi-line">
               <Words text="earns its place." start={2} accent />
             </span>
-          </TitleTag>
+          </p>
 
           <p className="hi-lede">
             Build the team, system, or infrastructure your mission requires — without adding

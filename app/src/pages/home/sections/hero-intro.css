@@ -71,7 +71,7 @@
   right: 2.5rem;
   width: 3.25rem;
   height: 3.25rem;
-  animation-delay: 1.35s;
+  animation-delay: 1.95s;
 }
 
 .hi-orb-b {
@@ -80,7 +80,7 @@
   width: 2.1rem;
   height: 2.1rem;
   background: radial-gradient(circle at 32% 28%, #e0e7ff 0%, #818cf8 40%, #3730a3 100%);
-  animation-delay: 1.5s;
+  animation-delay: 2.1s;
 }
 
 /* Kicker: clay pill with a signal dot */
@@ -100,7 +100,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  animation: hi-rise 0.8s var(--hi-ease) 0.3s both;
+  animation: hi-rise 0.8s var(--hi-ease) 0.2s both;
 }
 
 .hi-dot {
@@ -113,13 +113,65 @@
   animation: hi-ping 1.6s ease-out 1.2s 2;
 }
 
-/* Headline: masked, focus-pulled word reveal */
-.hi-title {
-  margin-top: 1.75rem;
-  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+/* Brand heading: kinetic letters. Each letter flips up from below the
+   baseline with a focus pull; "PROS" settles with a soft glow. */
+.hi-brand {
+  margin-top: 1.5rem;
+  font-size: clamp(3rem, 5.6vw, 6.5rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: #fff;
+  perspective: 900px;
+}
+
+.hi-letters {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hi-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hi-letter-in 0.9s var(--hi-spring) both;
+  animation-delay: calc(0.35s + var(--c, 0) * 55ms);
+}
+
+.hi-letter-accent {
+  color: #38bdf8;
+  text-shadow: 0 0 18px rgb(56 189 248 / 0.28);
+  animation:
+    hi-letter-in 0.9s var(--hi-spring) both,
+    hi-letter-glow 1.6s ease-out both;
+  animation-delay:
+    calc(0.35s + var(--c, 0) * 55ms),
+    calc(1.15s + var(--c, 0) * 60ms);
+}
+
+/* Clay underline that draws in once the name has landed */
+.hi-brand-rule {
+  display: block;
+  width: min(9rem, 40%);
+  height: 0.5rem;
+  margin-top: 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8 55%, #818cf8);
+  box-shadow:
+    4px 6px 12px rgb(1 6 20 / 0.5),
+    inset 2px 2px 3px rgb(255 255 255 / 0.5),
+    inset -2px -2px 4px rgb(3 60 110 / 0.45);
+  transform-origin: left center;
+  animation: hi-rule-in 0.8s var(--hi-ease) 1.05s both;
+}
+
+/* Tagline: masked, focus-pulled word reveal */
+.hi-title {
+  --d0: 1.15s;
+  margin-top: 1.5rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: #fff;
 }
 
@@ -138,7 +190,7 @@
 .hi-word {
   display: inline-block;
   animation: hi-word-in 0.95s var(--hi-ease) both;
-  animation-delay: calc(0.45s + var(--i, 0) * 85ms);
+  animation-delay: calc(var(--d0, 0.45s) + var(--i, 0) * 85ms);
 }
 
 .hi-accent {
@@ -152,8 +204,8 @@
     hi-word-in 0.95s var(--hi-ease) both,
     hi-sheen 1.8s ease-in-out both;
   animation-delay:
-    calc(0.45s + var(--i, 0) * 85ms),
-    calc(1.35s + var(--i, 0) * 70ms);
+    calc(var(--d0, 0.45s) + var(--i, 0) * 85ms),
+    calc(var(--d0, 0.45s) + 0.9s + var(--i, 0) * 70ms);
 }
 
 .hi-lede {
@@ -163,7 +215,7 @@
   font-weight: 600;
   line-height: 1.35;
   color: #f8fafc;
-  animation: hi-rise 0.9s var(--hi-ease) 1.05s both;
+  animation: hi-rise 0.9s var(--hi-ease) 1.6s both;
 }
 
 .hi-body {
@@ -172,7 +224,7 @@
   font-size: clamp(0.98rem, 1.3vw, 1.1rem);
   line-height: 1.7;
   color: #cbd5e1;
-  animation: hi-rise 0.9s var(--hi-ease) 1.2s both;
+  animation: hi-rise 0.9s var(--hi-ease) 1.75s both;
 }
 
 .hi-actions {
@@ -180,7 +232,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-top: 2.25rem;
-  animation: hi-rise 0.9s var(--hi-ease) 1.35s both;
+  animation: hi-rise 0.9s var(--hi-ease) 1.9s both;
 }
 
 /* Clay buttons: lift on hover, press in on click */
@@ -339,6 +391,45 @@
     opacity: 1;
     transform: none;
     filter: blur(0);
+  }
+}
+
+@keyframes hi-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) rotateX(-80deg) scale(0.9);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes hi-letter-glow {
+  0% {
+    text-shadow: 0 0 0 rgb(56 189 248 / 0);
+  }
+  40% {
+    text-shadow: 0 0 34px rgb(56 189 248 / 0.65);
+  }
+  100% {
+    text-shadow: 0 0 18px rgb(56 189 248 / 0.28);
+  }
+}
+
+@keyframes hi-rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
