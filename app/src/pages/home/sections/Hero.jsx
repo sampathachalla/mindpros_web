@@ -8,16 +8,19 @@ export default function Hero() {
   const titleId = 'section-1.1-title'
 
   return (
-    // Negative margins cancel <main>'s px-6 py-12 lg:px-12 2xl:px-20 so the box is full-bleed.
-    <section id="section-1.1" aria-labelledby={titleId} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20">
-      <div className="flex min-h-[min(80svh,44rem)] items-center justify-center border border-slate-700 bg-slate-900/60">
-        <TitleTag
-          id={titleId}
-          className="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl"
-        >
-          Hero Section
-        </TitleTag>
-      </div>
+    // The box is the hero section itself. Negative margins cancel <main>'s
+    // px-6 py-12 lg:px-12 2xl:px-20 so it runs full-bleed.
+    <section
+      id="section-1.1"
+      aria-labelledby={titleId}
+      className="hero-section -mx-6 -mt-12 flex min-h-[min(80svh,44rem)] items-center justify-center border border-slate-700 bg-slate-900/60 lg:-mx-12 2xl:-mx-20"
+    >
+      <TitleTag
+        id={titleId}
+        className="text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl"
+      >
+        Hero Section
+      </TitleTag>
     </section>
   )
 }
