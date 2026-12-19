@@ -1,0 +1,48 @@
+{
+  "currentCheckpoint": "WEB-CP13",
+  "previousCheckpoint": "WEB-CP12",
+  "phase": "LCG01 production validation",
+  "status": "saved",
+  "completed": [
+    "Verified production rendering, exact copy, scroll synchronization, responsive layouts and accessible fallbacks",
+    "Restored legacy URL redirects and tested nested base routing",
+    "Resolved favicon 404 at both tested bases",
+    "Prepared documented LCG02 integration"
+  ],
+  "validation": {
+    "dependencies": "npm ls --depth=0 passed",
+    "lint": "passed with three existing warnings",
+    "typeCheck": "not configured",
+    "repositoryTests": "not configured",
+    "build": "root and /mindpros/ builds passed",
+    "browser": "Chrome production automation passed with SwiftShader",
+    "storyboardSteps": 16,
+    "sampledPositions": 17,
+    "requiredResourcesPerBase": 36,
+    "originalAssetHashes": "37 matched",
+    "reducedMotion": "passed",
+    "webglUnavailable": "passed",
+    "dependenciesInstalled": []
+  },
+  "knownIssues": [
+    "LCG02–LCG09 anchors do not have implemented content",
+    "Physical-device smoothness and deployment hosting remain unverified",
+    "WEB-CP10 archive unavailable",
+    "Optional Blender refinement of Scene 03 export frames 684–696"
+  ],
+  "files": [
+    "app/src/App.jsx",
+    "app/index.html",
+    "docs/cinematic/LCG01/final-validation.md",
+    "docs/cinematic/LCG01/checkpoints.json",
+    "docs/cinematic/LCG01/progress.json"
+  ],
+  "preview": "http://127.0.0.1:4193/",
+  "remainingWork": [
+    "LCG02–LCG09 anchors do not have implemented content",
+    "Physical-device smoothness and deployment hosting remain unverified",
+    "WEB-CP10 archive unavailable",
+    "Optional Blender refinement of Scene 03 export frames 684–696"
+  ],
+  "nextSection": "LCG02"
+}

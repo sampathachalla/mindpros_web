@@ -26,10 +26,28 @@ function prepareHero(hero) {
   const lines = Array.from(hero.querySelectorAll('[data-hero-line]'))
   const requirement = hero.querySelector('[data-hero-requirement]')
   const capability = hero.querySelector('[data-hero-capability]')
+  const summary = hero.querySelector('[data-hero-summary]')
+  const tour = hero.querySelector('[data-hero-tour]')
+  const steps = cues.tour.map((cue) => ({ ...cue, node: tour.querySelector(`[data-hero-step="${cue.id}"]`) }))
+  const tourEnter = steps[0].enter
+  const tourExit = steps[steps.length - 1].exit
+  tour.hidden = false
+
+  function crossfade(node, frame, enter, exit) {
+    const leaving = frame >= exit[0]
+    setReveal(node, leaving ? 1 - reveal(frame, exit) : reveal(frame, enter), leaving ? -10 : 14)
+  }
 
   return {
-    nodes: [title, heading, ...lines, requirement, capability],
+    nodes: [summary, title, heading, ...lines, requirement, capability, tour, ...steps.map(({ node }) => node)],
+    reset() {
+      tour.hidden = true
+    },
     update(frame) {
+      const returning = frame >= cues.summaryReturn[0]
+      setReveal(summary, returning ? reveal(frame, cues.summaryReturn) : 1 - reveal(frame, cues.summaryExit), returning ? 14 : -10)
+      crossfade(tour, frame, tourEnter, tourExit)
+      steps.forEach(({ node, enter, exit }) => crossfade(node, frame, enter, exit))
       const awakening = reveal(frame, cues.title)
       setReveal(title, awakening, 8, cues.initialTitleOpacity + (1 - cues.initialTitleOpacity) * awakening)
       heading.style.visibility = frame > cues.heading[0][0] ? '' : 'hidden'
@@ -99,32 +117,34 @@ export default function LCG01Content({ animated, playheadRef, updateTextRef }) {
     const paragraph = intro.querySelector('[data-intro-description]')
     let visibleScene
 
-    function update({ frame, sceneIndex }) {
-      let nextScene = sceneIndex
-      if (sceneIndex === 1 && frame < heroExit[1]) nextScene = 0
-      if (sceneIndex === 2 && frame < introExit[1]) nextScene = 1
+    function update({ frame }) {
+      const nextScene = frame < heroExit[1] ? 0 : frame < introExit[1] ? 1 : 2
       if (visibleScene !== nextScene) {
         chapters.forEach((chapter, index) => { chapter.hidden = index !== nextScene })
         if (nextScene !== 2) delete stage.dataset.philosophy
         visibleScene = nextScene
       }
 
-      let scrim = sceneIndex === 1 ? reveal(frame, [heroExit[0], title[1]]) : 0
+      let scrim = reveal(frame, [heroExit[0], title[1]])
+      // The left shade stays off from the introduction until the next copy arrives there.
+      let leftShade = 1 - scrim
       if (nextScene === 0) {
         heroText.update(frame)
         setReveal(hero, 1 - reveal(frame, heroExit), -14)
       } else if (nextScene === 1) {
         const opacity = 1 - reveal(frame, introExit)
         setReveal(intro, opacity, -12)
-        if (sceneIndex === 2) scrim = opacity
+        scrim *= opacity
         setReveal(label, reveal(frame, title), 10)
         headingNode.style.visibility = frame > heading[0][0] ? '' : 'hidden'
         lines.forEach((line, index) => setReveal(line, reveal(frame, heading[index]), 22))
         setReveal(paragraph, reveal(frame, description), 10)
       } else {
         scrim = philosophyText.update(frame)
+        leftShade = reveal(frame, lcg01Config.philosophy.beats[0].title) * (1 - scrim)
       }
       stage.style.setProperty('--lcg01-intro-scrim', scrim)
+      stage.style.setProperty('--lcg01-left-shade', leftShade)
     }
 
     updateTextRef.current = update
@@ -132,6 +152,8 @@ export default function LCG01Content({ animated, playheadRef, updateTextRef }) {
     return () => {
       updateTextRef.current = null
       stage.style.removeProperty('--lcg01-intro-scrim')
+      stage.style.removeProperty('--lcg01-left-shade')
+      heroText.reset()
       philosophyText.reset()
       chapters.forEach((chapter) => { chapter.hidden = false })
       for (const node of [hero, ...heroText.nodes, intro, label, headingNode, ...lines, paragraph, ...philosophyText.nodes]) {

@@ -1,0 +1,4926 @@
+{
+  "asset": "LCG01_S03.gltf",
+  "fps": 30,
+  "firstFrame": 1,
+  "lastFrame": 990,
+  "nominalSeconds": 33.0,
+  "firstSampleSeconds": 0.03333333507180214,
+  "lastSampleSeconds": 33.0,
+  "sampleSpanSeconds": 32.9666666649282,
+  "storyboardRanges": [
+    [
+      1,
+      180
+    ],
+    [
+      181,
+      360
+    ],
+    [
+      361,
+      810
+    ]
+  ],
+  "segmentEvidence": "Cumulative Blender checkpoints and change_log.md. Visual verification pending.",
+  "segments": [
+    {
+      "scene": 1,
+      "title": "The Awakening",
+      "firstFrame": 1,
+      "lastFrame": 360,
+      "nominalSeconds": 12.0,
+      "sourceCheckpoint": "LCG01_S01_FINAL_v001"
+    },
+    {
+      "scene": 2,
+      "title": "The Integrated Ecosystem",
+      "firstFrame": 361,
+      "lastFrame": 540,
+      "nominalSeconds": 6.0,
+      "sourceCheckpoint": "LCG01_S02_FINAL_v001"
+    },
+    {
+      "scene": 3,
+      "title": "Operating Intelligence",
+      "firstFrame": 541,
+      "lastFrame": 990,
+      "nominalSeconds": 15.0,
+      "sourceCheckpoint": "LCG01_S03_FINAL_v001"
+    }
+  ],
+  "seekMapping": "frame = 1 + 989 * clampedProgress; seconds = frame / 30",
+  "playbackMode": "concurrent absolute-time channels with endpoint clamping",
+  "clipCount": 134,
+  "trackCount": 147,
+  "properties": {
+    "translation": 26,
+    "rotation": 2,
+    "scale": 119
+  },
+  "interpolations": {
+    "LINEAR": 28,
+    "STEP": 119
+  },
+  "duplicateTargets": [],
+  "cameras": [
+    {
+      "node": "CAM_MAIN",
+      "hierarchy": [
+        "CTRL_CAMERA",
+        "CAM_MAIN"
+      ],
+      "projection": {
+        "name": "CAM_MAIN",
+        "perspective": {
+          "aspectRatio": 1.7777777777777777,
+          "yfov": 0.4958353284296838,
+          "zfar": 2000,
+          "znear": 0.05000000074505806
+        },
+        "type": "perspective"
+      }
+    }
+  ],
+  "cameraRigClips": [
+    {
+      "name": "CTRL_CAMERA",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 1,
+          "node": "CTRL_CAMERA",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CAM_MAIN",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 0,
+          "node": "CAM_MAIN",
+          "property": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CTRL_CAMERA_TARGET",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 2,
+          "node": "CTRL_CAMERA_TARGET",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CTRL_FOCUS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 3,
+          "node": "CTRL_FOCUS",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 544
+        }
+      ]
+    }
+  ],
+  "signalMetadata": {
+    "file": "signals.json",
+    "objectCount": 127,
+    "trackCount": 258,
+    "interpolation": "linear with endpoint clamping",
+    "objects": [
+      {
+        "node": "AI_PROGRAM_DELIVERY_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 146
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_5",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_6",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_7",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "AI_PROGRAM_DELIVERY_ICON_8",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "CLARITY_INPUT_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 32
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CLARITY_INPUT_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 22
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CLARITY_INPUT_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 37
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CLARITY_INPUT_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 34
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CLARITY_INPUT_5",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 38
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CLARITY_LINKS_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_LINKS_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_LINKS_CELLS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_LOGIC_CELLS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_OUTPUT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_RECEIVER_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 23
+          }
+        }
+      },
+      {
+        "node": "CLARITY_RECEIVER_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 26
+          }
+        }
+      },
+      {
+        "node": "CLARITY_RECEIVER_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          }
+        }
+      },
+      {
+        "node": "CLARITY_RECEIVER_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 21
+          }
+        }
+      },
+      {
+        "node": "CLARITY_RECEIVER_5",
+        "exactGltfNodeName": true,
+        "properties": {
+          "level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "CLARITY_STAGE_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CLARITY_STAGE_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_CONTEXT_CELLS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_CONTROLLER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_INPUT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_LOOP",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 3
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_1_LINK",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_2_LINK",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_3_LINK",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_NODE_4_LINK",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "CONTINUITY_OUTPUT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 9
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 137
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_ICON_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "DATA_CENTER_OPERATIONS_ICON_5",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "FIT_A_BRANCH",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_A_CONTROL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_A_EXIT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_A_SPECIALIST",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_B_BRANCH",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "FIT_B_CONTROL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "FIT_B_EXIT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "FIT_B_TEAM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "FIT_B_TEAM_LINKS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 17
+          }
+        }
+      },
+      {
+        "node": "FIT_C_BRANCH",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_C_CONTROL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_C_EXIT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_C_PLATFORM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_C_PROGRAM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          }
+        }
+      },
+      {
+        "node": "FIT_INPUT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "FIT_OUTPUT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "FIT_POINTER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "FIT_ROUTER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activity": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "preview": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "INFRASTRUCTURE_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 36
+          }
+        }
+      },
+      {
+        "node": "INFRASTRUCTURE_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "INFRASTRUCTURE_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "INFRASTRUCTURE_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "LOGO_D",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_HORN_LEFT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_HORN_RIGHT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_M",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_N",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_O",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_P",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_R",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_S",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "LOGO_TIE",
+        "exactGltfNodeName": true,
+        "properties": {
+          "logo_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 64
+          }
+        }
+      },
+      {
+        "node": "MICRO_PATHWAY_COPPER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "path_head": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "path_pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          }
+        }
+      },
+      {
+        "node": "MICRO_PATHWAY_PAD",
+        "exactGltfNodeName": true,
+        "properties": {
+          "path_head": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "path_pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          }
+        }
+      },
+      {
+        "node": "MICRO_PATHWAY_TO_CORE",
+        "exactGltfNodeName": true,
+        "properties": {
+          "path_head": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "path_pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 7
+          }
+        }
+      },
+      {
+        "node": "MISSION_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 92
+          }
+        }
+      },
+      {
+        "node": "MISSION_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "MISSION_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "MISSION_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_AI_PROGRAM_DELIVERY",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 28
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_DATA_CENTER_OPERATIONS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 31
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_INFRASTRUCTURE",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 13
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_MISSION",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_PRODUCT_ENGINEERING",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 13
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_SYSTEM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_TALENT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PATHWAY_TEAM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 34
+          },
+          "signal": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          }
+        }
+      },
+      {
+        "node": "PROC_CONTACTS_PERIMETER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "contact_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "response": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 170
+          }
+        }
+      },
+      {
+        "node": "PROC_COVER_SEAM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "seam_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "seam_level": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 24
+          }
+        }
+      },
+      {
+        "node": "PROC_LIGHT_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "perimeter_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "response": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 170
+          }
+        }
+      },
+      {
+        "node": "PROC_PATHWAY_COPPER",
+        "exactGltfNodeName": true,
+        "properties": {
+          "path_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          },
+          "path_pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          }
+        }
+      },
+      {
+        "node": "PROC_PATHWAY_PAD",
+        "exactGltfNodeName": true,
+        "properties": {
+          "path_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          },
+          "path_pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          }
+        }
+      },
+      {
+        "node": "PRODUCT_ENGINEERING_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 45
+          }
+        }
+      },
+      {
+        "node": "PRODUCT_ENGINEERING_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "PRODUCT_ENGINEERING_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "PRODUCT_ENGINEERING_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "PRODUCT_ENGINEERING_ICON_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_AI_PROGRAM_DELIVERY",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 28
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_CLARITY_TO_FIT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 3
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_CONTINUITY_TO_CLARITY",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 3
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_DATA_CENTER_OPERATIONS",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 31
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_FIT_TO_CONTINUITY",
+        "exactGltfNodeName": true,
+        "properties": {
+          "drawn": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 5
+          },
+          "gain": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          },
+          "pulse": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 3
+          },
+          "spacing": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "tail": {
+            "firstFrame": 1,
+            "lastFrame": 1,
+            "keys": 1
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_INFRASTRUCTURE",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 13
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_MISSION",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_PRODUCT_ENGINEERING",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 13
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_SYSTEM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 16
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_TALENT",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 8
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 6
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 19
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SIGNAL_TEAM",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_direction": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 18
+          },
+          "pulse_gain": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 10
+          },
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 34
+          },
+          "signal_glow": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 70
+          }
+        }
+      },
+      {
+        "node": "SYSTEM_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 71
+          }
+        }
+      },
+      {
+        "node": "SYSTEM_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TALENT_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 83
+          }
+        }
+      },
+      {
+        "node": "TALENT_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TALENT_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TALENT_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_CHANNEL",
+        "exactGltfNodeName": true,
+        "properties": {
+          "channel_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "selected": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 177
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_1",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_2",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_3",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_4",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_5",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TEAM_ICON_6",
+        "exactGltfNodeName": true,
+        "properties": {
+          "activation": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 12
+          }
+        }
+      },
+      {
+        "node": "TRACE_HERO",
+        "exactGltfNodeName": true,
+        "properties": {
+          "pulse_head": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 4
+          },
+          "pulse_strength": {
+            "firstFrame": 1,
+            "lastFrame": 990,
+            "keys": 11
+          }
+        }
+      }
+    ]
+  },
+  "clips": [
+    {
+      "name": "CTRL_CAMERA",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 1,
+          "node": "CTRL_CAMERA",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CAM_MAIN",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 0,
+          "node": "CAM_MAIN",
+          "property": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CTRL_CAMERA_TARGET",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 2,
+          "node": "CTRL_CAMERA_TARGET",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 990
+        }
+      ]
+    },
+    {
+      "name": "CTRL_FOCUS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 3,
+          "node": "CTRL_FOCUS",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 991,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 544
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CHANNELS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 5,
+          "node": "CIRCUIT_CHANNELS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CONTINUITY_CLARITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 6,
+          "node": "CIRCUIT_CONTINUITY_CLARITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CORE_CLARITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 7,
+          "node": "CIRCUIT_CORE_CLARITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CORE_CONTINUITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 8,
+          "node": "CIRCUIT_CORE_CONTINUITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CORE_FIT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 9,
+          "node": "CIRCUIT_CORE_FIT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_CORE_MEMORY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 10,
+          "node": "CIRCUIT_CORE_MEMORY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CIRCUIT_FIT_CONTINUITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 11,
+          "node": "CIRCUIT_FIT_CONTINUITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CLARITY_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 12,
+          "node": "MICRO_CLARITY_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CLARITY_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 13,
+          "node": "MICRO_CLARITY_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CLARITY_LAYER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 14,
+          "node": "MICRO_CLARITY_LAYER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CLARITY_PLATFORM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 15,
+          "node": "MICRO_CLARITY_PLATFORM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CONTINUITY_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 16,
+          "node": "MICRO_CONTINUITY_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CONTINUITY_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 17,
+          "node": "MICRO_CONTINUITY_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CONTINUITY_LAYER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 18,
+          "node": "MICRO_CONTINUITY_LAYER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CONTINUITY_PLATFORM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 19,
+          "node": "MICRO_CONTINUITY_PLATFORM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CORE",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 20,
+          "node": "MICRO_CORE",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CORE_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 21,
+          "node": "MICRO_CORE_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CORE_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 22,
+          "node": "MICRO_CORE_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_CORE_LAYER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 23,
+          "node": "MICRO_CORE_LAYER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FINE_STRUCTURES",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 24,
+          "node": "MICRO_FINE_STRUCTURES",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FIT_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 25,
+          "node": "MICRO_FIT_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FIT_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 26,
+          "node": "MICRO_FIT_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FIT_LAYER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 27,
+          "node": "MICRO_FIT_LAYER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FIT_PLATFORM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 28,
+          "node": "MICRO_FIT_PLATFORM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_FOUNDATION",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 29,
+          "node": "MICRO_FOUNDATION",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_GOLD_CONTACTS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 30,
+          "node": "MICRO_GOLD_CONTACTS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_MEMORY_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 32,
+          "node": "MICRO_MEMORY_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_MEMORY_1_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 33,
+          "node": "MICRO_MEMORY_1_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_MEMORY_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 34,
+          "node": "MICRO_MEMORY_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_MEMORY_2_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 35,
+          "node": "MICRO_MEMORY_2_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "UNIT_CLARITY_BODY",
+      "firstSeconds": 24.0,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 57,
+          "node": "UNIT_CLARITY_BODY",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 76,
+          "firstSeconds": 24.0,
+          "lastSeconds": 26.5,
+          "firstFrame": 720,
+          "lastFrame": 795,
+          "distinctValues": 21
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 36,
+          "node": "CLARITY_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_DECK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 37,
+          "node": "CLARITY_DECK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_GLASS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 38,
+          "node": "CLARITY_GLASS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_INPUT_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 39,
+          "node": "CLARITY_INPUT_1",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 39,
+          "node": "CLARITY_INPUT_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_INPUT_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 40,
+          "node": "CLARITY_INPUT_2",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 40,
+          "node": "CLARITY_INPUT_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_INPUT_3",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 41,
+          "node": "CLARITY_INPUT_3",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 41,
+          "node": "CLARITY_INPUT_3",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_INPUT_4",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 42,
+          "node": "CLARITY_INPUT_4",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 42,
+          "node": "CLARITY_INPUT_4",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_INPUT_5",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 43,
+          "node": "CLARITY_INPUT_5",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 43,
+          "node": "CLARITY_INPUT_5",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_LINKS_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 44,
+          "node": "CLARITY_LINKS_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_LINKS_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 45,
+          "node": "CLARITY_LINKS_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_LINKS_CELLS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 46,
+          "node": "CLARITY_LINKS_CELLS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_LOGIC_CELLS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 47,
+          "node": "CLARITY_LOGIC_CELLS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_OUTPUT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 48,
+          "node": "CLARITY_OUTPUT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_RECEIVER_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 49,
+          "node": "CLARITY_RECEIVER_1",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 795,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.5,
+          "firstFrame": 1,
+          "lastFrame": 795,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 49,
+          "node": "CLARITY_RECEIVER_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_RECEIVER_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 50,
+          "node": "CLARITY_RECEIVER_2",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 795,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.5,
+          "firstFrame": 1,
+          "lastFrame": 795,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 50,
+          "node": "CLARITY_RECEIVER_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_RECEIVER_3",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 51,
+          "node": "CLARITY_RECEIVER_3",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 795,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.5,
+          "firstFrame": 1,
+          "lastFrame": 795,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 51,
+          "node": "CLARITY_RECEIVER_3",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_RECEIVER_4",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 52,
+          "node": "CLARITY_RECEIVER_4",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 795,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.5,
+          "firstFrame": 1,
+          "lastFrame": 795,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 52,
+          "node": "CLARITY_RECEIVER_4",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_RECEIVER_5",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.5,
+      "tracks": [
+        {
+          "nodeIndex": 53,
+          "node": "CLARITY_RECEIVER_5",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 795,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.5,
+          "firstFrame": 1,
+          "lastFrame": 795,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 53,
+          "node": "CLARITY_RECEIVER_5",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_STAGE_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 54,
+          "node": "CLARITY_STAGE_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_STAGE_3",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 55,
+          "node": "CLARITY_STAGE_3",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CLARITY_SURFACE_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 24.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 56,
+          "node": "CLARITY_SURFACE_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 24.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 721,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "UNIT_CONTINUITY_BODY",
+      "firstSeconds": 29.0,
+      "lastSeconds": 31.5,
+      "tracks": [
+        {
+          "nodeIndex": 77,
+          "node": "UNIT_CONTINUITY_BODY",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 76,
+          "firstSeconds": 29.0,
+          "lastSeconds": 31.5,
+          "firstFrame": 870,
+          "lastFrame": 945,
+          "distinctValues": 14
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 60,
+          "node": "CONTINUITY_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_CONTEXT_CELLS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 61,
+          "node": "CONTINUITY_CONTEXT_CELLS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_CONTROLLER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 62,
+          "node": "CONTINUITY_CONTROLLER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_DECK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 63,
+          "node": "CONTINUITY_DECK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_GLASS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 64,
+          "node": "CONTINUITY_GLASS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_INPUT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 65,
+          "node": "CONTINUITY_INPUT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_LOOP",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 33.0,
+      "tracks": [
+        {
+          "nodeIndex": 66,
+          "node": "CONTINUITY_LOOP",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 990,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 33.0,
+          "firstFrame": 1,
+          "lastFrame": 990,
+          "distinctValues": 3
+        },
+        {
+          "nodeIndex": 66,
+          "node": "CONTINUITY_LOOP",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 67,
+          "node": "CONTINUITY_NODE_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_1_LINK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 68,
+          "node": "CONTINUITY_NODE_1_LINK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 69,
+          "node": "CONTINUITY_NODE_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_2_LINK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 70,
+          "node": "CONTINUITY_NODE_2_LINK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_3",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 71,
+          "node": "CONTINUITY_NODE_3",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_3_LINK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 72,
+          "node": "CONTINUITY_NODE_3_LINK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_4",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 73,
+          "node": "CONTINUITY_NODE_4",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_NODE_4_LINK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 74,
+          "node": "CONTINUITY_NODE_4_LINK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_OUTPUT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 75,
+          "node": "CONTINUITY_OUTPUT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "CONTINUITY_SURFACE_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 76,
+          "node": "CONTINUITY_SURFACE_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 871,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "UNIT_FIT_BODY",
+      "firstSeconds": 26.5,
+      "lastSeconds": 29.0,
+      "tracks": [
+        {
+          "nodeIndex": 107,
+          "node": "UNIT_FIT_BODY",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 76,
+          "firstSeconds": 26.5,
+          "lastSeconds": 29.0,
+          "firstFrame": 795,
+          "lastFrame": 870,
+          "distinctValues": 16
+        }
+      ]
+    },
+    {
+      "name": "FIT_BORDER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 80,
+          "node": "FIT_BORDER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_OUTPUT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 81,
+          "node": "FIT_OUTPUT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_DECK",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 83,
+          "node": "FIT_DECK",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_GLASS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 84,
+          "node": "FIT_GLASS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_A_BRANCH",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 85,
+          "node": "FIT_A_BRANCH",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_A_CONTROL",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 86,
+          "node": "FIT_A_CONTROL",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_A_EXIT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 87,
+          "node": "FIT_A_EXIT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_A_SPECIALIST",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 88,
+          "node": "FIT_A_SPECIALIST",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_B_BRANCH",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 90,
+          "node": "FIT_B_BRANCH",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_B_CONTROL",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.0,
+      "tracks": [
+        {
+          "nodeIndex": 91,
+          "node": "FIT_B_CONTROL",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 870,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.0,
+          "firstFrame": 1,
+          "lastFrame": 870,
+          "distinctValues": 6
+        },
+        {
+          "nodeIndex": 91,
+          "node": "FIT_B_CONTROL",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_B_EXIT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 92,
+          "node": "FIT_B_EXIT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_B_TEAM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 93,
+          "node": "FIT_B_TEAM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_B_TEAM_LINKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 94,
+          "node": "FIT_B_TEAM_LINKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_C_BRANCH",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 96,
+          "node": "FIT_C_BRANCH",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_C_CONTROL",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 97,
+          "node": "FIT_C_CONTROL",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_C_EXIT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 98,
+          "node": "FIT_C_EXIT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_C_PLATFORM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 99,
+          "node": "FIT_C_PLATFORM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_C_PROGRAM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 100,
+          "node": "FIT_C_PROGRAM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_INPUT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 102,
+          "node": "FIT_INPUT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_POINTER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 29.0,
+      "tracks": [
+        {
+          "nodeIndex": 103,
+          "node": "FIT_POINTER",
+          "property": "rotation",
+          "interpolation": "LINEAR",
+          "keys": 870,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 29.0,
+          "firstFrame": 1,
+          "lastFrame": 870,
+          "distinctValues": 17
+        },
+        {
+          "nodeIndex": 103,
+          "node": "FIT_POINTER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_ROUTER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 104,
+          "node": "FIT_ROUTER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "FIT_SURFACE_BLOCKS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 106,
+          "node": "FIT_SURFACE_BLOCKS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 796,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_PATHWAY_COPPER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 110,
+          "node": "MICRO_PATHWAY_COPPER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_PATHWAY_PAD",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 111,
+          "node": "MICRO_PATHWAY_PAD",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "MICRO_PATHWAY_TO_CORE",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.866666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 112,
+          "node": "MICRO_PATHWAY_TO_CORE",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.866666793823242,
+          "firstFrame": 1,
+          "lastFrame": 686,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "SIGNAL_CLARITY_TO_FIT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 26.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 114,
+          "node": "SIGNAL_CLARITY_TO_FIT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 26.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 781,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "SIGNAL_CONTINUITY_TO_CLARITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 30.366666793823242,
+      "tracks": [
+        {
+          "nodeIndex": 115,
+          "node": "SIGNAL_CONTINUITY_TO_CLARITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 30.366666793823242,
+          "firstFrame": 1,
+          "lastFrame": 911,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "SIGNAL_FIT_TO_CONTINUITY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 28.53333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 116,
+          "node": "SIGNAL_FIT_TO_CONTINUITY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 28.53333282470703,
+          "firstFrame": 1,
+          "lastFrame": 856,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CONTACT_PLATE",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 221,
+          "node": "PROC_CONTACT_PLATE",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CONTACTS_PERIMETER",
+      "firstSeconds": 21.03333282470703,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 222,
+          "node": "PROC_CONTACTS_PERIMETER",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 30,
+          "firstSeconds": 21.03333282470703,
+          "lastSeconds": 22.0,
+          "firstFrame": 631,
+          "lastFrame": 660,
+          "distinctValues": 19
+        }
+      ]
+    },
+    {
+      "name": "PROC_LAYER_FRAME",
+      "firstSeconds": 20.933332443237305,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 227,
+          "node": "PROC_LAYER_FRAME",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 33,
+          "firstSeconds": 20.933332443237305,
+          "lastSeconds": 22.0,
+          "firstFrame": 628,
+          "lastFrame": 660,
+          "distinctValues": 21
+        }
+      ]
+    },
+    {
+      "name": "PROC_LAYER_HEAT_SPREADER",
+      "firstSeconds": 20.0,
+      "lastSeconds": 23.0,
+      "tracks": [
+        {
+          "nodeIndex": 242,
+          "node": "PROC_LAYER_HEAT_SPREADER",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 91,
+          "firstSeconds": 20.0,
+          "lastSeconds": 23.0,
+          "firstFrame": 600,
+          "lastFrame": 690,
+          "distinctValues": 91
+        }
+      ]
+    },
+    {
+      "name": "PROC_COVER_SEAM",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.633333206176758,
+      "tracks": [
+        {
+          "nodeIndex": 228,
+          "node": "PROC_COVER_SEAM",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 3,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.633333206176758,
+          "firstFrame": 1,
+          "lastFrame": 619,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_LAYER_LIGHT_CHANNEL",
+      "firstSeconds": 20.933332443237305,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 245,
+          "node": "PROC_LAYER_LIGHT_CHANNEL",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 33,
+          "firstSeconds": 20.933332443237305,
+          "lastSeconds": 22.0,
+          "firstFrame": 628,
+          "lastFrame": 660,
+          "distinctValues": 21
+        }
+      ]
+    },
+    {
+      "name": "PROC_LAYER_SUBSTRATE",
+      "firstSeconds": 21.03333282470703,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 251,
+          "node": "PROC_LAYER_SUBSTRATE",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 30,
+          "firstSeconds": 21.03333282470703,
+          "lastSeconds": 22.0,
+          "firstFrame": 631,
+          "lastFrame": 660,
+          "distinctValues": 19
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_LANDING",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 246,
+          "node": "PROC_CARRIER_LANDING",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_MOUNT_DIE_SUBSTRATE",
+      "firstSeconds": 20.83333396911621,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 261,
+          "node": "PROC_MOUNT_DIE_SUBSTRATE",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 36,
+          "firstSeconds": 20.83333396911621,
+          "lastSeconds": 22.0,
+          "firstFrame": 625,
+          "lastFrame": 660,
+          "distinctValues": 23
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 253,
+          "node": "PROC_CARRIER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_CAPACITOR_ENDS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 254,
+          "node": "PROC_CARRIER_CAPACITOR_ENDS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_CAPACITORS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 255,
+          "node": "PROC_CARRIER_CAPACITORS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_LINE_1",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 256,
+          "node": "PROC_CARRIER_LINE_1",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_LINE_2",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 257,
+          "node": "PROC_CARRIER_LINE_2",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_CARRIER_PADS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 258,
+          "node": "PROC_CARRIER_PADS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_LANDING",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 259,
+          "node": "PROC_DIE_LANDING",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_UNDERFILL",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 260,
+          "node": "PROC_DIE_UNDERFILL",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_MOUNT_SILICON_DIE",
+      "firstSeconds": 20.733333587646484,
+      "lastSeconds": 22.0,
+      "tracks": [
+        {
+          "nodeIndex": 273,
+          "node": "PROC_MOUNT_SILICON_DIE",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 39,
+          "firstSeconds": 20.733333587646484,
+          "lastSeconds": 22.0,
+          "firstFrame": 622,
+          "lastFrame": 660,
+          "distinctValues": 25
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_BODY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 262,
+          "node": "PROC_DIE_BODY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_CORE",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 263,
+          "node": "PROC_DIE_CORE",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_FRAMES",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 264,
+          "node": "PROC_DIE_FRAMES",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_INTERCONNECTS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 265,
+          "node": "PROC_DIE_INTERCONNECTS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_MEMORY",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 266,
+          "node": "PROC_DIE_MEMORY",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_PADS",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 267,
+          "node": "PROC_DIE_PADS",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_REGION_LEFT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 268,
+          "node": "PROC_DIE_REGION_LEFT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_REGION_REAR",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 269,
+          "node": "PROC_DIE_REGION_REAR",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_DIE_REGION_RIGHT",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 270,
+          "node": "PROC_DIE_REGION_RIGHT",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_PATHWAY_COPPER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 271,
+          "node": "PROC_PATHWAY_COPPER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 661,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_PATHWAY_PAD",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 22.03333282470703,
+      "tracks": [
+        {
+          "nodeIndex": 272,
+          "node": "PROC_PATHWAY_PAD",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 22.03333282470703,
+          "firstFrame": 1,
+          "lastFrame": 661,
+          "distinctValues": 2
+        }
+      ]
+    },
+    {
+      "name": "PROC_MOUNT_THERMAL_INTERFACE",
+      "firstSeconds": 20.66666603088379,
+      "lastSeconds": 23.0,
+      "tracks": [
+        {
+          "nodeIndex": 275,
+          "node": "PROC_MOUNT_THERMAL_INTERFACE",
+          "property": "translation",
+          "interpolation": "LINEAR",
+          "keys": 71,
+          "firstSeconds": 20.66666603088379,
+          "lastSeconds": 23.0,
+          "firstFrame": 620,
+          "lastFrame": 690,
+          "distinctValues": 71
+        }
+      ]
+    },
+    {
+      "name": "PROC_THERMAL_LAYER",
+      "firstSeconds": 0.03333333507180214,
+      "lastSeconds": 20.0,
+      "tracks": [
+        {
+          "nodeIndex": 274,
+          "node": "PROC_THERMAL_LAYER",
+          "property": "scale",
+          "interpolation": "STEP",
+          "keys": 2,
+          "firstSeconds": 0.03333333507180214,
+          "lastSeconds": 20.0,
+          "firstFrame": 1,
+          "lastFrame": 600,
+          "distinctValues": 2
+        }
+      ]
+    }
+  ]
+}

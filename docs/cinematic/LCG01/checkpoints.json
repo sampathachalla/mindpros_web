@@ -1,0 +1,649 @@
+{
+  "currentCheckpoint": "WEB-CP13",
+  "previousCheckpoint": "WEB-CP12",
+  "phase": "LCG01 production validation",
+  "status": "saved",
+  "completed": [
+    "Verified production rendering, exact copy, scroll synchronization, responsive layouts and accessible fallbacks",
+    "Restored legacy URL redirects and tested nested base routing",
+    "Resolved favicon 404 at both tested bases",
+    "Prepared documented LCG02 integration"
+  ],
+  "validation": {
+    "dependencies": "npm ls --depth=0 passed",
+    "lint": "passed with three existing warnings",
+    "typeCheck": "not configured",
+    "repositoryTests": "not configured",
+    "build": "root and /mindpros/ builds passed",
+    "browser": "Chrome production automation passed with SwiftShader",
+    "storyboardSteps": 16,
+    "sampledPositions": 17,
+    "requiredResourcesPerBase": 36,
+    "originalAssetHashes": "37 matched",
+    "reducedMotion": "passed",
+    "webglUnavailable": "passed",
+    "dependenciesInstalled": []
+  },
+  "knownIssues": [
+    "LCG02–LCG09 anchors do not have implemented content",
+    "Physical-device smoothness and deployment hosting remain unverified",
+    "WEB-CP10 archive unavailable",
+    "Optional Blender refinement of Scene 03 export frames 684–696"
+  ],
+  "files": [
+    "app/src/App.jsx",
+    "app/index.html",
+    "docs/cinematic/LCG01/final-validation.md",
+    "docs/cinematic/LCG01/checkpoints.json",
+    "docs/cinematic/LCG01/progress.json"
+  ],
+  "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+  "snapshot": {
+    "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP13.zip",
+    "format": "zip",
+    "scope": "WEB-CP13 application changes, evidence and reports"
+  },
+  "history": [
+    {
+      "currentCheckpoint": "WEB-CP12",
+      "previousCheckpoint": "WEB-CP11",
+      "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+      "phase": "LCG01 visual and motion validation",
+      "status": "saved",
+      "snapshot": {
+        "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP12.zip",
+        "format": "zip",
+        "scope": "LCG01 visual QA corrections, report and screenshots"
+      },
+      "completed": [
+        "Captured all 19 storyboard checkpoints and 22 transition frames",
+        "Corrected compact camera framing and loading poster crop",
+        "Restored canvas readiness and playhead on return from the short viewport fallback"
+      ],
+      "files": [
+        "app/src/section/LCG01/LCG01.jsx",
+        "app/src/section/LCG01/LCG01Canvas.jsx",
+        "app/src/section/LCG01/LCG01Camera.jsx",
+        "app/src/section/LCG01/LCG01Timeline.js",
+        "app/src/section/LCG01/LCG01.css",
+        "docs/cinematic/LCG01/visual-validation.md",
+        "docs/cinematic/LCG01/checkpoints.json"
+      ],
+      "captureDirectory": "docs/cinematic/LCG01/visual-tests",
+      "validation": {
+        "browser": "Headless Chrome with SwiftShader and emulated touch",
+        "motion": "Forward, reverse, stop, refresh, pin exit, touch and resize verified",
+        "build": "passed with existing warning",
+        "lint": "passed with existing warnings",
+        "originalAssetHashes": "37 matched",
+        "dependenciesInstalled": []
+      },
+      "knownIssues": [
+        "Physical-device visual and motion verification remains open",
+        "Exported Scene 03 copper-pad handoff can briefly fill the view"
+      ],
+      "history": [
+        {
+          "currentCheckpoint": "WEB-CP11",
+          "previousCheckpoint": "WEB-CP09",
+          "requestedBaseCheckpoint": "WEB-CP10",
+          "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+          "phase": "LCG01 rendering and loading performance",
+          "status": "saved",
+          "snapshot": {
+            "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP11.zip",
+            "format": "zip",
+            "scope": "LCG01 performance code and measurements"
+          },
+          "completed": [
+            "Separated the optional Three.js scene from the HTML shell",
+            "Pruned exact zero-scale subtrees from draw submission",
+            "Preserved source assets, verified pixel parity and tested context recovery"
+          ],
+          "files": [
+            "app/src/section/LCG01/LCG01.jsx",
+            "app/src/section/LCG01/LCG01Canvas.jsx",
+            "app/src/section/LCG01/LCG01Config.js",
+            "app/src/section/LCG01/LCG01Model.jsx",
+            "app/src/components/cinematic/CinematicCanvas.jsx",
+            "docs/cinematic/LCG01/performance-report.md",
+            "docs/cinematic/LCG01/checkpoints.json"
+          ],
+          "validation": {
+            "build": "passed with existing warning",
+            "lint": "passed with three existing warnings",
+            "browser": "Chrome software WebGL, two wide and compact trials per variant",
+            "pixelIdenticalCheckpoints": 9,
+            "contextRecovery": "same canvas restored",
+            "idleRenderPasses": 0,
+            "originalAssetHashes": "37 matched",
+            "dependenciesInstalled": []
+          },
+          "knownIssues": [
+            "WEB-CP10 archive unavailable",
+            "Hardware frame-rate targets are unverified; software compact measurements vary"
+          ],
+          "history": [
+            {
+              "currentCheckpoint": "WEB-CP09",
+              "previousCheckpoint": "WEB-CP08",
+              "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+              "phase": "LCG01 typography and motion refinement",
+              "status": "saved",
+              "snapshot": {
+                "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP09.zip",
+                "format": "zip",
+                "scope": "LCG01 refinements and matched visual evidence"
+              },
+              "completed": [
+                "Reused Inter and Inter Tight in a shared responsive type scale",
+                "Refined reversible masked reveals and stable reading holds",
+                "Compared 18 frames across all three scenes and verified navigation"
+              ],
+              "files": [
+                "app/src/section/LCG01/LCG01.css",
+                "app/src/section/LCG01/LCG01Content.jsx",
+                "app/src/section/LCG01/scenes/Scene01Hero.jsx",
+                "app/src/section/LCG01/scenes/Scene02Introduction.jsx",
+                "app/src/section/LCG01/scenes/Scene03Philosophy.jsx",
+                "docs/cinematic/LCG01/refinement-validation.md",
+                "docs/cinematic/LCG01/checkpoints.json",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-1.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-168.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-306.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-360.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-395.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-412.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-43.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-490.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-540.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-585.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-60.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-660.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-675.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-720.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-795.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-870.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-945.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-frame-990.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/after-mobile-990.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/comparison-hero.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/comparison-introduction.jpg",
+                "docs/cinematic/LCG01/visuals/WEB-CP09/comparison-philosophy.jpg"
+              ],
+              "validation": {
+                "build": "passed with existing bundle-size warning",
+                "lint": "passed with existing warnings",
+                "browser": "Chrome software WebGL",
+                "matchedStates": 18,
+                "matchingReverseFrames": [
+                  60,
+                  490,
+                  795,
+                  870,
+                  990
+                ],
+                "mobileSamples": 5,
+                "laptopSamples": 4,
+                "originalAssetHashes": "37 matched",
+                "dependenciesInstalled": []
+              },
+              "history": [
+                {
+                  "currentCheckpoint": "WEB-CP08",
+                  "previousCheckpoint": "WEB-CP07",
+                  "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                  "phase": "LCG01 Scene 03 Operating Philosophy",
+                  "status": "saved",
+                  "snapshot": {
+                    "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP08.zip",
+                    "format": "zip",
+                    "scope": "Scene 03 source and browser captures"
+                  },
+                  "completed": [
+                    "Integrated processor approach and die transition copy",
+                    "Sequenced Clarity, Fit and Continuity on master playhead",
+                    "Verified final hold, reverse scroll and phase visibility"
+                  ],
+                  "files": [
+                    "app/src/section/LCG01/LCG01Config.js",
+                    "app/src/section/LCG01/LCG01Content.jsx",
+                    "app/src/section/LCG01/LCG01.css",
+                    "app/src/section/LCG01/scenes/Scene03Philosophy.jsx",
+                    "docs/cinematic/LCG01/scene-03-validation.md",
+                    "docs/cinematic/LCG01/checkpoints.json",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/clarity-export-780.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/compact-final-export-990.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/continuity-export-929.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/fit-export-852.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-360-export-540.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-405-export-585.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-480-export-660.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-540-export-720.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-615-export-795.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-690-export-870.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-765-export-945.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/planned-810-export-990.png",
+                    "docs/cinematic/LCG01/visuals/WEB-CP08/silicon-dive-export-675.png"
+                  ],
+                  "validation": {
+                    "build": "passed with existing warnings",
+                    "lint": "passed with existing warnings",
+                    "browser": "Chrome software WebGL",
+                    "matchingReverseFrames": [
+                      990,
+                      945,
+                      870,
+                      795,
+                      720,
+                      660,
+                      585,
+                      540
+                    ],
+                    "nativeReverseBeats": [
+                      "continuity",
+                      "continuity",
+                      "fit",
+                      "clarity",
+                      "overview",
+                      "ecosystem"
+                    ],
+                    "dependenciesInstalled": []
+                  },
+                  "history": [
+                    {
+                      "currentCheckpoint": "WEB-CP07",
+                      "previousCheckpoint": "WEB-CP05",
+                      "requestedBaseCheckpoint": "WEB-CP06",
+                      "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                      "phase": "LCG01 Scene 02 Company Introduction",
+                      "status": "saved",
+                      "snapshot": {
+                        "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP07.zip",
+                        "format": "zip",
+                        "scope": "Scene 02 source and visual validation"
+                      },
+                      "completed": [
+                        "Fade the existing hero before introducing the company title",
+                        "Reveal heading and paragraph on the shared playhead",
+                        "Validate six mapped storyboard capture points, native reverse scroll and compact layout"
+                      ],
+                      "files": [
+                        "app/src/section/LCG01/LCG01.jsx",
+                        "app/src/section/LCG01/LCG01Config.js",
+                        "app/src/section/LCG01/LCG01Content.jsx",
+                        "app/src/section/LCG01/LCG01.css",
+                        "app/src/section/LCG01/scenes/Scene02Introduction.jsx",
+                        "docs/cinematic/LCG01/scene-02-validation.md",
+                        "docs/cinematic/LCG01/checkpoints.json",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/heading-reveal-export-412.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/hero-exit-export-369.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/mobile-export-540.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-180-export-360.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-181-export-361.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-215-export-395.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-255-export-435.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-310-export-490.png",
+                        "docs/cinematic/LCG01/visuals/WEB-CP07/planned-360-export-540.png"
+                      ],
+                      "validation": {
+                        "build": "passed with existing warnings",
+                        "lint": "passed with existing warnings",
+                        "browser": "Chrome software WebGL",
+                        "matchingReverseFrames": [
+                          540,
+                          490,
+                          435,
+                          395,
+                          361,
+                          360
+                        ],
+                        "originalRequests": 36,
+                        "originalAssetHashes": "37 matched",
+                        "dependenciesInstalled": []
+                      },
+                      "knownIssues": [
+                        "WEB-CP06 was not present; existing WEB-CP05 hero used for the handoff",
+                        "Compact board appears smaller to preserve authored composition"
+                      ],
+                      "history": [
+                        {
+                          "currentCheckpoint": "WEB-CP06",
+                          "previousCheckpoint": "WEB-CP05",
+                          "integratedAfter": "WEB-CP07",
+                          "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                          "phase": "LCG01 Scene 01 hero content and cinematic synchronization",
+                          "status": "saved",
+                          "snapshot": {
+                            "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP06.zip",
+                            "format": "zip",
+                            "scope": "Scene 01 changes on the existing Scene 02 integration, with visual validation"
+                          },
+                          "completed": [
+                            "Meter the hero title, split heading and two paragraphs on the shared playhead",
+                            "Match the extended camera tour and preserve the Scene 02 handoff",
+                            "Check literal and mapped frames, reverse scroll, reduced motion and compact layout"
+                          ],
+                          "files": [
+                            "app/src/section/LCG01/LCG01Config.js",
+                            "app/src/section/LCG01/LCG01Content.jsx",
+                            "app/src/section/LCG01/LCG01.css",
+                            "app/src/section/LCG01/scenes/Scene01Hero.jsx",
+                            "docs/cinematic/LCG01/scene-01-validation.md",
+                            "docs/cinematic/LCG01/checkpoints.json",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/export-100-literal.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/export-145-literal.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/export-180-literal.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/heading-mid-reveal-export-43.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/mobile-export-306.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-1-export-1.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-100-export-168.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-145-export-306.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-180-export-360.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-30-export-30.png",
+                            "docs/cinematic/LCG01/visuals/WEB-CP06/planned-60-export-60.png"
+                          ],
+                          "validation": {
+                            "build": "passed with existing warnings",
+                            "lint": "passed with existing warnings",
+                            "browser": "Chrome software WebGL",
+                            "matchingReverseFrames": [
+                              360,
+                              306,
+                              168,
+                              60,
+                              30,
+                              1
+                            ],
+                            "nativeReverse": true,
+                            "dependenciesInstalled": []
+                          }
+                        },
+                        {
+                          "currentCheckpoint": "WEB-CP05",
+                          "previousCheckpoint": "WEB-CP04",
+                          "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                          "phase": "Deterministic bidirectional scroll playback",
+                          "status": "saved",
+                          "snapshot": {
+                            "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP05.zip",
+                            "format": "zip",
+                            "scope": "WEB-CP05 source and scroll validation documentation"
+                          },
+                          "completed": [
+                            "Mapped all 990 frames with normalized piecewise scroll progress",
+                            "Verified playhead and mixer reversibility after the final frame",
+                            "Added development scroll diagnostics",
+                            "Validated stopping, delayed load, refresh, resize, deep links and route cleanup"
+                          ],
+                          "files": [
+                            "app/src/section/LCG01/LCG01.jsx",
+                            "app/src/section/LCG01/LCG01Config.js",
+                            "app/src/section/LCG01/LCG01Model.jsx",
+                            "app/src/section/LCG01/LCG01Playhead.js",
+                            "app/src/section/LCG01/LCG01ScrollInspector.jsx",
+                            "app/src/section/LCG01/LCG01Timeline.js",
+                            "docs/cinematic/LCG01/scroll-validation.md",
+                            "docs/cinematic/LCG01/checkpoints.json"
+                          ],
+                          "validation": {
+                            "build": "passed; development inspectors absent",
+                            "lint": "passed with existing warnings",
+                            "browser": "Chrome software WebGL",
+                            "matchedForwardReverseFrames": [
+                              {
+                                "point": 0.375,
+                                "frame": 451,
+                                "hash": "dc1602b3ce377dd87c7263d5f4517119b01a413c8fa21fb33605c9fea4d02346"
+                              },
+                              {
+                                "point": 0.625,
+                                "frame": 653.25,
+                                "hash": "332eff5dbcacde10d9ea2ecf30aeae397c4e916f07ee67ee6fe8b0582a784f0d"
+                              },
+                              {
+                                "point": 0.875,
+                                "frame": 877.75,
+                                "hash": "c8d63e264a4d3866185cff1c4356a57924b931823d73773f25564013a773cbcd"
+                              }
+                            ],
+                            "settledDrawCalls": 0,
+                            "routeTriggerCounts": [
+                              1,
+                              0,
+                              1
+                            ],
+                            "originalAssetHashes": "37 matched",
+                            "dependenciesInstalled": []
+                          },
+                          "remaining": [
+                            "Website text reveal and transition choreography",
+                            "Hardware playback performance validation"
+                          ],
+                          "history": [
+                            {
+                              "currentCheckpoint": "WEB-CP04",
+                              "previousCheckpoint": "WEB-CP03",
+                              "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                              "phase": "Authored camera and Blender-to-WebGL appearance tuning",
+                              "status": "saved",
+                              "snapshot": {
+                                "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP04.zip",
+                                "format": "zip",
+                                "scope": "WEB-CP04 code and matched visual evidence"
+                              },
+                              "completed": [
+                                "Preserved the authored animated camera projection in a fitted viewport",
+                                "Tuned studio reflections and directional lighting against matched Blender frames",
+                                "Verified texture color spaces in the browser",
+                                "Captured and reviewed ten compositions and one compact viewport"
+                              ],
+                              "files": [
+                                "app/src/section/LCG01/LCG01.jsx",
+                                "app/src/section/LCG01/LCG01Camera.jsx",
+                                "app/src/section/LCG01/LCG01Config.js",
+                                "app/src/section/LCG01/LCG01Lighting.jsx",
+                                "app/src/section/LCG01/LCG01Model.jsx",
+                                "docs/cinematic/LCG01/visual-validation.md",
+                                "docs/cinematic/LCG01/checkpoints.json",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/01-motherboard-awakening.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/02-mindpros-logo-reveal.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/03-complete-motherboard.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/04-overhead-motherboard.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/05-processor-expansion.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/06-silicon-die.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/07-internal-semiconductor-environment.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/08-clarity.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/09-fit.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/10-continuity.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/compact-overhead-motherboard.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/comparison-01.jpg",
+                                "docs/cinematic/LCG01/visuals/WEB-CP04/comparison-02.jpg"
+                              ],
+                              "validation": {
+                                "build": "passed with existing bundle-size warning",
+                                "lint": "passed with three existing warnings",
+                                "browser": "Chrome software WebGL",
+                                "verifiedResourceRequests": 36,
+                                "matchedCompositions": 10,
+                                "materialColorSpaceMismatches": 0,
+                                "originalAssetHashes": "37 matched",
+                                "dependenciesInstalled": []
+                              },
+                              "knownIssues": [
+                                "Blender depth of field, local shadowing and animated light falloff differ from WebGL",
+                                "The compact framing preserves composition at a smaller image scale",
+                                "Hardware performance was not measured"
+                              ],
+                              "history": [
+                                {
+                                  "currentCheckpoint": "WEB-CP03",
+                                  "previousCheckpoint": "WEB-CP02",
+                                  "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                                  "phase": "Browser rendering and development inspection",
+                                  "status": "saved",
+                                  "snapshot": {
+                                    "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP03.zip",
+                                    "format": "zip",
+                                    "scope": "WEB-CP03 application changes and browser evidence"
+                                  },
+                                  "completed": [
+                                    "Verified full glTF playback and 36 successful asset requests",
+                                    "Added development-only playback, clip, camera and rendering inspection",
+                                    "Verified desktop and compact canvas resize and reduced-motion fallback",
+                                    "Captured four screenshots"
+                                  ],
+                                  "files": [
+                                    "app/src/section/LCG01/LCG01.jsx",
+                                    "app/src/section/LCG01/LCG01.css",
+                                    "app/src/section/LCG01/LCG01Config.js",
+                                    "app/src/section/LCG01/LCG01Model.jsx",
+                                    "app/src/section/LCG01/LCG01Timeline.js",
+                                    "app/src/section/LCG01/LCG01Viewer.jsx",
+                                    "app/src/section/LCG01/LCG01Viewer.css",
+                                    "app/src/components/cinematic/CinematicCanvas.jsx",
+                                    "app/public/cinematic/LCG01/fallback/LCG01_S03_CP07_v002_frame_0360.png",
+                                    "docs/cinematic/LCG01/browser-validation.md",
+                                    "docs/cinematic/LCG01/checkpoints.json",
+                                    "docs/cinematic/LCG01/screenshots/compact-scene-02-frame-0495.jpg",
+                                    "docs/cinematic/LCG01/screenshots/scene-01-frame-0300.jpg",
+                                    "docs/cinematic/LCG01/screenshots/scene-02-frame-0495.jpg",
+                                    "docs/cinematic/LCG01/screenshots/scene-03-frame-0830.jpg"
+                                  ],
+                                  "validation": {
+                                    "build": "passed; inspection viewer excluded",
+                                    "lint": "passed with three pre-existing warnings",
+                                    "browser": "Chrome with software WebGL; frames 1–990, pause, restart, seek, camera switch, resize and reduced motion",
+                                    "originalAssetIntegrity": "37 matching SHA-256 hashes",
+                                    "dependenciesInstalled": []
+                                  },
+                                  "knownIssues": [
+                                    "Compact Scene 02 framing makes the motherboard small and dark",
+                                    "Blender depth of field and compositor effects are not included",
+                                    "Browser reports an unrelated favicon 404 and a Three.js Clock deprecation warning",
+                                    "Bundle size warning remains"
+                                  ],
+                                  "remaining": [
+                                    "Review camera framing and lighting on hardware",
+                                    "Validate normal scroll behavior and refine scene content choreography"
+                                  ],
+                                  "history": [
+                                    {
+                                      "currentCheckpoint": "WEB-CP02",
+                                      "previousCheckpoint": "WEB-CP01",
+                                      "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                                      "phase": "LCG01 React architecture and homepage integration",
+                                      "status": "saved",
+                                      "snapshot": {
+                                        "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP02.zip",
+                                        "format": "zip",
+                                        "scope": "LCG01 application files and phase documentation"
+                                      },
+                                      "completed": [
+                                        "Confirmed required libraries are already installed",
+                                        "Integrated one stage, canvas, overlay and master timeline at section-1",
+                                        "Wired glTF, signal interpolation, authored camera and static fallbacks",
+                                        "Verified production build, lint and emitted asset URLs"
+                                      ],
+                                      "files": [
+                                        "app/src/App.jsx",
+                                        "app/src/section/LCG01/index.js",
+                                        "app/src/section/LCG01/LCG01.css",
+                                        "app/src/section/LCG01/LCG01.jsx",
+                                        "app/src/section/LCG01/LCG01Camera.jsx",
+                                        "app/src/section/LCG01/LCG01Config.js",
+                                        "app/src/section/LCG01/LCG01Content.jsx",
+                                        "app/src/section/LCG01/LCG01Model.jsx",
+                                        "app/src/section/LCG01/LCG01Timeline.js",
+                                        "app/src/section/LCG01/scenes/Scene01Hero.jsx",
+                                        "app/src/section/LCG01/scenes/Scene02Introduction.jsx",
+                                        "app/src/section/LCG01/scenes/Scene03Philosophy.jsx",
+                                        "app/src/components/cinematic/CinematicCanvas.jsx",
+                                        "app/src/components/cinematic/CinematicErrorBoundary.jsx",
+                                        "app/src/components/cinematic/CinematicLoader.jsx",
+                                        "app/src/components/cinematic/CinematicText.jsx",
+                                        "app/src/hooks/cinematic/useMediaQuery.js",
+                                        "app/src/utils/cinematic/sampleKeyframes.js",
+                                        "docs/cinematic/LCG01/implementation.md",
+                                        "docs/cinematic/LCG01/checkpoints.json"
+                                      ],
+                                      "validation": {
+                                        "build": "passed at default and non-root base paths",
+                                        "lint": "passed with three existing warnings",
+                                        "emittedAssetChecksums": "37 matched",
+                                        "gitDiffCheck": "passed",
+                                        "browserPreview": "not run",
+                                        "tests": "not run",
+                                        "dependenciesInstalled": []
+                                      },
+                                      "knownIssues": [
+                                        "Vite chunk-size warning",
+                                        "Browser rendering, chapter motion and device performance are unverified",
+                                        "Chapter text placement is preliminary"
+                                      ],
+                                      "remaining": [
+                                        "Verify WebGL loading, visual fidelity, forward and reverse scrubbing, fallback and responsive framing in a browser",
+                                        "Refine chapter-level typography and text cue timing against rendered frames"
+                                      ],
+                                      "history": [
+                                        {
+                                          "currentCheckpoint": "WEB-CP01",
+                                          "previousCheckpoint": null,
+                                          "baseCommit": "1657c0cada6d59a243aeef72ab9de0149a0baa47",
+                                          "phase": "Project inspection and static LCG01 glTF audit",
+                                          "status": "saved",
+                                          "snapshot": {
+                                            "relativeToGitDirectory": "cinematic-checkpoints/WEB-CP01.zip",
+                                            "format": "zip",
+                                            "scope": "inspection documents only"
+                                          },
+                                          "completed": [
+                                            "Located assets and checked exact-case external references",
+                                            "Compared original assets with the upstream export",
+                                            "Inspected geometry, textures, scene hierarchy, camera, animation and Blender compatibility",
+                                            "Recorded browser integration requirements"
+                                          ],
+                                          "files": [
+                                            "docs/cinematic/LCG01/gltf-inspection.md",
+                                            "docs/cinematic/LCG01/animation-metadata.json",
+                                            "docs/cinematic/LCG01/asset-manifest.json",
+                                            "docs/cinematic/LCG01/checkpoints.json"
+                                          ],
+                                          "validation": {
+                                            "staticAssetAudit": "passed",
+                                            "browserPreview": "not run",
+                                            "tests": "not run",
+                                            "dependenciesInstalled": []
+                                          },
+                                          "knownIssues": [
+                                            "Exported JSX uses /models/ paths",
+                                            "Blender lighting, depth of field and compositor fidelity have not been verified in WebGL",
+                                            "Chapter boundaries are documented in the Blender timeline and still need rendered verification"
+                                          ],
+                                          "remaining": [
+                                            "Wire LCG01 into the homepage after approval",
+                                            "Verify camera, shader effects and chapter cuts in a browser",
+                                            "Measure rendering cost and establish a static fallback"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "completedScene01Checkpoint": "WEB-CP06"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

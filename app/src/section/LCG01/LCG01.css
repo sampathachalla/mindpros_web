@@ -3,7 +3,7 @@
   --lcg01-muted: #d0dbe7;
   --lcg01-accent: #9ed9ff;
   --lcg01-type-eyebrow: clamp(0.8rem, 1.08vw, 1.0625rem);
-  --lcg01-type-hero: clamp(2.1rem, 4.95vw, 6rem);
+  --lcg01-type-hero: clamp(2rem, 4.2vw, 5rem);
   --lcg01-type-secondary: clamp(1.95rem, 3.8vw, 4rem);
   --lcg01-type-principle: clamp(1.8rem, 3.25vw, 3.5rem);
   --lcg01-type-primary: clamp(1rem, 1.44vw, 1.5rem);
@@ -89,12 +89,16 @@
 }
 
 .lcg01[data-animated='true'][data-layout='wide'] .lcg01-chapter[data-align='end'] {
-  inline-size: min(100%, 36vw, 32rem);
+  inline-size: min(100%, 38vw, 38rem);
   justify-self: end;
 }
 
+.lcg01[data-animated='true'][data-layout='wide'] .lcg01-introduction {
+  max-inline-size: 100%;
+}
+
 .lcg01[data-animated='true'][data-layout='wide'] .lcg01-visual::after {
-  opacity: calc(1 - var(--lcg01-intro-scrim, 0));
+  opacity: var(--lcg01-left-shade, 1);
 }
 
 .lcg01[data-animated='true'][data-layout='wide'] .lcg01-visual::before {
@@ -102,7 +106,7 @@
   z-index: 1;
   inset: 0;
   content: '';
-  background: linear-gradient(270deg, rgb(9 16 26 / 0.94), rgb(9 16 26 / 0.65) 26%, transparent 59%);
+  background: linear-gradient(270deg, rgb(9 16 26 / 0.94), rgb(9 16 26 / 0.65) 26%, transparent 48%);
   opacity: var(--lcg01-intro-scrim, 0);
   pointer-events: none;
 }
@@ -149,12 +153,32 @@
   line-height: 0.99;
 }
 
-.lcg01 .lcg01-hero .cinematic-text-label {
-  font-size: clamp(0.95rem, 1.4vw, 1.375rem);
+/* Keep "Technology that earns" on one line, even past the paragraph column. */
+.lcg01[data-layout='wide'] .lcg01-hero .cinematic-text-title {
+  inline-size: max-content;
+  white-space: nowrap;
 }
 
-.lcg01 .lcg01-hero .cinematic-text-label span {
-  display: inline-block;
+.lcg01[data-layout='compact'] {
+  --lcg01-type-hero: clamp(1.6rem, 8.4vw, 3rem);
+}
+
+.lcg01-hero-brand {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+}
+
+.lcg01-hero-brand-logo {
+  inline-size: clamp(10rem, 16vw, 16rem);
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.lcg01-hero-tagline {
+  display: block;
+  margin-block-start: 0.15rem;
+  font-size: clamp(1.075rem, 1.6vw, 1.55rem);
 }
 
 .lcg01 .lcg01-hero {
@@ -179,6 +203,59 @@
 
 .lcg01[data-animated='true'][data-layout='wide'] .lcg01-hero :is(.lcg01-hero-requirement, .lcg01-hero-capability) {
   max-inline-size: min(47ch, 34vw);
+}
+
+.lcg01-hero-stack,
+.lcg01-hero-steps {
+  display: grid;
+}
+
+.lcg01-hero-stack {
+  align-items: center;
+}
+
+.lcg01-hero-stack > *,
+.lcg01-hero-steps > * {
+  grid-area: 1 / 1;
+}
+
+.lcg01-hero-logo {
+  inline-size: clamp(11rem, 22vw, 24rem);
+  block-size: auto;
+}
+
+.lcg01-hero-step-title {
+  color: #aedcff;
+  font-family: var(--font-display);
+  font-size: var(--lcg01-type-principle);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lcg01-hero-step-description {
+  max-inline-size: 40ch;
+  margin-block-start: var(--lcg01-text-gap);
+  color: var(--lcg01-ink);
+  font-size: var(--lcg01-type-primary);
+}
+
+.lcg01[data-animated='true'][data-layout='wide'] .lcg01-hero-step-description {
+  max-inline-size: min(40ch, 32vw);
+}
+
+/* Fill the stage inside the content padding, so the module text can sit at the top. */
+.lcg01[data-animated='true'][data-layout='wide'] .lcg01-hero-stack {
+  min-block-size: calc(100svh - 2 * clamp(2rem, 6vw, 6rem));
+}
+
+.lcg01[data-animated='true'][data-layout='wide'] [data-hero-tour] {
+  align-self: start;
+  margin-block-start: 6svh;
+}
+
+.lcg01[data-layout='compact'] .lcg01-hero-stack {
+  align-items: end;
 }
 
 .lcg01-text-line,

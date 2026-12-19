@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { addAfterEffect, useFrame, useLoader, useThree } from '@react-three/fiber'
-import { AnimationMixer, FileLoader, LoopOnce } from 'three'
+import { AnimationMixer, FileLoader, LoopOnce, Quaternion, Vector3 } from 'three'
 import sampleKeyframes from '../../utils/cinematic/sampleKeyframes'
 import LCG01Camera from './LCG01Camera'
 import { lcg01Config } from './LCG01Config'
@@ -106,6 +106,7 @@ export default function LCG01Model({ playheadRef, invalidateStageRef, onReady, i
   const onClips = inspection?.onClips
   const onRender = inspection?.onRender
   const playback = useRef(null)
+  const heldViewRef = useRef(null)
   const invalidate = useThree((state) => state.invalidate)
   const gl = useThree((state) => state.gl)
 
@@ -162,13 +163,22 @@ export default function LCG01Model({ playheadRef, invalidateStageRef, onReady, i
       rule.values.forEach((name) => signalTracks.push({ uniform: uniforms[`lcg_${name}`], keys: keys[name] }))
     })
 
-    if (fixedCamera) {
-      actions.forEach(({ action }) => { action.time = Math.fround(gltfSeconds(lcg01Config.animation.firstFrame)) })
+    const readCamera = (frame, view) => {
+      actions.forEach(({ action }) => { action.time = Math.fround(gltfSeconds(frame)) })
       mixer.update(0)
       scene.updateMatrixWorld(true)
-      camera.getWorldPosition(fixedCamera.position)
-      camera.getWorldQuaternion(fixedCamera.quaternion)
+      camera.getWorldPosition(view.position)
+      camera.getWorldQuaternion(view.quaternion)
+      return view
     }
+    const { holdBoard } = lcg01Config.camera
+    const right = readCamera(holdBoard.frame, { position: new Vector3(), quaternion: new Quaternion() })
+    const processor = readCamera(holdBoard.zoom[1], { position: new Vector3(), quaternion: new Quaternion() })
+    // The board is centered on x = 0, so mirroring the camera there puts it on the left at the same size.
+    const { x, y, z, w } = right.quaternion
+    const left = { position: right.position.clone().setX(-right.position.x), quaternion: new Quaternion(x, -y, -z, w) }
+    heldViewRef.current = { right, left, processor }
+    if (fixedCamera) readCamera(lcg01Config.animation.firstFrame, fixedCamera)
 
     playback.current = { mixer, actions, signalTracks, scaleTargets, lastFrame: null }
     invalidateStageRef.current = invalidate
@@ -212,7 +222,11 @@ export default function LCG01Model({ playheadRef, invalidateStageRef, onReady, i
   return (
     <>
       <primitive object={scene} dispose={null} />
-      <LCG01Camera key={activeCamera.name} camera={activeCamera} layout={layout} />
+      <LCG01Camera key={activeCamera.name} camera={activeCamera} layout={layout}
+        board={activeCamera === camera ? scene.getObjectByName('PCB_L01_MASK') : null}
+        heldViewRef={heldViewRef}
+        playheadRef={playheadRef}
+      />
     </>
   )
 }

@@ -10,19 +10,33 @@ export const lcg01Config = {
   scroll: { scrubSeconds: 0.18 },
   hero: {
     title: [1, 30],
-    initialTitleOpacity: 0.74,
-    heading: [[31, 49], [40, 60]],
-    requirement: [61, 92],
-    capability: [208, 236],
+    initialTitleOpacity: 0.9,
+    heading: [[16, 34], [24, 44]],
+    // The headline gives way to the module tour, then returns with the full copy.
+    summaryExit: [60, 70],
+    summaryReturn: [326, 338],
+    requirement: [330, 342],
+    capability: [336, 348],
+    // Each module's text arrives as the camera settles on it.
+    tour: [
+      { id: 'team', enter: [70, 78], exit: [89, 98] },
+      { id: 'system', enter: [98, 107], exit: [119, 128] },
+      { id: 'infrastructure', enter: [128, 137], exit: [149, 158] },
+      { id: 'mission', enter: [158, 167], exit: [197, 206] },
+      { id: 'talent', enter: [206, 215], exit: [227, 236] },
+      { id: 'engineering', enter: [236, 245], exit: [257, 266] },
+      { id: 'delivery', enter: [266, 275], exit: [287, 296] },
+      { id: 'operations', enter: [296, 305], exit: [316, 326] },
+    ],
   },
   introduction: {
     heroExit: [361, 375],
-    title: [376, 395],
-    heading: [[396, 416], [405, 427], [415, 435]],
-    description: [436, 486],
+    title: [388, 398],
+    heading: [[392, 404], [397, 410], [402, 416]],
+    description: [412, 428],
   },
   philosophy: {
-    introductionExit: [541, 554],
+    introductionExit: [446, 464],
     beats: [
       { id: 'overview', title: [556, 578], heading: [586, 623], description: [661, 683], exit: [702, 719] },
       { id: 'clarity', title: [721, 733], heading: [730, 744], description: [739, 754], exit: [796, 806] },
@@ -35,7 +49,7 @@ export const lcg01Config = {
       [1, 'Motherboard awakening'], [31, 'Processor activation'], [61, 'Customer requirements'],
       [208, 'MindPROS capabilities'], [321, 'Complete motherboard'],
     ] },
-    { id: 'ecosystem', name: 'The Integrated Ecosystem', firstFrame: 361, lastFrame: 540, scrollVh: 300, text: 'end', steps: [
+    { id: 'ecosystem', name: 'The Integrated Ecosystem', firstFrame: 361, lastFrame: 540, scrollVh: 220, text: 'end', steps: [
       [361, 'Ecosystem exploration'], [396, 'Processor communication'], [436, 'Integrated delivery'], [491, 'Unified motherboard'],
     ] },
     { id: 'intelligence', name: 'Operating Intelligence', firstFrame: 541, lastFrame: 990, scrollVh: 750, text: 'start', steps: [
@@ -43,7 +57,15 @@ export const lcg01Config = {
       [721, 'Clarity'], [796, 'Fit'], [871, 'Continuity'], [946, 'Unified operating intelligence'],
     ] },
   ],
-  camera: { name: 'CAM_MAIN', authoredAspect: 16 / 9, verticalCenter: { wide: 0.5, compact: 0.31 } },
+  camera: {
+    name: 'CAM_MAIN',
+    authoredAspect: 16 / 9,
+    verticalCenter: { wide: 0.5, compact: 0.31 },
+    // Scene 02 slides this view of the whole board from right to left, holds it for the copy,
+    // then zooms straight to the authored camera at the last zoom frame.
+    holdBoard: { frame: 361, slide: [363, 393], zoom: [444, 575] },
+    levelBoard: { enter: [341, 361], exit: [554, 574] },
+  },
   responsive: {
     compactQuery: '(max-width: 767px)',
     staticQuery: '(max-height: 32rem)',
@@ -55,8 +77,8 @@ export const lcg01Config = {
     environmentIntensity: 0.8,
     ambientIntensity: 0.08,
     studioLevels: [
-      [1, 0.25], [18, 0.34], [36, 0.68], [56, 0.92],
-      [360, 0.82], [540, 0.68], [638, 0.86], [672, 0.72],
+      [1, 0.08], [18, 0.15], [36, 0.48], [56, 0.92],
+      [360, 0.82], [540, 0.82], [638, 0.86], [672, 0.72],
       [687, 0.55], [721, 0.5], [780, 0.7], [852, 0.62], [929, 0.62], [990, 0.8],
     ],
     background: '#10161d',
