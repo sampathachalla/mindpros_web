@@ -1,0 +1,19 @@
+{
+  "scenes": {
+    "LCG01_S01": {
+      "status": "APPROVED",
+      "latest": "LCG01_S01_FINAL_v001",
+      "updated": "2026-12-19T06:04:19+00:00"
+    },
+    "LCG01_S02": {
+      "status": "APPROVED",
+      "latest": "LCG01_S02_FINAL_v001",
+      "updated": "2026-12-19T06:29:01+00:00"
+    },
+    "LCG01_S03": {
+      "status": "APPROVED",
+      "latest": "LCG01_S03_FINAL_v001",
+      "updated": "2026-12-19T13:54:12+00:00"
+    }
+  }
+}

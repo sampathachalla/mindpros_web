@@ -1,0 +1,3820 @@
+{
+  "blender_version": "5.3.1",
+  "scene": "LCG01_S01",
+  "frame_range": [
+    1,
+    180
+  ],
+  "current_frame": 31,
+  "collections": [
+    "CAMERAS",
+    "CAPABILITY_MODULES",
+    "CENTRAL_PROCESSOR",
+    "CIRCUIT_PATHWAYS",
+    "CONTROLLERS",
+    "ELECTRICAL_EFFECTS",
+    "ENVIRONMENT",
+    "FUNCTIONAL_UNITS",
+    "LIGHTING",
+    "MOTHERBOARD",
+    "MOTHERBOARD_SOURCES",
+    "PROCESSOR_INTERNALS",
+    "REQUIREMENT_MODULES",
+    "SEMICONDUCTOR_WORLD"
+  ],
+  "object_count": 116,
+  "externals": [],
+  "issues": [],
+  "inventory": {
+    "object:CAM_MAIN": "8be1891ed11618d5",
+    "object:CAPACITORS_ALUMINUM": "39b254eb0339ccbb",
+    "object:CAPACITORS_CERAMIC": "6e0bf40f6cfae885",
+    "object:CONNECTOR_CONTACTS": "4daefbde38ee6552",
+    "object:CONNECTOR_FRONT_LEFT": "474d0787b1682b1c",
+    "object:CONNECTOR_FRONT_RIGHT": "722c3439a1342d94",
+    "object:CONNECTOR_REAR": "69d9447c05324700",
+    "object:CTRL_CAMERA": "affe882f70113797",
+    "object:CTRL_CAMERA_TARGET": "6fc768b206d683ff",
+    "object:CTRL_FOCUS": "2a7d5fd56eef11af",
+    "object:CTRL_LIGHTING": "5b7cdb487b6f1894",
+    "object:CTRL_MODULE_AI_PROGRAM_DELIVERY": "41a1f6f72d1f73d3",
+    "object:CTRL_MODULE_DATA_CENTER_OPERATIONS": "2962182b9b02cc68",
+    "object:CTRL_MODULE_INFRASTRUCTURE": "287e5c6cae7183c2",
+    "object:CTRL_MODULE_MISSION": "14072d517f94fb02",
+    "object:CTRL_MODULE_PRODUCT_ENGINEERING": "817b2ace9ca37756",
+    "object:CTRL_MODULE_SYSTEM": "e813605c99b7b5e4",
+    "object:CTRL_MODULE_TALENT": "3da8c43ab82ba52b",
+    "object:CTRL_MODULE_TEAM": "f6a90cb373ae686e",
+    "object:CTRL_MOTHERBOARD": "8423e1c5a9b52c40",
+    "object:CTRL_PROCESSOR": "0e9a6cd790c6be30",
+    "object:CTRL_PULSE": "992776890b899e40",
+    "object:FIDUCIAL_1": "bdc1f3530c8d95d1",
+    "object:FIDUCIAL_2": "7990c8ede7166448",
+    "object:FIDUCIAL_3": "b3182cc3dcb2ef8a",
+    "object:FIDUCIAL_4": "4b843d8b3f80c519",
+    "object:INDUCTORS": "98597bb99182e9b5",
+    "object:LIGHT_BLUE_RIM": "a0ce054c798b6af8",
+    "object:LIGHT_CHANNEL_L1": "3a005fec5da37940",
+    "object:LIGHT_CHANNEL_L2": "8d78bacab5f98f98",
+    "object:LIGHT_CHANNEL_L3": "339265f284ad91ca",
+    "object:LIGHT_CHANNEL_L4": "24ca91f3c333e4c4",
+    "object:LIGHT_CHANNEL_R1": "cf814ff90ba78297",
+    "object:LIGHT_CHANNEL_R2": "2f6e1771c56f28f3",
+    "object:LIGHT_CHANNEL_R3": "49c778ddf86a8aa0",
+    "object:LIGHT_CHANNEL_R4": "15e9e8ab5a24da9c",
+    "object:LIGHT_FILL": "bcda74f9335e113a",
+    "object:LIGHT_KEY": "2b44da46d58264a3",
+    "object:LIGHT_PULSE": "7568da5ddfcc0c5e",
+    "object:LIGHT_RIM": "116b227a4f599b91",
+    "object:LIGHT_SWEEP": "5bab7b2c998c2060",
+    "object:LOGO_D": "87715dae282c7ea4",
+    "object:LOGO_HORN_LEFT": "9c811595b50e78b3",
+    "object:LOGO_HORN_RIGHT": "5f19bc940c3a6e53",
+    "object:LOGO_M": "bdb487e50807680f",
+    "object:LOGO_N": "7b932aa98bcc016a",
+    "object:LOGO_O": "51ef34d47b7bbd58",
+    "object:LOGO_P": "09adf82f7e06e2b5",
+    "object:LOGO_R": "3a4bc2b3b7ec9358",
+    "object:LOGO_S": "92bbd0fec301aa07",
+    "object:LOGO_TIE": "f3b803cf6883987a",
+    "object:MODULE_OUTLINE_AI_PROGRAM_DELIVERY": "6ecb4f99f69350eb",
+    "object:MODULE_OUTLINE_DATA_CENTER_OPERATIONS": "2efd210f99d347da",
+    "object:MODULE_OUTLINE_INFRASTRUCTURE": "c6bd8e8f797f4ea0",
+    "object:MODULE_OUTLINE_MISSION": "91002cb6c0c1dd4b",
+    "object:MODULE_OUTLINE_PRODUCT_ENGINEERING": "9f675fcbfc546da4",
+    "object:MODULE_OUTLINE_SYSTEM": "febdb4c33efb4007",
+    "object:MODULE_OUTLINE_TALENT": "ea7edd90387646fa",
+    "object:MODULE_OUTLINE_TEAM": "a70a522031fa986e",
+    "object:MODULE_PADS": "19571faa92115847",
+    "object:MOUNT_RING_1": "6b95fbd8094f3e3b",
+    "object:MOUNT_RING_2": "dc91c05efc4cb315",
+    "object:MOUNT_RING_3": "d66bd257b6a025dc",
+    "object:MOUNT_RING_4": "a53f7f22edeb8803",
+    "object:PATH_PULSE": "6f875ba11e2ca55f",
+    "object:PCB_L01_MASK": "7e3931d85c995d0d",
+    "object:PCB_L02_COPPER": "ebd15344226c1396",
+    "object:PCB_L03_LAMINATE": "eb6d4d317e2c726c",
+    "object:PCB_L04_COPPER": "50972d78cc7e342b",
+    "object:PCB_L05_CORE": "647c0a49e74ddbf2",
+    "object:PCB_L06_COPPER": "03ef3c4d9ff36758",
+    "object:PCB_L07_LAMINATE": "d54ca5fe3ce818d6",
+    "object:PCB_L08_COPPER": "2999d403a980b5a1",
+    "object:PCB_L09_MASK": "fe2fa04d1467ec05",
+    "object:PROC_CHANNEL_FLOOR": "7bc756a0ea4e6b92",
+    "object:PROC_CONTACTS_PERIMETER": "54e8c971189e8e8b",
+    "object:PROC_CONTACTS_UNDERSIDE": "af3a97973dd9f178",
+    "object:PROC_FRAME": "b362762f1206e8cf",
+    "object:PROC_GASKET": "ea025a1703c260b5",
+    "object:PROC_LAYER_CONTACTS": "a53f5e89a2a48a77",
+    "object:PROC_LAYER_FRAME": "b4b7fa0a73b5154a",
+    "object:PROC_LAYER_HEAT_SPREADER": "92745db74496e171",
+    "object:PROC_LAYER_LIGHT_CHANNEL": "2fbd9f115937faed",
+    "object:PROC_LAYER_SUBSTRATE": "446934393a57719d",
+    "object:PROC_LIGHT_CHANNEL": "97ba14496f4b2232",
+    "object:PROC_LOGO": "0e4bb762a4b98ceb",
+    "object:PROC_MOUNT_CONTACT_LAYER": "f6360a7265b8dc4d",
+    "object:PROC_MOUNT_DIE_SUBSTRATE": "da9a7602f08acb96",
+    "object:PROC_MOUNT_SILICON_DIE": "6022d520a144f91b",
+    "object:PROC_MOUNT_THERMAL_INTERFACE": "cbe184b3bbdf718f",
+    "object:PROC_SPREADER_BODY": "333ee1c8ff335c41",
+    "object:PROC_SPREADER_SURFACE": "740c8621566bfd31",
+    "object:PROC_SUBSTRATE": "f5b9bc2f0ae4692c",
+    "object:PROC_SUBSTRATE_LINE_1": "c874ca1cff94252d",
+    "object:PROC_SUBSTRATE_LINE_2": "e80d399a03a72894",
+    "object:PROC_SUBSTRATE_LINE_3": "e96e6e897b0e9955",
+    "object:REGULATORS": "7459a3875a1fb723",
+    "object:RESISTORS": "6121f41ee81b32c4",
+    "object:SOCKET_BASE": "5f360ae6900548f9",
+    "object:SOCKET_CONTACTS": "d44fcf58f1f01018",
+    "object:SOCKET_FRAME": "775cdc07aa9de5cd",
+    "object:SOCKET_HARDWARE": "a41e5f45819ae64b",
+    "object:SOCKET_LEVER": "594bd6a58710b74e",
+    "object:SRC_CAPACITOR_ALUMINUM": "379e40c8c62890de",
+    "object:SRC_CAPACITOR_CERAMIC": "39cbb264917fd204",
+    "object:SRC_CONNECTOR_CONTACT": "69511439a2cb1619",
+    "object:SRC_INDUCTOR": "f2899a461d575dbb",
+    "object:SRC_MODULE_PAD": "6a1b273e3981da17",
+    "object:SRC_REGULATOR": "86827d051542e610",
+    "object:SRC_RESISTOR": "98691ab76033da05",
+    "object:SRC_SOCKET_CONTACT": "653e188796dd50b0",
+    "object:SRC_VIA": "987e2f2a48791476",
+    "object:TRACE_HERO": "64e5de3802222139",
+    "object:TRACES_COPPER": "668b838bc7b77741",
+    "object:TRACES_EMBEDDED": "0f81f6c738d197b4",
+    "object:VIAS": "3c2da20199b73d3e",
+    "material:MAT_CERAMIC_CAPACITOR": "2b6d6c13a895bb59",
+    "material:MAT_CERAMIC_DARK": "026e710ce4321692",
+    "material:MAT_CONNECTOR_POLYMER": "2cf45c9fa938b3d5",
+    "material:MAT_COPPER": "bfa6ba9f774fe1df",
+    "material:MAT_COPPER_MASKED": "a430ae372c0ddca3",
+    "material:MAT_COPPER_PULSE": "5a18369d1175b3fb",
+    "material:MAT_GOLD": "a70a72fa7c16cc8d",
+    "material:MAT_GRAPHITE_METAL": "8e2d843aa83d21d8",
+    "material:MAT_LOGO_BLUE": "f9a120e2dc611065",
+    "material:MAT_LOGO_SILVER": "3eea00219e10654a",
+    "material:MAT_PCB_LAMINATE": "90fd1ea1c92a2efe",
+    "material:MAT_PCB_MATTE_BLACK": "b6b72ce3c6e89b5e",
+    "material:MAT_PROC_CONTACT_ACTIVE": "33085c5e93736911",
+    "material:MAT_PROC_GRAPHITE": "6a51337c1b3e19e7",
+    "material:MAT_PROC_LIGHT_CHANNEL": "aae7667bf8734a82",
+    "material:MAT_PROC_POLISHED_EDGE": "8b44181b7eae84b1",
+    "material:MAT_PROC_TITANIUM": "64c4c92807e318e6",
+    "material:MAT_PROC_TITANIUM_DARK": "7fb852d633d6273b",
+    "material:MAT_SILVER": "db1b6b8d6daa712b",
+    "material:MAT_TITANIUM_BRUSHED": "01ec586c0603437d",
+    "material:MAT_TRACE_EMBEDDED": "5cd405e06524fa7d",
+    "node_group:GN_CAPACITORS_ALUMINUM": "9845e2ebdf1cda17",
+    "node_group:GN_CAPACITORS_CERAMIC": "5d5f0b57b1e9009d",
+    "node_group:GN_CONNECTOR_CONTACTS": "14d7e2a65eddda9d",
+    "node_group:GN_INDUCTORS": "fc5807df58b3bdb4",
+    "node_group:GN_MODULE_PADS": "3eca1bb70fe54f63",
+    "node_group:GN_REGULATORS": "c8162721478583da",
+    "node_group:GN_RESISTORS": "93cf4abafce42ea2",
+    "node_group:GN_SOCKET_CONTACTS": "03f01e47db3d2ae1",
+    "node_group:GN_VIAS": "b8a57aa0d1ff319e",
+    "action:CTRL_CAMERA_TARGETAction": "d2bebfc9e98010f9",
+    "action:CTRL_CAMERAAction": "4d92075896f0d01d",
+    "action:CTRL_FOCUSAction": "f07c9b2fa1975e5b",
+    "action:CTRL_LIGHTINGAction": "5970bbdeb1a5ddb3",
+    "action:CTRL_PROCESSORAction": "e74da8fe42526502",
+    "action:CTRL_PULSEAction": "8a0f70a9a343e6ee",
+    "action:LIGHT_SWEEPAction": "8184b374ed2df27f"
+  },
+  "animation_dependencies": [
+    {
+      "type": "Object",
+      "name": "CAM_MAIN",
+      "parent": "CTRL_CAMERA",
+      "constraints": [
+        "TRACK_TO:CTRL_CAMERA_TARGET"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "CAPACITORS_ALUMINUM",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CAPACITORS_CERAMIC",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CONNECTOR_CONTACTS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CONNECTOR_FRONT_LEFT",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CONNECTOR_FRONT_RIGHT",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CONNECTOR_REAR",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_CAMERA",
+      "action": "CTRL_CAMERAAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_CAMERA_TARGET",
+      "action": "CTRL_CAMERA_TARGETAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_FOCUS",
+      "action": "CTRL_FOCUSAction",
+      "action_frames": [
+        1.0,
+        48.0
+      ],
+      "constraints": [
+        "COPY_LOCATION:LIGHT_PULSE"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_LIGHTING",
+      "action": "CTRL_LIGHTINGAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_AI_PROGRAM_DELIVERY",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_DATA_CENTER_OPERATIONS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_INFRASTRUCTURE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_MISSION",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_PRODUCT_ENGINEERING",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_SYSTEM",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_TALENT",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_MODULE_TEAM",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_PROCESSOR",
+      "action": "CTRL_PROCESSORAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ],
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "CTRL_PULSE",
+      "action": "CTRL_PULSEAction",
+      "action_frames": [
+        10.0,
+        40.0
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "FIDUCIAL_1",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "FIDUCIAL_2",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "FIDUCIAL_3",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "FIDUCIAL_4",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "INDUCTORS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_BLUE_RIM",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_L1",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_L2",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_L3",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_L4",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_R1",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_R2",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_R3",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_CHANNEL_R4",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_FILL",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_KEY",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_PULSE",
+      "drivers": [
+        {
+          "property": "constraints[\"Follow Path\"].offset_factor",
+          "expression": "min(head / length, 0.999)",
+          "valid": true,
+          "targets": [
+            "CTRL_PULSE:[\"head\"]",
+            "TRACE_HERO:[\"path_length\"]"
+          ]
+        }
+      ],
+      "constraints": [
+        "FOLLOW_PATH:PATH_PULSE"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_RIM",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_SWEEP",
+      "action": "LIGHT_SWEEPAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ],
+      "constraints": [
+        "TRACK_TO:CTRL_PROCESSOR"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_D",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_HORN_LEFT",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_HORN_RIGHT",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_M",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_N",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_O",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_P",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_R",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_S",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "LOGO_TIE",
+      "drivers": [
+        {
+          "property": "[\"logo_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"logo_strength\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LOGO"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_AI_PROGRAM_DELIVERY",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_DATA_CENTER_OPERATIONS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_INFRASTRUCTURE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_MISSION",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_PRODUCT_ENGINEERING",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_SYSTEM",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_TALENT",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_OUTLINE_TEAM",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MODULE_PADS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MOUNT_RING_1",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MOUNT_RING_2",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MOUNT_RING_3",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "MOUNT_RING_4",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PATH_PULSE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L01_MASK",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L02_COPPER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L03_LAMINATE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L04_COPPER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L05_CORE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L06_COPPER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L07_LAMINATE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L08_COPPER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PCB_L09_MASK",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_CHANNEL_FLOOR",
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_CONTACTS_PERIMETER",
+      "drivers": [
+        {
+          "property": "[\"contact_head\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"contact_head\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LAYER_CONTACTS"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_CONTACTS_UNDERSIDE",
+      "parent": "PROC_LAYER_CONTACTS"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_FRAME",
+      "parent": "PROC_LAYER_FRAME"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_GASKET",
+      "parent": "PROC_LAYER_FRAME"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LAYER_CONTACTS",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LAYER_FRAME",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LAYER_HEAT_SPREADER",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LAYER_LIGHT_CHANNEL",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LAYER_SUBSTRATE",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LIGHT_CHANNEL",
+      "drivers": [
+        {
+          "property": "[\"perimeter_head\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ],
+      "parent": "PROC_LAYER_LIGHT_CHANNEL"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_LOGO",
+      "parent": "PROC_LAYER_HEAT_SPREADER"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_MOUNT_CONTACT_LAYER",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_MOUNT_DIE_SUBSTRATE",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_MOUNT_SILICON_DIE",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_MOUNT_THERMAL_INTERFACE",
+      "parent": "CTRL_PROCESSOR"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SPREADER_BODY",
+      "parent": "PROC_LAYER_HEAT_SPREADER"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SPREADER_SURFACE",
+      "parent": "PROC_LAYER_HEAT_SPREADER"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SUBSTRATE",
+      "parent": "PROC_LAYER_SUBSTRATE"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SUBSTRATE_LINE_1",
+      "parent": "PROC_LAYER_SUBSTRATE"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SUBSTRATE_LINE_2",
+      "parent": "PROC_LAYER_SUBSTRATE"
+    },
+    {
+      "type": "Object",
+      "name": "PROC_SUBSTRATE_LINE_3",
+      "parent": "PROC_LAYER_SUBSTRATE"
+    },
+    {
+      "type": "Object",
+      "name": "REGULATORS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "RESISTORS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "SOCKET_BASE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "SOCKET_CONTACTS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "SOCKET_FRAME",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "SOCKET_HARDWARE",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "SOCKET_LEVER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "TRACE_HERO",
+      "drivers": [
+        {
+          "property": "[\"pulse_head\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PULSE:[\"head\"]"
+          ]
+        },
+        {
+          "property": "[\"pulse_strength\"]",
+          "expression": "v",
+          "valid": true,
+          "targets": [
+            "CTRL_PULSE:[\"strength\"]"
+          ]
+        }
+      ],
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "TRACES_COPPER",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "TRACES_EMBEDDED",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "Object",
+      "name": "VIAS",
+      "parent": "CTRL_MOTHERBOARD"
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_BLUE_RIM",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_BLUE_RIM:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_L1",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 0.779) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_L2",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 2.337) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_L3",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 3.895) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_L4",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 5.453) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_R1",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 0.779) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_R2",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 2.337) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_R3",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 3.895) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_CHANNEL_R4",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "0.3 * min(max((head - 5.453) / 0.6, 0), 1)",
+          "valid": true,
+          "targets": [
+            "CTRL_PROCESSOR:[\"perimeter_head\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_FILL",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_FILL:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_KEY",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_KEY:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PointLight",
+      "name": "LIGHT_PULSE",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "5 * strength",
+          "valid": true,
+          "targets": [
+            "CTRL_PULSE:[\"strength\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_RIM",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_RIM:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_SWEEP",
+      "action": "LIGHT_SWEEPAction",
+      "action_frames": [
+        1.0,
+        60.0
+      ]
+    }
+  ],
+  "continuity": {
+    "render": {
+      "engine": "BLENDER_EEVEE",
+      "resolution": [
+        1920,
+        1080,
+        50
+      ],
+      "fps": 30.0
+    },
+    "units": {
+      "system": "METRIC",
+      "scale_length": 0.01,
+      "length_unit": "CENTIMETERS"
+    },
+    "color": {
+      "display": "sRGB",
+      "view_transform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "world": [
+      "WORLD_MINDPROS",
+      "617c0f411ce24d14"
+    ],
+    "frames": {
+      "1": {
+        "active_camera": "CAM_MAIN",
+        "objects": {
+          "LIGHT_PULSE": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -9.7
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.174
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R1": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.768528
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L1": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.768528
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R2": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.725427
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L2": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.725427
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R3": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.725435
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L3": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.725435
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R4": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.768529
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L4": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.768529
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_KEY": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                -0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                0.0,
+                0.749269,
+                0.662266,
+                50.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 1500.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 30000.0
+            }
+          },
+          "LIGHT_FILL": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.5547,
+                -0.403604,
+                0.727607,
+                45.0
+              ],
+              [
+                0.83205,
+                0.269069,
+                -0.485071,
+                -30.0
+              ],
+              [
+                0.0,
+                0.874475,
+                0.485071,
+                30.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 500.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 10000.0
+            }
+          },
+          "LIGHT_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.980581,
+                -0.121046,
+                0.154303,
+                10.0
+              ],
+              [
+                0.196116,
+                -0.605228,
+                0.771517,
+                50.0
+              ],
+              [
+                -0.0,
+                0.786796,
+                0.617213,
+                40.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 1000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 20000.0
+            }
+          },
+          "LIGHT_BLUE_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.936329,
+                -0.092503,
+                0.338719,
+                9.0
+              ],
+              [
+                0.351123,
+                -0.246674,
+                0.903252,
+                24.0
+              ],
+              [
+                0.0,
+                0.964674,
+                0.263448,
+                7.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 125.0,
+            "color": [
+              0.25,
+              0.5,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 2500.0
+            }
+          },
+          "LIGHT_SWEEP": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.986394,
+                0.100249,
+                -0.130297,
+                -2.5
+              ],
+              [
+                -0.164399,
+                -0.601492,
+                0.78178,
+                15.0
+              ],
+              [
+                -0.0,
+                0.792564,
+                0.609789,
+                12.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              1.0,
+              0.97,
+              0.93
+            ]
+          },
+          "CAM_MAIN": {
+            "type": "CAMERA",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.45
+              ],
+              [
+                0.0,
+                0.21693,
+                -0.976187,
+                -12.7
+              ],
+              [
+                0.0,
+                0.976187,
+                0.21693,
+                0.8
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 40.0,
+            "fstop": 1.4,
+            "dof": true
+          },
+          "CTRL_CAMERA": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.45
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -12.7
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.8
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_CAMERA_TARGET": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.45
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -9.1
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_LIGHTING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "master_intensity": 0.05
+            }
+          },
+          "CTRL_MOTHERBOARD": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_MODULE_TEAM": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_SYSTEM": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_INFRASTRUCTURE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_MISSION": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_TALENT": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_PRODUCT_ENGINEERING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_AI_PROGRAM_DELIVERY": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_DATA_CENTER_OPERATIONS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_PULSE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "head": 0.5,
+              "strength": 0.0
+            }
+          },
+          "CTRL_FOCUS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -9.7
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.174
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_PROCESSOR": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "contact_head": -0.2,
+              "perimeter_head": -0.2,
+              "logo_strength": 0.0
+            }
+          },
+          "PROC_LAYER_CONTACTS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_SUBSTRATE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_FRAME": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_LIGHT_CHANNEL": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_HEAT_SPREADER": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_MOUNT_DIE_SUBSTRATE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.46
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-14",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_SILICON_DIE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.56
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-13",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_THERMAL_INTERFACE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.68
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-12",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_CONTACT_LAYER": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-15",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_LOGO": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      },
+      "180": {
+        "active_camera": "CAM_MAIN",
+        "objects": {
+          "LIGHT_PULSE": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.9063
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.174
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.0,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R1": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.768528
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L1": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.768528
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R2": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.725427
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L2": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.725427
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R3": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.725435
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L3": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -1.64
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.725435
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_R4": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.768529
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_CHANNEL_L4": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.768529
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                1.64
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.75
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 0.3,
+            "color": [
+              0.06,
+              0.32,
+              1.0
+            ]
+          },
+          "LIGHT_KEY": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                -0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                0.0,
+                0.749269,
+                0.662266,
+                50.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 15000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 30000.0
+            }
+          },
+          "LIGHT_FILL": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.5547,
+                -0.403604,
+                0.727607,
+                45.0
+              ],
+              [
+                0.83205,
+                0.269069,
+                -0.485071,
+                -30.0
+              ],
+              [
+                0.0,
+                0.874475,
+                0.485071,
+                30.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 5000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 10000.0
+            }
+          },
+          "LIGHT_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.980581,
+                -0.121046,
+                0.154303,
+                10.0
+              ],
+              [
+                0.196116,
+                -0.605228,
+                0.771517,
+                50.0
+              ],
+              [
+                -0.0,
+                0.786796,
+                0.617213,
+                40.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 10000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 20000.0
+            }
+          },
+          "LIGHT_BLUE_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.936329,
+                -0.092503,
+                0.338719,
+                9.0
+              ],
+              [
+                0.351123,
+                -0.246674,
+                0.903252,
+                24.0
+              ],
+              [
+                0.0,
+                0.964674,
+                0.263448,
+                7.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 1250.0,
+            "color": [
+              0.25,
+              0.5,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 2500.0
+            }
+          },
+          "LIGHT_SWEEP": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.836461,
+                -0.306586,
+                0.454244,
+                9.5
+              ],
+              [
+                0.548026,
+                -0.467948,
+                0.69332,
+                14.5
+              ],
+              [
+                0.0,
+                0.828873,
+                0.559437,
+                12.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 200.0,
+            "color": [
+              1.0,
+              0.97,
+              0.93
+            ]
+          },
+          "CAM_MAIN": {
+            "type": "CAMERA",
+            "matrix_world": [
+              [
+                0.978106,
+                0.131145,
+                -0.161585,
+                -4.4
+              ],
+              [
+                -0.208108,
+                0.616384,
+                -0.759449,
+                -9.9
+              ],
+              [
+                0.0,
+                0.776448,
+                0.630181,
+                8.6
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 40.0,
+            "fstop": 1.4,
+            "dof": true
+          },
+          "CTRL_CAMERA": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -4.4
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -9.9
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                8.6
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_CAMERA_TARGET": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -2.4
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.5
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.8
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_LIGHTING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "master_intensity": 0.5
+            }
+          },
+          "CTRL_MOTHERBOARD": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_MODULE_TEAM": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_SYSTEM": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_INFRASTRUCTURE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_MISSION": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "REQUIREMENT",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_TALENT": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_PRODUCT_ENGINEERING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                4.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_AI_PROGRAM_DELIVERY": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                7.8
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_MODULE_DATA_CENTER_OPERATIONS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.3
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -3.8
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.01
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "module_type": "CAPABILITY",
+              "footprint_cm": 3.2
+            }
+          },
+          "CTRL_PULSE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "head": 7.826316,
+              "strength": 0.0
+            }
+          },
+          "CTRL_FOCUS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                -0.2
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.95
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_PROCESSOR": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "contact_head": 9.4,
+              "perimeter_head": 6.431889,
+              "logo_strength": 1.0
+            }
+          },
+          "PROC_LAYER_CONTACTS": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_SUBSTRATE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_FRAME": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_LIGHT_CHANNEL": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_LAYER_HEAT_SPREADER": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "PROC_MOUNT_DIE_SUBSTRATE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.46
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-14",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_SILICON_DIE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.56
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-13",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_THERMAL_INTERFACE": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.68
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-12",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_MOUNT_CONTACT_LAYER": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "reference_id": "NB-15",
+              "cavity_cm": [
+                3.0,
+                3.0,
+                0.3
+              ]
+            }
+          },
+          "PROC_LOGO": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

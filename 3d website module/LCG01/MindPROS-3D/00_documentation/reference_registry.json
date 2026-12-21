@@ -1,0 +1,260 @@
+{
+  "references": {
+    "01_references/original_branding/mindpros_logo_v001.png": {
+      "category": "original_branding",
+      "sha256": "5fd78b200559806a43f6ce7155869ec00ae73237ab6ac61c88681b5ed49a14c1",
+      "registered": "2026-12-19T03:55:30+00:00",
+      "used_by": [
+        "LCG01_S01_CP02_v001"
+      ]
+    },
+    "01_references/motherboard/NB-01_motherboard_pcb_v001.jpg": {
+      "category": "motherboard",
+      "sha256": "f8732d23677488e93cc43387d7eaadaaab844aa6d563951cafc0bc246b202220",
+      "registered": "2026-12-19T04:10:57+00:00",
+      "used_by": [
+        "LCG01_S01_CP01_v001"
+      ],
+      "reference_id": "NB-01"
+    },
+    "01_references/processor/NB-02_central_processor_v001.jpg": {
+      "category": "processor",
+      "sha256": "ce42ccb526d03e8805b80981517b8894cba20cb721f458128852c01c673b8884",
+      "registered": "2026-12-19T04:22:52+00:00",
+      "used_by": [
+        "LCG01_S01_CP02_v001"
+      ],
+      "reference_id": "NB-02"
+    },
+    "01_references/requirements/NB-03_team_module_v001.jpg": {
+      "category": "requirements",
+      "sha256": "ca7277ec2aae5f12ad33d70d51ac5aa7eb3a8f96cb824fdfffc29ab82416c790",
+      "registered": "2026-12-19T04:35:32+00:00",
+      "used_by": [
+        "LCG01_S01_CP03_v001",
+        "LCG01_S01_CP03_v002",
+        "LCG01_S01_CP04_v001",
+        "LCG01_S01_CP05_v002"
+      ],
+      "reference_id": "NB-03"
+    },
+    "01_references/requirements/NB-04_system_module_v001.jpg": {
+      "category": "requirements",
+      "sha256": "b9729ac7b7775723a117e87fabc89d09766fb32daf51866e5a659dd3a2aab264",
+      "registered": "2026-12-19T04:42:24+00:00",
+      "used_by": [
+        "LCG01_S01_CP03_v001",
+        "LCG01_S01_CP03_v002",
+        "LCG01_S01_CP04_v001",
+        "LCG01_S01_CP05_v002"
+      ],
+      "reference_id": "NB-04"
+    },
+    "01_references/requirements/NB-05_infrastructure_module_v001.jpg": {
+      "category": "requirements",
+      "sha256": "d6496d8483640e0a1d6aa45450976e86426459926fb00eaacb29dc77a946c4db",
+      "registered": "2026-12-19T04:42:24+00:00",
+      "used_by": [
+        "LCG01_S01_CP03_v001",
+        "LCG01_S01_CP03_v002",
+        "LCG01_S01_CP04_v001",
+        "LCG01_S01_CP05_v002"
+      ],
+      "reference_id": "NB-05"
+    },
+    "01_references/requirements/NB-06_mission_module_v001.jpg": {
+      "category": "requirements",
+      "sha256": "28e94256ec2ab3acbfacc27079947cfa64b312a6109ee3c2ff0658e70e4119d0",
+      "registered": "2026-12-19T04:42:24+00:00",
+      "used_by": [
+        "LCG01_S01_CP03_v001",
+        "LCG01_S01_CP03_v002",
+        "LCG01_S01_CP04_v001",
+        "LCG01_S01_CP05_v002"
+      ],
+      "reference_id": "NB-06"
+    },
+    "01_references/capabilities/NB-07_talent_module_v001.jpg": {
+      "category": "capabilities",
+      "sha256": "9c3c8deee36aec1ed084cf64f6ed375a9e62a2c862150f470d56e4e4bd3a4e94",
+      "registered": "2026-12-19T04:55:08+00:00",
+      "used_by": [
+        "LCG01_S01_CP04_v001",
+        "LCG01_S01_CP05_v002"
+      ],
+      "reference_id": "NB-07"
+    },
+    "01_references/processor_layers/NB-13_silicon_die_v001.jpg": {
+      "category": "processor_layers",
+      "sha256": "29ab68555f8a4db46697d3dbeb62b9c74289bcddd6e4c2ff2956aafad5b94cc3",
+      "registered": "2026-12-19T06:40:05+00:00",
+      "used_by": [
+        "LCG01_S03_CP02_v001",
+        "LCG01_S03_CP02_v002",
+        "LCG01_S03_CP03_v001"
+      ],
+      "reference_id": "NB-13"
+    },
+    "01_references/internal_environment/NB-16_internal_environment_v001.jpg": {
+      "category": "internal_environment",
+      "sha256": "234846f0773a8eb03ccb225bb50caf716060f06693f59d71c213d4cd3dcda327",
+      "registered": "2026-12-19T07:06:44+00:00",
+      "used_by": [
+        "LCG01_S03_CP03_v001",
+        "LCG01_S03_CP04_v001",
+        "LCG01_S03_CP05_v001",
+        "LCG01_S03_CP06_v001",
+        "LCG01_S03_CP07_v001",
+        "LCG01_S03_CP07_v002"
+      ],
+      "reference_id": "NB-16"
+    }
+  },
+  "catalog": {
+    "NB-01": {
+      "asset": "Motherboard PCB",
+      "directory": "01_references/motherboard",
+      "attach": [],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/motherboard/NB-01_motherboard_pcb_v001.jpg",
+      "updated": "2026-12-19T04:10:57+00:00"
+    },
+    "NB-02": {
+      "asset": "MindPROS central processor",
+      "directory": "01_references/processor",
+      "attach": [],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/processor/NB-02_central_processor_v001.jpg",
+      "updated": "2026-12-19T04:22:52+00:00"
+    },
+    "NB-03": {
+      "asset": "Team semiconductor module",
+      "directory": "01_references/requirements",
+      "attach": [],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/requirements/NB-03_team_module_v001.jpg",
+      "updated": "2026-12-19T04:35:32+00:00"
+    },
+    "NB-04": {
+      "asset": "System semiconductor module",
+      "directory": "01_references/requirements",
+      "attach": [
+        "NB-03"
+      ],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/requirements/NB-04_system_module_v001.jpg",
+      "updated": "2026-12-19T04:42:24+00:00"
+    },
+    "NB-05": {
+      "asset": "Infrastructure semiconductor module",
+      "directory": "01_references/requirements",
+      "attach": [
+        "NB-03"
+      ],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/requirements/NB-05_infrastructure_module_v001.jpg",
+      "updated": "2026-12-19T04:42:24+00:00"
+    },
+    "NB-06": {
+      "asset": "Mission semiconductor module",
+      "directory": "01_references/requirements",
+      "attach": [
+        "NB-03"
+      ],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/requirements/NB-06_mission_module_v001.jpg",
+      "updated": "2026-12-19T04:42:24+00:00"
+    },
+    "NB-07": {
+      "asset": "Talent semiconductor module",
+      "directory": "01_references/capabilities",
+      "attach": [],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/capabilities/NB-07_talent_module_v001.jpg",
+      "updated": "2026-12-19T04:55:08+00:00"
+    },
+    "NB-08": {
+      "asset": "Product Engineering semiconductor module",
+      "directory": "01_references/capabilities",
+      "attach": [
+        "NB-07"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-09": {
+      "asset": "AI and Program Delivery semiconductor module",
+      "directory": "01_references/capabilities",
+      "attach": [
+        "NB-07"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-10": {
+      "asset": "Data Center Operations semiconductor module",
+      "directory": "01_references/capabilities",
+      "attach": [
+        "NB-07"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-11": {
+      "asset": "Metallic processor cover",
+      "directory": "01_references/processor_layers",
+      "attach": [
+        "NB-02"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-12": {
+      "asset": "Thermal interface layer",
+      "directory": "01_references/processor_layers",
+      "attach": [
+        "NB-02"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-13": {
+      "asset": "Silicon die",
+      "directory": "01_references/processor_layers",
+      "attach": [
+        "NB-02"
+      ],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/processor_layers/NB-13_silicon_die_v001.jpg",
+      "updated": "2026-12-19T06:40:05+00:00"
+    },
+    "NB-14": {
+      "asset": "Processor substrate",
+      "directory": "01_references/processor_layers",
+      "attach": [
+        "NB-02"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-15": {
+      "asset": "Electrical contact layer",
+      "directory": "01_references/processor_layers",
+      "attach": [
+        "NB-02"
+      ],
+      "status": "NOT_REQUESTED",
+      "accepted_file": null
+    },
+    "NB-16": {
+      "asset": "Internal semiconductor environment",
+      "directory": "01_references/internal_environment",
+      "attach": [
+        "NB-13"
+      ],
+      "status": "ACCEPTED",
+      "accepted_file": "01_references/internal_environment/NB-16_internal_environment_v001.jpg",
+      "updated": "2026-12-19T07:06:44+00:00"
+    }
+  }
+}

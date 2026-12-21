@@ -1,0 +1,626 @@
+{
+  "blender_version": "5.3.1",
+  "scene": "LCG01_S01",
+  "frame_range": [
+    1,
+    180
+  ],
+  "current_frame": 1,
+  "collections": [
+    "CAMERAS",
+    "CAPABILITY_MODULES",
+    "CENTRAL_PROCESSOR",
+    "CIRCUIT_PATHWAYS",
+    "CONTROLLERS",
+    "ELECTRICAL_EFFECTS",
+    "ENVIRONMENT",
+    "FUNCTIONAL_UNITS",
+    "LIGHTING",
+    "MOTHERBOARD",
+    "PROCESSOR_INTERNALS",
+    "REQUIREMENT_MODULES",
+    "SEMICONDUCTOR_WORLD"
+  ],
+  "object_count": 7,
+  "externals": [],
+  "issues": [],
+  "inventory": {
+    "object:CAM_MAIN": "2e1a34544431c395",
+    "object:CTRL_CAMERA": "bc9bb86d3b936a66",
+    "object:CTRL_CAMERA_TARGET": "27a455b72852da5a",
+    "object:CTRL_LIGHTING": "a5d66d549e9f910f",
+    "object:LIGHT_FILL": "37afa13ffb9fafa3",
+    "object:LIGHT_KEY": "c96edc6eb6318dc4",
+    "object:LIGHT_RIM": "8e760e0354ab12ea"
+  },
+  "animation_dependencies": [
+    {
+      "type": "Object",
+      "name": "CAM_MAIN",
+      "parent": "CTRL_CAMERA",
+      "constraints": [
+        "TRACK_TO:CTRL_CAMERA_TARGET"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_FILL",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_KEY",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "Object",
+      "name": "LIGHT_RIM",
+      "parent": "CTRL_LIGHTING",
+      "constraints": [
+        "TRACK_TO:CTRL_LIGHTING"
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_FILL",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_FILL:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_KEY",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_KEY:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "AreaLight",
+      "name": "LIGHT_RIM",
+      "drivers": [
+        {
+          "property": "energy",
+          "expression": "base * master",
+          "valid": true,
+          "targets": [
+            "LIGHT_RIM:[\"base_energy\"]",
+            "CTRL_LIGHTING:[\"master_intensity\"]"
+          ]
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "render": {
+      "engine": "BLENDER_EEVEE",
+      "resolution": [
+        1920,
+        1080,
+        50
+      ],
+      "fps": 30.0
+    },
+    "units": {
+      "system": "METRIC",
+      "scale_length": 0.01,
+      "length_unit": "CENTIMETERS"
+    },
+    "color": {
+      "display": "sRGB",
+      "view_transform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "world": [
+      "WORLD_MINDPROS",
+      "617c0f411ce24d14"
+    ],
+    "frames": {
+      "1": {
+        "active_camera": "CAM_MAIN",
+        "objects": {
+          "LIGHT_KEY": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                -0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                0.0,
+                0.749269,
+                0.662266,
+                50.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 30000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 30000.0
+            }
+          },
+          "LIGHT_FILL": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.5547,
+                -0.403604,
+                0.727607,
+                45.0
+              ],
+              [
+                0.83205,
+                0.269069,
+                -0.485071,
+                -30.0
+              ],
+              [
+                0.0,
+                0.874475,
+                0.485071,
+                30.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 10000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 10000.0
+            }
+          },
+          "LIGHT_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.980581,
+                -0.121046,
+                0.154303,
+                10.0
+              ],
+              [
+                0.196116,
+                -0.605228,
+                0.771517,
+                50.0
+              ],
+              [
+                -0.0,
+                0.786796,
+                0.617213,
+                40.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 20000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 20000.0
+            }
+          },
+          "CAM_MAIN": {
+            "type": "CAMERA",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.503871,
+                -0.863779,
+                -60.0
+              ],
+              [
+                0.0,
+                0.863779,
+                0.503871,
+                35.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0,
+            "fstop": 2.8,
+            "dof": false
+          },
+          "CTRL_CAMERA": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_CAMERA_TARGET": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_LIGHTING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "master_intensity": 1.0
+            }
+          }
+        }
+      },
+      "180": {
+        "active_camera": "CAM_MAIN",
+        "objects": {
+          "LIGHT_KEY": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                -0.707107,
+                0.468293,
+                -0.529813,
+                -40.0
+              ],
+              [
+                0.0,
+                0.749269,
+                0.662266,
+                50.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 30000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 30000.0
+            }
+          },
+          "LIGHT_FILL": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                0.5547,
+                -0.403604,
+                0.727607,
+                45.0
+              ],
+              [
+                0.83205,
+                0.269069,
+                -0.485071,
+                -30.0
+              ],
+              [
+                0.0,
+                0.874475,
+                0.485071,
+                30.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 10000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 10000.0
+            }
+          },
+          "LIGHT_RIM": {
+            "type": "LIGHT",
+            "matrix_world": [
+              [
+                -0.980581,
+                -0.121046,
+                0.154303,
+                10.0
+              ],
+              [
+                0.196116,
+                -0.605228,
+                0.771517,
+                50.0
+              ],
+              [
+                -0.0,
+                0.786796,
+                0.617213,
+                40.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "energy": 20000.0,
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "properties": {
+              "base_energy": 20000.0
+            }
+          },
+          "CAM_MAIN": {
+            "type": "CAMERA",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.503871,
+                -0.863779,
+                -60.0
+              ],
+              [
+                0.0,
+                0.863779,
+                0.503871,
+                35.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0,
+            "fstop": 2.8,
+            "dof": false
+          },
+          "CTRL_CAMERA": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_CAMERA_TARGET": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "CTRL_LIGHTING": {
+            "type": "EMPTY",
+            "matrix_world": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "properties": {
+              "master_intensity": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
