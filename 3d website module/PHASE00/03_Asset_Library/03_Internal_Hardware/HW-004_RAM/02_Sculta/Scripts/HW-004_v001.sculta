@@ -1,0 +1,12 @@
+units("mm")
+# HW-004 memory v001 (MindPROS). One module, one open slot and its two latches. x = tower depth (board face at 36), y = 0 on the slot centre, z = 0 at the slot middle.
+_core = box(32.2,7.0,133) | move(12.1,0,0)
+_vent = box(9,12,2.4)
+ram_module = _core | cut(box(30,1.1,3.0), at=[(14,s*3.5,-57+6*i) for (s,i) in [(1,0),(1,1),(1,17),(1,18),(1,19),(-1,0),(-1,1),(-1,17),(-1,18),(-1,19)]]) | cut(box(9,1.2,24), at=[(-1,-3.5,21.5),(-1,3.5,21.5)]) | mat("RAM_SPREADER") | group("SRC_HW004/ram")
+ram_pcb = box(5,1.2,130) | cut(box(5,3,3), at=(1.2,0,4)) | move(30.6,0,0) | mat("RAM_PCB") | group("SRC_HW004/ram")
+_panel = extrude2d([(5,-44),(26,-44),(26,40),(12,40),(5,30)],-0.35,0.35) | rot(90,0,0)
+ram_panel = [_panel | move(0,-3.75,0), _panel | move(0,3.75,0)] | mat("RAM_PANEL") | group("SRC_HW004/ram")
+dimm_slot = box(7.5,6.2,142) | cut(box(6,1.6,134), at=(-2,0,0)) | cut(box(3,8,1.2), at=[(-3,0,-63+7*i) for i in range(19)]) | move(32.25,0,0) | mat("SLOT") | group("SRC_HW004/ram")
+dimm_key = box(5.5,1.6,2.0) | move(32.5,0,4) | mat("SLOT") | group("SRC_HW004/ram")
+_latch = extrude2d([(36,71.2),(26,71.2),(24.4,70),(23,71.5),(23,75),(25.5,77),(28,75.4),(36,75.4)],-2.9,2.9) | rot(90,0,0) | cut(box(5,1.2,14), at=(22.5,0,76))
+dimm_latches = [_latch, _latch | rot(180,0,0)] | mat("LATCH") | group("SRC_HW004/ram")

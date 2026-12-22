@@ -1,0 +1,705 @@
+{
+ "master": "06_Master_Workstation\\02_Assembly\\MW_P00_Master_v033.blend",
+ "sha256": "0a3a3d0b9fe3632befafea13e026cd50f6c74c7a16c135a321112bb413795c71",
+ "validated": "2026-12-22T11:30:48",
+ "process": "fresh Blender process (blender -b --factory-startup)",
+ "verdict": "READY FOR REVIEW",
+ "requirements": [
+  {
+   "id": "1",
+   "title": "All 17 logical asset IDs resolve exactly once to their intended roots; AST-001 inside AST-002; two displays share one panel model",
+   "checks": [
+    {
+     "check": "17 IDs, each exactly once, on the intended root",
+     "result": "PASS",
+     "value": {
+      "AST-001": [
+       "AST_001_Processor"
+      ],
+      "AST-002": [
+       "AST_002_PC_Tower"
+      ],
+      "AST-003": [
+       "AST_003_Codex_Micro"
+      ],
+      "AST-004": [
+       "AST_004_DGX_Spark"
+      ],
+      "AST-005": [
+       "AST_005_Display_Products"
+      ],
+      "AST-006": [
+       "AST_006_Keyboard"
+      ],
+      "AST-007": [
+       "AST_007_Display_Government"
+      ],
+      "AST-008": [
+       "AST_008_Webcam"
+      ],
+      "AST-009": [
+       "AST_009_Router"
+      ],
+      "AST-010": [
+       "AST_010_Mouse"
+      ],
+      "AST-011": [
+       "AST_011_Monitor_Arm"
+      ],
+      "AST-012": [
+       "AST_012_Desk"
+      ],
+      "AST-013": [
+       "AST_013_Desk_Mat"
+      ],
+      "AST-014": [
+       "AST_014_Wall_Sign"
+      ],
+      "AST-015": [
+       "AST_015_Wall"
+      ],
+      "AST-016": [
+       "AST_016_Cables"
+      ],
+      "AST-017": [
+       "AST_017_Cable_Tray"
+      ]
+     }
+    },
+    {
+     "check": "AST-001 is inside AST-002 (parent chain)",
+     "result": "PASS",
+     "value": [
+      "AST_002_mb_pcb",
+      "AST_002_motherboard",
+      "AST_002_PC_Tower"
+     ]
+    },
+    {
+     "check": "both display instances share the panel mesh data (one model)",
+     "result": "PASS",
+     "value": {
+      "shared": 6,
+      "parts": 6
+     }
+    }
+   ],
+   "notes": [],
+   "status": "PASS"
+  },
+  {
+   "id": "2",
+   "title": "Camera, 16:9 aspect, layout preset, desk proportions, image orientation and logo match the chosen brief",
+   "checks": [
+    {
+     "check": "CAM_MASTER matches the fitted camera record (location, rotation, lens, shift)",
+     "result": "PASS",
+     "value": {
+      "location": [
+       0.0028,
+       -1.1981,
+       1.0343
+      ],
+      "lens": 20.039,
+      "shift_y": 0.03907
+     }
+    },
+    {
+     "check": "CAM_MASTER is the active camera",
+     "result": "PASS",
+     "value": null
+    },
+    {
+     "check": "16:9 output aspect",
+     "result": "PASS",
+     "value": [
+      1280,
+      720
+     ]
+    },
+    {
+     "check": "layout preset = reference_layout (scene, displays, arm)",
+     "result": "PASS",
+     "value": null
+    },
+    {
+     "check": "desk proportions match environment_params (width x depth x top thickness, +-3 mm)",
+     "result": "PASS",
+     "value": {
+      "measured": [
+       2.4,
+       0.95,
+       0.04
+      ],
+      "top_z": 0.75,
+      "params": [
+       2.4,
+       0.95,
+       0.75
+      ]
+     }
+    },
+    {
+     "check": "image orientation: logo reads left to right, tie above the rule (not mirrored or flipped)",
+     "result": "PASS",
+     "value": {
+      "M_x": 0.391,
+      "S_x": 0.618,
+      "tie_y": 0.821,
+      "rule_y": 0.764
+     }
+    },
+    {
+     "check": "logo and device silhouettes within 3 % of the brief landmarks",
+     "result": "PASS",
+     "value": {
+      "logo_center": 0.7,
+      "government_monitor_bounds": 0.69,
+      "products_monitor_bounds": 0.51,
+      "webcam_center": 2.42,
+      "tower_bounds": 2.13,
+      "router_center": 0.95,
+      "spark_center": 0.32,
+      "codex_center": 0.63,
+      "keyboard_center": 0.59,
+      "mouse_center": 0.2,
+      "front_desk_edge_y": 0.85
+     }
+    }
+   ],
+   "notes": [
+    "Unresolved differences (owner): desk depth 0.95 m chosen over the 0.68 m alternative fit; screen content is original (the reference's dragon artwork is deliberately not reproduced); router model unverified; overall exposure slightly brighter than the reference.",
+    "Screenshot: 06_Master_Workstation/09_Previews/Front/P00-11_compare_v021_side_by_side.png (and _overlay.png)"
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3",
+   "title": "Both display layouts load without clipping or stretched material UVs; reference layout restored after testing",
+   "checks": [
+    {
+     "check": "dual_landscape: loads without clipping (panels clear, inside CAM_MASTER), UVs not stretched, arm seated",
+     "result": "PASS",
+     "value": {
+      "products": {
+       "uv_aspect_error": 0.0006,
+       "in_frame_pct": [
+        35.59,
+        65.01,
+        34.51,
+        65.05
+       ],
+       "vesa_gap_mm": 0.0
+      },
+      "government": {
+       "uv_aspect_error": 0.0006,
+       "in_frame_pct": [
+        3.96,
+        35.09,
+        33.98,
+        64.68
+       ],
+       "vesa_gap_mm": 0.0
+      },
+      "panels_intersect": false
+     }
+    },
+    {
+     "check": "reference_layout: loads without clipping (panels clear, inside CAM_MASTER), UVs not stretched, arm seated",
+     "result": "PASS",
+     "value": {
+      "products": {
+       "uv_aspect_error": 0.0006,
+       "in_frame_pct": [
+        35.59,
+        65.01,
+        34.51,
+        65.05
+       ],
+       "vesa_gap_mm": 0.0
+      },
+      "government": {
+       "uv_aspect_error": 0.0006,
+       "in_frame_pct": [
+        18.75,
+        35.65,
+        23.46,
+        73.31
+       ],
+       "vesa_gap_mm": 0.0
+      },
+      "panels_intersect": false
+     }
+    },
+    {
+     "check": "reference_layout restored after testing (display, panel and joint transforms identical)",
+     "result": "PASS",
+     "value": 0.0
+    }
+   ],
+   "notes": [
+    "Physical cables (00.09) are fitted to reference_layout; dual_landscape needs the cable refit described in the brief's layout override.",
+    "Layout tests use the 00.04 test cards (both orientations); the production content is portrait for Government."
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4",
+   "title": "Every external dependency resolves; no missing textures, absolute external paths, temporary-file dependencies or missing libraries",
+   "checks": [
+    {
+     "check": "all dependencies exist",
+     "result": "PASS",
+     "value": []
+    },
+    {
+     "check": "no absolute paths (all relative to the .blend)",
+     "result": "PASS",
+     "value": []
+    },
+    {
+     "check": "no temporary-file dependencies",
+     "result": "PASS",
+     "value": null
+    },
+    {
+     "check": "every dependency is inside the project",
+     "result": "PASS",
+     "value": [
+      "02_Visual_References\\02_Workstation\\Phase00_References\\00_master.webp",
+      "03_Asset_Library\\02_PC_Cabinet\\CAB-001_HYTE_Y70_Touch_Infinite\\06_Textures\\AST002_corner_screen_full_682x2560_v001.png",
+      "03_Asset_Library\\05_Displays\\DSP-005_Display_Surfaces\\06_Textures\\SCR_Government_Overview_v001_576x1024.png",
+      "03_Asset_Library\\05_Displays\\DSP-005_Display_Surfaces\\06_Textures\\SCR_Products_Software_v001_1024x576.png",
+      "04_Material_Library\\MP_Material_Library_v002.blend"
+     ]
+    },
+    {
+     "check": "no missing linked data",
+     "result": "PASS",
+     "value": []
+    }
+   ],
+   "notes": [
+    "5 external files: image, library"
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5",
+   "title": "Fan rotation, key press, knob rotation, independent display swap and cooler visibility in a disposable copy; correct pivots; master unchanged",
+   "checks": [
+    {
+     "check": "fan rotation: rotor turns about its own hub (centroid and origin fixed), nothing else moves",
+     "result": "PASS",
+     "value": {
+      "axis_local": "Y",
+      "centroid_shift_mm": 0.001
+     }
+    },
+    {
+     "check": "key press: K_R3C1 travels 2 mm along the Codex -Z, its stem follows, the neighbour stays",
+     "result": "PASS",
+     "value": {
+      "travel_mm": 2.0,
+      "dir_dot": 1.0
+     }
+    },
+    {
+     "check": "knob rotation: turns about its own axis (centroid fixed)",
+     "result": "PASS",
+     "value": {
+      "axis_local": "Z",
+      "centroid_shift_mm": 0.0553
+     }
+    },
+    {
+     "check": "independent display swap: Products content replaced, Government untouched (separate materials)",
+     "result": "PASS",
+     "value": {
+      "products": "TEST_screen_grid_landscape_1024x576.png",
+      "government": "SCR_Government_Overview_v001_576x1024"
+     }
+    },
+    {
+     "check": "cooler visibility change hides only the cooler (CPU and tower unaffected)",
+     "result": "PASS",
+     "value": {
+      "hidden": 19
+     }
+    },
+    {
+     "check": "master file unchanged by every test (SHA-256 before = after); disposable copy deleted",
+     "result": "PASS",
+     "value": "0a3a3d0b9fe3632b"
+    }
+   ],
+   "notes": [],
+   "status": "PASS"
+  },
+  {
+   "id": "6",
+   "title": "Seven unique routes (five cross-device, two internal); two entries into P10 and three into P11; no hidden helpers in render output",
+   "checks": [
+    {
+     "check": "seven unique routes S01-S07",
+     "result": "PASS",
+     "value": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+     ]
+    },
+    {
+     "check": "five cross-device and two internal",
+     "result": "PASS",
+     "value": {
+      "S01": "internal",
+      "S02": "cross-device",
+      "S03": "cross-device",
+      "S04": "cross-device",
+      "S05": "internal",
+      "S06": "cross-device",
+      "S07": "cross-device"
+     }
+    },
+    {
+     "check": "two entries into P10 and three into P11",
+     "result": "PASS",
+     "value": {
+      "P10": [
+       "S01",
+       "S03"
+      ],
+      "P11": [
+       "S02",
+       "S05",
+       "S07"
+      ]
+     }
+    },
+    {
+     "check": "every route anchor and guide exists in the saved scene",
+     "result": "PASS",
+     "value": []
+    },
+    {
+     "check": "every non-empty helper is excluded from render",
+     "result": "PASS",
+     "value": []
+    },
+    {
+     "check": "CAM_MASTER render identical with all helpers forced hidden (helpers contribute nothing)",
+     "result": "PASS",
+     "value": {
+      "helpers": 12,
+      "max_pixel_diff": 0.0
+     }
+    }
+   ],
+   "notes": [],
+   "status": "PASS"
+  },
+  {
+   "id": "7",
+   "title": "Rear cable continuity, monitor-arm articulation, floating objects and visible intersections (mating surfaces distinguished)",
+   "checks": [
+    {
+     "check": "rear cables continuous: one spline each; each end joins its plug boot and each boot sits on its port (< 0.5 mm)",
+     "result": "PASS",
+     "value": {
+      "mm [cable end-boot, boot-port]": {
+       "C01": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C02": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C03": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C04": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C05": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C06": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C07": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C08": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C09": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       },
+       "C10": {
+        "splines": 1,
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.0,
+         0.0
+        ]
+       }
+      }
+     }
+    },
+    {
+     "check": "monitor arm: J1 swivel pivots in place and carries every downstream segment (each side)",
+     "result": "PASS",
+     "value": {
+      "Products": {
+       "pivot_shift_mm": 0.0,
+       "segments_following": "10/10"
+      },
+      "Government": {
+       "pivot_shift_mm": 0.0,
+       "segments_following": "10/10"
+      }
+     }
+    },
+    {
+     "check": "arm VESA plates seated on both panels (< 1 mm) in the saved layout",
+     "result": "PASS",
+     "value": {
+      "Products": 0.0,
+      "Government": 0.0
+     }
+    },
+    {
+     "check": "no floating desk objects: lowest point on the surface below it (-0.5 .. +1.0 mm, ray-cast support)",
+     "result": "PASS",
+     "value": {
+      "AST_009_Router": {
+       "gap_mm": 0.05,
+       "support": "desk_top"
+      },
+      "AST_004_DGX_Spark": {
+       "gap_mm": -0.05,
+       "support": "desk_top"
+      },
+      "AST_002_PC_Tower": {
+       "gap_mm": 0.0,
+       "support": "desk_top"
+      },
+      "AST_013_Desk_Mat": {
+       "gap_mm": 0.0,
+       "support": "desk_top"
+      },
+      "AST_003_Codex_Micro": {
+       "gap_mm": -0.05,
+       "support": "mat_body"
+      },
+      "AST_006_Keyboard": {
+       "gap_mm": 0.0,
+       "support": "mat_body"
+      },
+      "AST_010_Mouse": {
+       "gap_mm": 0.0,
+       "support": "mat_body"
+      }
+     }
+    },
+    {
+     "check": "no unintended intersections between assets (intentional mating listed separately)",
+     "result": "PASS",
+     "value": {
+      "unintended": [],
+      "intentional_mating_contact": [
+       "AST_001_Processor x AST_002_PC_Tower",
+       "AST_002_PC_Tower x AST_012_Desk",
+       "AST_002_PC_Tower x AST_016_Cables",
+       "AST_003_Codex_Micro x AST_013_Desk_Mat",
+       "AST_004_DGX_Spark x AST_012_Desk",
+       "AST_004_DGX_Spark x AST_016_Cables",
+       "AST_005_Display_Products x AST_008_Webcam",
+       "AST_005_Display_Products x AST_011_Monitor_Arm",
+       "AST_006_Keyboard x AST_013_Desk_Mat",
+       "AST_007_Display_Government x AST_011_Monitor_Arm",
+       "AST_008_Webcam x AST_016_Cables",
+       "AST_009_Router x AST_016_Cables",
+       "AST_010_Mouse x AST_013_Desk_Mat",
+       "AST_011_Monitor_Arm x AST_012_Desk",
+       "AST_012_Desk x AST_013_Desk_Mat",
+       "AST_012_Desk x AST_017_Cable_Tray"
+      ]
+     }
+    },
+    {
+     "check": "resting assets do not penetrate their support (clear after a 1 mm lift)",
+     "result": "PASS",
+     "value": []
+    }
+   ],
+   "notes": [
+    "Displays are positioned by the layout preset (phase00_displays.apply_layout), which drives the arm joints and the display roots together; the display roots are not parented to J7, so animating a single joint does not carry its display. For LCG animation, add a Child Of constraint or parent the display root to its J7 joint."
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "8",
+   "title": "Saved master reopens; low-cost CAM_MASTER still reproduced; 17 roots and route targets re-checked; performance logged",
+   "checks": [
+    {
+     "check": "reopened in a fresh Blender process and rendered a 960x540 EEVEE still (16 samples)",
+     "result": "PASS",
+     "value": {
+      "still": "06_Master_Workstation\\09_Previews\\Front\\P00-12_reopen_still_eevee_960x540_v033.png",
+      "seconds": 2.13
+     }
+    },
+    {
+     "check": "17 roots and every route entry target present after reopen",
+     "result": "PASS",
+     "value": {
+      "roots": 17,
+      "entry_targets": [
+       "AI_ENTRY",
+       "CODEX_OVERVIEW",
+       "GOVERNMENT_SCREEN",
+       "STAFF_ENTRY"
+      ]
+     }
+    }
+   ],
+   "notes": [],
+   "performance": {
+    "file_mb": 9.4,
+    "open_seconds": 0.43,
+    "objects": 1074,
+    "mesh_objects": 761,
+    "mesh_datablocks": 312,
+    "triangles": 545744,
+    "materials": 156,
+    "still_960x540_eevee16_s": 2.13,
+    "gpu": "RTX 4050 6 GB (per CLAUDE.md); VRAM and memory peaks are not exposed to Python and are not logged"
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "9",
+   "title": "Rebuild one component from its saved source; unrelated objects keep positions and materials",
+   "checks": [
+    {
+     "check": "mouse rebuilt from its saved source 03_Asset_Library/06_Peripherals/PER-002_Mouse/02_Sculta/Exports/PER-002_v005.glb (7 meshes replaced)",
+     "result": "PASS",
+     "value": {
+      "before": [
+       "AST_010_mouse_button_left",
+       "AST_010_mouse_button_right",
+       "AST_010_mouse_shell",
+       "AST_010_mouse_side_buttons",
+       "AST_010_mouse_sole",
+       "AST_010_mouse_thumb_wheel",
+       "AST_010_mouse_wheel"
+      ],
+      "after": [
+       "AST_010_mouse_button_left",
+       "AST_010_mouse_button_right",
+       "AST_010_mouse_shell",
+       "AST_010_mouse_side_buttons",
+       "AST_010_mouse_sole",
+       "AST_010_mouse_thumb_wheel",
+       "AST_010_mouse_wheel"
+      ]
+     }
+    },
+    {
+     "check": "rebuilt mouse parts land in the same place with the same materials",
+     "result": "PASS",
+     "value": 0.0
+    },
+    {
+     "check": "unrelated objects keep their positions and materials",
+     "result": "PASS",
+     "value": {
+      "unrelated_objects": 1066
+     }
+    }
+   ],
+   "notes": [],
+   "status": "PASS"
+  }
+ ]
+}

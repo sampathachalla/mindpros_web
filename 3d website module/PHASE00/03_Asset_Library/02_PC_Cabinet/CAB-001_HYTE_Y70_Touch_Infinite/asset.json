@@ -10,12 +10,13 @@
   "02_Visual_References/02_Workstation/Phase00_References/00_master.webp"
  ],
  "geometry_source": null,
- "blender_file": "06_Master_Workstation/02_Assembly/MW_P00_Master_v030.blend",
+ "blender_file": "06_Master_Workstation/02_Assembly/MW_P00_Master_v034.blend",
  "materials": [],
  "dependencies": [
   "HW-001",
   "HW-003",
-  "HW-008"
+  "HW-008",
+  "HW-004"
  ],
  "connection_points": [],
  "approved": false,
