@@ -1,0 +1,6 @@
+#!/bin/sh
+# Keeps CLAUDE.md and its guides in step with F:\mindpros on every commit to phase00.
+[ -n "$MP_RULES_SYNC" ] && exit 0
+S='F:/mindpros/09_Automation/01_Project/sync_rules.ps1'
+[ -f "$S" ] || exit 0
+exec powershell -NoProfile -ExecutionPolicy Bypass -File "$S" -Stage
