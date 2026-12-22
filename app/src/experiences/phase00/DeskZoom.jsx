@@ -1,0 +1,194 @@
+// PHASE00 · Click an object on the desk and the camera moves in to it; Back,
+// Escape, a click or a scroll moves it out again. Each move is a short
+// Blender-rendered sequence (scripts/fly_to.py) that starts on the opening desk
+// picture, so the objects are clickable only while that picture is showing.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { getGSAP, prefersReducedMotion } from '../../core/animation/GSAPController'
+import { loadImage, releaseImage } from '../../core/loading/AssetLoader'
+import { frameName } from '../../core/rendering/FrameSequencePlayer'
+import { useScene } from '../../core/rendering/SceneContext'
+import { cappedDPR, projectAnchor } from '../../core/responsive/ViewportManager'
+import { getLenis } from '../../core/scrolling/LenisProvider'
+import { getScrollState, onProgress } from '../../core/scrolling/ScrollManager'
+import { assetUrl } from '../../services/manifestService'
+import { recordError } from '../../devtools/runtimeStats'
+
+const ZOOM_IN_SECONDS = 1.1
+const ZOOM_OUT_SECONDS = 0.8
+const AT_START = 0.01 // scroll progress that still shows the opening picture
+const MIN_TARGET = 44 // px, smallest comfortable touch target
+
+export default function DeskZoom() {
+  const { config, manifest, anchors, stageEl, layout } = useScene()
+  const zoom = manifest?.zoom
+  const [atStart, setAtStart] = useState(true)
+  const [active, setActive] = useState(null)
+  const [phase, setPhase] = useState('idle') // idle (also while loading) | moving | open
+  const canvasRef = useRef(null)
+  const backRef = useRef(null)
+  const returnFocus = useRef(null)
+  const player = useRef({ frames: null, at: 0, tween: null })
+  const rectRef = useRef(null)
+
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current
+    const rect = rectRef.current
+    const { frames, at } = player.current
+    if (!canvas || !rect || !frames) return
+    const { clientWidth, clientHeight } = canvas.parentElement
+    const dpr = cappedDPR(2)
+    const width = Math.max(1, Math.round(clientWidth * dpr))
+    const height = Math.max(1, Math.round(clientHeight * dpr))
+    if (canvas.width !== width) canvas.width = width
+    if (canvas.height !== height) canvas.height = height
+    const ctx = canvas.getContext('2d', { alpha: false })
+    ctx.fillStyle = '#000'
+    ctx.fillRect(0, 0, width, height)
+    ctx.drawImage(frames[Math.round(at)].image, rect.x * dpr, rect.y * dpr, rect.width * dpr, rect.height * dpr)
+  }, [])
+
+  useLayoutEffect(() => {
+    rectRef.current = layout?.rect ?? null
+    draw()
+  }, [layout, draw])
+
+  useEffect(() => {
+    const update = (progress) => setAtStart(progress <= AT_START)
+    update(getScrollState(config.sceneId).progress)
+    return onProgress(config.sceneId, update)
+  }, [config.sceneId])
+
+  const play = useCallback((to, seconds, onComplete) => {
+    const p = player.current
+    p.tween?.kill()
+    p.tween = getGSAP().gsap.to(p, { at: to, duration: seconds, ease: 'none', onUpdate: draw, onComplete })
+  }, [draw])
+
+  const close = useCallback(() => {
+    const p = player.current
+    if (!p.frames || p.frames.length < 2) {
+      setActive(null)
+      return
+    }
+    setPhase('moving')
+    // Reversing halfway in takes only the time already travelled.
+    play(0, ZOOM_OUT_SECONDS * (p.at / (p.frames.length - 1)), () => setActive(null))
+  }, [play])
+
+  // Load the move, hold the page still and play it.
+  useEffect(() => {
+    if (!active || !zoom) return undefined
+    const p = player.current
+    const controller = new AbortController()
+    let loaded = []
+    const urlFor = (i) => assetUrl(manifest.publicDir, frameName(zoom.pattern.replace('{item}', active), i), manifest.asset_version)
+    const last = zoom.start + zoom.count - 1
+    const wanted = prefersReducedMotion() ? [last] : Array.from({ length: zoom.count }, (_, i) => zoom.start + i)
+    getLenis()?.stop()
+    Promise.all(wanted.map((i) => loadImage(urlFor(i), { signal: controller.signal }).then((frame) => {
+      if (controller.signal.aborted) releaseImage(frame.image)
+      else loaded.push(frame)
+      return frame
+    }))).then((frames) => {
+      if (controller.signal.aborted) return
+      p.frames = frames
+      p.at = 0
+      draw()
+      if (frames.length < 2) {
+        setPhase('open')
+        return
+      }
+      setPhase('moving')
+      play(frames.length - 1, ZOOM_IN_SECONDS, () => setPhase('open'))
+    }).catch((error) => {
+      if (controller.signal.aborted) return
+      recordError(config.sceneId, `zoom ${active}: ${error.message}`)
+      setActive(null)
+    })
+    return () => {
+      controller.abort()
+      p.tween?.kill()
+      p.frames = null
+      loaded.forEach((frame) => releaseImage(frame.image))
+      loaded = []
+      getLenis()?.start()
+      setPhase('idle')
+    }
+  }, [active, zoom, manifest, config.sceneId, draw, play])
+
+  // Escape or a scroll gesture moves back out instead of scrolling the page.
+  useEffect(() => {
+    if (!active) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') close()
+    }
+    const onScroll = (event) => {
+      event.preventDefault()
+      if (phase === 'open') close()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('wheel', onScroll, { passive: false })
+    window.addEventListener('touchmove', onScroll, { passive: false })
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('wheel', onScroll)
+      window.removeEventListener('touchmove', onScroll)
+    }
+  }, [active, phase, close])
+
+  useEffect(() => {
+    if (phase === 'open') backRef.current?.focus({ preventScroll: true })
+    if (phase === 'idle' && !active) {
+      returnFocus.current?.focus({ preventScroll: true })
+      returnFocus.current = null
+    }
+  }, [phase, active])
+
+  if (!zoom || !stageEl || !layout) return null
+  const targets = anchors.filter((a) => Array.isArray(a.box) && a.box.length === 4)
+  const showing = phase === 'moving' || phase === 'open'
+  const label = targets.find((a) => a.id === active)?.label
+
+  return createPortal(
+    <>
+      <div className={`absolute inset-0 ${atStart && !showing ? 'pointer-events-none' : 'invisible'}`}>
+        {targets.map((a) => {
+          const { left, top } = projectAnchor(a.x, a.y, layout.rect)
+          const width = Math.max(MIN_TARGET, (a.box[2] - a.box[0]) * layout.rect.width)
+          const height = Math.max(MIN_TARGET, (a.box[3] - a.box[1]) * layout.rect.height)
+          return (
+            <button
+              key={a.id}
+              type="button"
+              data-zoom={a.id}
+              className={`mp-zoom-target ${active === a.id ? 'is-loading' : ''}`}
+              style={{ left, top, width, height }}
+              aria-label={`Look closer: ${a.label}`}
+              onClick={(event) => {
+                if (active) return
+                returnFocus.current = event.currentTarget
+                setActive(a.id)
+              }}
+            >
+              <span className="mp-zoom-label" aria-hidden="true">{active === a.id ? 'Loading…' : a.label}</span>
+            </button>
+          )
+        })}
+        {!active && <p className="mp-zoom-hint">Select an object to look closer</p>}
+      </div>
+      <div className={`absolute inset-0 cursor-zoom-out ${showing ? '' : 'invisible'}`} onClick={close}>
+        <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
+        <button
+          ref={backRef}
+          type="button"
+          className={`mp-zoom-back ${phase === 'open' ? 'is-open' : ''}`}
+          aria-label={`Back to the desk${label ? ` from ${label}` : ''}`}
+        >
+          ← Back to desk
+        </button>
+      </div>
+    </>,
+    stageEl,
+  )
+}
