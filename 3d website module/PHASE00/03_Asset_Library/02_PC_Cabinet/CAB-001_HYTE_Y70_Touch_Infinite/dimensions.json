@@ -2,9 +2,9 @@
  "asset_id": "CAB-001",
  "units": "mm",
  "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "width": 320,
+ "depth": 470,
+ "height": 470,
+ "source": "https://hyte.com/y70touch (Exterior Dimensions 470 x 320 x 470 mm, read 2026-12-22)",
+ "notes": "The page does not label the axes; both long sides are 470, so width = 320. Volume listed as 70.7. Screen on the same page: 14.9 inch, 682 x 2560 (model screen active area is still an estimate). Glass thickness is not published. The Blender model envelope is 320 x 470 x 470 mm: no mismatch."
 }

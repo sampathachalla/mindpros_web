@@ -1,0 +1,13 @@
+units("mm")
+# HW-003 graphics card v001 (MindPROS, no third-party marks). Frame: tower space (x -160 glass .. 160, y -235 front .. 235, z 0 .. 470).
+# Card 320 x 128 mm, fans towards the left glass, sloped top edge.
+_prof = [(-78.5,85.5),(-77,84),(-32,84),(-32,212),(-69.5,212),(-78.5,201.5)]
+_body = extrude2d(_prof,-160,160) | rot(90,0,0) | move(0,-10,0)
+_in = extrude2d([(-75.5,87),(-29,87),(-29,209),(-68.5,209),(-75.5,200.5)],-157,157) | rot(90,0,0) | move(0,-10,0)
+gpu_shroud = _body | cut(_in) | cut(cyl(50.8,14,segs=128,axis=x), at=[(-77,94.5,147),(-77,-10,147),(-77,-114.5,147)]) | cut(box(30,8,3), at=[(-50,-170,110+9*i) for i in range(9)]) | mat("GPU_SHROUD") | group("SRC_HW003/gpu")
+gpu_backplate = box(2.2,320,128) | bevel(all,0.6) | cut(box(6,3,74), at=[(0,-150+7*i,0) for i in range(11)]) | cut(box(1.2,196,0.9), at=[(1.1,48,44),(1.1,48,-44)]) | move(-29.6,-10,148) | mat("GPU_BACK") | group("SRC_HW003/gpu")
+gpu_screws = [cyl(2.3,1.4,segs=24,axis=x) | bevel(all,0.3) | cut(cyl(1.1,2,segs=6,axis=x), at=(-0.7,0,0)) | move(-78.7,y,z) for (y,z) in [(145.5,89),(145.5,193),(-165.5,89),(-165.5,193)]] | mat("GPU_STEEL") | group("SRC_HW003/gpu")
+gpu_pipes = [tube([(-54,130,98+24*i)]+[(-46-8*cos(pi*k/12),-150-8*sin(pi*k/12),98+24*i) for k in range(13)]+[(-38,130,98+24*i)],r=3) for i in range(5)] | mat("GPU_PIPE") | group("SRC_HW003/gpu")
+gpu_bracket = box(56,1.2,126) | cut(box(4,4,18), at=[(-22+7*(i%7),0,-46+23*(i//7)) for i in range(35)]) | move(-58,150.6,148) | mat("GPU_STEEL_DARK") | group("SRC_HW003/gpu")
+gpu_support = box(46,9,21) | bevel(vertical,1.5,segs=2) | cut(box(34,12,12), at=(0,0,-1)) | move(-55,-120,73.6) | mat("GPU_STEEL_DARK") | group("SRC_HW003/gpu")
+gpu_riser = box(40,96,21) | bevel(all,1.0,segs=2) | cut(box(30,88,3), at=(0,0,10.5)) | move(-55,62,73.6) | mat("GPU_PLASTIC") | group("SRC_HW003/gpu")

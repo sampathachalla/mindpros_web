@@ -4,12 +4,19 @@
  "category": "PC Cabinet",
  "status": "PLANNED",
  "version": null,
- "dimensions": null,
- "source_references": [],
+ "dimensions": "dimensions.json",
+ "source_references": [
+  "02_Visual_References/02_Workstation/Phase00_References/01_pc.png",
+  "02_Visual_References/02_Workstation/Phase00_References/00_master.webp"
+ ],
  "geometry_source": null,
- "blender_file": null,
+ "blender_file": "06_Master_Workstation/02_Assembly/MW_P00_Master_v030.blend",
  "materials": [],
- "dependencies": [],
+ "dependencies": [
+  "HW-001",
+  "HW-003",
+  "HW-008"
+ ],
  "connection_points": [],
  "approved": false,
  "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
