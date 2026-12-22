@@ -2,7 +2,7 @@
  "asset_id": "CAB-001",
  "name": "HYTE Y70 Touch Infinite",
  "category": "PC Cabinet",
- "status": "PLANNED",
+ "status": "APPROVED",
  "version": null,
  "dimensions": "dimensions.json",
  "source_references": [
@@ -19,7 +19,7 @@
   "HW-004"
  ],
  "connection_points": [],
- "approved": false,
+ "approved": true,
  "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
  "assigned_lcgs": [
   "LCG01",

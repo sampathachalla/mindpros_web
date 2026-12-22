@@ -1,0 +1,164 @@
+{
+ "checkpoint_id": "A08_Final_Asset_Approved",
+ "version": "v001",
+ "target": "03_Asset_Library/02_PC_Cabinet/CAB-001_HYTE_Y70_Touch_Infinite",
+ "target_id": "CAB-001",
+ "target_kind": "asset",
+ "created": "2026-12-22T11:45:52",
+ "approved": true,
+ "approved_by": "owner",
+ "files": [
+  {
+   "path": "02_Sculta/Exports/CAB-001_v001.glb",
+   "sha256": "47fa28a92c8107ec77c549bbbea5f19a958be111d8c52cc2aed092b197440c45",
+   "size": 293800,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Exports/CAB-001_v002.glb",
+   "sha256": "fffb387ec2831d2614906fc383bb538ba4793005bb289ec414ff505edf33f52a",
+   "size": 304296,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Exports/CAB-001_v003.glb",
+   "sha256": "0179bc58dcdfcb42bd693343b97e5d21a93ef2b9b3d77c6cc382119178af4154",
+   "size": 304216,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Exports/CAB-001_v004.glb",
+   "sha256": "2780442831fcd83cdee6312e4e7e0d15b35a4fcabb016e364aef3cb9afc1de21",
+   "size": 304216,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Parameters/CAB-001_v001.json",
+   "sha256": "7bc8a2a1f3daa91623b1e311df0033e9dca6e5dfaadd4d3eb55a6dc78db28aa8",
+   "size": 1562,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Parameters/CAB-001_v002.json",
+   "sha256": "7bc8a2a1f3daa91623b1e311df0033e9dca6e5dfaadd4d3eb55a6dc78db28aa8",
+   "size": 1562,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Parameters/CAB-001_v003.json",
+   "sha256": "7bc8a2a1f3daa91623b1e311df0033e9dca6e5dfaadd4d3eb55a6dc78db28aa8",
+   "size": 1562,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Parameters/CAB-001_v004.json",
+   "sha256": "7bc8a2a1f3daa91623b1e311df0033e9dca6e5dfaadd4d3eb55a6dc78db28aa8",
+   "size": 1562,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/CAB-001_v001.sculta",
+   "sha256": "fec3d1bfee7d0f67360bb67edd7b6da10a6abf5350c74005c5cf7969f8301713",
+   "size": 12471,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/CAB-001_v002.sculta",
+   "sha256": "849a6a82f2ba517b40d85a5349b22e69c3f9c5d4ebc4c0ee0b0f1a8d4b0e1bec",
+   "size": 12482,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/CAB-001_v003.sculta",
+   "sha256": "c40eb0b206d71549ceff60a74845f6f07cea74e411e4052d002c82749bfaefca",
+   "size": 12481,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/CAB-001_v004.sculta",
+   "sha256": "8e45bda10856acdef324ffb46182e3e1d3e27af43f4debe4e500a07148f3b04a",
+   "size": 12481,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_dashboard_360x1260.png",
+   "sha256": "883322284f03565fcdefc0fa19c96ad3abfe4ecf80f9f4e253d424fc4f61187e",
+   "size": 83459,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_screen_background_v001.png",
+   "sha256": "4dc95d631157e5a5fc719b82299e22b5aeb55b6892e68dda9ae5c503ff5c7b5c",
+   "size": 844414,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_screen_full_682x2560_v001.png",
+   "sha256": "94a45a1cf49c973e3de5e9f14313bc13ca2636f7213c6879a54378ba3c983dc5",
+   "size": 872401,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_screen_icons_v001.png",
+   "sha256": "4f6277bedab6a1061941d7eb402ad45f20240f001330a246c3ccfd85f2105724",
+   "size": 57462,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_screen_symbol_v001.png",
+   "sha256": "e695edec29003ae632d77264ed30d1a408ec3ca5d328c95a3dc346c5f9475670",
+   "size": 57503,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/AST002_corner_screen_text_v001.png",
+   "sha256": "e31f47b8ddb1b27a920259a755aa5f8232e9f3bfd352c63900f7fa2ddc842d36",
+   "size": 42347,
+   "stored": "copy"
+  },
+  {
+   "path": "06_Textures/mindpros_symbol_triangles.json",
+   "sha256": "aac6d31380cf3a29aefb3c19c08e628ebb85cbcd17134155257cbfdbeb75abcf",
+   "size": 48806,
+   "stored": "copy"
+  },
+  {
+   "path": "asset.json",
+   "sha256": "0f78816b9eea9fd5b40e7c35bb53ecefdff9e2a91dd383c868645eec56fe0dfd",
+   "size": 941,
+   "stored": "copy"
+  },
+  {
+   "path": "ASSET.md",
+   "sha256": "c429e9e01b47f60f07cace0618e3b4307bb5d4b842c801001e79a883af7eccf7",
+   "size": 269,
+   "stored": "copy"
+  },
+  {
+   "path": "connection_points.json",
+   "sha256": "d1dabc396b17aa8a972fbf376a52b22ef9779236c44ac0fe027906d47cb1f122",
+   "size": 135,
+   "stored": "copy"
+  },
+  {
+   "path": "dependencies.json",
+   "sha256": "fabd68f2b5d3af52fee38ddbac56c73baedc98b381e9d74d5c5154050fb55d49",
+   "size": 219,
+   "stored": "copy"
+  },
+  {
+   "path": "dimensions.json",
+   "sha256": "b5ca0d290027542f2715122d5e7cfa22cbd13f8cb3f31cbf22368a3cfeccf296",
+   "size": 521,
+   "stored": "copy"
+  },
+  {
+   "path": "state.json",
+   "sha256": "d59e180a3d042cdd3ba4689610646bd0ccfb154730e42486f807131b6df30efe",
+   "size": 230,
+   "stored": "copy"
+  }
+ ],
+ "file_count": 25,
+ "note": "Owner approved PC v034 as final on 2026-12-22 (PC only, not the whole desk). Source: MW_P00_Master_v034.blend, sha256 60f3eff8a4bf0be9cfd2324ab626fe52ee9c6bde4015bd12a0256ebf68f98a37"
+}
