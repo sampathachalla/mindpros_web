@@ -1,6 +1,6 @@
 // PHASE00 · Master workstation. Entry timeline: a short fade up from black so
-// the first paint never flashes. No camera move: the workstation is a still
-// until Blender-rendered camera animation exists. Skipped for reduced motion.
+// the first paint never flashes. The camera move itself is in the
+// Blender-rendered frames, played by scroll. Skipped for reduced motion.
 import { prefersReducedMotion } from '../../core/animation/GSAPController'
 
 export function createWorkstationAnimation({ gsap, scope }) {

@@ -4,45 +4,33 @@
  "status": "ACTIVE",
  "render_status": "PREVIEW",
  "owner_approved": false,
- "renderer": "static",
- "asset_version": "v003",
+ "renderer": "frames",
+ "asset_version": "v004",
  "previous_versions": [
-  "v002"
+  "v002",
+  "v003"
  ],
  "desktop": {
-  "type": "static",
-  "width": 1920,
-  "height": 1080,
-  "src": "v003/desktop/still-1920.webp",
-  "srcset": [
-   {
-    "src": "v003/desktop/still-1920.webp",
-    "w": 1920
-   },
-   {
-    "src": "v003/desktop/still-1280.webp",
-    "w": 1280
-   },
-   {
-    "src": "v003/desktop/still-960.webp",
-    "w": 960
-   }
-  ]
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 90,
+  "start": 0,
+  "pattern": "v004/desktop/frames/frame_{index:04}.webp",
+  "poster": "v004/desktop/frames/frame_0000.webp"
  },
  "mobile": null,
- "poster": "v003/desktop/still-1920.webp",
+ "poster": "v004/desktop/frames/frame_0000.webp",
  "thumbnail": "v003/thumbnail.webp",
  "anchors": "anchors.json",
  "fps": 30,
  "duration": null,
  "scroll": {
-  "distance": 0
+  "distance": "250vh"
  },
- "camera": "CAM_MASTER",
+ "camera": "CAM_PUSH_IN_TEST",
  "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
- "source": "06_Master_Workstation/09_Previews/Front/P00-11_master_still_1920x1080_v021.png",
- "source_hash": "932a542e3a92edc0164c7f75814d35aaae5fa8f4a6fcf800075326ca397e22e0",
- "synced_at": "2026-12-22T12:23:34+00:00",
+ "source": "3d website module/PHASE00/scripts/push_in.py (low-resolution test, 1280x720)",
  "model": {
   "type": "glb",
   "src": "v003/model/workstation.glb",

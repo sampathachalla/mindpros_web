@@ -18,8 +18,15 @@ export const workstationConfig = {
   maxCrop: 0.12,
 }
 
-// Static scene: no scroll distance, so no pinned blank space.
+// Scroll plays the Blender push-in while the stage stays pinned.
 export const workstationScroll = {
+  distance: '250vh',
+  pin: true,
+  scrub: true,
+}
+
+// Reduced motion shows the still, so there is nothing to scroll through.
+export const workstationStillScroll = {
   distance: 0,
   pin: false,
   scrub: true,
