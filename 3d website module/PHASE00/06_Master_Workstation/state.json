@@ -2,16 +2,23 @@
  "id": "MASTER_WORKSTATION",
  "kind": "master_workstation",
  "status": "APPROVED",
- "current_version": "v038",
- "approved_version": "v038",
- "current_checkpoint": "MW10_Final_Approval/v001",
- "updated": "2026-12-22T14:15:52",
+ "current_version": "v039",
+ "approved_version": "v039",
+ "current_checkpoint": "MW10_Final_Approval/v002",
+ "updated": "2026-12-22T15:35:29",
  "history": [
   {
    "at": "2026-12-22T14:15:52",
    "from": "PLANNED",
    "to": "APPROVED",
    "note": "desk v038 approved as final by the owner",
+   "user_approved": true
+  },
+  {
+   "at": "2026-12-22T15:35:18",
+   "from": "APPROVED",
+   "to": "APPROVED",
+   "note": "Owner approved the desk v039 as final on 2026-12-22 (SSD under the M.2_1 cover)",
    "user_approved": true
   }
  ]

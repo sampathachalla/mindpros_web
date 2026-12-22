@@ -1,0 +1,25 @@
+{
+ "id": "HW-005",
+ "kind": "asset",
+ "status": "APPROVED",
+ "current_version": "v001",
+ "approved_version": "v001",
+ "current_checkpoint": null,
+ "updated": "2026-12-22T15:34:13",
+ "history": [
+  {
+   "at": "2026-12-22T14:33:20",
+   "from": "PLANNED",
+   "to": "REVIEW_PENDING",
+   "note": "SSD v001 built (M.2 2280-S3-M), waiting for the owner's review",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-22T15:34:13",
+   "from": "REVIEW_PENDING",
+   "to": "APPROVED",
+   "note": "Owner approved the SSD v001 on 2026-12-22",
+   "user_approved": true
+  }
+ ]
+}

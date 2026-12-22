@@ -1,0 +1,15 @@
+{
+ "note": "Web values for export_web_glb.py --look (desk v039). Lights: watts, 0 = left out; three lamps share one place in Blender and are split by light linking, so the browser gets one.",
+ "lights": {"LGT_Key_Soft": 20, "LGT_Wall_Soft": 0, "LGT_Desk_Key_Left": 0, "LGT_Wall_Glow_Blue": 0.5, "LGT_Desk_Front_Strip": 1.8, "LGT_Fill_Right": 4},
+ "materials": {
+  "MP2_Glass": {"Base Color": [0.01, 0.014, 0.02], "Roughness": 0.04, "Alpha": 0.1},
+  "MP_Codex_Rim_Frosted": {"Base Color": [0.10, 0.30, 0.20], "Transmission Weight": 0, "Emission Strength": 0.22},
+  "MP_Codex_Cap_Lit": {"Transmission Weight": 0, "Emission Strength": 0.5},
+  "MP_Codex_Cap_Frosted": {"Base Color": [0.5, 0.55, 0.58], "Transmission Weight": 0},
+  "MP_Webcam_Face": {"Roughness": 0.6, "Specular IOR Level": 0.12},
+  "MP2_Hub_Brushed_Y": {"Base Color": [0.09, 0.085, 0.082], "Roughness": 0.45},
+  "MP2_Hub_Brushed_X": {"Base Color": [0.09, 0.085, 0.082], "Roughness": 0.45},
+  "MP_Mouse_Wheel_Metal": {"Base Color": [0.35, 0.355, 0.365], "Roughness": 0.4},
+  "MPL_Optical_Glass": {"Base Color": [0.02, 0.025, 0.05], "Transmission Weight": 0, "Alpha": 0.25, "Roughness": 0.03}
+ }
+}

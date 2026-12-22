@@ -5,10 +5,12 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v004",
+ "asset_version": "v006",
  "previous_versions": [
   "v002",
-  "v003"
+  "v003",
+  "v004",
+  "v005"
  ],
  "desktop": {
   "type": "frames",
@@ -16,11 +18,11 @@
   "height": 720,
   "count": 90,
   "start": 0,
-  "pattern": "v004/desktop/frames/frame_{index:04}.webp",
-  "poster": "v004/desktop/frames/frame_0000.webp"
+  "pattern": "v006/desktop/frames/frame_{index:04}.webp",
+  "poster": "v006/desktop/frames/frame_0000.webp"
  },
  "mobile": null,
- "poster": "v004/desktop/frames/frame_0000.webp",
+ "poster": "v006/desktop/frames/frame_0000.webp",
  "thumbnail": "v003/thumbnail.webp",
  "anchors": "anchors.json",
  "fps": 30,
@@ -30,12 +32,13 @@
  },
  "camera": "CAM_PUSH_IN_TEST",
  "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
- "source": "3d website module/PHASE00/scripts/push_in.py (low-resolution test, 1280x720)",
+ "source": "MW_P00_Master_v039.blend, 3d website module/PHASE00/scripts/push_in.py (low-resolution test, 1280x720)",
  "model": {
   "type": "glb",
-  "src": "v003/model/workstation.glb",
-  "bytes": 3562804,
-  "meshes": 346,
-  "camera": "CAM_MASTER"
+  "src": "v005/model/workstation.glb",
+  "bytes": 4086416,
+  "meshes": 522,
+  "camera": "CAM_MASTER",
+  "shift_y": 0.03907
  }
 }

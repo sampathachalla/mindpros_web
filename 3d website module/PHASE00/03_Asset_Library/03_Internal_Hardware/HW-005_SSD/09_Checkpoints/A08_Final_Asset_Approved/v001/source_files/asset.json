@@ -1,0 +1,54 @@
+{
+ "asset_id": "HW-005",
+ "name": "SSD",
+ "category": "Internal Hardware",
+ "status": "APPROVED",
+ "version": "v001",
+ "dimensions": {
+  "width": 22.0,
+  "depth": 80.0,
+  "height": 2.039
+ },
+ "source_references": [
+  "PCI Express M.2 Specification Revision 1.0 (2013-11-01), type 2280-S3-M, pages 23, 36, 38-42, https://myriad.splitkb.com/assets/pdf/m2_spec.pdf (read 2026-12-22)"
+ ],
+ "geometry_source": "02_Sculta/Scripts/HW-005_v001.sculta",
+ "blender_file": "04_Blender/HW-005_v001.blend",
+ "materials": [
+  "MP_SSD_Board_Edge",
+  "MP_SSD_Can",
+  "MP_SSD_Ceramic",
+  "MP_SSD_End_Cap",
+  "MP_SSD_Ferrite",
+  "MP_SSD_Gold",
+  "MP_SSD_Hole",
+  "MP_SSD_Label",
+  "MP_SSD_Label_Blue",
+  "MP_SSD_Label_White",
+  "MP_SSD_Laser_Print",
+  "MP_SSD_Mold",
+  "MP_SSD_Resistor",
+  "MP_SSD_Silkscreen",
+  "MP_SSD_Solder",
+  "MP_SSD_Solder_Mask",
+  "MP_SSD_Substrate",
+  "MP_SSD_Trace"
+ ],
+ "dependencies": [],
+ "connection_points": [
+  "SSD_CONNECTOR",
+  "SSD_SCREW",
+  "SSD_OVERVIEW",
+  "SSD_CONTROLLER",
+  "SSD_DRAM",
+  "SSD_NAND_1",
+  "SSD_NAND_2",
+  "SSD_POWER"
+ ],
+ "approved": true,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/03_Internal_Hardware/HW-005_SSD",
+ "used_by_components": []
+}

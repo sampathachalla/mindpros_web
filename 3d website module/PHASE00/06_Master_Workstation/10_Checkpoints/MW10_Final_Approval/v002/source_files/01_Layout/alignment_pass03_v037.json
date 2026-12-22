@@ -1,0 +1,68 @@
+{
+ "stage": "Phase 00 desk alignment pass 03",
+ "from": "MW_P00_Master_v036.blend",
+ "to": "MW_P00_Master_v037.blend",
+ "status": "REVIEW_PENDING",
+ "unit": "percent of the picture (left-right, top-bottom); reference read by eye, about +-0.5",
+ "boxes": {
+  "Landscape monitor": {
+   "reference": "35.9-64.8, 34.4-64.6",
+   "v036": "35.6-65.0, 34.5-65.0",
+   "v037": "35.6-65.0, 34.5-65.0"
+  },
+  "Vertical monitor": {
+   "reference": "19.0-35.8, 23.7-74.2",
+   "v036": "18.8-35.6, 23.5-73.3",
+   "v037": "18.8-35.6, 23.5-73.3"
+  },
+  "Webcam": {
+   "reference": "49.1-51.6",
+   "v036": "49.0-51.7",
+   "v037": "49.0-51.7"
+  },
+  "Mouse": {
+   "reference": "67.0-72.5, 81.5-88.6",
+   "v036": "67.3-73.0, 81.4-88.6",
+   "v037": "67.3-73.0, 81.4-88.6"
+  },
+  "Keyboard": {
+   "reference": "36.2-63.8, 79.7-88.9",
+   "v036": "36.0-63.8, 81.1-88.1",
+   "v037": "36.0-63.8, 80.5-88.1"
+  },
+  "Codex": {
+   "reference": "26.3-34.8, 80.6-88.5",
+   "v036": "26.3-35.1, 81.4-87.6",
+   "v037": "26.3-35.1, 81.1-87.6"
+  },
+  "Mat": {
+   "reference": "18.5-80.4, 80.3-93.4",
+   "v036": "18.9-79.8, 82.4-93.3",
+   "v037": "19.4-79.2, 80.3-93.3"
+  },
+  "DGX Spark": {
+   "reference": "59.0-69.2, 70.1-78.9",
+   "v036": "60.4-67.8, 72.6-78.0",
+   "v037": "60.2-68.0, 73.3-79.0"
+  },
+  "Router": {
+   "reference": "8.5-16.5, 62.0-82.1",
+   "v036": "7.6-17.1, 62.3-82.4",
+   "v037": "7.9-16.8, 62.2-82.9"
+  },
+  "PC (locked)": {
+   "reference": "69.7-95.9, 38.0-85.3",
+   "v036": "69.1-96.7, 39.3-83.6",
+   "v037": "69.1-96.7, 39.3-83.6"
+  }
+ },
+ "not_changed": {
+  "wall slats": "44 mm pitch projects to 29 px, reference 28-29 px",
+  "keyboard front edge": "reference edge is thinner than ours; real height kept, typing angle 2 -> 5 deg instead"
+ },
+ "test_camera": {
+  "name": "CAM_PHASE00_REFERENCE_TEST",
+  "rms_percent": 0.35,
+  "CAM_MASTER_rms_percent": 0.49
+ }
+}

@@ -6,7 +6,7 @@
 import { Component, Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
-import { ACESFilmicToneMapping, Box3, PMREMGenerator, Spherical, Vector3 } from 'three'
+import { AgXToneMapping, Box3, PMREMGenerator, Spherical, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { sceneStats, recordError } from '../../devtools/runtimeStats'
 
@@ -16,6 +16,8 @@ const BLENDER_ASPECT = 16 / 9
 const LIGHT_SCALE = 1.5 / 683
 // Furthest drag from the Blender view that still keeps the set's edges hidden.
 const ORBIT = (12 * Math.PI) / 180
+// The model is Draco-compressed; its decoder is served from public/draco.
+const DRACO_PATH = `${import.meta.env.BASE_URL}draco/`
 // Values from MP_Material_Library v002 that the glTF export loses.
 const TEXTILE_SHEEN = 0.04
 const GRILLE = { name: 'MPL_Spark_Grille_Perforated', color: [0.57, 0.434, 0.233], roughness: 0.34 }
@@ -56,8 +58,8 @@ function StudioEnvironment({ intensity }) {
   return null
 }
 
-function Model({ src, cameraName, sceneId, onReady }) {
-  const gltf = useGLTF(src, false, false)
+function Model({ src, cameraName, shiftY = 0, sceneId, onReady }) {
+  const gltf = useGLTF(src, DRACO_PATH, false)
   const { camera, size, invalidate } = useThree()
   const controlsRef = useRef(null)
 
@@ -104,13 +106,16 @@ function Model({ src, cameraName, sceneId, onReady }) {
     camera.far = view.far ?? 50
     camera.position.copy(view.position)
     camera.lookAt(view.target)
+    // Blender's vertical lens shift (a fraction of the frame width), which glTF cannot store.
+    const frameWidth = Math.min(size.width, size.height * BLENDER_ASPECT)
+    camera.setViewOffset(size.width, size.height, 0, -shiftY * frameWidth, size.width, size.height)
     camera.updateProjectionMatrix()
     if (controlsRef.current) {
       controlsRef.current.target.copy(view.target)
       controlsRef.current.update()
     }
     invalidate()
-  }, [camera, size.width, size.height, view, invalidate])
+  }, [camera, size.width, size.height, view, shiftY, invalidate])
 
   useLayoutEffect(() => {
     Object.assign(sceneStats(sceneId), { renderer: 'model', camera: cameraName ?? null })
@@ -146,15 +151,15 @@ export default function ModelRenderer({ sceneId, model, onReady }) {
         dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
-          gl.toneMapping = ACESFilmicToneMapping
+          gl.toneMapping = AgXToneMapping // same view transform as the Blender renders
           gl.toneMappingExposure = 1
         }}
         camera={{ fov: 50, position: [0, 1, 2] }}
       >
         <color attach="background" args={['#05070b']} />
-        <StudioEnvironment intensity={0.25} />
+        <StudioEnvironment intensity={0.12} />
         <Suspense fallback={null}>
-          <Model src={model.src} cameraName={model.camera} sceneId={sceneId} onReady={onReady} />
+          <Model src={model.src} cameraName={model.camera} shiftY={model.shift_y} sceneId={sceneId} onReady={onReady} />
         </Suspense>
       </Canvas>
     </ModelErrorBoundary>

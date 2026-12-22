@@ -1,0 +1,10 @@
+{
+ "asset_id": "HW-005",
+ "units": "mm",
+ "approved": true,
+ "width": 22.0,
+ "depth": 80.0,
+ "height": 2.039,
+ "source": "PCI Express M.2 Specification Revision 1.0 (2013-11-01), type 2280-S3-M, pages 23, 36, 38-42, https://myriad.splitkb.com/assets/pdf/m2_spec.pdf (read 2026-12-22)",
+ "notes": "From the specification: board 22 x 80, contact-to-contact thickness 0.80, contact pitch 0.50 and width 0.35, edge 19.85, key M 1.20 wide, 3.50 deep, 6.125 from the centre line, screw notch 3.50, pads 5.50 top and 6.00 bottom, parts up to 1.5 above the board. Model height above the board: 1.269. Estimates (typical packages, no single product copied): chip, coil, capacitor and label sizes, and their layout."
+}

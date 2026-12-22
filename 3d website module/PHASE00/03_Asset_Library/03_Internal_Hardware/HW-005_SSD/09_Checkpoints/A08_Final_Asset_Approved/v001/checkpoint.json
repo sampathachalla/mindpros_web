@@ -1,0 +1,86 @@
+{
+ "checkpoint_id": "A08_Final_Asset_Approved",
+ "version": "v001",
+ "target": "03_Asset_Library/03_Internal_Hardware/HW-005_SSD",
+ "target_id": "HW-005",
+ "target_kind": "asset",
+ "created": "2026-12-22T15:34:22",
+ "approved": true,
+ "approved_by": "owner",
+ "files": [
+  {
+   "path": "02_Sculta/Exports/HW-005_v001.glb",
+   "sha256": "5b0f1d8fc53c269c03f4983cba6d7c2492b53ae864ad0f0ea49f905fa5c80343",
+   "size": 167072,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/HW-005_v001.sculta",
+   "sha256": "63aa90bce491f841bb68835428baadc63e28803fc5ec8de297ce63c6c16d99ec",
+   "size": 2563,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/HW-005_v001.blend",
+   "sha256": "a80bf0304ca1905237e37ea81406ed2af79cc4afd452aa348013b0a74eafa612",
+   "size": 1757442,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/Scripts/build_ssd.py",
+   "sha256": "a1a3968c9cd15c54e1079240360ee64a57dd9b807f2c0104706f0300ccd6b0d6",
+   "size": 23768,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/Scripts/render_ssd.py",
+   "sha256": "4023d9be695b56df338f17cb0659d24d6c47c7a49047811bced1550a24b1395d",
+   "size": 1363,
+   "stored": "copy"
+  },
+  {
+   "path": "11_Exports/GLB/HW-005_v001.glb",
+   "sha256": "196d31265816b101e816842209df483b405549923ab3b75fd416b9aef3f5bca0",
+   "size": 4358876,
+   "stored": "store"
+  },
+  {
+   "path": "asset.json",
+   "sha256": "990fc8adee8b6826c71de0b87bcd19ff2e017076a6cbf5b38dae4a631541531c",
+   "size": 1317,
+   "stored": "copy"
+  },
+  {
+   "path": "ASSET.md",
+   "sha256": "8140a305e0b609c51533f441e050215e53942fcce34b23d5379eee4dc94372f5",
+   "size": 255,
+   "stored": "copy"
+  },
+  {
+   "path": "connection_points.json",
+   "sha256": "50c2250bacc4de146f50472f282708028b13807919db3c3fbbbc4afbe08ade66",
+   "size": 1600,
+   "stored": "copy"
+  },
+  {
+   "path": "dependencies.json",
+   "sha256": "dd7970ba865cd72fdf77eef285db8665919bea4445ca08dba0c38f366b068b1c",
+   "size": 104,
+   "stored": "copy"
+  },
+  {
+   "path": "dimensions.json",
+   "sha256": "2d01cf86bcf23556d1fc6f123975a0fcf68a11bf3ceb4882980b865ed3adc0b0",
+   "size": 719,
+   "stored": "copy"
+  },
+  {
+   "path": "state.json",
+   "sha256": "06ff44ae4b0b7d95fcc1f964884dc1bdb752f1c4e60179b354d65fc85bb2d708",
+   "size": 589,
+   "stored": "copy"
+  }
+ ],
+ "file_count": 12,
+ "note": "SSD v001 approved by the owner on 2026-12-22"
+}

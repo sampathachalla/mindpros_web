@@ -1,0 +1,159 @@
+{
+ "size_mm": [
+  22.0,
+  80.0,
+  2.039
+ ],
+ "min": [
+  -11.0,
+  0.0,
+  -0.4
+ ],
+ "max": [
+  11.0,
+  80.0,
+  1.639
+ ],
+ "height_above_board": 1.269,
+ "height_limit_S3": 1.5,
+ "part_overlaps": [],
+ "outside_component_area": [],
+ "touching_label": [],
+ "small_parts": 101,
+ "objects": 125,
+ "triangles": 193190,
+ "anchors": [
+  {
+   "name": "SSD_CONNECTOR",
+   "position_mm": [
+    0,
+    0,
+    0
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "signal and power entry, slot side"
+  },
+  {
+   "name": "SSD_SCREW",
+   "position_mm": [
+    0,
+    80,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "mounting screw centre"
+  },
+  {
+   "name": "SSD_OVERVIEW",
+   "position_mm": [
+    0,
+    40,
+    60
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "whole drive"
+  },
+  {
+   "name": "SSD_CONTROLLER",
+   "position_mm": [
+    -4.2,
+    22.4,
+    1.49
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "controller top"
+  },
+  {
+   "name": "SSD_DRAM",
+   "position_mm": [
+    6.55,
+    22.5,
+    1.34
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "memory cache top"
+  },
+  {
+   "name": "SSD_NAND_1",
+   "position_mm": [
+    0,
+    40,
+    1.55
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "storage chip 1 top"
+  },
+  {
+   "name": "SSD_NAND_2",
+   "position_mm": [
+    0,
+    61.5,
+    1.55
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "storage chip 2 top"
+  },
+  {
+   "name": "SSD_POWER",
+   "position_mm": [
+    0.4,
+    10.6,
+    1.17
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "power chip top"
+  }
+ ],
+ "materials": [
+  "MP_SSD_Board_Edge",
+  "MP_SSD_Can",
+  "MP_SSD_Ceramic",
+  "MP_SSD_End_Cap",
+  "MP_SSD_Ferrite",
+  "MP_SSD_Gold",
+  "MP_SSD_Hole",
+  "MP_SSD_Label",
+  "MP_SSD_Label_Blue",
+  "MP_SSD_Label_White",
+  "MP_SSD_Laser_Print",
+  "MP_SSD_Mold",
+  "MP_SSD_Resistor",
+  "MP_SSD_Silkscreen",
+  "MP_SSD_Solder",
+  "MP_SSD_Solder_Mask",
+  "MP_SSD_Substrate",
+  "MP_SSD_Trace"
+ ]
+}

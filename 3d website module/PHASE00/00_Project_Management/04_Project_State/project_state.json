@@ -16,7 +16,7 @@
  "active_lcg": null,
  "active_component": null,
  "active_scene": null,
- "last_checkpoint": "MASTER_WORKSTATION:MW10_Final_Approval/v001",
- "next_action": "Owner chooses the next phase; website frames still show the older desk",
+ "last_checkpoint": "MASTER_WORKSTATION:MW10_Final_Approval/v002",
+ "next_action": "Owner chooses the next phase; web GLB of v039 is ready (09_Previews/Web/model/workstation_v039.glb, Draco), website still shows the older desk",
  "updated": "2026-12-22T14:15:52"
 }
