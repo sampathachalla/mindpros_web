@@ -1,0 +1,10 @@
+units("mm")
+# AST-009 v007 router after 07_router.webp: wedge body leaning back 6 deg, raised rim, flared front foot, folding rear leg.
+# side profile drawn as (y,z), extruded along X
+_w = extrude2d([(0,0),(24,0),(24,26),(10.5,218),(0,218)],-65.65,65.65) | rot(90,0,0) | rot(0,0,90)
+_lean = 0
+router_body = _w | bevel(all,1.4,segs=3) | cut(box(126.5,3.2,213.4) | move(0,0,109)) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/body")
+router_face = box(126.3,1.0,213.2) | move(0,1.6,109) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Face",color=(0.92,0.93,0.94),roughness=0.25) | group("SRC_AST009/body")
+router_stand = loft([(0,[(-70,-52),(70,-52),(70,-6),(-70,-6)]),(2.2,[(-70,-52),(70,-52),(70,-6),(-70,-6)]),(16,[(-65.8,-24.2),(65.8,-24.2),(65.8,-6),(-65.8,-6)])]) | cut(_w | rot(-6.0,0,0) | move(0,-22.6,5.0)) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/stand")
+_leg = box(46,3.2,112) | bevel(vertical,1,segs=2) | cut(box(38,2,102) | move(0,1.4,0)) | cut(box(26,8,62) | move(0,0,-10))
+router_kickstand = _leg | move(0,0,-56) | rot(18.45,0,0) | move(38,14.32,107.4) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/rear")

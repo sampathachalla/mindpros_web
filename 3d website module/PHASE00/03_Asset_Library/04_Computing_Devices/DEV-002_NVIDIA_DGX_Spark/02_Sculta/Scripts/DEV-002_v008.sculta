@@ -1,0 +1,18 @@
+units("mm")
+# DEV-002 v008: compact AI computer after 03_spark.webp. Origin bottom centre, mesh front at -Y. Only the shell and front parts; other parts stay from v007.
+# seam at y=-65 between front frame and body; removable cover z >= 46.5
+_out = box(150,150,48.5) | bevel(all,1.6,segs=3) | align_z0(2)
+_shell = _out | cut(box(145,145,44.5) | align_z0(4)) | cut(box(142,12,45) | bevel(all,0.5,segs=1) | move(0,-75,26.3)) | cut(box(142,10,40) | move(0,75,26))
+_seam = box(152,0.5,60) | move(0,-65,25) | cut(box(149,2,47.5) | move(0,-65,26.25))
+spark_chassis = _shell | cut(_seam) | cut(box(160,160,50) | align_z0(46.5)) | cut(cyl(1.1,3,axis=x, at=[(-75,-69.5,39),(-75,-69.5,9),(75,-69.5,39),(75,-69.5,9),(-75,58,9),(75,58,9)])) | mat("MP_Spark_Shell",color=(0.5,0.42,0.29),metallic=1.0,roughness=0.38) | group("SRC_DEV002/chassis")
+spark_cover = _shell | cut(_seam) | cut(box(160,160,44.5) | align_z0(2)) | mat("MP_Spark_Shell",color=(0.5,0.42,0.29),metallic=1.0,roughness=0.38) | group("SRC_DEV002/cover")
+spark_side_screws = cyl(0.8,1.2,axis=x, at=[(-74,-69.5,39),(74,-69.5,39),(74,-69.5,9),(-74,58,9),(74,58,9)]) | mat("MP_Spark_Dark",color=(0.05,0.04,0.03),metallic=0.8,roughness=0.4) | group("SRC_DEV002/chassis")
+# end plates with a deep finger slot
+_p = box(29,3,41) | bevel(all,0.6,segs=2)
+_s = box(10.5,10,27) | add(cyl(5.25,10,axis=y, at=[(0,0,13.5),(0,0,-13.5)]))
+_cup = box(13,9,29) | add(cyl(6.5,9,axis=y, at=[(0,0,14.5),(0,0,-14.5)]))
+_cupin = box(10.5,8,27) | add(cyl(5.25,8,axis=y, at=[(0,0,13.5),(0,0,-13.5)]))
+spark_plate_left = _p | move(-54.2,-73.3,25.8) | cut(_s | move(-61,-73.3,25.8)) | mat("MP_Spark_Plate",color=(0.4,0.33,0.22),metallic=1.0,roughness=0.18) | group("SRC_DEV002/front")
+spark_plate_right = _p | move(54.2,-73.3,25.8) | cut(_s | move(61,-73.3,25.8)) | mat("MP_Spark_Plate",color=(0.4,0.33,0.22),metallic=1.0,roughness=0.18) | group("SRC_DEV002/front")
+spark_recess_left = _cup | move(-61,-67.3,25.8) | cut(_cupin | move(-61,-68.8,25.8)) | mat("MP_Spark_Shell",color=(0.5,0.42,0.29),metallic=1.0,roughness=0.38) | group("SRC_DEV002/front")
+spark_recess_right = _cup | move(61,-67.3,25.8) | cut(_cupin | move(61,-68.8,25.8)) | mat("MP_Spark_Shell",color=(0.5,0.42,0.29),metallic=1.0,roughness=0.38) | group("SRC_DEV002/front")

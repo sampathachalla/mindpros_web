@@ -68,8 +68,9 @@ def params():
     back = d["depth"] / 2
     arm = {"root_world": [d["arm_clamp_zone"]["x"], round(back - 0.06, 4), d["top_z"]],
            "desk_back_local_y": 0.06, "desk_t": d["top_t"],
-           "L": 0.45, "o": 0.035, "h": 0.12, "d_h": 0.05, "shoulder_z": {"government": 0.150, "products": 0.200},
-           "note": "o = lift hinge offset from the pole axis; shoulders stacked 50 mm apart so the two arms clear each other",
+           "L": 0.45, "o": 0.035, "h": 0.12, "d_h": 0.05, "shoulder_z": {"government": 0.100, "products": 0.100},
+           "shoulder_x": {"government": -0.038, "products": 0.038},
+           "note": "o = lift hinge offset from the pole axis; two shoulders side by side, 76 mm apart, so the arms rise from the base in a V (04_displays.webp)",
            "status": "link lengths chosen to reach reference_layout and dual_landscape (not a product specification)"}
     pr, gv = dev["products"], dev["government"]
     ref = {"products": {"center": pr["center_m"], "yaw_deg": pr["yaw_deg"], "roll_deg": 0.0},
@@ -124,7 +125,7 @@ def solve_side(side, lay, panel, arm):
     c = lay["center"]
     vesa = (c[0] + nb[0] * panel["vesa_floor_y"], c[1] + nb[1] * panel["vesa_floor_y"], c[2])
     T = (vesa[0] + nb[0] * arm["d_h"] - rx, vesa[1] + nb[1] * arm["d_h"] - ry, vesa[2] - rz)   # tilt point, root frame
-    S = (0.0, 0.0, arm["shoulder_z"][side])
+    S = (arm["shoulder_x"][side], 0.0, arm["shoulder_z"][side])
     L, h, o = arm["L"], arm["h"], arm["o"]
     dz = T[2] - S[2]
     out = {"T_local": [round(v, 5) for v in T], "S_local": list(S)}

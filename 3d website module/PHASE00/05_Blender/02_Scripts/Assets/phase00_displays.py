@@ -347,13 +347,13 @@ def main():
     L, h, o = ARM["L"], ARM["h"], ARM["o"]
     rest = {}
     for side in DISPLAYS:
-        z = ARM["shoulder_z"][side]
+        z, x = ARM["shoulder_z"][side], ARM.get("shoulder_x", {}).get(side, 0.0)
         js = {}
         par = arm_root
-        locs = {"J1_Swivel": (0, 0, z), "J2_Lift": (0, o, 0), "J3_Head_Level": (0, L, 0), "J4_Head_Swivel": (0, 0, 0),
+        locs = {"J1_Swivel": (x, 0, z), "J2_Lift": (0, o, 0), "J3_Head_Level": (0, L, 0), "J4_Head_Swivel": (0, 0, 0),
                 "J5_Pan": (0, h, 0), "J6_Tilt": (0, 0, 0), "J7_Rotate": (0, 0, 0)}
-        world = {"J1_Swivel": (0, 0, z), "J2_Lift": (0, o, z), "J3_Head_Level": (0, o + L, z), "J4_Head_Swivel": (0, o + L, z),
-                 "J5_Pan": (0, o + L + h, z), "J6_Tilt": (0, o + L + h, z), "J7_Rotate": (0, o + L + h, z)}
+        world = {"J1_Swivel": (x, 0, z), "J2_Lift": (x, o, z), "J3_Head_Level": (x, o + L, z), "J4_Head_Swivel": (x, o + L, z),
+                 "J5_Pan": (x, o + L + h, z), "J6_Tilt": (x, o + L + h, z), "J7_Rotate": (x, o + L + h, z)}
         for jn in JOINTS:
             j = empty(f"AST_011_{side.capitalize()}_{jn}", par, locs[jn], 0.03, "ARROWS")
             j["mp_joint_axis"] = "XYZ"[JOINT_AXIS[jn]]

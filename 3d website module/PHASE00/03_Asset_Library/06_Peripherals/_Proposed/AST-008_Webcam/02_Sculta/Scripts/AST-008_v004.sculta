@@ -1,0 +1,7 @@
+units("mm")
+# AST-008 v004 webcam clip after 06_webcam.webp. Origin = top centre of the Products monitor edge. Body and optics are made in Blender (round forms).
+clip_top = box(50,24,6) | bevel(all,1.6,segs=3) | move(0,-4,3.1) | add(box(50,3.4,10.5) | bevel(all,1.4,segs=3) | move(0,-17.0,0.85)) | cut(box(22,12,8) | move(0,6,3)) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")
+clip_hinge_caps = cyl(3.1,1.4,axis=x, at=[(-25.2,7.6,3.2),(25.2,7.6,3.2)]) | mat("MP_Clip_Pin",color=(0.12,0.12,0.13),metallic=1.0,roughness=0.3) | group("SRC_AST008/clip")
+clip_leg = box(46,3.4,50) | bevel(all,1.2,segs=2) | cut(box(39,1.6,42) | move(0,-1.4,0)) | move(0,0,-27) | rot(10,0,0) | move(0,7.4,1.5) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")
+clip_leg_pad = box(38,1.0,41) | move(0,-1.0,-27) | rot(10,0,0) | move(0,7.4,1.5) | mat("MP_Rubber_Pad",color=(0.01,0.01,0.01),roughness=0.9) | group("SRC_AST008/clip")
+cam_neck = cyl(6.4,8.4) | move(0,-8,8.9) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")
