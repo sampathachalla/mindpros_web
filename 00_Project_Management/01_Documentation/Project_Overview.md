@@ -4,7 +4,7 @@ MindPROS-3D is a cinematic 3D website. One physical workstation and its computat
 
 ## Current state
 - **Phase: Phase 00, master workstation** (the desk). Only the project owner changes the phase (`update_registry.py phase ... --owner-instructed`).
-- The PC (CAB-001, v034) is approved. The rest of the desk is in review. LCG animation and final rendering have **not started**.
+- The PC (CAB-001, v034) and the complete desk (v038) are approved. LCG animation and final rendering have **not started**.
 - Live state: `00_Project_Management/04_Project_State/project_state.json`.
 
 ## LCGs and components (narrative order, as in the brief)

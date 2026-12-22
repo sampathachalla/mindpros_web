@@ -8,7 +8,7 @@
  "approved_assets": 0,
  "approved_components": 0,
  "asset_production": "NOT_STARTED",
- "master_workstation_approved": false,
+ "master_workstation_approved": true,
  "component_production": "NOT_STARTED",
  "animation_production_started": false,
  "final_rendering": "NOT_STARTED",
@@ -16,7 +16,7 @@
  "active_lcg": null,
  "active_component": null,
  "active_scene": null,
- "last_checkpoint": "CAB-001:A08_Final_Asset_Approved/v001",
- "next_action": "Owner review of the rest of the desk; website frames still show the older desk",
- "updated": "2026-12-22T11:45:52"
+ "last_checkpoint": "MASTER_WORKSTATION:MW10_Final_Approval/v001",
+ "next_action": "Owner chooses the next phase; website frames still show the older desk",
+ "updated": "2026-12-22T14:15:52"
 }

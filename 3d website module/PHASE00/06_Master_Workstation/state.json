@@ -1,0 +1,18 @@
+{
+ "id": "MASTER_WORKSTATION",
+ "kind": "master_workstation",
+ "status": "APPROVED",
+ "current_version": "v038",
+ "approved_version": "v038",
+ "current_checkpoint": "MW10_Final_Approval/v001",
+ "updated": "2026-12-22T14:15:52",
+ "history": [
+  {
+   "at": "2026-12-22T14:15:52",
+   "from": "PLANNED",
+   "to": "APPROVED",
+   "note": "desk v038 approved as final by the owner",
+   "user_approved": true
+  }
+ ]
+}
