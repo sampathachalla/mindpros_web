@@ -1,0 +1,29 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "TR_LCG06_to_LCG07",
+ "kind": "transition",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG06_to_LCG07"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": null,
+ "source": null,
+ "synced_at": null,
+ "transition_id": "TR_LCG06_to_LCG07"
+}

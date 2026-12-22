@@ -1,0 +1,7 @@
+/* P11-C02 · AI Use Cases. Component-specific styling. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #05070b;
+  overflow-x: clip;
+}

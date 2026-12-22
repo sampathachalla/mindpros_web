@@ -1,0 +1,33 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P04-C05",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "S07",
+  "TR_LCG05_to_LCG06"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 23,
+ "source": "07_LCG_Production/LCG05_Products/P04-C05_AI_Product_Capabilities/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG05",
+ "component_id": "P04-C05",
+ "name": "AI Product Capabilities",
+ "device_id": "DSP-001"
+}

@@ -1,0 +1,7 @@
+/* P02-C03 · Company Statistics. Component-specific styling. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #05070b;
+  overflow-x: clip;
+}

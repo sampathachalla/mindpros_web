@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P10-C03",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG03_to_LCG04"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 13,
+ "source": "07_LCG_Production/LCG03_Capabilities/P10-C03_Staffing_Delivery_Process/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG03",
+ "component_id": "P10-C03",
+ "name": "Staffing Delivery Process",
+ "device_id": "DEV-001"
+}

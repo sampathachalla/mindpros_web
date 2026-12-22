@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P03-C03",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "S04"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 5,
+ "source": "07_LCG_Production/LCG02_Operational_Engine/P03-C03_Engagement_Model/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG02",
+ "component_id": "P03-C03",
+ "name": "Engagement Model",
+ "device_id": "CAB-001"
+}

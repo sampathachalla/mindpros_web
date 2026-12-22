@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P08-C01",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG07_to_LCG08"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 33,
+ "source": "07_LCG_Production/LCG08_People/P08-C01_Careers_Introduction/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG08",
+ "component_id": "P08-C01",
+ "name": "Careers Introduction",
+ "device_id": null
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P07-C01",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG03_to_LCG04"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 14,
+ "source": "07_LCG_Production/LCG04_Intelligence/P07-C01_Insights_Introduction/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG04",
+ "component_id": "P07-C01",
+ "name": "Insights Introduction",
+ "device_id": "DEV-002"
+}

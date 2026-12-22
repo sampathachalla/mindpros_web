@@ -1,0 +1,7 @@
+/* P05-C03 · Procurement Credentials. Component-specific styling. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #05070b;
+  overflow-x: clip;
+}

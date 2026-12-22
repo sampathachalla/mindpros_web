@@ -1,0 +1,30 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P06-C05",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [],
+ "anchors": "anchors.json",
+ "loading_priority": 7,
+ "source": "07_LCG_Production/LCG02_Operational_Engine/P06-C05_Client_Delivery_Capabilities/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG02",
+ "component_id": "P06-C05",
+ "name": "Client Delivery Capabilities",
+ "device_id": "CAB-001"
+}

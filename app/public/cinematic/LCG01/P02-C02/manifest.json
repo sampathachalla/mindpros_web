@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P02-C02",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG01_to_LCG02"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 3,
+ "source": "07_LCG_Production/LCG01_Identity/P02-C02_Operating_Philosophy/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG01",
+ "component_id": "P02-C02",
+ "name": "Operating Philosophy",
+ "device_id": "HW-001"
+}

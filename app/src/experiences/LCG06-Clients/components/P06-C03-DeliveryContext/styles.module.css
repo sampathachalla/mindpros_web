@@ -1,0 +1,7 @@
+/* P06-C03 · Delivery Context. Component-specific styling. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #05070b;
+  overflow-x: clip;
+}

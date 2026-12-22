@@ -1,0 +1,33 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P03-C02",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "S01",
+  "S02"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 10,
+ "source": "07_LCG_Production/LCG03_Capabilities/P03-C02_Six_Core_Capabilities/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG03",
+ "component_id": "P03-C02",
+ "name": "Six Core Capabilities",
+ "device_id": "DEV-001"
+}

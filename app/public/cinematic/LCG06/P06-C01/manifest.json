@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P06-C01",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG05_to_LCG06"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 24,
+ "source": "07_LCG_Production/LCG06_Clients/P06-C01_Clients_Introduction/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG06",
+ "component_id": "P06-C01",
+ "name": "Clients Introduction",
+ "device_id": "PER-001"
+}

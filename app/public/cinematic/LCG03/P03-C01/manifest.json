@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P03-C01",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG02_to_LCG03"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 9,
+ "source": "07_LCG_Production/LCG03_Capabilities/P03-C01_Capabilities_Introduction/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG03",
+ "component_id": "P03-C01",
+ "name": "Capabilities Introduction",
+ "device_id": "DEV-001"
+}

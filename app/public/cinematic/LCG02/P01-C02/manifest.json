@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P01-C02",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG01_to_LCG02"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 4,
+ "source": "07_LCG_Production/LCG02_Operational_Engine/P01-C02_Connected_Delivery_System/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG02",
+ "component_id": "P01-C02",
+ "name": "Connected Delivery System",
+ "device_id": "CAB-001"
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P06-C06",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG02_to_LCG03"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 8,
+ "source": "07_LCG_Production/LCG02_Operational_Engine/P06-C06_Working_Relationship/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG02",
+ "component_id": "P06-C06",
+ "name": "Working Relationship",
+ "device_id": "CAB-001"
+}

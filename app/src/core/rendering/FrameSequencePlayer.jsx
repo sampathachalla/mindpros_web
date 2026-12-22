@@ -1,0 +1,149 @@
+// Canvas player for rendered frame sequences, scrubbed by scroll progress.
+// targetFrame = round(progress * (totalFrames - 1)), clamped. Frames stream in
+// around the target (direction-aware), live in a bounded LRU cache, and the
+// nearest decoded frame is drawn while the exact one loads. Draws happen on the
+// shared gsap ticker and only when something changed.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { subscribeFrame } from '../animation/AnimationManager'
+import FrameCache from '../loading/FrameCache'
+import FramePreloader from '../loading/PreloadManager'
+import { frameCacheBudgetBytes } from '../responsive/DeviceProfile'
+import { cappedDPR, fitRect } from '../responsive/ViewportManager'
+import { clamp01, getScrollState, onProgress } from '../scrolling/ScrollManager'
+import { registerRelease } from '../navigation/SceneManager'
+import { recordDraw, recordError, sceneStats } from '../../devtools/runtimeStats'
+
+// "frames/frame_{index:04}.webp" -> "frames/frame_0012.webp"
+export function frameName(pattern, index) {
+  return pattern.replace(/\{index(?::(\d+))?\}/, (_, pad) => String(index).padStart(Number(pad ?? 0), '0'))
+}
+
+export function targetFrameFor(progress, totalFrames) {
+  if (!(totalFrames > 0)) return 0
+  return Math.min(totalFrames - 1, Math.max(0, Math.round(clamp01(progress) * (totalFrames - 1))))
+}
+
+export default function FrameSequencePlayer({
+  sceneId,
+  variant, // { width, height, count, pattern, start, baseUrl, poster }
+  progressSceneId = sceneId,
+  fit = 'smart',
+  focal,
+  maxCrop,
+  maxDPR = 2,
+  firstFrame = 0,
+  lastFrame,
+  onLayout,
+}) {
+  const canvasRef = useRef(null)
+  const [posterVisible, setPosterVisible] = useState(true)
+  const onLayoutRef = useRef(onLayout)
+  useLayoutEffect(() => {
+    onLayoutRef.current = onLayout
+  }, [onLayout])
+  const fx = focal?.x ?? 0.5
+  const fy = focal?.y ?? 0.5
+  const total = Math.max(0, (lastFrame ?? variant.count - 1) - firstFrame + 1)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas || !total) return undefined
+    const ctx = canvas.getContext('2d', { alpha: false })
+    const stats = sceneStats(sceneId)
+    Object.assign(stats, { renderer: 'frames', totalFrames: total, mediaWidth: variant.width, mediaHeight: variant.height })
+
+    const frameBytes = variant.width * variant.height * 4
+    const budget = frameCacheBudgetBytes()
+    const cache = new FrameCache({ label: sceneId, maxBytes: budget, maxFrames: Math.max(8, Math.floor(budget / frameBytes)) })
+    const start = (variant.start ?? 0) + firstFrame
+    let dirty = true
+    let drawn = -1
+    let target = targetFrameFor(getScrollState(progressSceneId).progress, total)
+    let rect = null
+    let cssSize = { width: 0, height: 0 }
+    let posterHidden = false
+
+    const preloader = new FramePreloader({
+      urlFor: (i) => `${variant.baseUrl}${frameName(variant.pattern, start + i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`,
+      cache,
+      total,
+      onLoaded: (i) => {
+        if (i === target || drawn !== target) dirty = true
+      },
+      onError: (i, error) => recordError(sceneId, `frame ${start + i}: ${error.message}`),
+    })
+
+    const resize = () => {
+      const box = canvas.parentElement.getBoundingClientRect()
+      const dpr = cappedDPR(maxDPR)
+      cssSize = { width: box.width, height: box.height }
+      canvas.width = Math.max(1, Math.round(box.width * dpr))
+      canvas.height = Math.max(1, Math.round(box.height * dpr))
+      canvas.style.width = `${box.width}px`
+      canvas.style.height = `${box.height}px`
+      rect = fitRect(box.width, box.height, variant.width, variant.height, { fit, focal: { x: fx, y: fy }, maxCrop })
+      onLayoutRef.current?.(rect, cssSize)
+      Object.assign(stats, { canvasWidth: canvas.width, canvasHeight: canvas.height })
+      dirty = true
+    }
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas.parentElement)
+    resize()
+
+    const setTarget = (progress, direction) => {
+      const next = targetFrameFor(progress, total)
+      stats.progress = progress
+      if (next !== target) {
+        target = next
+        dirty = true
+      }
+      preloader.request(target, direction)
+    }
+    const offProgress = onProgress(progressSceneId, setTarget)
+    preloader.request(target, 1)
+
+    const offFrame = subscribeFrame(() => {
+      if (!dirty || !rect) return
+      const index = cache.nearest(target)
+      if (index < 0) return
+      const t0 = performance.now()
+      const entry = cache.get(index)
+      const dpr = canvas.width / Math.max(1, cssSize.width)
+      ctx.fillStyle = '#000'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(entry.image, rect.x * dpr, rect.y * dpr, rect.width * dpr, rect.height * dpr)
+      drawn = index
+      dirty = index !== target
+      recordDraw(sceneId, performance.now() - t0)
+      Object.assign(stats, { frame: start + index, loadedAssets: cache.stats().frames, decodedBytes: cache.stats().bytes })
+      if (!posterHidden) {
+        posterHidden = true
+        setPosterVisible(false)
+      }
+    })
+
+    const offRelease = registerRelease(sceneId, () => {
+      cache.clear()
+      drawn = -1
+      dirty = true
+    })
+
+    return () => {
+      offFrame()
+      offProgress()
+      offRelease()
+      ro.disconnect()
+      preloader.dispose()
+      cache.dispose()
+    }
+  }, [sceneId, progressSceneId, variant, total, firstFrame, fit, fx, fy, maxCrop, maxDPR])
+
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-black">
+      <canvas ref={canvasRef} className="block" aria-hidden="true" />
+      {posterVisible && variant.poster && (
+        <img src={variant.poster} alt="" className="absolute inset-0 h-full w-full object-contain" decoding="async" />
+      )}
+    </div>
+  )
+}

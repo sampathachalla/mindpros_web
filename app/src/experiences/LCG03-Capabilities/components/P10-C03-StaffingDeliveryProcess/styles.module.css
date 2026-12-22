@@ -1,0 +1,7 @@
+/* P10-C03 · Staffing Delivery Process. Component-specific styling. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #05070b;
+  overflow-x: clip;
+}

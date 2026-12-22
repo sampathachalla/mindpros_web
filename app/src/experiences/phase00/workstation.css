@@ -1,0 +1,8 @@
+/* PHASE00 · Master workstation: full-bleed, dark, no scrollbars inside the scene. */
+.mp-workstation {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+}

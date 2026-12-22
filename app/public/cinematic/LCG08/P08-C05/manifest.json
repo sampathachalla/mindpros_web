@@ -1,0 +1,32 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P08-C05",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "TR_LCG08_to_LCG09"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 37,
+ "source": "07_LCG_Production/LCG08_People/P08-C05_Talent_Network_Form/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG08",
+ "component_id": "P08-C05",
+ "name": "Talent Network Form",
+ "device_id": null
+}

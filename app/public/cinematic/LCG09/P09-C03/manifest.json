@@ -1,0 +1,30 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P09-C03",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [],
+ "anchors": "anchors.json",
+ "loading_priority": 41,
+ "source": "07_LCG_Production/LCG09_Connectivity/P09-C03_Inquiry_Guidance/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG09",
+ "component_id": "P09-C03",
+ "name": "Inquiry Guidance",
+ "device_id": null
+}

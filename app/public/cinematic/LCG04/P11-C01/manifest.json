@@ -1,0 +1,34 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "scene_id": "P11-C01",
+ "kind": "component",
+ "status": "PENDING",
+ "render_status": "NOT_RENDERED",
+ "renderer": null,
+ "asset_version": null,
+ "previous_versions": [],
+ "poster": null,
+ "thumbnail": null,
+ "desktop": null,
+ "mobile": null,
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "entry_camera": null,
+ "exit_camera": null,
+ "transitions": [
+  "S02",
+  "S05",
+  "S07"
+ ],
+ "anchors": "anchors.json",
+ "loading_priority": 16,
+ "source": "07_LCG_Production/LCG04_Intelligence/P11-C01_AI_Services_Introduction/11_Exports/Web",
+ "synced_at": null,
+ "lcg_id": "LCG04",
+ "component_id": "P11-C01",
+ "name": "AI Services Introduction",
+ "device_id": "DEV-002"
+}
