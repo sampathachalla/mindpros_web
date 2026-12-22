@@ -3,7 +3,7 @@
 References: 00_master.webp and 02..08 in 02_Visual_References/02_Workstation/Phase00_References.
 Hard shells come from Sculta GLB files (DEV-002 v009, AST-009 v007, AST-008 v004, DSP-003 v005); round forms, keycaps, mesh,
 icons and materials are made here. The PC (AST-002, approved v034) is not touched. Roots, anchors, sockets, joints, pivots and
-key, stem and switch objects keep their names and places. No third-party brand marks: only the MindPROS name is used.
+key, stem and switch objects keep their names. align() (v037) moves the Spark, turns the router and raises the keyboard, with their cables. No third-party brand marks: only the MindPROS name is used.
 
 blender -b <v034.blend> --factory-startup --python-exit-code 3 -P phase00_items_detail.py -- --out <vNNN.blend> [--items codex,spark,...]
 An existing --out file is never overwritten. All sizes below are millimetres in the asset's own space (x right, y to the wall, z up).
@@ -21,7 +21,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--items", default="codex,spark,keyboard,router,webcam,arm,mouse,setting")
+ap.add_argument("--items", default="codex,spark,keyboard,router,webcam,arm,mouse,setting,align,sign,desk_light,test_camera")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 if Path(a.out).exists():
     sys.exit(f"ERROR refusing to overwrite {a.out}")
@@ -266,11 +266,14 @@ GREY_INK = mat("MP_Item_Ink_Grey", (0.16, 0.165, 0.175), 0.5)
 
 
 # ================================================================== Codex Micro
+CODEX_UP = 3.0                                             # deck, keys and controls sit this much higher (thicker clear body)
+
+
 def codex():
     R = "AST_003_Codex_Micro"
-    rim = mat("MP_Codex_Rim_Frosted", (0.22, 0.35, 0.295), 0.34, trans=0.55, emit=(0.0, 0.62, 0.27), power=6.0, glow=True, spec=0.5, ior=1.45)
-    deck = mat("MP_Codex_Deck", (0.44, 0.46, 0.475), 0.42, spec=0.45, grain=0.15, scale=1800)
-    white = mat("MP_Codex_Cap_White", (0.64, 0.655, 0.67), 0.42, spec=0.4, grain=0.12, scale=1600)
+    rim = mat("MP_Codex_Rim_Frosted", (0.20, 0.30, 0.26), 0.30, trans=0.68, emit=(0.0, 0.62, 0.27), power=10.0, glow=True, spec=0.5, ior=1.45)
+    deck = mat("MP_Codex_Deck", (0.27, 0.29, 0.30), 0.42, spec=0.45, grain=0.15, scale=1800)
+    white = mat("MP_Codex_Cap_White", (0.56, 0.57, 0.58), 0.42, spec=0.4, grain=0.12, scale=1600)
     frost = mat("MP_Codex_Cap_Frosted", (0.70, 0.74, 0.77), 0.32, trans=0.72, spec=0.5, ior=1.4)
     lit = mat("MP_Codex_Cap_Lit", (0.45, 0.95, 0.72), 0.32, trans=0.5, emit=(0.0, 0.85, 0.50), power=1.5, ior=1.4)
     stem = mat("MP_Codex_Stem_Blue", (0.12, 0.14, 0.42), 0.45)
@@ -279,8 +282,8 @@ def codex():
 
     def E(inset, r, z):
         return ring(60.95 - inset, 60.95 - inset, r, 14, 24), z
-    base = loft([E(4, 17, 1.5), E(1.4, 19, 2.2), E(0.3, 20, 4), E(0, 20, 5.2), E(0, 20, 6.4), E(0, 20, 8), E(0, 20, 10.6), E(0.45, 19.7, 10.8), E(0.45, 19.7, 11.2), E(0, 20, 11.4), E(0.1, 20, 13.4),
-                 E(0.8, 19.4, 15.2), E(2.2, 18.2, 16.4), E(4.2, 16.4, 17.0), E(9.0, 8, 17.2), E(9.4, 7.4, 16.6), E(9.6, 7, 3.0)], cap0=True, cap1=True, deg=50)
+    base = loft([E(4, 17, 1.5), E(1.4, 19, 2.2), E(0.3, 20, 4), E(0, 20, 5.2), E(0, 20, 6.4), E(0, 20, 8), E(0, 20, 10.6), E(0.45, 19.7, 10.8), E(0.45, 19.7, 11.2), E(0, 20, 11.4), E(0.1, 20, 13.4 + CODEX_UP),
+                 E(0.8, 19.4, 15.2 + CODEX_UP), E(2.2, 18.2, 16.4 + CODEX_UP), E(4.2, 16.4, 17.0 + CODEX_UP), E(9.0, 8, 17.2 + CODEX_UP), E(9.4, 7.4, 16.6 + CODEX_UP), E(9.6, 7, 3.0)], cap0=True, cap1=True, deg=50)
     at = base.attributes.new("glow", "FLOAT", "POINT")
     for v, d in zip(base.vertices, at.data):                # lamps low in the front corners and the sides, soft elsewhere
         x, y, z = v.co
@@ -318,18 +321,18 @@ def codex():
               moved(text("Let's build", 2.9), (0, -46, 19.03)), moved(strokes([([(0, -1.6), (0, 1.7)], False), ([(-1.8, 0), (0, 1.8), (1.8, 0)], False)], 0.3), (0, 47.0, 19.03))]
     put(R, "AST_003_codex_labels", join(*labels), INK, "AST_003_plate")
     # keycaps: circular dish in the white caps, shallow tray in the clear ones
-    h = 8.7
+    h = 10.4
 
     def cap(hw):
         x = hw - 10.1
         f = lambda i, r, z: (ring(hw - i, 10.1 - i, r, 10), z)
         g = lambda rad, z: (ring(x + rad, rad, rad, 10), z)
-        return loft([f(0.5, 3.6, 0.2), f(0.1, 4.0, 0.8), f(0, 4.1, 2.5), f(0.3, 4.1, 6.0), f(0.6, 4.1, 7.5), f(1.1, 3.9, 8.3), f(1.9, 3.6, h), g(7.5, h), g(7.2, h - 0.12), g(6.4, h - 0.55),
+        return loft([f(0.5, 3.6, 0.2), f(0.1, 4.0, 0.8), f(0, 4.1, 2.5), f(0.75, 4.1, 5.5), f(1.35, 4.1, h - 1.4), f(1.8, 3.9, h - 0.45), f(2.4, 3.6, h), g(7.2, h), g(6.9, h - 0.12), g(6.2, h - 0.55),
                      g(4.8, h - 0.9), g(2.5, h - 1.05)], cap0=True, deg=40)
 
     def tray():
         f = lambda i, r, z: (ring(10.0 - i, 10.0 - i, r, 10), z)
-        return loft([f(0.4, 3.6, 0.2), f(0, 4.0, 1.0), f(0.2, 4.0, 6.0), f(0.7, 3.8, 7.6), f(1.3, 3.5, 8.2), f(1.9, 3.2, 8.2), f(2.4, 2.9, 7.6), f(2.9, 2.6, 6.4)], cap0=True, deg=40)
+        return loft([f(0.4, 3.6, 0.2), f(0, 4.0, 1.0), f(0.6, 4.0, 5.5), f(1.2, 3.8, 9.0), f(1.8, 3.5, 9.8), f(2.4, 3.2, 9.8), f(2.9, 2.9, 9.2), f(3.4, 2.6, 7.8)], cap0=True, deg=40)
     m1, m2, mt = cap(10.1), cap(20.9), tray()
     for n, me, mm in (("codex_cap_white_v2", m1, white), ("codex_cap_wide_v2", m2, white), ("codex_cap_clear_v2", mt, frost)):
         me.name = n
@@ -378,15 +381,17 @@ def codex():
     mw = ob.matrix_world.copy()
     ob.parent = O["AST_003_codex_joystick_cap"]
     ob.matrix_world = mw
+    for g in ("plate", "controls", "keycaps", "switches"):  # the USB port, the feet and the anchors stay
+        O["AST_003_" + g].location.z += CODEX_UP * 0.001
 
 
 # ================================================================== DGX Spark
 def spark():
     R = "AST_004_DGX_Spark"
     G = sculta("04_Computing_Devices/DEV-002_NVIDIA_DGX_Spark/02_Sculta/Exports/DEV-002_v009.glb")
-    body = mat("MP_Spark_Shell", (0.52, 0.425, 0.29), 0.42, metal=0.85, grain=0.22, scale=3000)
-    grille = mat("MP_Spark_Mesh", (0.62, 0.505, 0.345), 0.42, metal=0.75)
-    shine = mat("MP_Spark_Plate", (0.50, 0.405, 0.275), 0.32, metal=0.8)
+    body = mat("MP_Spark_Shell", (0.33, 0.255, 0.155), 0.42, metal=0.88, grain=0.22, scale=3000)
+    grille = mat("MP_Spark_Mesh", (0.46, 0.355, 0.22), 0.42, metal=0.8)
+    shine = mat("MP_Spark_Plate", (0.27, 0.205, 0.12), 0.28, metal=0.9)
     dark = mat("MP_Spark_Dark", (0.012, 0.010, 0.008), 0.6)
     put(R, "AST_004_spark_chassis", shell(G, "spark_chassis"), body)
     put(R, "AST_004_spark_cover", shell(G, "spark_cover"), body)
@@ -425,10 +430,10 @@ SYMBOL = {"K_BACKSPACE": "\u2190 backspace", "K_TAB": "tab \u21e5", "K_ENTER": "
 def keyboard():
     R = "AST_006_Keyboard"
     keys = {k["id"]: k for k in json.loads((PRJ / "06_Master_Workstation/01_Layout/input_params.json").read_text(encoding="utf-8"))["keyboard"]["keys"]}
-    col = {"white": mat("MP_Key_White", (0.66, 0.665, 0.675), 0.48, spec=0.35, grain=0.3, scale=2200),
+    col = {"white": mat("MP_Key_White", (0.48, 0.485, 0.49), 0.48, spec=0.35, grain=0.3, scale=2200),
            "dark": mat("MP_Key_Navy", (0.024, 0.031, 0.050), 0.5, spec=0.35, grain=0.3, scale=2200),
            "teal": mat("MP_Key_Teal", (0.035, 0.42, 0.46), 0.48, spec=0.35, grain=0.3, scale=2200)}
-    case = mat("MP_Keyboard_Case_Metal", (0.028, 0.029, 0.031), 0.42, metal=0.45, grain=0.3)
+    case = mat("MP_Keyboard_Case_Metal", (0.0022, 0.0023, 0.0026), 0.42, metal=0.0, spec=0.22, grain=0.3)
     knob = mat("MP_Keyboard_Knob", (0.045, 0.047, 0.05), 0.35, metal=0.9)
     done, dish = {}, 0.55
     caps = [o for o in O[R].children_recursive if o.name.startswith("AST_006_Keycap_")]
@@ -442,9 +447,9 @@ def keyboard():
         if old.name not in done:
             f = lambda i, r, z: (ring(hw - i, hh - i, r, 6), z)
             top = h + 0.35
-            rows = [f(0.05, 1.0, 0.2), f(0, 1.0, 1.2), f(0.55, 1.3, h * 0.4), f(1.35, 1.8, h * 0.72), f(1.95, 2.2, h - 0.9), f(2.35, 2.5, h - 0.25), f(2.85, 2.6, top - 0.08), f(3.3, 2.5, top)]
+            rows = [f(0.05, 1.0, 0.2), f(0, 1.0, 1.2), f(0.8, 1.3, h * 0.4), f(1.85, 1.8, h * 0.72), f(2.5, 2.2, h - 0.9), f(2.9, 2.5, h - 0.25), f(3.3, 2.6, top - 0.08), f(3.7, 2.4, top)]
             flat = k["id"] == "K_SPACE"
-            rows += [f(5.0, 1.8, top + 0.05)] if flat else [f(3.8, 2.3, top - 0.12), f(4.6, 2.0, top - 0.38), f(5.6, 1.6, top - dish)]
+            rows += [f(5.0, 1.8, top + 0.05)] if flat else [f(4.15, 2.2, top - 0.12), f(4.8, 1.9, top - 0.38), f(5.6, 1.6, top - dish)]
             me = loft(rows, deg=42)
             me.name = old.name + "_v2"
             me.materials.append(col[k["colour"]])
@@ -464,7 +469,7 @@ def keyboard():
                 cu.size = 0.0052
             else:
                 cu.size = 0.0038 if k["w_u"] > 1.2 else 0.0034
-            cu.offset = 0.00009 if len(lines) == 2 and k["colour"] != "dark" else 0.00002   # a little bolder, readable from the main camera
+            cu.offset = 0.00013 if k["colour"] != "dark" else 0.00002   # a little bolder, readable from the main camera
             lg.location.z = (h + 0.35 - dish + 0.10) * 0.001
             lg.data.materials[0] = lg.data.materials[0] if k["colour"] == "dark" else INK
     # the metal top between the key blocks, on the rim plane (tilted 2 degrees)
@@ -499,8 +504,8 @@ def keyboard():
 def router():
     R = "AST_009_Router"
     G = sculta("06_Peripherals/_Proposed/AST-009_Router/02_Sculta/Exports/AST-009_v007.glb")
-    shellm = mat("MP_Router_Shell", (0.44, 0.45, 0.475), 0.42, spec=0.35, grain=0.1)
-    face = mat("MP_Router_Front", (0.39, 0.40, 0.43), 0.32, spec=0.4)
+    shellm = mat("MP_Router_Shell", (0.38, 0.395, 0.43), 0.42, spec=0.35, grain=0.1)
+    face = mat("MP_Router_Front", (0.27, 0.285, 0.33), 0.32, spec=0.4)
     line = mat("MP_Router_Line", (0.045, 0.046, 0.05), 0.4)
     soft = mat("MP_Router_Line_Soft", (0.12, 0.123, 0.13), 0.4)
     for n in ("router_body", "router_stand"):
@@ -650,6 +655,9 @@ def mouse():
 
 
 # ================================================================== desk mat, screen edges, cable colours and the wall light
+MAT_BACK = 95.0
+
+
 def setting():
     # same weave as the library mat, but black: less sheen from the room lights
     src = O["AST_013_Desk_Mat"]
@@ -660,12 +668,18 @@ def setting():
     p.inputs["Base Color"].default_value, p.inputs["Specular IOR Level"].default_value, p.inputs["Roughness"].default_value = (0.0014, 0.0014, 0.0016, 1), 0.02, 0.95
     p.inputs["Sheen Weight"].default_value = 0.022
     body.data.materials[0] = m
+    # deeper mat (322 -> 417 mm) with rounder corners: the front edge stays where it is
+    f = lambda i, z: ([(x, y + MAT_BACK / 2) for x, y in ring(429.6 - i, 160.8 + MAT_BACK / 2 - i, 34 - i, 12)], z)
+    put("AST_013_Desk_Mat", "mat_body", loft([f(0.5, 0), f(0, 0.5), f(0, 2.4), f(0.6, 3.0)], cap0=True), m)
+    c = lambda i, z: ([(x, y + MAT_BACK / 2) for x, y in ring(427.4 - i, 158.6 + MAT_BACK / 2 - i, 31.8 - i, 12)], z)
+    st = next(o for o in src.children_recursive if o.name == "mat_stitch")
+    put("AST_013_Desk_Mat", "mat_stitch", loft([c(-1.0, 2.6), c(-0.6, 3.3), c(0, 3.6), c(0.6, 3.3), c(1.0, 2.6)], cap1=False), st.data.materials[0])
     top = O["desk_top"]
     m = top.data.materials[0].copy()
     m.name = "MP_Desk_Graphite_Deep"
     next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = 0.33
     top.data.materials[0] = m
-    O["LGT_Wall_Glow_Blue"].data.energy = 30
+    O["LGT_Wall_Glow_Blue"].data.energy = 27
     # thin bright line around both screens
     O["AST_005_dsp_housing_edge"].data.materials[0] = mat("MP_Display_Edge_Light", (0.58, 0.59, 0.61), 0.34, metal=0.35, spec=0.6)
     # Codex cable is black in the reference
@@ -680,6 +694,150 @@ def setting():
     for x in c.collection_objects:
         x.light_linking.link_state = "EXCLUDE"
     O["LGT_Wall_Glow_Blue"].light_linking.receiver_collection = c
+
+
+# ================================================================== positions after the master reference (v037)
+def follow(cid, end, T, near=0.03, far=0.22):
+    """Plug, port marker and cable end move with their device; the run behind the desk stays."""
+    ob = O[f"CABLE_{cid}"]
+    for n in (f"CABLE_{cid}_{end}", f"CABLE_{cid}_{end}_Plug"):
+        O[n].matrix_world = T @ O[n].matrix_world
+    pts = list(ob.data.splines[0].points)
+    if end == "B":
+        pts.reverse()
+    mw, inv = ob.matrix_world.copy(), ob.matrix_world.inverted()
+    P = [mw @ Vector(p.co[:3]) for p in pts]
+    d = 0.0
+    for k, p in enumerate(P):
+        d += (p - P[k - 1]).length if k else 0.0
+        w = 1 - min(1, max(0, (d - near) / (far - near)))
+        w = w * w * (3 - 2 * w)
+        if w:
+            pts[k].co = (*(inv @ p.lerp(T @ p, w)), 1)
+
+
+def align():
+    def move(root, T, ends):
+        R = O[root]
+        R.matrix_world = T @ R.matrix_world
+        bpy.context.view_layer.update()
+        for cid, e in ends:
+            follow(cid, e, T)
+    # Spark: real size kept, 60 mm nearer to the camera on the same line of sight
+    move("AST_004_DGX_Spark", Matrix.Translation((-0.015, -0.060, 0)), (("C01", "B"), ("C02", "A"), ("C07", "A")))
+    # router: turned towards the camera, as in the reference
+    c = O["AST_009_Router"].matrix_world.translation.copy()
+    move("AST_009_Router", Matrix.Translation(c) @ rz(18) @ Matrix.Translation(-c), (("C02", "B"), ("C03", "B")))
+    # keyboard: typing angle 2 -> 5 degrees, turned about the front bottom edge; feet and case bottom stay on the mat
+    R = O["AST_006_Keyboard"].matrix_world.copy()
+    edge = R @ Vector((0, -0.0685, 0.0012))
+    T = Matrix.Translation(edge) @ Matrix.Rotation(math.radians(3), 4, "X") @ Matrix.Translation(-edge)
+    case = O["AST_006_kb_case"]
+    loc = case.matrix_world.inverted() @ T @ case.matrix_world
+    for v in case.data.vertices:
+        if (R.inverted() @ case.matrix_world @ v.co).z > 0.002:
+            v.co = loc @ v.co
+    for g in O["AST_006_Keyboard"].children:
+        for o in g.children if g.name.startswith("AST_006_") else ():
+            if o.name not in ("AST_006_kb_case", "AST_006_kb_feet"):
+                o.matrix_world = T @ o.matrix_world
+    # the Codex cable lies on top of the deeper mat
+    ob = O["CABLE_C01"]
+    edge_y = -0.4243 + 0.3216 + MAT_BACK * 0.001
+    for p in ob.data.splines[0].points:
+        q = ob.matrix_world @ Vector(p.co[:3])
+        k = min(1, max(0, (edge_y + 0.045 - q.y) / 0.04))
+        if q.y < edge_y + 0.045 and q.z < 0.7562:
+            q.z += (0.7562 - q.z) * k * k * (3 - 2 * k)
+            p.co = (*(ob.matrix_world.inverted() @ q), 1)
+
+
+# ================================================================== wall sign colours and the light on the front of the desk
+def sign():
+    def tune(name, **kw):
+        i = next(n for n in M[name].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs
+        for k, v in kw.items():
+            i[k.replace("_", " ")].default_value = v
+    tune("MP_Sign_Blue", Base_Color=(0.0, 0.10, 0.34, 1), Emission_Color=(0.0, 0.24, 0.70, 1), Emission_Strength=0.68, Specular_IOR_Level=0.2)
+    tune("MP_Sign_Edge_Glow", Emission_Color=(0.45, 0.75, 1.0, 1), Emission_Strength=2.1)
+    tune("MP_Sign_White_Acrylic", Emission_Strength=2.2)
+    tune("MP_Sign_Silver", Emission_Strength=0.42)
+    # the light strip sits behind the letters (7 mm, was 21 mm): a thin line instead of a wide white band; outlines unchanged
+    back = lambda o: max((o.matrix_world @ Vector(c)).y for c in o.bound_box)
+    for o in O["AST_014_Wall_Sign"].children_recursive:
+        if o.name.endswith("_EdgeGlow"):
+            y = back(o)
+            o.data.extrude = 0.0035 - o.data.bevel_depth
+            bpy.context.view_layer.update()
+            mw = o.matrix_world.copy()
+            mw.translation.y += y - back(o)
+            o.matrix_world = mw
+
+
+def desk_light():
+    i = next(n for n in O["desk_top"].data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs
+    i["Base Color"].default_value, i["Specular IOR Level"].default_value = (0.0032, 0.0032, 0.0037, 1), 0.27
+    # the front edge of the top is a separate, matt black edge band
+    top = O["desk_top"]
+    top.data.materials.append(mat("MP_Desk_Edge_Black", (0.0020, 0.0020, 0.0022), 0.6, spec=0.10))
+    for p in top.data.polygons:
+        if p.normal.y < -0.8:
+            p.material_index = 1
+    O["LGT_Slat_Graze_L"].data.energy = 18
+    L = bpy.data.lights.new("LGT_Desk_Front_Strip", "AREA")
+    L.shape, L.size, L.size_y, L.energy, L.color, L.specular_factor = "RECTANGLE", 1.4, 0.10, 8.5, (1.0, 0.985, 0.97), 0.4
+    ob = O.new(L.name, L)
+    O["LGT_Fill_Right"].users_collection[0].objects.link(ob)
+    ob.location, ob.visible_camera = (-0.42, -0.44, 1.0), False
+    c = bpy.data.collections.new("LINK_Desk_Top_Only")
+    c.objects.link(O["desk_top"])
+    ob.light_linking.receiver_collection = c
+
+
+def test_camera():
+    """Extra view 50 mm higher, fitted to 16 measured points of the master reference. CAM_MASTER stays the scene camera."""
+    src = O["CAM_MASTER"]
+    ob = O.new("CAM_PHASE00_REFERENCE_TEST", src.data.copy())
+    ob.data.name = ob.name
+    src.users_collection[0].objects.link(ob)
+    ob.location, ob.rotation_euler = (0.00125, -1.24446, 1.0843), (math.radians(90.9455), 0, 0)
+    ob.data.lens, ob.data.shift_x, ob.data.shift_y = 20.1409, 0.0, 0.00857
+
+
+DESK_KEY = (31.0, 84)                                      # power W, spread deg
+
+
+def deep_tone():
+    """v038, run on v037 with --items deep_tone (not in the default list): darker desk near the PC with soft blue pools, cooler wall."""
+    top = O["desk_top"]
+    c = bpy.data.collections.new("LINK_Fill_Right_Excludes_Desk")
+    c.objects.link(top)
+    for x in c.collection_objects:
+        x.light_linking.link_state = "EXCLUDE"
+    O["LGT_Fill_Right"].light_linking.receiver_collection = c
+    mat("MP_Desk_Edge_Black", (0.010, 0.010, 0.010), 0.55, spec=0.25)
+    # the desk gets its own key light, aimed at its left side; every other object keeps LGT_Key_Soft
+    key = O["LGT_Key_Soft"]
+    kc = key.light_linking.receiver_collection
+    kc.objects.link(top)
+    next(x for x, o in zip(kc.collection_objects, kc.objects) if o == top).light_linking.link_state = "EXCLUDE"
+    dk = O.new("LGT_Desk_Key_Left", key.data.copy())
+    dk.data.name, dk.data.energy, dk.data.spread = dk.name, DESK_KEY[0], math.radians(DESK_KEY[1])
+    key.users_collection[0].objects.link(dk)
+    dk.location = (-1.0, -1.35, 2.15)
+    dk.rotation_euler = (Vector((-0.75, -0.15, 0.75)) - dk.location).to_track_quat("-Z", "Y").to_euler()
+    dk.visible_camera = False
+    dk.light_linking.receiver_collection = bpy.data.collections["LINK_Desk_Top_Only"]
+    O["LGT_Slat_Graze_L"].data.energy = 13
+    O["LGT_Wall_Soft"].data.color = (0.93, 0.945, 1.0)
+    O["LGT_Desk_Front_Strip"].data.energy = 7.2
+    for n, x, y, power in (("LGT_Desk_PC_Pool_L", 0.545, -0.235, 0.034), ("LGT_Desk_PC_Pool_R", 0.655, -0.275, 0.052)):   # light of the PC on the desk
+        L = bpy.data.lights.new(n, "AREA")
+        L.shape, L.size, L.size_y, L.energy, L.color = "ELLIPSE", 0.09, 0.05, power, (0.10, 0.36, 1.0)
+        ob = O.new(n, L)
+        O["LGT_Fill_Right"].users_collection[0].objects.link(ob)
+        ob.location, ob.visible_camera = (x, y, 0.835), False
+        ob.light_linking.receiver_collection = bpy.data.collections["LINK_Desk_Top_Only"]
 
 
 for it in a.items.split(","):

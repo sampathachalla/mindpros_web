@@ -1,7 +1,7 @@
-"""PER-002 mouse v007: sculpted right-hand mouse after 08_mouse.png (used by phase00_items_detail.py).
+"""PER-002 mouse v008: sculpted right-hand mouse after 08_mouse.png (used by phase00_items_detail.py).
 
 The outline is measured from the alpha channel of the reference (41 rows); length 124.9 mm is the product size. Heights are an
-estimate from the shading (the reference is a top view only). The parts are written to PER-002_v007.glb and imported again through
+estimate from the shading (the reference is a top view only). The parts are written to PER-002_v008.glb and imported again through
 phase00_signals.replace_asset, so the project's "rebuild from saved source" step works on this shape too.
 Asset space in mm: x right, +y front, z up. No brand mark: the MindPROS name only.
 """
@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-VERSION = "v007"
+VERSION = "v008"
 L = 124.9
 # fraction of the length: left edge, right edge (from the image)
 ROWS = [(.2814, .2952), (.2262, .4465), (.2095, .5352), (.2026, .5934), (.2006, .6171), (.1996, .6289), (.1991, .6343), (.1986, .6378), (.1981, .6402), (.1976, .6417), (.1976, .6437),
@@ -316,7 +316,7 @@ def build():
 def install(PRJ, mat):
     import phase00_devices as dev
     import phase00_signals as sig
-    mats = {"G": mat("MP_Mouse_Shell", (0.0095, 0.0100, 0.0114), 0.54, spec=0.24, grain=0.3, scale=2600), "R": mat("MP_Mouse_Rim", (0.060, 0.062, 0.067), 0.36, metal=0.8),
+    mats = {"G": mat("MP_Mouse_Shell", (0.0062, 0.0066, 0.0078), 0.50, spec=0.16, grain=0.3, scale=2600), "R": mat("MP_Mouse_Rim", (0.13, 0.134, 0.142), 0.32, metal=0.9),
             "S": mat("MP_Mouse_Base", (0.012, 0.012, 0.013), 0.6), "W": mat("MP_Mouse_Wheel_Metal", (0.80, 0.81, 0.83), 0.28, metal=1.0),
             "I": mat("MP_Mouse_Print", (0.20, 0.205, 0.215), 0.5), "E": mat("MP_Mouse_Led", (0.02, 0.35, 0.05), 0.4, emit=(0.02, 0.8, 0.08), power=0.6)}
     path = Path(PRJ) / f"03_Asset_Library/06_Peripherals/PER-002_Mouse/02_Sculta/Exports/PER-002_{VERSION}.glb"

@@ -3,8 +3,8 @@
 MindPROS-3D is a cinematic 3D website. One physical workstation and its computational world are told through nine Logical Component Groups (LCGs) containing 42 content components. Animations are pre-rendered in Blender and played back on scroll in the existing React + GSAP site.
 
 ## Current state
-- **Phase: not set.** The project owner sets it explicitly (`update_registry.py phase ... --owner-instructed`).
-- Asset production, the master workstation, component production, animation and final rendering have **not started**. Nothing is approved.
+- **Phase: Phase 00, master workstation** (the desk). Only the project owner changes the phase (`update_registry.py phase ... --owner-instructed`).
+- The PC (CAB-001, v034) is approved. The rest of the desk is in review. LCG animation and final rendering have **not started**.
 - Live state: `00_Project_Management/04_Project_State/project_state.json`.
 
 ## LCGs and components (narrative order, as in the brief)
@@ -21,10 +21,6 @@ MindPROS-3D is a cinematic 3D website. One physical workstation and its computat
 | LCG09 | Connectivity | 5 | P09-C01, P09-C05, P09-C02, P09-C03, P09-C04 | TBD |
 
 Total: 42. P10 and P11 exist once (in LCG03 and LCG04) and are reached by seven detail links. See `12_Website/01_Manifests/navigation.json`.
-
-## Production sequence (owner brief, section 34)
-00 Project foundation, 01 Visual establishment, 02 Individual asset development, 03 Material establishment, 04 Master workstation (approval required before any LCG animation), 05 Logical component development, 06 Transitions, 07 Final cinematic production, 08 Website integration.
-The phases are named here for orientation only. Which phase is active is decided by the owner.
 
 ## Where to look
 - Instructions for Claude: `CLAUDE.md`. Web build rules: `AGENTS.md`.
