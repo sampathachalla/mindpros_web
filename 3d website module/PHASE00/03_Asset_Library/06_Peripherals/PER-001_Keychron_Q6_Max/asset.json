@@ -1,0 +1,28 @@
+{
+ "asset_id": "PER-001",
+ "name": "Keychron Q6 Max",
+ "category": "Peripherals",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG06"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/06_Peripherals/PER-001_Keychron_Q6_Max",
+ "used_by_components": [
+  "P06-C01",
+  "P06-C02",
+  "P06-C03",
+  "P06-C04",
+  "P02-C03"
+ ]
+}

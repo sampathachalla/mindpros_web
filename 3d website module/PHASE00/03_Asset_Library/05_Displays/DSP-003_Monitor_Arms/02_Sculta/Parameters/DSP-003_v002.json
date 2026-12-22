@@ -1,0 +1,212 @@
+{
+ "panel": {
+  "outer_w": 0.714,
+  "outer_h": 0.408,
+  "active_w": 0.7,
+  "active_h": 0.394,
+  "front_y": -0.015,
+  "screen_y": -0.0149,
+  "body_back_y": -0.003,
+  "back_y": 0.017,
+  "vesa_floor_y": 0.012,
+  "vesa": 0.1,
+  "connector_socket": [
+   0.0,
+   0.007,
+   -0.15
+  ],
+  "top_socket": [
+   0.0,
+   -0.005,
+   0.204
+  ],
+  "content_px_landscape": [
+   3840,
+   2160
+  ],
+  "status": "estimate: outer 714 x 408 x 32 mm, active 700 x 394 mm (brief); no manufacturer drawing"
+ },
+ "arm": {
+  "root_world": [
+   -0.2642,
+   0.415,
+   0.75
+  ],
+  "desk_back_local_y": 0.06,
+  "desk_t": 0.04,
+  "L": 0.45,
+  "o": 0.035,
+  "h": 0.12,
+  "d_h": 0.05,
+  "shoulder_z": {
+   "government": 0.15,
+   "products": 0.2
+  },
+  "note": "o = lift hinge offset from the pole axis; shoulders stacked 50 mm apart so the two arms clear each other",
+  "status": "link lengths chosen to reach reference_layout and dual_landscape (not a product specification)"
+ },
+ "layouts": {
+  "reference_layout": {
+   "products": {
+    "center": [
+     0.0101,
+     0.1678,
+     1.1366
+    ],
+    "yaw_deg": 0.0,
+    "roll_deg": 0.0
+   },
+   "government": {
+    "center": [
+     -0.5939,
+     0.2974,
+     1.1569
+    ],
+    "yaw_deg": 18.2,
+    "roll_deg": 90.0
+   },
+   "arm": {
+    "government": {
+     "T_local": [
+      -0.34906,
+      -0.0587,
+      0.4069
+     ],
+     "S_local": [
+      0.0,
+      0.0,
+      0.15
+     ],
+     "reach_ok": true,
+     "D": 0.35397,
+     "a": 0.40446,
+     "E_local": [
+      -0.40145,
+      0.04926,
+      0.4069
+     ],
+     "joints": {
+      "J1_Swivel": 1.448703,
+      "J2_Lift": 0.607588,
+      "J3_Head_Level": -0.607588,
+      "J4_Head_Swivel": 2.144656,
+      "J5_Pan": -0.134117,
+      "J6_Tilt": 0.0,
+      "J7_Rotate": -1.570796
+     }
+    },
+    "products": {
+     "T_local": [
+      0.2743,
+      -0.1852,
+      0.3866
+     ],
+     "S_local": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "reach_ok": true,
+     "D": 0.33097,
+     "a": 0.44449,
+     "E_local": [
+      0.39168,
+      -0.21013,
+      0.3866
+     ],
+     "joints": {
+      "J1_Swivel": -2.063204,
+      "J2_Lift": 0.427576,
+      "J3_Head_Level": -0.427576,
+      "J4_Head_Swivel": -2.85847,
+      "J5_Pan": 1.780081,
+      "J6_Tilt": 0.0,
+      "J7_Rotate": -0.0
+     }
+    }
+   }
+  },
+  "dual_landscape": {
+   "products": {
+    "center": [
+     0.0101,
+     0.1678,
+     1.1366
+    ],
+    "yaw_deg": 0.0,
+    "roll_deg": 0.0
+   },
+   "government": {
+    "center": [
+     -0.7676,
+     0.2974,
+     1.1366
+    ],
+    "yaw_deg": 18.2,
+    "roll_deg": 0.0
+   },
+   "arm": {
+    "government": {
+     "T_local": [
+      -0.52276,
+      -0.0587,
+      0.3866
+     ],
+     "S_local": [
+      0.0,
+      0.0,
+      0.15
+     ],
+     "reach_ok": true,
+     "D": 0.52605,
+     "a": 0.41778,
+     "E_local": [
+      -0.41778,
+      -0.00058,
+      0.3866
+     ],
+     "joints": {
+      "J1_Swivel": 1.572186,
+      "J2_Lift": 0.553629,
+      "J3_Head_Level": -0.553629,
+      "J4_Head_Swivel": 0.504225,
+      "J5_Pan": 1.382832,
+      "J6_Tilt": 0.0,
+      "J7_Rotate": -0.0
+     }
+    },
+    "products": {
+     "T_local": [
+      0.2743,
+      -0.1852,
+      0.3866
+     ],
+     "S_local": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "reach_ok": true,
+     "D": 0.33097,
+     "a": 0.44449,
+     "E_local": [
+      0.39168,
+      -0.21013,
+      0.3866
+     ],
+     "joints": {
+      "J1_Swivel": -2.063204,
+      "J2_Lift": 0.427576,
+      "J3_Head_Level": -0.427576,
+      "J4_Head_Swivel": -2.85847,
+      "J5_Pan": 1.780081,
+      "J6_Tilt": 0.0,
+      "J7_Rotate": -0.0
+     }
+    }
+   }
+  }
+ },
+ "default_layout": "reference_layout",
+ "source": "device_positions.json (00.02 fit) + environment_params.json (00.03)"
+}

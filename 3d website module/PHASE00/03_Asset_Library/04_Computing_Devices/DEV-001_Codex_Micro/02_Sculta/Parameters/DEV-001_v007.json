@@ -1,0 +1,190 @@
+{
+ "codex": {
+  "keys": [
+   {
+    "id": "K_R1C2",
+    "kind": "translucent",
+    "x": -10.8,
+    "y": 35.0,
+    "u": 1
+   },
+   {
+    "id": "K_R1C3",
+    "kind": "translucent",
+    "x": 10.8,
+    "y": 35.0,
+    "u": 1
+   },
+   {
+    "id": "K_R2C1",
+    "kind": "translucent",
+    "x": -32.4,
+    "y": 14.1,
+    "u": 1
+   },
+   {
+    "id": "K_R2C2",
+    "kind": "translucent",
+    "x": -10.8,
+    "y": 14.1,
+    "u": 1
+   },
+   {
+    "id": "K_R2C3",
+    "kind": "translucent",
+    "x": 10.8,
+    "y": 14.1,
+    "u": 1
+   },
+   {
+    "id": "K_R2C4",
+    "kind": "translucent",
+    "x": 32.4,
+    "y": 14.1,
+    "u": 1
+   },
+   {
+    "id": "K_R3C1",
+    "kind": "white",
+    "x": -32.4,
+    "y": -6.8,
+    "u": 1,
+    "capability_id": "CAP_AI_SERVICES",
+    "capability": "AI Services",
+    "status": "assigned (provisional choice of key; owner may move it)"
+   },
+   {
+    "id": "K_R3C2",
+    "kind": "white",
+    "x": -10.8,
+    "y": -6.8,
+    "u": 1,
+    "capability_id": "CAP_IT_STAFFING",
+    "capability": "IT Staffing",
+    "status": "assigned (provisional choice of key; owner may move it)"
+   },
+   {
+    "id": "K_R3C3",
+    "kind": "white",
+    "x": 10.8,
+    "y": -6.8,
+    "u": 1,
+    "capability_id": "CAP_3",
+    "capability": null,
+    "status": "configurable"
+   },
+   {
+    "id": "K_R3C4",
+    "kind": "white",
+    "x": 32.4,
+    "y": -6.8,
+    "u": 1,
+    "capability_id": "CAP_4",
+    "capability": null,
+    "status": "configurable"
+   },
+   {
+    "id": "K_R4C23",
+    "kind": "white_wide",
+    "x": 0.0,
+    "y": -27.7,
+    "u": 2,
+    "capability_id": "CAP_5",
+    "capability": null,
+    "status": "configurable"
+   },
+   {
+    "id": "K_R4C4",
+    "kind": "white",
+    "x": 32.4,
+    "y": -27.7,
+    "u": 1,
+    "capability_id": "CAP_6",
+    "capability": null,
+    "status": "configurable"
+   }
+  ],
+  "knob": {
+   "id": "KNOB_R1C1",
+   "x": -32.4,
+   "y": 35.0
+  },
+  "joystick": {
+   "id": "JOY_R1C4",
+   "x": 32.4,
+   "y": 35.0
+  },
+  "sensor_well": {
+   "id": "WELL_R4C1",
+   "x": -32.4,
+   "y": -27.7
+  },
+  "screws": [
+   [
+    -44.5,
+    45.0
+   ],
+   [
+    44.5,
+    45.0
+   ],
+   [
+    -44.5,
+    -41.0
+   ],
+   [
+    44.5,
+    -41.0
+   ]
+  ],
+  "usb": {
+   "x": 0.0,
+   "y": 61.0,
+   "z": 8.0
+  },
+  "footprint_mm": [
+   121.9,
+   121.9
+  ],
+  "height_mm": 33.3,
+  "status": "layout measured on 02_codex.webp; footprint from the 00.02 fit (unverified product size)"
+ },
+ "spark": {
+  "outer_mm": [
+   150,
+   150,
+   50.5
+  ],
+  "front": "-Y grille",
+  "rear_io": "+Y",
+  "status": "size from the brief; ports and internals conceptual (no product drawing)",
+  "reserve_mm": {
+   "TECH_PERSPECTIVES": {
+    "centre": [
+     -35,
+     20,
+     37
+    ],
+    "size": [
+     60,
+     80,
+     18
+    ]
+   },
+   "P11_AI_SERVICES": {
+    "centre": [
+     35,
+     20,
+     37
+    ],
+    "size": [
+     60,
+     80,
+     18
+    ]
+   }
+  },
+  "note": "reserves sit above the conceptual heatsink (top z 26.6) and below the cover (inner z 48.5)"
+ },
+ "codex_travel_mm": 2.0
+}

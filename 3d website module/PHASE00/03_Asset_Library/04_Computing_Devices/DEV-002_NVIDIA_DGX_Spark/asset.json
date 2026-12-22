@@ -1,0 +1,28 @@
+{
+ "asset_id": "DEV-002",
+ "name": "NVIDIA DGX Spark",
+ "category": "Computing Devices",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG04"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/04_Computing_Devices/DEV-002_NVIDIA_DGX_Spark",
+ "used_by_components": [
+  "P07-C01",
+  "P07-C02",
+  "P11-C01",
+  "P11-C02",
+  "P11-C03"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "asset_id": "DSP-001",
+ "name": "Samsung Odyssey G8 G80SD",
+ "category": "Displays",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG05"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/05_Displays/DSP-001_Samsung_Odyssey_G8_G80SD",
+ "used_by_components": [
+  "P04-C01",
+  "P04-C03",
+  "P04-C02",
+  "P04-C04",
+  "P04-C05"
+ ]
+}

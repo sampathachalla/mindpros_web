@@ -1,0 +1,20 @@
+{
+ "asset_id": "CON-008",
+ "name": "Connection Anchors",
+ "category": "Connectivity",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/07_Connectivity/CON-008_Connection_Anchors",
+ "used_by_components": []
+}

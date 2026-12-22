@@ -1,0 +1,15 @@
+{
+ "asset_id": "CAB-001",
+ "depends_on": [],
+ "proposed_parent": null,
+ "used_by_components": [
+  "P01-C01",
+  "P02-C01",
+  "P02-C02",
+  "P01-C02",
+  "P03-C03",
+  "P01-C06",
+  "P06-C05",
+  "P06-C06"
+ ]
+}

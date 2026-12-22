@@ -1,0 +1,26 @@
+{
+ "asset_id": "HW-001",
+ "name": "Processor",
+ "category": "Internal Hardware",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG01"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/03_Internal_Hardware/HW-001_Processor",
+ "used_by_components": [
+  "P01-C01",
+  "P02-C01",
+  "P02-C02"
+ ]
+}

@@ -1,0 +1,26 @@
+// PHASE00 · Master workstation. Scene configuration.
+// Media comes from public/cinematic/phase00/manifest.json, which the sync tool
+// writes from the real Blender render. Nothing here references the reference
+// image; when no render has been synced the stage stays pending.
+export const workstationConfig = {
+  sceneId: 'PHASE00',
+  componentId: null,
+  lcgId: null,
+  name: 'Master workstation',
+  anchorId: 'phase00',
+  status: 'ACTIVE',
+  publicDir: 'phase00',
+  productionPath: '06_Master_Workstation',
+  // Cover the viewport unless that crops more than 12% of the render on an
+  // axis; then letterbox, so no workstation device is cut off.
+  fit: 'smart',
+  focal: { x: 0.5, y: 0.5 },
+  maxCrop: 0.12,
+}
+
+// Static scene: no scroll distance, so no pinned blank space.
+export const workstationScroll = {
+  distance: 0,
+  pin: false,
+  scrub: true,
+}

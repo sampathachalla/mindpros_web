@@ -1,0 +1,27 @@
+{
+ "asset_id": "DSP-002",
+ "name": "Government Monitor",
+ "category": "Displays",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG07"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/05_Displays/DSP-002_Government_Monitor",
+ "used_by_components": [
+  "P05-C01",
+  "P05-C02",
+  "P05-C03",
+  "P05-C04"
+ ]
+}

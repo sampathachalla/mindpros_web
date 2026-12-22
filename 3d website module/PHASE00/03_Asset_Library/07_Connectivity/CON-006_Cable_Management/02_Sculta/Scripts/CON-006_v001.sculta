@@ -1,0 +1,5 @@
+units("mm")
+# CON-006 / AST-017 under-desk cable tray. Local origin = tray bottom centre (root placed under the rear edge).
+tray_body = box(1400.0,140.0,110.0) | shell(5.0,open_top=true) | align_z0(0) | mat("MP_Black_Steel",color=(0.02,0.02,0.022),metallic=0.6,roughness=0.45) | group("SRC_CON006/tray")
+tray_bracket_l = box(40,140.0,30.0) | align_z0(110.0) | move(-500,0,0) | mat("MP_Black_Steel") | group("SRC_CON006/tray")
+tray_bracket_r = box(40,140.0,30.0) | align_z0(110.0) | move(500,0,0) | mat("MP_Black_Steel") | group("SRC_CON006/tray")

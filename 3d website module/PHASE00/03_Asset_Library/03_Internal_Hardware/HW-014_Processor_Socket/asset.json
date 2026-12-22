@@ -1,0 +1,20 @@
+{
+ "asset_id": "HW-014",
+ "name": "Processor Socket",
+ "category": "Internal Hardware",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/03_Internal_Hardware/HW-014_Processor_Socket",
+ "used_by_components": []
+}

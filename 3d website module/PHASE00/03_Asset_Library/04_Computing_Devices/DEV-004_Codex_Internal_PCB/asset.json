@@ -1,0 +1,20 @@
+{
+ "asset_id": "DEV-004",
+ "name": "Codex Internal PCB",
+ "category": "Computing Devices",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": "DEV-001",
+ "path": "03_Asset_Library/04_Computing_Devices/DEV-004_Codex_Internal_PCB",
+ "used_by_components": []
+}

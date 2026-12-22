@@ -1,0 +1,53 @@
+{
+ "scene_id": "PHASE00",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "static",
+ "asset_version": "v003",
+ "previous_versions": [
+  "v002"
+ ],
+ "desktop": {
+  "type": "static",
+  "width": 1920,
+  "height": 1080,
+  "src": "v003/desktop/still-1920.webp",
+  "srcset": [
+   {
+    "src": "v003/desktop/still-1920.webp",
+    "w": 1920
+   },
+   {
+    "src": "v003/desktop/still-1280.webp",
+    "w": 1280
+   },
+   {
+    "src": "v003/desktop/still-960.webp",
+    "w": 960
+   }
+  ]
+ },
+ "mobile": null,
+ "poster": "v003/desktop/still-1920.webp",
+ "thumbnail": "v003/thumbnail.webp",
+ "anchors": "anchors.json",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": 0
+ },
+ "camera": "CAM_MASTER",
+ "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
+ "source": "06_Master_Workstation/09_Previews/Front/P00-11_master_still_1920x1080_v021.png",
+ "source_hash": "932a542e3a92edc0164c7f75814d35aaae5fa8f4a6fcf800075326ca397e22e0",
+ "synced_at": "2026-12-22T12:23:34+00:00",
+ "model": {
+  "type": "glb",
+  "src": "v003/model/workstation.glb",
+  "bytes": 3562804,
+  "meshes": 346,
+  "camera": "CAM_MASTER"
+ }
+}

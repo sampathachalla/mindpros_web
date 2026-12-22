@@ -1,0 +1,13 @@
+units("mm")
+# AST-009 router. Face toward the user (-Y), leaning back 6 deg; panel frame: front-bottom edge at origin, +Y into the panel.
+_panel = box(131.3,24.0,215.0) | bevel(all,3,segs=2) | move(0,12.0,107.5)
+router_body = _panel | cut(box(125.30000000000001,2,207.0) | move(0,0.4,107.5)) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/body")
+router_face = box(125.10000000000001,1.4,206.8) | move(0,0.7,107.5) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Face",color=(0.92,0.93,0.94),roughness=0.25) | group("SRC_AST009/body")
+router_mark_outer = pipe(30,29.4,0.3) | scale(1,1.22,1) | rot(90,0,0) | move(0,-0.15,120.0) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Marking",color=(0.6,0.61,0.63),metallic=0.6,roughness=0.3) | group("SRC_AST009/face_marks")
+router_mark_ring = pipe(26,25.4,0.3) | add(cyl(1.0,0.3, at=[(0,26.6,0),(0,-26.6,0)])) | rot(90,0,0) | move(0,-0.15,120.0) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Marking",color=(0.6,0.61,0.63),metallic=0.6,roughness=0.3) | group("SRC_AST009/face_marks")
+router_mark_inner = pipe(23,22.4,0.3) | scale(1,1.08,1) | rot(90,0,0) | move(0,-0.15,120.0) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Marking",color=(0.6,0.61,0.63),metallic=0.6,roughness=0.3) | group("SRC_AST009/face_marks")
+router_mark_dot = cyl(3,0.3) | rot(90,0,0) | move(0,-0.15,120.0) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Router_Marking",color=(0.6,0.61,0.63),metallic=0.6,roughness=0.3) | group("SRC_AST009/face_marks")
+router_led = cyl(0.9,0.4,axis=y) | move(0,-0.2,14) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Indicator_White",color=(1,1,1),emissive=(1,1,1),emissive_strength=1.5) | group("SRC_AST009/face_marks")
+router_port = box(12,5,7) | move(-30.0,26.5,15.0) | rot(-6.0,0,0) | move(0,-22.6,5.0) | mat("MP_Connector_Black",color=(0.015,0.015,0.017),roughness=0.6) | group("SRC_AST009/rear")
+router_stand = box(131.3,27,14) | move(0,-11.100000000000001,7) | cut(box(200,60,60) | move(0,0,30) | rot(41,0,0) | move(0,-24.6,3)) | cut(_panel | rot(-6.0,0,0) | move(0,-22.6,5.0)) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/stand")
+router_kickstand = box(22,3,111.55) | move(0,0,-55.775) | rot(18.45,0,0) | move(45,14.32,106.96) | mat("MP_Router_White_Polymer",color=(0.88,0.89,0.9),roughness=0.4) | group("SRC_AST009/rear")

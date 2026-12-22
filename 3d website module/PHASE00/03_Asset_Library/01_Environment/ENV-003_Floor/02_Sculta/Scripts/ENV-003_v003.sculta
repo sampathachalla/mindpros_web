@@ -1,0 +1,3 @@
+units("mm")
+# ENV-003 floor. Local origin = world origin. Top surface at Z=0.
+floor_slab = box(6000.0,4000.0,20.0) | align_z0(-20.0) | mat("MP_Floor_Dark",color=(0.03,0.03,0.032),roughness=0.7) | group("SRC_ENV003/floor")

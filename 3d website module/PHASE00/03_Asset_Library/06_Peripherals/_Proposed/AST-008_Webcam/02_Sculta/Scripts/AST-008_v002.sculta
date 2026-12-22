@@ -1,0 +1,13 @@
+units("mm")
+# AST-008 webcam. Origin = top centre of the Products monitor edge; lens axis -Y.
+cam_shell = cyl(31.9,76.6,axis=y) | bevel(all,2,segs=2) | cut(cyl(29.5,3,axis=y) | move(0,-47.8,0)) | cut(cyl(17.2,12,axis=y) | move(0,-42.3,0)) | move(0,-10.00,43.9) | mat("MP_Anodized_Black",color=(0.03,0.03,0.034),metallic=0.85,roughness=0.32) | group("SRC_AST008/body")
+cam_face = pipe(29.5,17.2,0.5) | rot(90,0,0) | move(0,-46.55,43.9) | mat("MP_Gloss_Black_Face",color=(0.01,0.01,0.012),roughness=0.08) | group("SRC_AST008/optics")
+cam_ring_outer = pipe(17,13.2,11.6) | rot(90,0,0) | move(0,-42.10,43.9) | mat("MP_Lens_Ring_Black",color=(0.02,0.02,0.022),metallic=0.5,roughness=0.35) | group("SRC_AST008/optics")
+cam_ring_inner = pipe(13,10.2,11.0) | rot(90,0,0) | move(0,-41.80,43.9) | mat("MP_Lens_Ring_Black",color=(0.02,0.02,0.022),metallic=0.5,roughness=0.35) | group("SRC_AST008/optics")
+cam_barrel = pipe(10,8.2,12) | rot(90,0,0) | move(0,-42.30,43.9) | mat("MP_Anodized_Black",color=(0.03,0.03,0.034),metallic=0.85,roughness=0.32) | group("SRC_AST008/optics")
+cam_lens_glass = cyl(8,1.2,axis=y) | move(0,-47.70,43.9) | mat("MP_Optical_Glass",color=(0.05,0.05,0.09),roughness=0.02,transmission=0.3,ior=1.52) | group("SRC_AST008/optics")
+cam_aperture = cyl(4,0.6,axis=y) | move(0,-42.30,43.9) | mat("MP_Aperture_Black",color=(0.0,0.0,0.0),roughness=0.9) | group("SRC_AST008/optics")
+cam_indicator = cyl(1,0.6,axis=y) | move(-22,-47.099999999999994,43.9) | mat("MP_Indicator_White",color=(1,1,1),emissive=(1,1,1),emissive_strength=1.5) | group("SRC_AST008/optics")
+cam_neck = cyl(6,8.00) | move(0,-10.0,8.00) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")
+clip_top = box(50,15,4) | move(0,-8.5,2) | add(box(50,1,3) | move(0,-15.6,-1.5)) | add(cyl(2.4,14,axis=x, at=[(-18,1.5,1.5),(18,1.5,1.5)])) | add(box(50,2.5,4) | move(0,0.25,2)) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")
+clip_leg = box(46,3,50) | move(0,0,-27) | add(cyl(2.4,20,axis=x)) | rot(10,0,0) | move(0,4.6,1.5) | mat("MP_Clip_Matte_Black",color=(0.02,0.02,0.022),roughness=0.6) | group("SRC_AST008/clip")

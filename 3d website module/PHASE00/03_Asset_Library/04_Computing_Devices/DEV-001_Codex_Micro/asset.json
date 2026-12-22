@@ -1,0 +1,28 @@
+{
+ "asset_id": "DEV-001",
+ "name": "Codex Micro",
+ "category": "Computing Devices",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG03"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/04_Computing_Devices/DEV-001_Codex_Micro",
+ "used_by_components": [
+  "P03-C01",
+  "P03-C02",
+  "P10-C01",
+  "P10-C02",
+  "P10-C03"
+ ]
+}

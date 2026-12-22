@@ -1,0 +1,138 @@
+{
+ "_source": "06_Master_Workstation/01_Layout/camera_fit_desk095.json",
+ "units": "m (Sculta scripts use mm)",
+ "wall": {
+  "root_world": [
+   0.0,
+   0.56,
+   0.0
+  ],
+  "height": 2.8,
+  "extent_x": 2.7,
+  "felt_t": 0.012,
+  "slat_d": 0.021,
+  "slat_w": 0.027,
+  "pitch": 0.044,
+  "slat_front_y_world": 0.527,
+  "centre_x0": -0.6852,
+  "centre_x1": 0.6908,
+  "centre_width": 1.376,
+  "source": "slat pitch and clear-centre edges measured on 00_master.webp"
+ },
+ "desk": {
+  "width": 2.4,
+  "depth": 0.95,
+  "top_z": 0.75,
+  "top_t": 0.04,
+  "bevel": 0.002,
+  "fascia": {
+   "width": 2.3,
+   "height": 0.07,
+   "t": 0.018,
+   "setback": 0.025
+  },
+  "rails_y": 0.2,
+  "leg_x": 1.08,
+  "rear_slots": [
+   {
+    "x": 0.56,
+    "w": 0.32,
+    "d": 0.05
+   },
+   {
+    "x": -0.76,
+    "w": 0.32,
+    "d": 0.05
+   }
+  ],
+  "slot_inset": 0.045,
+  "arm_clamp_x": -0.2642,
+  "arm_clamp_zone": {
+   "x": -0.2642,
+   "half_w": 0.08,
+   "jaw_depth": 0.05
+  }
+ },
+ "mat": {
+  "width": 0.8592,
+  "depth": 0.3215,
+  "t": 0.003,
+  "corner_r": 0.015,
+  "stitch_inset": 0.004,
+  "stitch_r": 0.0012,
+  "root_world": [
+   -0.0069,
+   -0.2635,
+   0.75
+  ],
+  "source": "front edge measured; back edge hidden in the reference -> 70 mm behind the input devices (assumption)"
+ },
+ "tray": {
+  "length": 1.4,
+  "width": 0.14,
+  "height": 0.11,
+  "wall_t": 0.005,
+  "root_world": [
+   0.0,
+   0.34,
+   0.57
+  ],
+  "bracket_to_z": 0.71,
+  "clearance_note": "tray back face 15 mm in front of the arm clamp jaw (jaw depth 50 mm from the back edge)"
+ },
+ "floor": {
+  "width": 6.0,
+  "depth": 4.0,
+  "t": 0.02
+ },
+ "sign": {
+  "svg": "02_Visual_References/01_Art_Direction/Branding/mindpros-logo.svg",
+  "svg_viewbox": [
+   920,
+   340.2
+  ],
+  "scale_m_per_unit": 0.0008775,
+  "svg_origin_world": [
+   -0.397,
+   0.497,
+   1.8789
+  ],
+  "letter_depth": 0.02,
+  "standoff": 0.01,
+  "panel_front_y": 0.527,
+  "rule": {
+   "x0_svg": 247.0,
+   "x1_svg": 920.0,
+   "y_svg": 302.0,
+   "h_svg": 3.4,
+   "depth": 0.004
+  },
+  "tagline": {
+   "text": "THE PROFESSIONAL MINDS",
+   "x0_svg": 247.0,
+   "x1_svg": 920.0,
+   "cap_top_svg": 312.0,
+   "baseline_svg": 349.0,
+   "depth": 0.005,
+   "font": "C:/Windows/Fonts/GOTHICB.TTF (Century Gothic Bold, packed into the .blend)"
+  },
+  "source": "measured on 00_master.webp: wordmark 36.87-63.38%, horn top 7.64%, rule 23.1%, tagline 44.0-63.2% x, 23.6-25.5% y"
+ },
+ "camera": {
+  "location_m": [
+   0.0028,
+   -1.1981,
+   1.0343
+  ],
+  "rotation_deg": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 20.039,
+  "sensor_mm": 36.0,
+  "shift_x": 0.0,
+  "shift_y": 0.03907,
+  "note": "level camera looking +Y; framing by lens shift (verticals vertical)"
+ }
+}

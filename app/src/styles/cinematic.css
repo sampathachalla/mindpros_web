@@ -1,0 +1,16 @@
+/* Base for cinematic routes: dark canvas, no horizontal scrolling, no white flash. */
+html.mp-cinematic,
+html.mp-cinematic body {
+  background: #000;
+  overflow-x: clip;
+}
+
+html.mp-cinematic body {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.mp-cinematic {
+    scroll-behavior: auto;
+  }
+}

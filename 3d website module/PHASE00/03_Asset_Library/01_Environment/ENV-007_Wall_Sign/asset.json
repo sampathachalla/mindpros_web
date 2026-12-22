@@ -1,0 +1,19 @@
+{
+ "asset_id": "ENV-007",
+ "name": "Wall Sign",
+ "category": "Environment",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/01_Environment/ENV-007_Wall_Sign"
+}

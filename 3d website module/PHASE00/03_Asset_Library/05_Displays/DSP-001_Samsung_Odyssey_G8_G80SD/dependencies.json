@@ -1,0 +1,12 @@
+{
+ "asset_id": "DSP-001",
+ "depends_on": [],
+ "proposed_parent": null,
+ "used_by_components": [
+  "P04-C01",
+  "P04-C03",
+  "P04-C02",
+  "P04-C04",
+  "P04-C05"
+ ]
+}

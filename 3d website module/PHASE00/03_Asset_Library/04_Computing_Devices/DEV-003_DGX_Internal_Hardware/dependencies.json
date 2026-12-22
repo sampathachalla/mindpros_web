@@ -1,0 +1,6 @@
+{
+ "asset_id": "DEV-003",
+ "depends_on": [],
+ "proposed_parent": "DEV-002",
+ "used_by_components": []
+}

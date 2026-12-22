@@ -1,0 +1,6 @@
+{
+ "asset_id": "{{ASSET_ID}}",
+ "name": "{{ASSET_NAME}}",
+ "category": "{{CATEGORY}}",
+ "status": "PLANNED"
+}

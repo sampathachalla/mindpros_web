@@ -1,0 +1,9 @@
+units("mm")
+# DSP-001 panel housing (estimate). Local frame: centre of the panel, -Y = viewing side, +Z = up (landscape).
+# Front rim face y=-15; bezel face y=-14.6; screen plane (Blender) y=-14.9; slim body to y=-3; back shell to y=+17.
+dsp_housing_edge = box(714,12,408) | bevel(all,1.5,segs=2) | cut(box(710,6,404), at=(0,-6,0)) | move(0,-9,0) | mat("MP_Display_Silver_Edge",color=(0.62,0.63,0.66),metallic=0.9,roughness=0.3) | group("SRC_DSP001/housing")
+dsp_bezel = box(710,2.6,404) | move(0,-13.3,0) | mat("MP_Display_Bezel_Black",color=(0.012,0.012,0.014),roughness=0.35) | group("SRC_DSP001/housing")
+dsp_back_shell = box(520,20,300) | bevel(all,10,segs=3) | cut(box(120,10,120), at=(0,10,0)) | cut(cyl(2.6,20,axis=y), at=[(-50,10,-50),(50,10,-50),(-50,10,50),(50,10,50)]) | cut(box(200,16,14), at=(0,0,-150)) | move(0,7,0) | mat("MP_Display_Back_Shell",color=(0.36,0.37,0.39),metallic=0.6,roughness=0.4) | group("SRC_DSP001/housing")
+dsp_rear_ring = pipe(115,105,3) | rot(90,0,0) | align(y,min,17) | mat("MP_Display_Rear_Ring",color=(0.80,0.82,0.85),roughness=0.3) | group("SRC_DSP001/housing")
+dsp_connector_ports = box(14,6,3, at=[(-70,7,-144.5),(-40,7,-144.5),(-10,7,-144.5),(20,7,-144.5),(55,7,-144.5)]) | mat("MP_Connector_Black",color=(0.015,0.015,0.017),roughness=0.6) | group("SRC_DSP001/housing")
+dsp_chin_tab = box(90,8,9) | bevel(all,1.5,segs=1) | move(0,-11,-208.5) | mat("MP_Display_Bezel_Black",color=(0.012,0.012,0.014),roughness=0.35) | group("SRC_DSP001/housing")

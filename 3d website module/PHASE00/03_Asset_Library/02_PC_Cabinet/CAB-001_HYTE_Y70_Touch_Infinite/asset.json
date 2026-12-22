@@ -1,0 +1,32 @@
+{
+ "asset_id": "CAB-001",
+ "name": "HYTE Y70 Touch Infinite",
+ "category": "PC Cabinet",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
+ "assigned_lcgs": [
+  "LCG01",
+  "LCG02"
+ ],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/02_PC_Cabinet/CAB-001_HYTE_Y70_Touch_Infinite",
+ "used_by_components": [
+  "P01-C01",
+  "P02-C01",
+  "P02-C02",
+  "P01-C02",
+  "P03-C03",
+  "P01-C06",
+  "P06-C05",
+  "P06-C06"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "tower": {
+  "root_base_world": [
+   0.7054,
+   0.0744,
+   0.75
+  ],
+  "yaw_deg": 8.58,
+  "outer_mm": [
+   320,
+   470,
+   470
+  ],
+  "status": "overall size from the brief; internal layout estimated from 01_pc.png (not a manufacturer drawing)"
+ },
+ "screen": {
+  "panel_angle_deg": -24.702,
+  "outer_normal": [
+   -0.41791,
+   -0.90849
+  ],
+  "centre_mm": [
+   -110.042,
+   -212.091,
+   250.0
+  ],
+  "active_mm": [
+   100.0,
+   350.0
+  ],
+  "dashboard_px": [
+   360,
+   1260
+  ],
+  "status": "corner touchscreen active area estimate 100 x 350 mm, portrait"
+ },
+ "socket_mm": [
+  36.4,
+  95.0,
+  345.0
+ ],
+ "cpu_frames": {
+  "convention": "EMPTY forward = local -Z, up = local +Y (camera convention; a camera parented with identity transform looks along the path). In the tower frame forward = +X (into the board), up = +Z.",
+  "CPU_ENTRY": {
+   "local_mm": [
+    -60.0,
+    0.0,
+    0.0
+   ],
+   "parent": "AST_001 root",
+   "note": "18 mm in front of the pump cap, on the socket axis"
+  },
+  "CPU_DIE": {
+   "local_mm": [
+    -1.6,
+    0.0,
+    0.0
+   ],
+   "parent": "AST_001 root",
+   "note": "centre of the silicon die under the lid"
+  },
+  "PCB_EXIT": {
+   "local_mm": [
+    1.6,
+    0.0,
+    0.0
+   ],
+   "parent": "AST_001 root",
+   "note": "back face of the motherboard behind the socket"
+  },
+  "CASE_EXIT": {
+   "tower_mm": [
+    160.0,
+    95.0,
+    345.0
+   ],
+   "parent": "AST_002 root",
+   "note": "outer face of the solid right panel on the socket axis"
+  }
+ }
+}

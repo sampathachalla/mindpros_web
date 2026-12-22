@@ -1,0 +1,20 @@
+{
+ "asset_id": "COM-001",
+ "name": "Screws",
+ "category": "Common Components",
+ "status": "PLANNED",
+ "version": null,
+ "dimensions": null,
+ "source_references": [],
+ "geometry_source": null,
+ "blender_file": null,
+ "materials": [],
+ "dependencies": [],
+ "connection_points": [],
+ "approved": false,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/09_Common_Components/Screws",
+ "used_by_components": []
+}

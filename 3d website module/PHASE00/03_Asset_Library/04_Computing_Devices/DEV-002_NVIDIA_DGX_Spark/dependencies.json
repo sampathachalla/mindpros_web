@@ -1,0 +1,12 @@
+{
+ "asset_id": "DEV-002",
+ "depends_on": [],
+ "proposed_parent": null,
+ "used_by_components": [
+  "P07-C01",
+  "P07-C02",
+  "P11-C01",
+  "P11-C02",
+  "P11-C03"
+ ]
+}

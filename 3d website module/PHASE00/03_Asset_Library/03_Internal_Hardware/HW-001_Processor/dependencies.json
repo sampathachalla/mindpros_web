@@ -1,0 +1,10 @@
+{
+ "asset_id": "HW-001",
+ "depends_on": [],
+ "proposed_parent": null,
+ "used_by_components": [
+  "P01-C01",
+  "P02-C01",
+  "P02-C02"
+ ]
+}
