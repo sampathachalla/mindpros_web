@@ -1,16 +1,24 @@
 // Real-time 3D view of a scene's Blender export (GLB). It opens through the
 // exported Blender camera, uses the exported lights, and lets the visitor drag
-// to orbit around the model. Zoom and pan are off so page scrolling still works.
+// to orbit slightly around the model. Zoom and pan are off so page scrolling still works.
 // Loaded lazily by CinematicRenderer, so three.js is only fetched for scenes
 // that publish a model. Any load or WebGL error leaves the poster still showing.
 import { Component, Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
-import { ACESFilmicToneMapping, Box3, PMREMGenerator, Vector3 } from 'three'
+import { ACESFilmicToneMapping, Box3, PMREMGenerator, Spherical, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { sceneStats, recordError } from '../../devtools/runtimeStats'
 
 const BLENDER_ASPECT = 16 / 9
+// Blender's glTF export converts watts to lumens (x683), which overexposes the
+// scene here. Undo that; 1.5 is matched by eye to the Blender still.
+const LIGHT_SCALE = 1.5 / 683
+// Furthest drag from the Blender view that still keeps the set's edges hidden.
+const ORBIT = (12 * Math.PI) / 180
+// Values from MP_Material_Library v002 that the glTF export loses.
+const TEXTILE_SHEEN = 0.04
+const GRILLE = { name: 'MPL_Spark_Grille_Perforated', color: [0.57, 0.434, 0.233], roughness: 0.34 }
 
 class ModelErrorBoundary extends Component {
   constructor(props) {
@@ -53,6 +61,22 @@ function Model({ src, cameraName, sceneId, onReady }) {
   const { camera, size, invalidate } = useThree()
   const controlsRef = useRef(null)
 
+  useLayoutEffect(() => {
+    gltf.scene.traverse((o) => {
+      if (o.isLight) {
+        o.userData.exportedIntensity ??= o.intensity
+        o.intensity = o.userData.exportedIntensity * LIGHT_SCALE
+      }
+      const material = o.material
+      if (material?.sheen) material.sheen = TEXTILE_SHEEN
+      if (material?.name === GRILLE.name) {
+        material.color.setRGB(...GRILLE.color)
+        material.roughness = GRILLE.roughness
+      }
+    })
+    invalidate()
+  }, [gltf, invalidate])
+
   // Blender camera pose, and the orbit target: the point on its view axis
   // nearest the model's centre.
   const view = useMemo(() => {
@@ -67,6 +91,7 @@ function Model({ src, cameraName, sceneId, onReady }) {
     const distance = Math.max(0.3, center.clone().sub(position).dot(forward))
     return { position, target: position.clone().addScaledVector(forward, distance), fov: source.fov, near: source.near, far: source.far }
   }, [gltf, cameraName])
+  const orbit = useMemo(() => new Spherical().setFromVector3(view.position.clone().sub(view.target)), [view])
 
   useLayoutEffect(() => {
     // Keep Blender's horizontal framing on narrower screens.
@@ -103,8 +128,10 @@ function Model({ src, cameraName, sceneId, onReady }) {
         enableZoom={false}
         enablePan={false}
         rotateSpeed={0.5}
-        minPolarAngle={Math.PI * 0.2}
-        maxPolarAngle={Math.PI * 0.55}
+        minAzimuthAngle={orbit.theta - ORBIT}
+        maxAzimuthAngle={orbit.theta + ORBIT}
+        minPolarAngle={orbit.phi - ORBIT / 2}
+        maxPolarAngle={orbit.phi + ORBIT / 4}
       />
     </>
   )
@@ -125,7 +152,7 @@ export default function ModelRenderer({ sceneId, model, onReady }) {
         camera={{ fov: 50, position: [0, 1, 2] }}
       >
         <color attach="background" args={['#05070b']} />
-        <StudioEnvironment intensity={0.35} />
+        <StudioEnvironment intensity={0.25} />
         <Suspense fallback={null}>
           <Model src={model.src} cameraName={model.camera} sceneId={sceneId} onReady={onReady} />
         </Suspense>
