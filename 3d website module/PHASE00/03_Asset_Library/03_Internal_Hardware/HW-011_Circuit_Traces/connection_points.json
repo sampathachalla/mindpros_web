@@ -1,5 +1,174 @@
 {
- "asset_id": "HW-011",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-011",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "SIG_CPU_TO_MEMORY_START",
+   "position_mm": [
+    22.0,
+    38.3,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_MEMORY_END",
+   "position_mm": [
+    41.5,
+    28.4,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_PCIE_START",
+   "position_mm": [
+    -45.26,
+    26.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_PCIE_END",
+   "position_mm": [
+    -51.26,
+    -22.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_CHIPSET_START",
+   "position_mm": [
+    23.11,
+    29.11,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_CHIPSET_END",
+   "position_mm": [
+    38.74,
+    -74.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_SLOTS_START",
+   "position_mm": [
+    24.0,
+    -82.38,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_SLOTS_END",
+   "position_mm": [
+    -64.0,
+    -78.38,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_EDGE_START",
+   "position_mm": [
+    90.0,
+    -85.08,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_EDGE_END",
+   "position_mm": [
+    106.0,
+    -88.08,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_POWER_IN_START",
+   "position_mm": [
+    110.0,
+    72.1,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_POWER_IN_END",
+   "position_mm": [
+    82.0,
+    78.1,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  }
+ ]
 }

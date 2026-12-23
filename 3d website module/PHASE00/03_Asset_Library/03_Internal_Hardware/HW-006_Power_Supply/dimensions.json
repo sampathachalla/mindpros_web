@@ -1,10 +1,16 @@
 {
- "asset_id": "HW-006",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-006",
+ "unit": "mm",
+ "size": [
+  150.3,
+  145.27,
+  88.62
+ ],
+ "standard": "ATX power supply 150 x 86 mm, here 140 mm deep",
+ "estimates": [
+  "socket layout",
+  "fan grille",
+  "honeycomb",
+  "labels; 1000 W is a placeholder"
+ ]
 }

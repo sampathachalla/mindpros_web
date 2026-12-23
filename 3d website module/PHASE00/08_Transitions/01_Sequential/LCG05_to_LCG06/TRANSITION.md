@@ -1,0 +1,5 @@
+# TR_LCG05_to_LCG06
+
+Type: SEQUENTIAL
+From LCG05 to LCG06
+Status: PLANNED

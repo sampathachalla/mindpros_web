@@ -1,0 +1,31 @@
+{
+ "status": "FITTED_P00_02 (not approved)",
+ "location_m": [
+  0.0028,
+  -1.1981,
+  1.0343
+ ],
+ "rotation_deg": [
+  90.0,
+  0.0,
+  0.0
+ ],
+ "lens_mm": 20.039,
+ "sensor_mm": 36,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.03907,
+ "roll_deg": 0.0,
+ "aspect": "16:9",
+ "reference_resolution": [
+  2048,
+  1152
+ ],
+ "preview_resolution": [
+  960,
+  540
+ ],
+ "fit_file": "06_Master_Workstation/01_Layout/camera_fit_desk095.json",
+ "alternative_fit": "06_Master_Workstation/01_Layout/camera_fit_free_desk.json",
+ "note": "level camera, verticals vertical, framing by lens shift (Blender convention: +shift_y moves the frame up)"
+}

@@ -1,0 +1,64 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "component",
+ "type": "object",
+ "required": [
+  "component_id",
+  "name",
+  "lcg_id",
+  "status",
+  "narrative_index",
+  "shared_assets",
+  "destinations",
+  "path"
+ ],
+ "properties": {
+  "component_id": {
+   "type": "string",
+   "pattern": "^P\\d{2}-C\\d{2}$"
+  },
+  "lcg_id": {
+   "type": "string",
+   "pattern": "^LCG0[1-9]$"
+  },
+  "status": {
+   "type": "string",
+   "enum": [
+    "PLANNED",
+    "REFERENCE_PENDING",
+    "REFERENCE_READY",
+    "IN_PROGRESS",
+    "PREVIEW_READY",
+    "REVIEW_PENDING",
+    "CHANGES_REQUESTED",
+    "APPROVED",
+    "BLOCKED",
+    "COMPLETED",
+    "ARCHIVED"
+   ]
+  },
+  "narrative_index": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "device_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "shared_assets": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "destinations": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^P\\d{2}$"
+   }
+  }
+ }
+}

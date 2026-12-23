@@ -1,0 +1,9 @@
+{
+ "transition_id": "TR_LCG08_to_LCG09",
+ "source": "LCG08",
+ "destination": "LCG09",
+ "requires": [
+  "P08-C05",
+  "P09-C01"
+ ]
+}

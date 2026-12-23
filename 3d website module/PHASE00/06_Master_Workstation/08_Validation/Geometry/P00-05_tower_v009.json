@@ -1,0 +1,269 @@
+{
+ "base": "06_Master_Workstation\\02_Assembly\\MW_P00_Master_v008.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v009.blend",
+ "cab": "v004",
+ "cpu": "v001",
+ "checks": [
+  {
+   "check": "tower overall size ~ 320 x 470 x 470 mm (+-8 mm incl. I/O)",
+   "pass": true,
+   "value": [
+    320.0,
+    476.0,
+    470.0
+   ]
+  },
+  {
+   "check": "tower feet on the desk top (z = 0.750)",
+   "pass": true,
+   "value": 0.75
+  },
+  {
+   "check": "CPU die inside this single case (tower frame, m)",
+   "pass": true,
+   "value": [
+    0.0364,
+    0.095,
+    0.345
+   ]
+  },
+  {
+   "check": "AST-001 is a child of the motherboard",
+   "pass": true,
+   "value": "AST_002_mb_pcb"
+  },
+  {
+   "check": "CPU package seated on the board (gap mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "fan frames instanced (one mesh)",
+   "pass": true,
+   "value": [
+    6,
+    1
+   ]
+  },
+  {
+   "check": "fan rotors separate and instanced (one mesh)",
+   "pass": true,
+   "value": [
+    6,
+    1
+   ]
+  },
+  {
+   "check": "GPU rotors instanced (one mesh)",
+   "pass": true,
+   "value": 3
+  },
+  {
+   "check": "rotor pivots on the fan axis (max offset mm)",
+   "pass": true,
+   "value": 0.506
+  },
+  {
+   "check": "fan blades clear of their frames",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: AIO tubes vs fans",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: AIO tubes vs GPU",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: AIO tubes vs board parts and RAM",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: GPU vs fans",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: GPU vs motherboard",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: cables vs GPU",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: cables vs fans",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: cables vs RAM and board parts",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: pump/cooler vs RAM and board parts",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: tower vs Products monitor",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: tower vs wall",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "cable strands do not intersect each other",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "corner screen UV exactly 0-1",
+   "pass": true,
+   "value": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "check": "dashboard aspect matches the portrait screen",
+   "pass": true,
+   "value": [
+    360,
+    1260,
+    0.2857
+   ]
+  },
+  {
+   "check": "handoff frames: forward (-Z) = tower +X, ordered ENTRY < DIE < PCB_EXIT < CASE_EXIT",
+   "pass": true,
+   "value": [
+    0.685,
+    0.7434,
+    0.7466,
+    0.8686
+   ]
+  },
+  {
+   "check": "cooler logo from the project vector on the pump cap",
+   "pass": true,
+   "value": [
+    "AST_001_Cooler_Logo_White",
+    "AST_001_Cooler_Logo_Blue"
+   ]
+  },
+  {
+   "check": "logo within the cap face (radius 33 mm)",
+   "pass": true,
+   "value": 26.65
+  },
+  {
+   "check": "CAM_MASTER: tower within 3 % of the brief landmark (x 70-96, y 38-86)",
+   "pass": true,
+   "value": {
+    "got": [
+     69.14,
+     96.87,
+     38.86,
+     83.88
+    ],
+    "max_err": 2.12
+   }
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    319,
+    319,
+    [
+     "AST-001",
+     "AST-002",
+     "AST-003",
+     "AST-004",
+     "AST-005",
+     "AST-006",
+     "AST-007",
+     "AST-008",
+     "AST-009",
+     "AST-010",
+     "AST-011",
+     "AST-012",
+     "AST-013",
+     "AST-014",
+     "AST-015",
+     "AST-017"
+    ]
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: cooler visible (diagnostic view off) and CAM_MASTER active",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: handoff frames present",
+   "pass": true,
+   "value": null
+  }
+ ],
+ "measures": {
+  "corner_screen_cam_master_pct": [
+   80.31,
+   86.31,
+   43.28,
+   77.27
+  ],
+  "tower_size_mm": [
+   320.0,
+   476.0,
+   470.0
+  ]
+ },
+ "proxies_removed": 3,
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_front_master_workbench_v009.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_front_master_eevee_v009.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_tower_oblique_eevee_v009.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_side_inspection_glass_hidden_v009.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_cpu_macro_v009.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-05_cpu_macro_diagnostic_v009.png"
+ ],
+ "object_count": 319,
+ "all_pass": true
+}

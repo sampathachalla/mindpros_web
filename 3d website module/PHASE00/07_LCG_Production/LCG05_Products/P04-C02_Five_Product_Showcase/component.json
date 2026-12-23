@@ -1,0 +1,27 @@
+{
+ "component_id": "P04-C02",
+ "name": "Five Product Showcase",
+ "lcg_id": "LCG05",
+ "status": "PLANNED",
+ "device_id": "DSP-001",
+ "shared_assets": [
+  "DSP-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 21,
+ "lcg_order": 3,
+ "previous_component": "P04-C03",
+ "next_component": "P04-C04",
+ "path": "07_LCG_Production/LCG05_Products/P04-C02_Five_Product_Showcase",
+ "web": {
+  "react_dir": "app/src/experiences/LCG05-Products/components/P04-C02-FiveProductShowcase",
+  "public_dir": "app/public/cinematic/LCG05/P04-C02",
+  "export_dir": "07_LCG_Production/LCG05_Products/P04-C02_Five_Product_Showcase/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

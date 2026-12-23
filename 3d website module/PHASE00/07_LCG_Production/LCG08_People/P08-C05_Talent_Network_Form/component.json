@@ -1,0 +1,25 @@
+{
+ "component_id": "P08-C05",
+ "name": "Talent Network Form",
+ "lcg_id": "LCG08",
+ "status": "PLANNED",
+ "device_id": null,
+ "shared_assets": [],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 37,
+ "lcg_order": 5,
+ "previous_component": "P08-C03",
+ "next_component": "P09-C01",
+ "path": "07_LCG_Production/LCG08_People/P08-C05_Talent_Network_Form",
+ "web": {
+  "react_dir": "app/src/experiences/LCG08-People/components/P08-C05-TalentNetworkForm",
+  "public_dir": "app/public/cinematic/LCG08/P08-C05",
+  "export_dir": "07_LCG_Production/LCG08_People/P08-C05_Talent_Network_Form/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

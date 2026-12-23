@@ -1,0 +1,13 @@
+{
+ "_meta": "Library index; authoritative list is 00_Project_Management/02_Registries/material_registry.json",
+ "materials_master_blend": "04_Material_Library/MP_Material_Library_v002.blend",
+ "families": [
+  "01_Metals",
+  "02_Glass",
+  "03_Plastics",
+  "04_Electronics",
+  "05_Emissive",
+  "06_Environment"
+ ],
+ "phase00_library_manifest": "04_Material_Library/MP_Material_Library_v002.json"
+}

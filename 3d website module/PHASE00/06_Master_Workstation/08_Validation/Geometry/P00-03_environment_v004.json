@@ -1,0 +1,299 @@
+{
+ "base": "06_Master_Workstation\\02_Assembly\\MW_P00_Blockout_v002.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v004.blend",
+ "glb_version": "v003",
+ "checks": [
+  {
+   "check": "AST_012_Desk: proxies replaced",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "AST_013_Desk_Mat: proxies replaced",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "AST_015_Wall: proxies replaced",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "AST_014_Wall_Sign: proxies replaced",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "slat instances share one mesh",
+   "pass": true,
+   "value": 90
+  },
+  {
+   "check": "sign parts (M, Tie, n, d, horns, P, R, O, S, rule, tagline)",
+   "pass": true,
+   "value": [
+    "AST_014_Sign_Rule",
+    "AST_014_Sign_Tagline",
+    "Horn_L",
+    "Horn_R",
+    "M",
+    "O",
+    "P",
+    "R",
+    "S",
+    "Tie",
+    "d",
+    "n"
+   ]
+  },
+  {
+   "check": "tagline spelling",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no backing plate behind the sign",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "tagline font packed (no external font path)",
+   "pass": true,
+   "value": "Century Gothic Bold"
+  },
+  {
+   "check": "tagline width matches measured width (+-5 mm)",
+   "pass": true,
+   "value": [
+    0.591,
+    0.5906
+   ]
+  },
+  {
+   "check": "sign clear of AST_005_Display_Products in CAM_MASTER (2D overlap %^2)",
+   "pass": false,
+   "value": 879.299
+  },
+  {
+   "check": "sign above AST_005_Display_Products top (3D gap m)",
+   "pass": false,
+   "value": -0.7602
+  },
+  {
+   "check": "sign clear of AST_007_Display_Government in CAM_MASTER (2D overlap %^2)",
+   "pass": false,
+   "value": 822.914
+  },
+  {
+   "check": "sign above AST_007_Display_Government top (3D gap m)",
+   "pass": false,
+   "value": -0.9335
+  },
+  {
+   "check": "wordmark extent vs reference (36.87-63.38% x, top 7.64%)",
+   "pass": false,
+   "value": [
+    -60.51,
+    161.11,
+    -201.94,
+    120.65
+   ]
+  },
+  {
+   "check": "monitor backs in front of the slats (m)",
+   "pass": true,
+   "value": 0.1516
+  },
+  {
+   "check": "sign letters in front of the centre panel (gap m)",
+   "pass": false,
+   "value": -0.98
+  },
+  {
+   "check": "desk top at 0.750 m",
+   "pass": true,
+   "value": 0.75
+  },
+  {
+   "check": "mat lies on the desk (bottom z)",
+   "pass": true,
+   "value": 0.75
+  },
+  {
+   "check": "AST_006_Keyboard sits on the mat",
+   "pass": true,
+   "value": [
+    0.001,
+    -0.241,
+    0.753
+   ]
+  },
+  {
+   "check": "AST_003_Codex_Micro sits on the mat",
+   "pass": true,
+   "value": [
+    -0.326,
+    -0.238,
+    0.753
+   ]
+  },
+  {
+   "check": "AST_010_Mouse sits on the mat",
+   "pass": true,
+   "value": [
+    0.333,
+    -0.262,
+    0.753
+   ]
+  },
+  {
+   "check": "tray clear of the arm clamp jaw (m)",
+   "pass": true,
+   "value": 0.015
+  },
+  {
+   "check": "tray below the desk rails",
+   "pass": true,
+   "value": 0.71
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    158,
+    158,
+    [
+     "AST-001",
+     "AST-002",
+     "AST-003",
+     "AST-004",
+     "AST-005",
+     "AST-006",
+     "AST-007",
+     "AST-008",
+     "AST-009",
+     "AST-010",
+     "AST-011",
+     "AST-012",
+     "AST-013",
+     "AST-014",
+     "AST-015",
+     "AST-017"
+    ]
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active",
+   "pass": true,
+   "value": null
+  }
+ ],
+ "proxies_removed": 62,
+ "imports": {
+  "ENV-001": {
+   "meshes": 10,
+   "source": "03_Asset_Library\\01_Environment\\ENV-001_Desk\\02_Sculta\\Exports\\ENV-001_v003.glb"
+  },
+  "ENV-002": {
+   "meshes": 2,
+   "source": "03_Asset_Library\\01_Environment\\ENV-002_Desk_Mat\\02_Sculta\\Exports\\ENV-002_v003.glb"
+  },
+  "ENV-003": {
+   "meshes": 1,
+   "source": "03_Asset_Library\\01_Environment\\ENV-003_Floor\\02_Sculta\\Exports\\ENV-003_v003.glb"
+  },
+  "ENV-005": {
+   "meshes": 94,
+   "source": "03_Asset_Library\\01_Environment\\ENV-005_Walls\\02_Sculta\\Exports\\ENV-005_v003.glb"
+  },
+  "CON-006": {
+   "meshes": 3,
+   "source": "03_Asset_Library\\07_Connectivity\\CON-006_Cable_Management\\02_Sculta\\Exports\\CON-006_v003.glb"
+  }
+ },
+ "sign": {
+  "tagline_size": 0.06147,
+  "tagline_tracking": 1.0943,
+  "tagline_width_m": 0.591,
+  "tagline_width_target_m": 0.5906,
+  "cap_height_m": 0.0325
+ },
+ "sign_parts_projected_pct": {
+  "d": [
+   -36.0,
+   128.94,
+   -187.11,
+   113.37
+  ],
+  "Horn_L": [
+   -53.82,
+   109.94,
+   -201.94,
+   91.91
+  ],
+  "Horn_R": [
+   -45.44,
+   118.43,
+   -201.94,
+   91.76
+  ],
+  "M": [
+   -60.51,
+   107.69,
+   -186.48,
+   113.03
+  ],
+  "n": [
+   -43.12,
+   121.58,
+   -181.52,
+   113.03
+  ],
+  "O": [
+   -13.1,
+   153.92,
+   -186.83,
+   113.37
+  ],
+  "P": [
+   -28.01,
+   136.84,
+   -186.83,
+   113.03
+  ],
+  "R": [
+   -20.38,
+   145.06,
+   -186.83,
+   113.03
+  ],
+  "S": [
+   -3.82,
+   161.11,
+   -186.83,
+   113.37
+  ],
+  "Tie": [
+   -49.29,
+   113.75,
+   -195.57,
+   120.65
+  ]
+ },
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-03_front_workbench_v001.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-03_oblique_sign_slats_eevee_v001.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-03_oblique_desk_mat_tray_eevee_v001.png"
+ ],
+ "all_pass": false
+}

@@ -1,0 +1,16 @@
+{
+ "_verified": "2026-12-21",
+ "rust": "1.100.1 (x86_64-pc-windows-gnu)",
+ "mingw_w64_winlibs": "GCC 16.2.0 / binutils 2.47 (build-time dlltool only)",
+ "python": "3.13.17",
+ "pillow": "installed",
+ "git": "2.53.0",
+ "blender": "5.3.1",
+ "blenderwright_addon": "3.1.1",
+ "blender_lab_mcp_addon": "1.0.3",
+ "claude_code": "2.1.353",
+ "nvidia_driver": "617.14",
+ "vulkan_loader": "1.4.356",
+ "ffmpeg": null,
+ "git_lfs": null
+}

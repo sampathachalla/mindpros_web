@@ -1,0 +1,27 @@
+{
+ "component_id": "P04-C03",
+ "name": "Solution Categories",
+ "lcg_id": "LCG05",
+ "status": "PLANNED",
+ "device_id": "DSP-001",
+ "shared_assets": [
+  "DSP-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 20,
+ "lcg_order": 2,
+ "previous_component": "P04-C01",
+ "next_component": "P04-C02",
+ "path": "07_LCG_Production/LCG05_Products/P04-C03_Solution_Categories",
+ "web": {
+  "react_dir": "app/src/experiences/LCG05-Products/components/P04-C03-SolutionCategories",
+  "public_dir": "app/public/cinematic/LCG05/P04-C03",
+  "export_dir": "07_LCG_Production/LCG05_Products/P04-C03_Solution_Categories/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

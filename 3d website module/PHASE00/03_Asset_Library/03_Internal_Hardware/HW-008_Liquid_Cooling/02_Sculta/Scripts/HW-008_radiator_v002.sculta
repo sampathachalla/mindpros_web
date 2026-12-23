@@ -1,0 +1,18 @@
+units("mm")
+# HW-008 360 radiator v002 (MindPROS), close-up version for LCG02 scene 08. The approved PC keeps its plain radiator box.
+# Frame: x across (120), y along the length (end tank at +y), z through the core (fans on -z), origin at the core centre.
+# Placement in the approved PC tower frame: translate (-45, 20, 445), no rotation (matches AST_002_radiator_core / _tank, 120 x 385 x 27 core).
+# Fan holes: 105 mm square per fan (120 mm fan standard), fans at y -113.5, 8.5, 130.5 (approved PC). Rail, tank, cap and fitting sizes are estimates.
+_holes = [((i%2*2-1)*52.5, -113.5+122*(i//4)+(i//2%2*2-1)*52.5, 0) for i in range(12)]
+# v002: the 10 mm flange becomes a 3.6 mm rim with rounded screw tabs at the fan holes (REF-HW-008-01), so more of the fins shows. Holes unchanged.
+_tab_l = box(11.5,27,1.2) | bevel(vertical,2.4,segs=6)
+_tab_s = box(11.5,18,1.2) | bevel(vertical,2.4,segs=6)
+_tabs = _tab_l | move(54.1,-52.5,0) | add(_tab_l | move(54.1,69.5,0)) | add(_tab_s | move(54.1,-168,0))
+_rail = box(1.8,356,27) | move(59.1,-4,0) | add(box(3.6,356,1.2) | move(58.2,-4,12.9)) | add(box(3.6,356,1.2) | move(58.2,-4,-12.9)) | add(_tabs | move(0,0,12.9)) | add(_tabs | move(0,0,-12.9))
+_tabs_l = _tab_l | move(-54.1,-52.5,0) | add(_tab_l | move(-54.1,69.5,0)) | add(_tab_s | move(-54.1,-168,0))
+_rail_l = box(1.8,356,27) | move(-59.1,-4,0) | add(box(3.6,356,1.2) | move(-58.2,-4,12.9)) | add(box(3.6,356,1.2) | move(-58.2,-4,-12.9)) | add(_tabs_l | move(0,0,12.9)) | add(_tabs_l | move(0,0,-12.9))
+rad_rails = _rail | add(_rail_l) | cut(cyl(1.5,40,segs=32), at=_holes) | mat("RAIL") | group("SRC_HW008R/frame")
+rad_tank = box(124,22,32) | bevel(vertical,3,segs=6) | move(0,185,0) | mat("TANK") | group("SRC_HW008R/frame")
+rad_cap = box(120,10.5,29) | bevel(vertical,2,segs=4) | move(0,-187.25,0) | add(cyl(4,2,segs=6,axis=y) | move(30,-193.5,0)) | mat("TANK") | group("SRC_HW008R/frame")
+_fit = cyl(6.6,5,segs=64,axis=x) | add(cyl(7.2,2.5,segs=6,axis=x) | move(-1.25,0,0)) | cut(cyl(5,12,segs=48,axis=x)) | move(64.5,0,0)
+rad_fittings = [_fit | move(0,185,2), _fit | move(0,185,-11.5)] | mat("FITTING") | group("SRC_HW008R/frame")

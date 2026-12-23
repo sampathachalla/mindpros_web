@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG06",
+ "name": "Clients",
+ "status": "PLANNED",
+ "components": [
+  "P06-C01",
+  "P06-C02",
+  "P06-C03",
+  "P06-C04",
+  "P02-C03"
+ ],
+ "component_count": 5,
+ "device_ids": [
+  "PER-001"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Keychron Q6 Max mechanical keyboard.",
+ "previous_lcg": "LCG05",
+ "next_lcg": "LCG07",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG06_Clients"
+}

@@ -1,0 +1,13 @@
+{
+ "status": "PROPOSED",
+ "approved": false,
+ "up_axis": "+Z",
+ "forward_axis": "-Y (viewer looks toward +Y)",
+ "units": "metres",
+ "unit_scale": 1.0,
+ "authoring_units_rust": "mm (Sculta units(\"mm\"))",
+ "gltf_interchange": "Y-up, converted on import/export",
+ "world_origin": "Floor Z=0, origin directly below the desk centre (Phase 00 brief, 2026-12-22; replaces the earlier proposal 'desk top surface, front edge centre')",
+ "camera_right": "+X",
+ "see": "00_Project_Management/01_Documentation/Coordinate_System.md"
+}

@@ -1,0 +1,25 @@
+{
+ "component_id": "P08-C04",
+ "name": "Company Values",
+ "lcg_id": "LCG08",
+ "status": "PLANNED",
+ "device_id": null,
+ "shared_assets": [],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 34,
+ "lcg_order": 2,
+ "previous_component": "P08-C01",
+ "next_component": "P08-C02",
+ "path": "07_LCG_Production/LCG08_People/P08-C04_Company_Values",
+ "web": {
+  "react_dir": "app/src/experiences/LCG08-People/components/P08-C04-CompanyValues",
+  "public_dir": "app/public/cinematic/LCG08/P08-C04",
+  "export_dir": "07_LCG_Production/LCG08_People/P08-C04_Company_Values/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

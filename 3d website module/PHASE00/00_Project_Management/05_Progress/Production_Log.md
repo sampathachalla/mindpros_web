@@ -1,0 +1,111 @@
+# Production log
+
+- 2026-12-22T00:07:34 initialize_project: +4735 dirs, +1422 files, 0 existing files kept
+- 2026-12-22T00:07:35 initialize_project: +0 dirs, +0 files, 1422 existing files kept
+- 2026-12-22T00:16:00 initialize_project: +0 dirs, +0 files, 1422 existing files kept
+- 2026-12-22T01:19:24 phase: None -> PHASE_00_MASTER_WORKSTATION (owner instructed)
+- 2026-12-22T01:22:19 checkpoint MASTER_WORKSTATION WIP/v001 files=14 approved=False
+- 2026-12-22T01:32:39 initialize_project: +0 dirs, +0 files, 1422 existing files kept
+- 2026-12-22T01:32:44 checkpoint MASTER_WORKSTATION WIP/v002 files=21 approved=False
+- 2026-12-22T01:36:11 create_asset ENV-007 Wall_Sign
+- 2026-12-22T01:45:54 checkpoint MASTER_WORKSTATION WIP/v003 files=28 approved=False
+- 2026-12-22T02:02:39 initialize_project: +0 dirs, +0 files, 1428 existing files kept
+- 2026-12-22T02:02:40 checkpoint MASTER_WORKSTATION WIP/v004 files=35 approved=False
+- 2026-12-22T02:16:33 initialize_project: +0 dirs, +0 files, 1428 existing files kept
+- 2026-12-22T02:16:33 checkpoint MASTER_WORKSTATION WIP/v005 files=40 approved=False
+- 2026-12-22T02:16:45 initialize_project: +0 dirs, +0 files, 1428 existing files kept
+- 2026-12-22T02:27:49 checkpoint MASTER_WORKSTATION WIP/v006 files=57 approved=False
+- 2026-12-22T02:35:01 checkpoint MASTER_WORKSTATION WIP/v007 files=51 approved=False
+- 2026-12-22T02:40:55 checkpoint MASTER_WORKSTATION WIP/v008 files=56 approved=False
+- 2026-12-22T03:00:39 checkpoint MASTER_WORKSTATION WIP/v009 files=62 approved=False
+- 2026-12-22T03:10:44 checkpoint MASTER_WORKSTATION WIP/v010 files=70 approved=False
+- 2026-12-22T03:16:22 checkpoint MASTER_WORKSTATION WIP/v011 files=80 approved=False
+- 2026-12-22T03:23:01 checkpoint MASTER_WORKSTATION WIP/v012 files=83 approved=False
+- 2026-12-22T03:23:15 initialize_project: +0 dirs, +0 files, 1428 existing files kept
+- 2026-12-22T10:19:11 checkpoint MASTER_WORKSTATION WIP/v013 files=89 approved=False
+- 2026-12-22T10:36:10 checkpoint CAB-001 A01_Reference_Approved/v001 files=19 approved=False
+- 2026-12-22T10:51:43 checkpoint CAB-001 A03_Geometry_Approved/v001 files=19 approved=False
+- 2026-12-22T10:51:44 checkpoint CAB-001 A04_Detailing_Approved/v001 files=19 approved=False
+- 2026-12-22T10:51:44 checkpoint CAB-001 A06_Materials_Approved/v001 files=19 approved=False
+- 2026-12-22T10:51:44 checkpoint CAB-001 A07_Validation_Approved/v001 files=19 approved=False
+- 2026-12-22T10:51:45 checkpoint MASTER_WORKSTATION WIP/v014 files=95 approved=False
+- 2026-12-22T10:54:17 checkpoint CAB-001 A07_Validation_Approved/v002 files=19 approved=False
+- 2026-12-22T10:54:17 checkpoint MASTER_WORKSTATION WIP/v015 files=97 approved=False
+- 2026-12-22T11:17:25 checkpoint CAB-001 A01_Reference_Approved/v002 files=19 approved=False
+- 2026-12-22T11:31:58 checkpoint CAB-001 A03_Geometry_Approved/v002 files=25 approved=False
+- 2026-12-22T11:31:58 checkpoint CAB-001 A04_Detailing_Approved/v002 files=25 approved=False
+- 2026-12-22T11:31:58 checkpoint CAB-001 A06_Materials_Approved/v002 files=25 approved=False
+- 2026-12-22T11:31:58 checkpoint CAB-001 A07_Validation_Approved/v003 files=25 approved=False
+- 2026-12-22T11:39:33 checkpoint CAB-001 A07_Validation_Approved/v004 files=25 approved=False
+- 2026-12-22T11:45:52 checkpoint CAB-001 A08_Final_Asset_Approved/v001 files=25 approved=True
+- 2026-12-22T11:45:52 CAB-001: PLANNED -> APPROVED (PC v034 approved as final by the owner) [owner approved]
+- 2026-12-22T14:15:52 checkpoint MASTER_WORKSTATION MW10_Final_Approval/v001 files=115 approved=True
+- 2026-12-22T14:15:52 MASTER_WORKSTATION: PLANNED -> APPROVED (desk v038 approved as final by the owner) [owner approved]
+- 2026-12-22T14:33:20 HW-005: PLANNED -> REVIEW_PENDING (SSD v001 built (M.2 2280-S3-M), waiting for the owner's review)
+- 2026-12-22T15:34:13 HW-005: REVIEW_PENDING -> APPROVED (Owner approved the SSD v001 on 2026-12-22) [owner approved]
+- 2026-12-22T15:34:22 checkpoint HW-005 A08_Final_Asset_Approved/v001 files=12 approved=True
+- 2026-12-22T15:35:18 MASTER_WORKSTATION: APPROVED -> APPROVED (Owner approved the desk v039 as final on 2026-12-22 (SSD under the M.2_1 cover)) [owner approved]
+- 2026-12-22T15:35:29 checkpoint MASTER_WORKSTATION MW10_Final_Approval/v002 files=117 approved=True
+- 2026-12-22T21:45:03 HW-007: PLANNED -> REVIEW_PENDING (120 mm fan v002 built (standard 120 x 120 x 25 mm, 105 mm holes; v001 superseded: frame corner shading), waiting for the owner's review)
+- 2026-12-22T22:26:10 HW-007: REVIEW_PENDING -> APPROVED (Owner approved the 120 mm fan v002 on 2026-12-22) [owner approved]
+- 2026-12-22T22:26:10 checkpoint HW-007 A08_Final_Asset_Approved/v001 files=17 approved=True
+- 2026-12-22T23:02:36 HW-001: PLANNED -> REVIEW_PENDING (Processor v004 close-up version for LCG01 scenes 03-05 (v002, v003 superseded); approved PC keeps v001)
+- 2026-12-22T23:15:47 HW-008: PLANNED -> REVIEW_PENDING (360 radiator close-up v004 for LCG02 scene 08 (v001-v003 superseded); approved PC keeps its plain radiator and pump)
+- 2026-12-22T23:27:32 HW-008: REVIEW_PENDING -> REVIEW_PENDING (radiator close-up v006: hoses in the fittings, fan cables routed clear of the rails, neutral preview light (v004, v005 superseded))
+- 2026-12-23T07:29:53 HW-003: PLANNED -> REVIEW_PENDING (GPU internals close-up v003 for LCG02 P06-C05 (three cutaway regions, 16-pin socket); approved PC shell unchanged)
+- 2026-12-23T08:05:41 HW-002: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:41 HW-006: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:41 HW-009: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:41 HW-010: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:41 HW-011: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:41 HW-012: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:42 HW-013: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:42 HW-014: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T08:05:42 HW-015: PLANNED -> REVIEW_PENDING (v001 built to match the approved PC, previews in 08_Previews/Cycles/v001, waiting for the owner's review)
+- 2026-12-23T09:19:12 HW-014: REVIEW_PENDING -> REVIEW_PENDING (v002: contacts, keys and load plate matched to the processor HW-001 v004 (v001 was 0.02 mm off per contact and the plate sat above the lid); previews in 08_Previews/Cycles/v002, waiting for the owner's review)
+- 2026-12-23T09:19:12 HW-010: REVIEW_PENDING -> REVIEW_PENDING (v002: socket moved 2 mm to the pump centre of the approved PC, four pump screw holes added; previews in 08_Previews/Cycles/v002, waiting for the owner's review)
+- 2026-12-23T09:19:12 HW-011: REVIEW_PENDING -> REVIEW_PENDING (v002: socket moved 2 mm to the pump centre of the approved PC, tracks kept clear of the pump screws; previews in 08_Previews/Cycles/v002, waiting for the owner's review)
+- 2026-12-23T09:19:12 HW-002: REVIEW_PENDING -> REVIEW_PENDING (v002: new socket HW-014 v002, capacitors and small parts moved clear of the pump screws; previews in 08_Previews/Cycles/v002, waiting for the owner's review)
+- 2026-12-23T09:19:12 HW-008: REVIEW_PENDING -> REVIEW_PENDING (Pump close-up v001; previews in 08_Previews/Cycles/pump_v001, waiting for the owner's review)
+- 2026-12-23T09:19:13 HW-004: PLANNED -> REVIEW_PENDING (Memory close-up v001; previews in 08_Previews/Cycles/closeup_v001, waiting for the owner's review)
+- 2026-12-23T09:19:13 HW-015: REVIEW_PENDING -> REVIEW_PENDING (Cables on their route inside the PC v001; previews in 08_Previews/Cycles/in_pc_v001, waiting for the owner's review)
+- 2026-12-23T09:53:34 HW-012: REVIEW_PENDING -> REVIEW_PENDING (v002: more realistic at the owner's request: wrapped metal ends, solder, printed tops, drawn metal, on a piece of circuit board; waiting for the owner's review)
+- 2026-12-23T09:53:34 HW-013: REVIEW_PENDING -> REVIEW_PENDING (v002: more realistic at the owner's request: moulded bodies with parting line, laser marks, bent legs with solder, mirror die with sealant edge, on a piece of circuit board; waiting for the owner's review)
+- 2026-12-23T09:53:35 HW-003: REVIEW_PENDING -> REVIEW_PENDING (card divided into 31 separate parts (parts v001); waiting for the owner's review)
+- 2026-12-23T09:56:06 HW-012: REVIEW_PENDING -> APPROVED (Owner approved the capacitors v002 on 2026-12-23) [owner approved]
+- 2026-12-23T09:56:06 checkpoint HW-012 A08_Final_Asset_Approved/v001 files=10 approved=True
+- 2026-12-23T09:56:06 HW-013: REVIEW_PENDING -> APPROVED (Owner approved the chips v002 on 2026-12-23) [owner approved]
+- 2026-12-23T09:56:06 checkpoint HW-013 A08_Final_Asset_Approved/v001 files=10 approved=True
+- 2026-12-23T10:01:39 HW-008: REVIEW_PENDING -> REVIEW_PENDING (radiator v008: visible zigzag fins, rim with screw tabs, new light; waiting for the owner's review)
+- 2026-12-23T10:01:39 HW-001: REVIEW_PENDING -> REVIEW_PENDING (v005: readable dark lid print, calmer light, same geometry as v004; waiting for the owner's review)
+- 2026-12-23T10:03:04 HW-001: REVIEW_PENDING -> APPROVED (Owner approved the processor v005 on 2026-12-23) [owner approved]
+- 2026-12-23T10:03:04 checkpoint HW-001 A08_Final_Asset_Approved/v001 files=23 approved=True
+- 2026-12-23T10:05:18 HW-002: REVIEW_PENDING -> APPROVED (Owner approved v002 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:19 checkpoint HW-002 A08_Final_Asset_Approved/v001 files=12 approved=True
+- 2026-12-23T10:05:19 HW-003: REVIEW_PENDING -> APPROVED (Owner approved internals_v003, parts_v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:19 checkpoint HW-003 A08_Final_Asset_Approved/v001 files=21 approved=True
+- 2026-12-23T10:05:19 HW-004: REVIEW_PENDING -> APPROVED (Owner approved closeup_v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:19 checkpoint HW-004 A08_Final_Asset_Approved/v001 files=10 approved=True
+- 2026-12-23T10:05:19 HW-006: REVIEW_PENDING -> APPROVED (Owner approved v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:20 checkpoint HW-006 A08_Final_Asset_Approved/v001 files=9 approved=True
+- 2026-12-23T10:05:20 HW-008: REVIEW_PENDING -> APPROVED (Owner approved radiator_v008, tubes_v005, pump_v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:20 checkpoint HW-008 A08_Final_Asset_Approved/v001 files=49 approved=True
+- 2026-12-23T10:05:20 HW-009: REVIEW_PENDING -> APPROVED (Owner approved v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:21 checkpoint HW-009 A08_Final_Asset_Approved/v001 files=8 approved=True
+- 2026-12-23T10:05:21 HW-010: REVIEW_PENDING -> APPROVED (Owner approved v002 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:21 checkpoint HW-010 A08_Final_Asset_Approved/v001 files=11 approved=True
+- 2026-12-23T10:05:21 HW-011: REVIEW_PENDING -> APPROVED (Owner approved v002 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:21 checkpoint HW-011 A08_Final_Asset_Approved/v001 files=10 approved=True
+- 2026-12-23T10:05:21 HW-014: REVIEW_PENDING -> APPROVED (Owner approved v002 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:22 checkpoint HW-014 A08_Final_Asset_Approved/v001 files=11 approved=True
+- 2026-12-23T10:05:22 HW-015: REVIEW_PENDING -> APPROVED (Owner approved v001, in_pc_v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:05:22 checkpoint HW-015 A08_Final_Asset_Approved/v001 files=13 approved=True
+- 2026-12-23T10:13:32 HW-002: APPROVED -> REVIEW_PENDING (v003: approved close-up capacitors (HW-012) and chips (HW-013) on the board, same places; v002 stays the approved version until the owner reviews v003)
+- 2026-12-23T10:15:12 HW-002: REVIEW_PENDING -> APPROVED (Owner approved v003 (approved capacitors and chips on the board) on 2026-12-23) [owner approved]
+- 2026-12-23T10:15:12 checkpoint HW-002 A08_Final_Asset_Approved/v002 files=14 approved=True
+- 2026-12-23T10:15:13 CAB-001: APPROVED -> APPROVED (Owner approved the PC with the detailed inside v001 on 2026-12-23) [owner approved]
+- 2026-12-23T10:15:13 checkpoint CAB-001 A08_Final_Asset_Approved/v002 files=26 approved=True
+- 2026-12-23T10:29:06 MASTER_WORKSTATION: APPROVED -> APPROVED (Owner approved the desk v051 on 2026-12-23 (photoreal desk items of v050 and the PC with the detailed inside)) [owner approved]
+- 2026-12-23T10:29:07 CAB-001: APPROVED -> APPROVED (Owner approved the PC with the detailed inside, CAB-001_inside_v002, on 2026-12-23) [owner approved]
+- 2026-12-23T10:29:25 checkpoint CAB-001 A08_Final_Asset_Approved/v003 files=27 approved=True
+- 2026-12-23T10:40:56 checkpoint MASTER_WORKSTATION MW10_Final_Approval/v003 files=131 approved=True

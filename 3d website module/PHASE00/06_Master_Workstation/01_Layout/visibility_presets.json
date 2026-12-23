@@ -1,0 +1,45 @@
+{
+ "preview_hide": {
+  "AST_006_Keyboard": [
+   "AST_006_switches",
+   "AST_006_stabilizers",
+   "AST_006_pcb"
+  ],
+  "AST_003_Codex_Micro": [
+   "AST_003_switches",
+   "AST_003_internals"
+  ],
+  "AST_004_DGX_Spark": [
+   "AST_004_internals_conceptual"
+  ],
+  "AST_001_Processor": [
+   "AST_001_cpu_die",
+   "AST_001_cpu_lid",
+   "AST_001_cpu_socket",
+   "AST_001_cpu_socket_lever",
+   "AST_001_cpu_substrate",
+   "AST_001_cpu_tim"
+  ]
+ },
+ "devices": [
+  "AST_001_Processor",
+  "AST_002_PC_Tower",
+  "AST_003_Codex_Micro",
+  "AST_004_DGX_Spark",
+  "AST_005_Display_Products",
+  "AST_006_Keyboard",
+  "AST_007_Display_Government",
+  "AST_008_Webcam",
+  "AST_009_Router",
+  "AST_010_Mouse",
+  "AST_011_Monitor_Arm",
+  "AST_012_Desk",
+  "AST_013_Desk_Mat",
+  "AST_014_Wall_Sign",
+  "AST_015_Wall",
+  "AST_016_Cables",
+  "AST_017_Cable_Tray"
+ ],
+ "saved_state": "full",
+ "note": "visibility only; transforms are never changed"
+}

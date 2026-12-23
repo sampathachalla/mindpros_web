@@ -1,0 +1,25 @@
+{
+ "replaceable": {
+  "AST-007 Government (portrait)": {
+   "material": "MP_Screen_Government",
+   "node": "MP_Screen_Content",
+   "uv": "UV_Content",
+   "image": "03_Asset_Library/05_Displays/DSP-005_Display_Surfaces/06_Textures/SCR_Government_Overview_v001_576x1024.png",
+   "content": "restrained blue map and infrastructure overview (generic shapes, no text)"
+  },
+  "AST-005 Products (landscape)": {
+   "material": "MP_Screen_Products",
+   "node": "MP_Screen_Content",
+   "uv": "UV_Content",
+   "image": "03_Asset_Library/05_Displays/DSP-005_Display_Surfaces/06_Textures/SCR_Products_Software_v001_1024x576.png",
+   "content": "five software previews: analytics, AI assistant, code editor, project board, staffing"
+  },
+  "AST-002 tower corner screen": {
+   "material": "MP_Tower_Corner_Screen",
+   "image": "03_Asset_Library/02_PC_Cabinet/CAB-001_HYTE_Y70_Touch_Infinite/06_Textures/AST002_corner_dashboard_360x1260.png",
+   "content": "operational indicators (00.05)"
+  }
+ },
+ "rules": "replace the image file or the node's image; keep size/aspect; no invented credentials, numerical claims or third-party logos",
+ "status": "not approved"
+}

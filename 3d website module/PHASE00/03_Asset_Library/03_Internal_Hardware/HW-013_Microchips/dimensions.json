@@ -1,10 +1,16 @@
 {
- "asset_id": "HW-013",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-013",
+ "unit": "mm",
+ "size": [
+  56.02,
+  44.32,
+  3.75
+ ],
+ "standard": "leg pitches 0.5, 0.95 and 1.27 mm, ball pitch 0.8 mm; SO8 3.9x4.9 mm, QFP 14x14 mm",
+ "estimates": [
+  "chipset layout",
+  "body heights",
+  "print",
+  "sample board"
+ ]
 }

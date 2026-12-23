@@ -1,10 +1,17 @@
 {
- "asset_id": "HW-002",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-002",
+ "unit": "mm",
+ "size": [
+  248.91,
+  305.02,
+  20.2
+ ],
+ "standard": "ATX board 305 x 244 mm; slot lengths 89 and 39 mm; plug pitch 4.2 mm; pin pitch 2.54 mm",
+ "estimates": [
+  "layout and heatsinks (as in the approved PC)",
+  "chips",
+  "ports",
+  "small parts"
+ ],
+ "small_groups": 620
 }

@@ -1,0 +1,22 @@
+{
+ "config_file": ".mcp.json (project scope)",
+ "servers": {
+  "goal-planner": {
+   "role": "Rust engine orchestration (achieve tool)",
+   "status": "CONNECTED_VERIFIED",
+   "cache": "10_Cache/Goal_Planner",
+   "verified_standalone": true,
+   "verified_in_claude_code": "2026-12-22 achieve plan_only returned a plan"
+  },
+  "blenderwright": {
+   "role": "Blender control",
+   "package": "blenderwright==3.1.1 via uvx",
+   "status": "CONNECTED_VERIFIED",
+   "requires": "Blender open, N-panel > blenderwright > Start Server (port 9877; client env BLENDERWRIGHT_PORT=9877)",
+   "verified_end_to_end": "2026-12-22 get_scene_info read the live Blender scene (read-only)"
+  }
+ },
+ "not_connected": {
+  "blender_lab_mcp_addon_1.0.3": "installed in Blender, no client bridge; auto-starts on port 9876; blenderwright therefore uses 9877"
+ }
+}

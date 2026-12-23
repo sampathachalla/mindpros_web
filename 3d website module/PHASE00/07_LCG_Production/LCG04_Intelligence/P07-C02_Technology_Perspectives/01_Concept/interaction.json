@@ -1,0 +1,10 @@
+{
+ "component_id": "P07-C02",
+ "destinations": [
+  "P11",
+  "P10",
+  "P03",
+  "P05"
+ ],
+ "interactions": []
+}

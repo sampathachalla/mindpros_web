@@ -1,0 +1,33 @@
+{
+ "CAB-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\02_PC_Cabinet\\CAB-001_HYTE_Y70_Touch_Infinite\\02_Sculta\\Exports\\CAB-001_v002.glb",
+  "source": "03_Asset_Library\\02_PC_Cabinet\\CAB-001_HYTE_Y70_Touch_Infinite\\02_Sculta\\Scripts\\CAB-001_v002.sculta",
+  "sculta_preview": "03_Asset_Library\\02_PC_Cabinet\\CAB-001_HYTE_Y70_Touch_Infinite\\08_Previews\\Geometry\\CAB-001_v002_sculta.png",
+  "jolteon_preview": null,
+  "lint": [
+   "LINT: 16 finding(s)",
+   "- [WARN|THIN_WALL] case_light_front_bar: paper-thin geometry (wall_proxy=0.0041 < 0.0050)",
+   "- [WARN|EXTREME_ASPECT] case_light_front_bar: extreme aspect ratio (120.0:1 > 45.0:1)",
+   "- [WARN|EXTREME_ASPECT] case_light_roof: extreme aspect ratio (95.0:1 > 45.0:1)",
+   "- [WARN|THIN_WALL] case_roof_filter: paper-thin geometry (wall_proxy=0.0044 < 0.0050)",
+   "- [WARN|THIN_WALL] gpu_accent: paper-thin geometry (wall_proxy=0.0019 < 0.0050)",
+   "- [WARN|EXTREME_ASPECT] gpu_accent: extreme aspect ratio (330.0:1 > 200.0:1)",
+   "- [WARN|THIN_WALL] mb_pcb: paper-thin geometry (wall_proxy=0.0040 < 0.0050)",
+   "- [WARN|PART_INTERSECTION] case_left_glass<->case_screen_housing: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] case_roof<->case_roof_filter: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] fan_roof_frame_1<->ram_light: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] fan_roof_frame_1<->ram_sticks: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|GRAZING_GAP] gpu_accent<->gpu_shroud: unintended micro-gap (min_dist=0.10000); seat flush with on()/align() or widen clearance",
+   "- [WARN|PART_INTERSECTION] mb_vrm_rear<->mb_vrm_top: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] radiator_core<->radiator_tank: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] radiator_core<->ram_light: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] radiator_core<->ram_sticks: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [16.3ms cpu:fast] 960x540 hash=db5908437eaae9c7 strict=FAIL",
+   "cam: pos=(-0.81,-0.68,0.62) fov=48 clear=0.91m clip=0 nan=0"
+  ],
+  "bytes": 304296
+ }
+}

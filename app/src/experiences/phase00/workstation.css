@@ -7,6 +7,22 @@
   background: #000;
 }
 
+/* Live monitor content (DeskScreens.jsx), added to the dark glass so its reflections stay. */
+.mp-desk-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transform-origin: 0 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.mp-desk-screen > img {
+  filter: brightness(1.35) saturate(1.1);
+}
+
 /* Clickable desk objects (DeskZoom.jsx). */
 .mp-zoom-target {
   position: absolute;

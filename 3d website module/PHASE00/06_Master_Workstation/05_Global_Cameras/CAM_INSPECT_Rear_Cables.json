@@ -1,0 +1,27 @@
+{
+ "status": "STATIC_INSPECTION_P00_11 (not approved, not animated)",
+ "role": "rear cable routing and tray",
+ "location_m": [
+  0.05,
+  0.492,
+  1.12
+ ],
+ "rotation_deg": [
+  18.65,
+  0.0,
+  180.0
+ ],
+ "target_m": [
+  0.05,
+  0.33,
+  0.64
+ ],
+ "lens_mm": 14,
+ "sensor_mm": 36,
+ "sensor_fit": "HORIZONTAL",
+ "clip": [
+  0.005,
+  20
+ ],
+ "aspect": "16:9"
+}

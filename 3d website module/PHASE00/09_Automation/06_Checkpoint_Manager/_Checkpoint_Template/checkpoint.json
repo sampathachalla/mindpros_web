@@ -1,0 +1,11 @@
+{
+ "checkpoint_id": "{{CHECKPOINT_ID}}",
+ "version": "v001",
+ "target": "{{TARGET_PATH}}",
+ "target_kind": "{{KIND}}",
+ "created": null,
+ "approved": false,
+ "approved_by": null,
+ "files": [],
+ "large_files": []
+}

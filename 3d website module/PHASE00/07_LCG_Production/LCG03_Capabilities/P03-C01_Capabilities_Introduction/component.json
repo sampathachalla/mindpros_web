@@ -1,0 +1,27 @@
+{
+ "component_id": "P03-C01",
+ "name": "Capabilities Introduction",
+ "lcg_id": "LCG03",
+ "status": "PLANNED",
+ "device_id": "DEV-001",
+ "shared_assets": [
+  "DEV-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 9,
+ "lcg_order": 1,
+ "previous_component": "P06-C06",
+ "next_component": "P03-C02",
+ "path": "07_LCG_Production/LCG03_Capabilities/P03-C01_Capabilities_Introduction",
+ "web": {
+  "react_dir": "app/src/experiences/LCG03-Capabilities/components/P03-C01-CapabilitiesIntroduction",
+  "public_dir": "app/public/cinematic/LCG03/P03-C01",
+  "export_dir": "07_LCG_Production/LCG03_Capabilities/P03-C01_Capabilities_Introduction/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

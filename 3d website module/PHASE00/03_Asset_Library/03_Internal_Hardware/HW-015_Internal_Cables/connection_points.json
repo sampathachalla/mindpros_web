@@ -1,5 +1,106 @@
 {
- "asset_id": "HW-015",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-015",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "CABLE_ATX24_PLUG",
+   "position_mm": [
+    -62,
+    -30,
+    5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "24-pin plug"
+  },
+  {
+   "name": "CABLE_CPU_PLUG",
+   "position_mm": [
+    -66,
+    26,
+    5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "8-pin processor plug"
+  },
+  {
+   "name": "CABLE_GPU_PLUG",
+   "position_mm": [
+    -6,
+    -56,
+    4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "16-pin graphics card plug"
+  }
+ ],
+ "anchors_in_pc": [
+  {
+   "name": "CABLE_ATX24_PLUG",
+   "position_mm": [
+    18,
+    -33.4,
+    263.5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "24-pin plug on the board"
+  },
+  {
+   "name": "CABLE_CPU_PLUG",
+   "position_mm": [
+    18,
+    165.3,
+    358.1
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "processor power plugs"
+  },
+  {
+   "name": "CABLE_GPU_PLUG",
+   "position_mm": [
+    -57,
+    20,
+    192
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "graphics card plug, seated (P06-C06-S01)"
+  },
+  {
+   "name": "CABLE_ENTRY",
+   "position_mm": [
+    40,
+    -61,
+    220
+   ],
+   "forward": [
+    -1,
+    0,
+    0
+   ],
+   "use": "cable entry in the board tray, start of the supply path (P06-C06-S03)"
+  }
+ ]
 }

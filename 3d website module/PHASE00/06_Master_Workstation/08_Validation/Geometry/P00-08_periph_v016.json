@@ -1,0 +1,209 @@
+{
+ "stage": "08",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v014.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v016.blend",
+ "versions": "AST-008=v003,AST-009=v005",
+ "checks": [
+  {
+   "check": "webcam parented to the Products display housing",
+   "pass": true,
+   "value": "AST_005_Panel"
+  },
+  {
+   "check": "no penetration: webcam/clip vs Products monitor (resting contact allowed, 0.1 mm lift)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "clip plate seated on the monitor edge (3 rays, edge within 0.3 mm of the plate underside)",
+   "pass": true,
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "webcam centred on the Products monitor (x offset < 1 mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "moving the Products assembly carries the webcam and clip; restored",
+   "pass": true,
+   "value": 1e-06
+  },
+  {
+   "check": "clip leg swings 8 deg toward the monitor about its hinge without collision",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "webcam anchors on one optical axis, forward along it",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "router width and height from the fit 131.3 x 221.5 mm (+-1 mm)",
+   "pass": true,
+   "value": [
+    131.3,
+    75.6,
+    221.5
+   ]
+  },
+  {
+   "check": "router on the desk (z 0.750)",
+   "pass": true,
+   "value": 0.7501
+  },
+  {
+   "check": "CAM_MASTER: clear gap between the router and the Government display",
+   "pass": true,
+   "value": 1.7
+  },
+  {
+   "check": "no intersection: router vs Government monitor",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: router vs desk and wall",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "CAM_MASTER silhouette of AST_008_Webcam within 1.5 % of the fitted proxy",
+   "pass": true,
+   "value": 0.04
+  },
+  {
+   "check": "CAM_MASTER silhouette of AST_009_Router within 1.5 % of the fitted proxy",
+   "pass": true,
+   "value": 0.28
+  },
+  {
+   "check": "CAM_MASTER: lens and router face unobstructed",
+   "pass": true,
+   "value": [
+    true,
+    true
+   ]
+  },
+  {
+   "check": "model-name field editable, hidden until the model is confirmed",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    899,
+    899,
+    16
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "GLOBAL_EXIT",
+    "LENS_AXIS",
+    "LENS_FRONT",
+    "PEOPLE_ENTRY",
+    "ROUTER_IN"
+   ]
+  }
+ ],
+ "measures": {
+  "webcam_cam_master_pct": [
+   48.96,
+   51.65,
+   28.26,
+   35.03
+  ],
+  "router_cam_master_pct": [
+   8.86,
+   17.04,
+   62.21,
+   81.8
+  ],
+  "proxy_cam_master_pct": {
+   "AST_008_Webcam": [
+    48.96,
+    51.66,
+    28.25,
+    35.07
+   ],
+   "AST_009_Router": [
+    8.86,
+    16.76,
+    62.2,
+    81.8
+   ]
+  }
+ },
+ "webcam_parent": "AST_005_Panel",
+ "anchor_names": [
+  "PEOPLE_ENTRY",
+  "LENS_FRONT",
+  "LENS_AXIS",
+  "ROUTER_IN",
+  "GLOBAL_EXIT"
+ ],
+ "anchors": {
+  "PEOPLE_ENTRY": [
+   0.0101,
+   -0.1305,
+   1.3845
+  ],
+  "LENS_FRONT": [
+   0.0101,
+   0.1195,
+   1.3845
+  ],
+  "LENS_AXIS": [
+   0.0101,
+   0.1315,
+   1.3845
+  ],
+  "ROUTER_IN": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "GLOBAL_EXIT": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "proxies_removed": 3,
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_front_master_workbench_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_webcam_side_eevee_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_webcam_front_eevee_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_webcam_lens_macro_eevee_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_router_front_eevee_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_router_side_eevee_v016.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-08_router_face_macro_eevee_v016.png"
+ ],
+ "object_count": 899,
+ "all_pass": true
+}

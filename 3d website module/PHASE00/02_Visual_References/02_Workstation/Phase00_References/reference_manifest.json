@@ -1,0 +1,232 @@
+{
+ "references": [
+  {
+   "reference_id": "REF-MW-P00-00",
+   "alias": "00_master.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/00_master.webp",
+   "source_name": "1.webp",
+   "width": 2048,
+   "height": 1152,
+   "mode": "RGB",
+   "format": "WEBP",
+   "sha256": "f26f6adbcf7a418b98941d3bebee49665f8f871303295d594783cf5ae991193d",
+   "phase00_asset_ids": [
+    "ALL"
+   ],
+   "registry_asset_ids": [
+    "MASTER_WORKSTATION"
+   ],
+   "controls": "framing, environment, spacing, colour balance, relative placement",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-01",
+   "alias": "01_pc.png",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/01_pc.png",
+   "source_name": "2.png",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "PNG",
+   "sha256": "11ecca20a60384c7e157fc7c945121847203b84719bac854d10077280cf77ee4",
+   "phase00_asset_ids": [
+    "AST-002",
+    "AST-001"
+   ],
+   "registry_asset_ids": [
+    "CAB-001",
+    "HW-001"
+   ],
+   "controls": "black HYTE Y70 build, blue fans, GPU, corner screen, CPU cooler",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-02",
+   "alias": "02_codex.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/02_codex.webp",
+   "source_name": "3.webp",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "c29d626a9eacaf76cbef34b7a1467831dfc59e32fd574c1fd97cda9e7ef30364",
+   "phase00_asset_ids": [
+    "AST-003"
+   ],
+   "registry_asset_ids": [
+    "DEV-001"
+   ],
+   "controls": "Codex Micro deck: dial, joystick, keys, translucent mint rim",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-03",
+   "alias": "03_spark.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/03_spark.webp",
+   "source_name": "4.webp",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "48f85e8e07110d7fa438f9658a23766c21d68c98186637fccc03b854b4967c70",
+   "phase00_asset_ids": [
+    "AST-004"
+   ],
+   "registry_asset_ids": [
+    "DEV-002"
+   ],
+   "controls": "champagne-gold DGX Spark, perforated front, end recesses",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-04",
+   "alias": "04_displays.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/04_displays.webp",
+   "source_name": "5.webp",
+   "width": 2048,
+   "height": 1152,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "fedc113a2d774175f1e9557c0aaed5d18d4e30485790bd72b9479aac8c3a683d",
+   "phase00_asset_ids": [
+    "AST-005",
+    "AST-007",
+    "AST-011",
+    "AST-008"
+   ],
+   "registry_asset_ids": [
+    "DSP-001",
+    "DSP-002",
+    "DSP-003"
+   ],
+   "controls": "panel angles, shared dual arm, webcam placement",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-05",
+   "alias": "05_keyboard.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/05_keyboard.webp",
+   "source_name": "6.webp",
+   "width": 2048,
+   "height": 1152,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "998043bab4e33b70469081af44e5eb5798e272f0cb70b28e38a87687efff42f5",
+   "phase00_asset_ids": [
+    "AST-006"
+   ],
+   "registry_asset_ids": [
+    "PER-001"
+   ],
+   "controls": "Keychron Q6 Max layout, knob, colour pattern",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-06",
+   "alias": "06_webcam.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/06_webcam.webp",
+   "source_name": "7.webp",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "337765f10e6c6d0f9025d15c738574972e84e72acafe0e7b87c4167d50a48139",
+   "phase00_asset_ids": [
+    "AST-008"
+   ],
+   "registry_asset_ids": [
+    "(new) webcam"
+   ],
+   "controls": "Dell WB7022 cylindrical body, lens, hinged clip",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-07",
+   "alias": "07_router.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/07_router.webp",
+   "source_name": "8.webp",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "5f68a0479ed4f36b584a0f2522aa41af2627d977645082dccca000d574d27e6d",
+   "phase00_asset_ids": [
+    "AST-009"
+   ],
+   "registry_asset_ids": [
+    "(new) router"
+   ],
+   "controls": "white upright wedge router, ring markings, base, rear kickstand",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-08",
+   "alias": "08_mouse.png",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/08_mouse.png",
+   "source_name": "9.png",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "PNG",
+   "sha256": "af90f0b324ff3877f1cbfb526f6f68079108afe77f453712593dd1cee7dcddb6",
+   "phase00_asset_ids": [
+    "AST-010"
+   ],
+   "registry_asset_ids": [
+    "PER-002"
+   ],
+   "controls": "MX Master graphite, top view (transparent background)",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-08",
+   "alias": "08_mouse_alt.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/08_mouse_alt.webp",
+   "source_name": "10.webp",
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "57fcfc438548f78c678dc0bd14d9287107392dd449f82504e2b04f7d34371b4b",
+   "phase00_asset_ids": [
+    "AST-010"
+   ],
+   "registry_asset_ids": [
+    "PER-002"
+   ],
+   "controls": "MX Master graphite, top view (white background), same object",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  },
+  {
+   "reference_id": "REF-MW-P00-09",
+   "alias": "09_logo.webp",
+   "path": "02_Visual_References/02_Workstation/Phase00_References/09_logo.webp",
+   "source_name": "11.webp",
+   "width": 2048,
+   "height": 1152,
+   "mode": "RGBA",
+   "format": "WEBP",
+   "sha256": "9e468706df6847e999d6471c6fef07ecfbcc3df65442338a06e3ec5ef17b3c7e",
+   "phase00_asset_ids": [
+    "AST-014"
+   ],
+   "registry_asset_ids": [
+    "(new) wall sign"
+   ],
+   "controls": "MindPROS wordmark, tie symbol, white/blue split, tagline",
+   "kind": "visual guide (not a technical drawing)",
+   "registered": "2026-12-22T01:19:49"
+  }
+ ],
+ "problems": []
+}

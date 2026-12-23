@@ -1,0 +1,9 @@
+{
+ "component_id": "P02-C03",
+ "shared_assets": [
+  "PER-001"
+ ],
+ "previous_component": "P06-C04",
+ "next_component": "P05-C01",
+ "master_workstation_version": null
+}

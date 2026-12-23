@@ -1,5 +1,105 @@
 {
  "asset_id": "HW-004",
  "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "notes": "Named anchors (CON-008 conventions) added once geometry exists.",
+ "anchors_closeup": [
+  {
+   "name": "RAM_INPUT",
+   "position_mm": [
+    0,
+    -4,
+    7
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "contacts: the signal arrives (P03-C03-S01)"
+  },
+  {
+   "name": "RAM_BANK_1",
+   "position_mm": [
+    -50.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_2",
+   "position_mm": [
+    -23.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_3",
+   "position_mm": [
+    23.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_4",
+   "position_mm": [
+    50.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_OUTPUT",
+   "position_mm": [
+    8,
+    -4,
+    9
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "outgoing pulse (P03-C03-S03)"
+  },
+  {
+   "name": "RAM_LIGHT_BAR",
+   "position_mm": [
+    0,
+    0,
+    42.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "light bar"
+  }
+ ]
 }

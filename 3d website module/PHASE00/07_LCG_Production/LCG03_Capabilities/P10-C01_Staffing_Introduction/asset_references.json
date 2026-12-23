@@ -1,0 +1,10 @@
+{
+ "component_id": "P10-C01",
+ "shared": [
+  {
+   "asset_id": "DEV-001",
+   "version": null
+  }
+ ],
+ "local": []
+}

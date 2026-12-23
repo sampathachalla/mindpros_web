@@ -1,5 +1,48 @@
 {
- "asset_id": "HW-006",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-006",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "PSU_FAN",
+   "position_mm": [
+    0,
+    0,
+    89.0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan centre"
+  },
+  {
+   "name": "PSU_PANEL",
+   "position_mm": [
+    0,
+    -70.0,
+    48
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "modular panel"
+  },
+  {
+   "name": "PSU_MAINS",
+   "position_mm": [
+    46.5,
+    70.0,
+    38
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "mains socket"
+  }
+ ]
 }

@@ -12,7 +12,7 @@ Export convention (written by the Blender export scripts), per scene:
       still.png                        -> static scene      (optional poster.png)
       frames/<name>_0001.png ...       -> frame sequence    (optional poster.png)
       video/*.mp4 | *.webm             -> video             (optional poster.png)
-  <export_dir>/model/<name>.glb  optional real-time 3D model (needs a desktop still as fallback)
+  <export_dir>/model/<name>.glb  optional real-time 3D model for a still scene (ignored when frames or video exist)
   <export_dir>/export.json   optional: {"camera", "fps", "scroll_distance", "alt", "source"}
   <export_dir>/anchors.json  optional: normalised interaction anchors
   <export_dir>/RENDERING.lock  present while a render is still writing: the scene is skipped
@@ -251,10 +251,13 @@ def sync_scene(scene_id, export_dir, pub, force=False, dry=False):
         return "skipped: RENDERING.lock present"
     variants = {v: detect(export_dir / v) for v in ("desktop", "mobile")}
     variants = {k: v for k, v in variants.items() if v}
-    model = detect_model(export_dir)
+    # A model is the real-time view of a still scene; rendered frames or video
+    # take priority, and model/ is then ignored.
+    desktop = variants.get("desktop") or variants.get("mobile")
+    model = detect_model(export_dir) if desktop and desktop["type"] == "static" else None
     if not variants:
-        if model:
-            raise SyncError("a model needs a desktop still or poster too (shown while it loads and as fallback)")
+        if detect_model(export_dir):
+            raise SyncError("a model needs a desktop still too (shown while it loads and as fallback)")
         return "no exports"
     extras = [p for p in (export_dir / "export.json", export_dir / "anchors.json") if p.is_file()]
     files = [f for v in variants.values() for f in v["files"]] + extras + ([model["file"]] if model else [])

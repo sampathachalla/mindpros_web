@@ -1,0 +1,30 @@
+{
+ "_note": "Blender settings per preview/render profile id (01_Tools/04_Configuration/*_profiles.json)",
+ "P02_COMPOSITION": {
+  "engine": "BLENDER_WORKBENCH",
+  "shading_light": "STUDIO",
+  "color_type": "MATERIAL"
+ },
+ "P03_FAST_MATERIAL": {
+  "engine": "BLENDER_EEVEE",
+  "taa_render_samples": 32
+ },
+ "P04_CINEMATIC_KEYFRAME": {
+  "engine": "CYCLES",
+  "samples": 32,
+  "adaptive": true,
+  "denoise": true
+ },
+ "P05_ANIMATION_PREVIEW": {
+  "engine": "BLENDER_WORKBENCH",
+  "fallback_engine": "BLENDER_EEVEE"
+ },
+ "P06_FINAL_PRODUCTION": {
+  "engine": "CYCLES",
+  "samples": 128,
+  "adaptive": true,
+  "denoise": true,
+  "file_format": "PNG",
+  "color_depth": "16"
+ }
+}

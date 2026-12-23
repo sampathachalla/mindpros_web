@@ -1,0 +1,20 @@
+{
+ "ENV-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\01_Environment\\ENV-001_Desk\\02_Sculta\\Exports\\ENV-001_v002.glb",
+  "source": "03_Asset_Library\\01_Environment\\ENV-001_Desk\\02_Sculta\\Scripts\\ENV-001_v002.sculta",
+  "sculta_preview": "03_Asset_Library\\01_Environment\\ENV-001_Desk\\08_Previews\\Geometry\\ENV-001_v002_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\01_Environment\\ENV-001_Desk\\08_Previews\\Jolteon\\ENV-001_v002_jolteon_cpu.png",
+  "lint": [
+   "LINT: 2 finding(s)",
+   "- [WARN|EXTREME_ASPECT] desk_rail_front: extreme aspect ratio (69.7:1 > 45.0:1)",
+   "- [WARN|EXTREME_ASPECT] desk_rail_rear: extreme aspect ratio (69.7:1 > 45.0:1)",
+   "contacts: desk_fascia<->desk_top=CONTACT, desk_foot_left<->desk_leg_left=CONTACT, desk_foot_right<->desk_leg_right=CONTACT, desk_head_left<->desk_leg_left=CONTACT, desk_head_left<->desk_rail_front=CONTACT, desk_head_left<->desk_rail_rear=CONTACT, desk_head_left<->desk_top=CONTACT, desk_head_right<->desk_leg_right=CONTACT, desk_head_right<->desk_rail_front=CONTACT, desk_head_right<->desk_rail_rear=CONTACT, desk_head_right<->desk_top=CONTACT, desk_rail_front<->desk_top=CONTACT, desk_rail_rear<->desk_top=CONTACT"
+  ],
+  "jolteon": [
+   "OK [132.6ms cpu:fast] 960x540 hash=4a83328f185fc811 strict=PASS",
+   "cam: pos=(-2.13,-3.04,2.11) fov=48 clear=999.00m clip=0 nan=0"
+  ],
+  "bytes": 40536
+ }
+}

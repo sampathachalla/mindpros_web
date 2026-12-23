@@ -1,0 +1,315 @@
+{
+ "layer": "physical",
+ "note": "hardware connections only; navigation is in signal_manifest.json",
+ "cables": [
+  {
+   "id": "C01",
+   "kind": "usbc",
+   "radius_mm": 2.0,
+   "from_port": "CODEX_USBC",
+   "to_port": "SPARK_USBC_1",
+   "description": "USB-C data: Codex Micro -> DGX Spark",
+   "curve": "CABLE_C01",
+   "endpoints": [
+    "CABLE_C01_A",
+    "CABLE_C01_B"
+   ],
+   "plugs": [
+    "CABLE_C01_A_Plug",
+    "CABLE_C01_B_Plug"
+   ],
+   "colour": "white",
+   "length_m": 2.242
+  },
+  {
+   "id": "C02",
+   "kind": "rj45",
+   "radius_mm": 2.8,
+   "from_port": "SPARK_LAN",
+   "to_port": "ROUTER_LAN_1",
+   "description": "Ethernet: DGX Spark -> router",
+   "curve": "CABLE_C02",
+   "endpoints": [
+    "CABLE_C02_A",
+    "CABLE_C02_B"
+   ],
+   "plugs": [
+    "CABLE_C02_A_Plug",
+    "CABLE_C02_B_Plug"
+   ],
+   "colour": "white",
+   "length_m": 2.472
+  },
+  {
+   "id": "C03",
+   "kind": "rj45",
+   "radius_mm": 2.8,
+   "from_port": "TOWER_LAN",
+   "to_port": "ROUTER_LAN_2",
+   "description": "Ethernet: tower -> router",
+   "curve": "CABLE_C03",
+   "endpoints": [
+    "CABLE_C03_A",
+    "CABLE_C03_B"
+   ],
+   "plugs": [
+    "CABLE_C03_A_Plug",
+    "CABLE_C03_B_Plug"
+   ],
+   "colour": "white",
+   "length_m": 2.961
+  },
+  {
+   "id": "C04",
+   "kind": "dp",
+   "radius_mm": 2.6,
+   "from_port": "TOWER_DP_1",
+   "to_port": "PRODUCTS_DP",
+   "description": "DisplayPort: GPU -> Products monitor (along the Products arm)",
+   "curve": "CABLE_C04",
+   "endpoints": [
+    "CABLE_C04_A",
+    "CABLE_C04_B"
+   ],
+   "plugs": [
+    "CABLE_C04_A_Plug",
+    "CABLE_C04_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 2.262
+  },
+  {
+   "id": "C05",
+   "kind": "dp",
+   "radius_mm": 2.6,
+   "from_port": "TOWER_DP_2",
+   "to_port": "GOVERNMENT_DP",
+   "description": "DisplayPort: GPU -> Government monitor (along the Government arm)",
+   "curve": "CABLE_C05",
+   "endpoints": [
+    "CABLE_C05_A",
+    "CABLE_C05_B"
+   ],
+   "plugs": [
+    "CABLE_C05_A_Plug",
+    "CABLE_C05_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 2.634
+  },
+  {
+   "id": "C06",
+   "kind": "usba",
+   "radius_mm": 2.2,
+   "from_port": "WEBCAM_USB",
+   "to_port": "TOWER_USB",
+   "description": "USB: webcam -> tower rear I/O",
+   "curve": "CABLE_C06",
+   "endpoints": [
+    "CABLE_C06_A",
+    "CABLE_C06_B"
+   ],
+   "plugs": [
+    "CABLE_C06_A_Plug",
+    "CABLE_C06_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 2.417
+  },
+  {
+   "id": "C07",
+   "kind": "power",
+   "radius_mm": 3.2,
+   "from_port": "SPARK_USBC_4_POWER",
+   "to_port": "STRIP_1",
+   "description": "Power: DGX Spark (USB-C PD) -> provisional power strip",
+   "curve": "CABLE_C07",
+   "endpoints": [
+    "CABLE_C07_A",
+    "CABLE_C07_B"
+   ],
+   "plugs": [
+    "CABLE_C07_A_Plug",
+    "CABLE_C07_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 0.916
+  },
+  {
+   "id": "C08",
+   "kind": "power",
+   "radius_mm": 3.2,
+   "from_port": "PRODUCTS_POWER",
+   "to_port": "STRIP_2",
+   "description": "Power: Products monitor -> provisional power strip",
+   "curve": "CABLE_C08",
+   "endpoints": [
+    "CABLE_C08_A",
+    "CABLE_C08_B"
+   ],
+   "plugs": [
+    "CABLE_C08_A_Plug",
+    "CABLE_C08_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 1.355
+  },
+  {
+   "id": "C09",
+   "kind": "power",
+   "radius_mm": 3.2,
+   "from_port": "GOVERNMENT_POWER",
+   "to_port": "STRIP_3",
+   "description": "Power: Government monitor -> provisional power strip",
+   "curve": "CABLE_C09",
+   "endpoints": [
+    "CABLE_C09_A",
+    "CABLE_C09_B"
+   ],
+   "plugs": [
+    "CABLE_C09_A_Plug",
+    "CABLE_C09_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 1.801
+  },
+  {
+   "id": "C10",
+   "kind": "power",
+   "radius_mm": 3.2,
+   "from_port": "TOWER_PSU",
+   "to_port": "STRIP_4",
+   "description": "Power: tower PSU -> provisional power strip",
+   "curve": "CABLE_C10",
+   "endpoints": [
+    "CABLE_C10_A",
+    "CABLE_C10_B"
+   ],
+   "plugs": [
+    "CABLE_C10_A_Plug",
+    "CABLE_C10_B_Plug"
+   ],
+   "colour": "black",
+   "length_m": 1.182
+  }
+ ],
+ "wireless": [
+  {
+   "device": "AST-006 keyboard",
+   "link": "wireless (2.4 GHz / Bluetooth)",
+   "status": "PROVISIONAL routing choice: keeps the foreground clean"
+  },
+  {
+   "device": "AST-010 mouse",
+   "link": "wireless",
+   "status": "PROVISIONAL"
+  }
+ ],
+ "provisional": [
+  "PROVISIONAL_POWER_STRIP (tray)",
+  "AST-006 keyboard",
+  "AST-010 mouse"
+ ],
+ "ports": {
+  "CODEX_USBC": [
+   -0.3261,
+   -0.177,
+   0.761
+  ],
+  "SPARK_USBC_1": [
+   0.2981,
+   0.2777,
+   0.762
+  ],
+  "SPARK_USBC_4_POWER": [
+   0.3281,
+   0.2777,
+   0.762
+  ],
+  "SPARK_LAN": [
+   0.3531,
+   0.2777,
+   0.7639
+  ],
+  "ROUTER_LAN_1": [
+   -0.8051,
+   -0.0339,
+   0.7725
+  ],
+  "ROUTER_LAN_2": [
+   -0.7911,
+   -0.0339,
+   0.7725
+  ],
+  "TOWER_USB": [
+   0.6857,
+   0.3121,
+   1.1484
+  ],
+  "TOWER_LAN": [
+   0.6857,
+   0.3121,
+   1.0931
+  ],
+  "TOWER_DP_1": [
+   0.6155,
+   0.3015,
+   0.919
+  ],
+  "TOWER_DP_2": [
+   0.6155,
+   0.3015,
+   0.8809
+  ],
+  "TOWER_PSU": [
+   0.7695,
+   0.3066,
+   0.895
+  ],
+  "PRODUCTS_DP": [
+   -0.0019,
+   0.1748,
+   0.9866
+  ],
+  "PRODUCTS_POWER": [
+   0.0241,
+   0.1748,
+   0.9866
+  ],
+  "GOVERNMENT_DP": [
+   -0.7386,
+   0.2572,
+   1.1689
+  ],
+  "GOVERNMENT_POWER": [
+   -0.7386,
+   0.2572,
+   1.1429
+  ],
+  "WEBCAM_USB": [
+   0.0101,
+   0.1961,
+   1.3845
+  ],
+  "STRIP_1": [
+   0.06,
+   0.296,
+   0.6105
+  ],
+  "STRIP_2": [
+   0.11,
+   0.296,
+   0.6105
+  ],
+  "STRIP_3": [
+   0.16,
+   0.296,
+   0.6105
+  ],
+  "STRIP_4": [
+   0.21,
+   0.296,
+   0.6105
+  ]
+ }
+}

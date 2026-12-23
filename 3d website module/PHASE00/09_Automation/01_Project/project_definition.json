@@ -1,0 +1,61 @@
+{
+ "_about": "Single source of project definitions from the owner's master brief (2026-12-22). initialize_project.py generates registries and folders from this file. Edit here, then rerun the initializer; existing content and progress are never overwritten.",
+ "project": "MindPROS-3D",
+ "status_values": ["PLANNED", "REFERENCE_PENDING", "REFERENCE_READY", "IN_PROGRESS", "PREVIEW_READY", "REVIEW_PENDING", "CHANGES_REQUESTED", "APPROVED", "BLOCKED", "COMPLETED", "ARCHIVED"],
+ "root_dirs": ["00_Project_Management", "01_Tools", "02_Visual_References", "03_Asset_Library", "04_Material_Library", "05_Blender", "06_Master_Workstation", "07_LCG_Production", "08_Transitions", "09_Automation", "10_Cache", "11_Renders", "12_Website", "13_Archive"],
+ "checkpoint_levels": {
+  "asset": ["A01_Reference_Approved", "A02_Blockout_Approved", "A03_Geometry_Approved", "A04_Detailing_Approved", "A05_Optimization_Approved", "A06_Materials_Approved", "A07_Validation_Approved", "A08_Final_Asset_Approved"],
+  "master_workstation": ["MW01_Environment", "MW02_PC_Hardware", "MW03_Displays", "MW04_Computing_Devices", "MW05_Peripherals", "MW06_Connectivity", "MW07_Materials", "MW08_Lighting", "MW09_Camera_Composition", "MW10_Final_Approval"],
+  "component_scene": ["CP01_Concept_Approved", "CP02_Geometry_Approved", "CP03_Materials_Approved", "CP04_Lighting_Approved", "CP05_Camera_Approved", "CP06_Animation_Approved", "CP07_Effects_Approved", "CP08_Final_Approved"]
+ },
+ "lcgs": [
+  {"id": "LCG01", "folder": "LCG01_Identity", "name": "Identity", "device_ids": ["HW-001"], "context_asset_ids": ["CAB-001"], "device_note": "Main PC processor; processor environment inside the HYTE Y70 workstation.",
+   "components": [["P01-C01", "Hero"], ["P02-C01", "Company Introduction"], ["P02-C02", "Operating Philosophy"]]},
+  {"id": "LCG02", "folder": "LCG02_Operational_Engine", "name": "Operational Engine", "device_ids": ["CAB-001"], "context_asset_ids": [], "device_note": "Transparent HYTE Y70 Touch Infinite cabinet; internal computer hardware and delivery ecosystem.",
+   "components": [["P01-C02", "Connected Delivery System"], ["P03-C03", "Engagement Model"], ["P01-C06", "Engagement Process"], ["P06-C05", "Client Delivery Capabilities"], ["P06-C06", "Working Relationship"]]},
+  {"id": "LCG03", "folder": "LCG03_Capabilities", "name": "Capabilities", "device_ids": ["DEV-001"], "context_asset_ids": [], "device_note": "Codex Micro-inspired configurable capability key box; six core capability controls; IT staffing content inside the capability device.",
+   "components": [["P03-C01", "Capabilities Introduction"], ["P03-C02", "Six Core Capabilities"], ["P10-C01", "Staffing Introduction"], ["P10-C02", "Staffing Models"], ["P10-C03", "Staffing Delivery Process"]]},
+  {"id": "LCG04", "folder": "LCG04_Intelligence", "name": "Intelligence", "device_ids": ["DEV-002"], "context_asset_ids": [], "device_note": "NVIDIA DGX Spark AI supercomputer; AI services and intelligence environment; technology insights.",
+   "components": [["P07-C01", "Insights Introduction"], ["P07-C02", "Technology Perspectives"], ["P11-C01", "AI Services Introduction"], ["P11-C02", "AI Use Cases"], ["P11-C03", "AI Delivery Process"]]},
+  {"id": "LCG05", "folder": "LCG05_Products", "name": "Products", "device_ids": ["DSP-001"], "context_asset_ids": [], "device_note": "Samsung Odyssey OLED G8, 32-inch G80SD; product presentation environment.",
+   "components": [["P04-C01", "Products Introduction"], ["P04-C03", "Solution Categories"], ["P04-C02", "Five Product Showcase"], ["P04-C04", "Detailed Product Showcase"], ["P04-C05", "AI Product Capabilities"]]},
+  {"id": "LCG06", "folder": "LCG06_Clients", "name": "Clients", "device_ids": ["PER-001"], "context_asset_ids": [], "device_note": "Keychron Q6 Max mechanical keyboard.",
+   "components": [["P06-C01", "Clients Introduction"], ["P06-C02", "Industries Supported"], ["P06-C03", "Delivery Context"], ["P06-C04", "Client Logo Showcase"], ["P02-C03", "Company Statistics"]]},
+  {"id": "LCG07", "folder": "LCG07_Government", "name": "Government", "device_ids": ["DSP-002"], "context_asset_ids": [], "device_note": "Vertical government monitor.",
+   "components": [["P05-C01", "Government Introduction"], ["P05-C02", "Featured Contract"], ["P05-C03", "Procurement Credentials"], ["P05-C04", "Government Delivery Process"]]},
+  {"id": "LCG08", "folder": "LCG08_People", "name": "People", "device_ids": [], "context_asset_ids": [], "device_note": "TBD: physical device assignment pending final confirmation.",
+   "components": [["P08-C01", "Careers Introduction"], ["P08-C04", "Company Values"], ["P08-C02", "Talent Network Introduction"], ["P08-C03", "Areas Of Expertise"], ["P08-C05", "Talent Network Form"]]},
+  {"id": "LCG09", "folder": "LCG09_Connectivity", "name": "Connectivity", "device_ids": [], "context_asset_ids": [], "device_note": "TBD: physical device assignment pending final confirmation. Global connectivity remains present throughout the project.",
+   "components": [["P09-C01", "Contact Introduction"], ["P09-C05", "Global Presence"], ["P09-C02", "Contact Channels"], ["P09-C03", "Inquiry Guidance"], ["P09-C04", "Contact Form"]]}
+ ],
+ "expected_component_counts": {"LCG01": 3, "LCG02": 5, "LCG03": 5, "LCG04": 5, "LCG05": 5, "LCG06": 5, "LCG07": 4, "LCG08": 5, "LCG09": 5},
+ "page_entry_components": {"P03": "P03-C01", "P05": "P05-C01", "P10": "P10-C01", "P11": "P11-C01"},
+ "page_names": {"P03": "Capabilities", "P05": "Government", "P10": "IT Staff Augmentation", "P11": "AI Services"},
+ "detail_links": [
+  ["P03-C02", "P10"], ["P03-C02", "P11"], ["P04-C05", "P11"], ["P07-C02", "P11"], ["P07-C02", "P10"], ["P07-C02", "P03"], ["P07-C02", "P05"]
+ ],
+ "asset_categories": [
+  {"dir": "01_Environment", "name": "Environment", "assets": [["ENV-001", "Desk"], ["ENV-002", "Desk_Mat"], ["ENV-003", "Floor"], ["ENV-004", "Background"], ["ENV-005", "Walls"], ["ENV-006", "Accessories"]]},
+  {"dir": "02_PC_Cabinet", "name": "PC Cabinet", "assets": [["CAB-001", "HYTE_Y70_Touch_Infinite"], ["CAB-002", "Cabinet_Frame"], ["CAB-003", "Glass_Panels"], ["CAB-004", "Cabinet_Display"], ["CAB-005", "Internal_Frame"], ["CAB-006", "Ventilation"], ["CAB-007", "Connectors"]]},
+  {"dir": "03_Internal_Hardware", "name": "Internal Hardware", "assets": [["HW-001", "Processor"], ["HW-002", "Motherboard"], ["HW-003", "GPU"], ["HW-004", "RAM"], ["HW-005", "SSD"], ["HW-006", "Power_Supply"], ["HW-007", "Cooling_Fans"], ["HW-008", "Liquid_Cooling"], ["HW-009", "Heat_Sinks"], ["HW-010", "PCB"], ["HW-011", "Circuit_Traces"], ["HW-012", "Capacitors"], ["HW-013", "Microchips"], ["HW-014", "Processor_Socket"], ["HW-015", "Internal_Cables"], ["HW-016", "Internal_Connectors"]]},
+  {"dir": "04_Computing_Devices", "name": "Computing Devices", "assets": [["DEV-001", "Codex_Micro"], ["DEV-002", "NVIDIA_DGX_Spark"], ["DEV-003", "DGX_Internal_Hardware"], ["DEV-004", "Codex_Internal_PCB"], ["DEV-005", "Custom_Keycaps"]]},
+  {"dir": "05_Displays", "name": "Displays", "assets": [["DSP-001", "Samsung_Odyssey_G8_G80SD"], ["DSP-002", "Government_Monitor"], ["DSP-003", "Monitor_Arms"], ["DSP-004", "Display_Stand"], ["DSP-005", "Display_Surfaces"]]},
+  {"dir": "06_Peripherals", "name": "Peripherals", "assets": [["PER-001", "Keychron_Q6_Max"], ["PER-002", "Mouse"], ["PER-003", "Docking_Station"], ["PER-004", "Keyboard_Switches"], ["PER-005", "Keyboard_Keycaps"]]},
+  {"dir": "07_Connectivity", "name": "Connectivity", "assets": [["CON-001", "USB_Cables"], ["CON-002", "Display_Cables"], ["CON-003", "Power_Cables"], ["CON-004", "Network_Cables"], ["CON-005", "Cable_Connectors"], ["CON-006", "Cable_Management"], ["CON-007", "Signal_Paths"], ["CON-008", "Connection_Anchors"]]},
+  {"dir": "08_Shared_Effects", "name": "Shared Effects", "assets": [["FX-001", "Energy_Pulse"], ["FX-002", "Circuit_Illumination"], ["FX-003", "Signal_Transmission"], ["FX-004", "Particles"], ["FX-005", "Volumetric_Light"], ["FX-006", "Screen_Activation"], ["FX-007", "Device_Activation"]]},
+  {"dir": "09_Common_Components", "name": "Common Components", "folder_without_id": true, "assets": [["COM-001", "Screws"], ["COM-002", "Bolts"], ["COM-003", "Ports"], ["COM-004", "Buttons"], ["COM-005", "LEDs"], ["COM-006", "Connectors"], ["COM-007", "Electronic_Parts"]]}
+ ],
+ "proposed_subassemblies": {
+  "_note": "PROPOSED parent relationships inferred from asset names; not approved. Confirm during VISUAL_ESTABLISHMENT.",
+  "CAB-002": "CAB-001", "CAB-003": "CAB-001", "CAB-004": "CAB-001", "CAB-005": "CAB-001", "CAB-006": "CAB-001", "CAB-007": "CAB-001",
+  "DEV-003": "DEV-002", "DEV-004": "DEV-001", "PER-004": "PER-001", "PER-005": "PER-001"
+ },
+ "materials": [
+  {"dir": "01_Metals", "items": ["Brushed_Aluminum", "Anodized_Aluminum", "Stainless_Steel", "Copper", "Gold", "Painted_Metal"]},
+  {"dir": "02_Glass", "items": ["Tempered_Glass", "Smoked_Glass", "Display_Glass"]},
+  {"dir": "03_Plastics", "items": ["Matte_Plastic", "Glossy_Plastic", "ABS", "Keycap_Plastic"]},
+  {"dir": "04_Electronics", "items": ["Silicon", "PCB", "Circuit_Traces", "Solder", "Electronic_Contacts"]},
+  {"dir": "05_Emissive", "items": ["LED", "RGB", "Screen_Emission", "Signal_Emission", "Circuit_Emission"]},
+  {"dir": "06_Environment", "items": ["Wood", "Rubber", "Fabric", "Desk_Surface"]}
+ ]
+}

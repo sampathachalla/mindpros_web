@@ -1,0 +1,19 @@
+{
+ "id": "P04-C01",
+ "state": "entry",
+ "defined": false,
+ "camera_position": null,
+ "camera_rotation": null,
+ "focal_length_mm": null,
+ "focus_distance_m": null,
+ "lighting_state": null,
+ "material_state": null,
+ "device_activation_state": null,
+ "signal_state": null,
+ "animation_timing": null,
+ "object_transforms": null,
+ "aperture_fstop": null,
+ "simulation_state": null,
+ "environment_version": null,
+ "asset_versions": null
+}

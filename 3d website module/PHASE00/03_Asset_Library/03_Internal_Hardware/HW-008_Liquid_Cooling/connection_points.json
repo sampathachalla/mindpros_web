@@ -1,5 +1,176 @@
 {
  "asset_id": "HW-008",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "connection_points": [
+  {
+   "name": "RAD_INLET",
+   "position_mm": [
+    67,
+    185,
+    2
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "upper fitting, coolant in from the pump"
+  },
+  {
+   "name": "RAD_OUTLET",
+   "position_mm": [
+    67,
+    185,
+    -11.5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "lower fitting, coolant back to the pump"
+  },
+  {
+   "name": "RAD_FIN_ENTRY",
+   "position_mm": [
+    0,
+    -175,
+    16
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "start of a slide along the fin field (roof side)"
+  },
+  {
+   "name": "RAD_FIN_EXIT",
+   "position_mm": [
+    0,
+    165,
+    16
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "end of the slide, before the tank"
+  },
+  {
+   "name": "RAD_FAN_SIDE",
+   "position_mm": [
+    0,
+    8.5,
+    -60
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "looks up at the fan side, middle fan"
+  },
+  {
+   "name": "HOSE_PUMP_IN",
+   "position_mm": [
+    57.9,
+    58.0,
+    -127.0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "upper hose end, in the pump's top collar (approved PC position)"
+  },
+  {
+   "name": "HOSE_PUMP_OUT",
+   "position_mm": [
+    57.9,
+    92.0,
+    -127.0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "lower hose end, in the pump's top collar (approved PC position)"
+  }
+ ],
+ "notes": "Radiator close-up anchors (EMPTYs, forward = local -Z, up = local +Y), positions in mm in the radiator asset frame.",
+ "anchors_pump": [
+  {
+   "name": "PUMP_PLATE",
+   "position_mm": [
+    0,
+    0,
+    5.5
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "copper plate, looks up at it from the processor"
+  },
+  {
+   "name": "PUMP_DISPLAY",
+   "position_mm": [
+    0,
+    0,
+    39
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "display middle"
+  },
+  {
+   "name": "PUMP_EDGE",
+   "position_mm": [
+    40.7,
+    0,
+    32.2
+   ],
+   "forward": [
+    -1,
+    0,
+    0
+   ],
+   "use": "lit edge"
+  },
+  {
+   "name": "PUMP_FITTING_IN",
+   "position_mm": [
+    17,
+    46.5,
+    23.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "inlet hose (HW-008T tube at tower y 78)"
+  },
+  {
+   "name": "PUMP_FITTING_OUT",
+   "position_mm": [
+    -17,
+    46.5,
+    23.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "outlet hose (tower y 112)"
+  }
+ ]
 }

@@ -1,0 +1,8 @@
+{
+ "system": "METRIC",
+ "scale_length": 1.0,
+ "length_unit": "METERS",
+ "mass_unit": "KILOGRAMS",
+ "rotation": "DEGREES",
+ "authoring_note": "Sculta authors in mm via units('mm'); glTF interchange is metres"
+}

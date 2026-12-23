@@ -1,0 +1,59 @@
+{
+ "_source": "owner brief section 30 + measured results (docs/pipeline/setup-report.md)",
+ "profiles": {
+  "P01_GEOMETRY": {
+   "engine": "sculta quad render",
+   "resolution": [
+    512,
+    512
+   ],
+   "purpose": "shape, proportion",
+   "command": "python production/tools/asset.py build <ID>"
+  },
+  "P02_COMPOSITION": {
+   "engine": "jolteon realtime --backend cpu (single asset) | blender workbench (scene)",
+   "resolution": [
+    960,
+    540
+   ],
+   "purpose": "positioning, camera composition"
+  },
+  "P03_FAST_MATERIAL": {
+   "engine": "blender eevee (authoritative) | jolteon fast --backend cpu (quick GLB check)",
+   "resolution": [
+    1280,
+    720
+   ],
+   "purpose": "materials, lighting, reflections"
+  },
+  "P04_CINEMATIC_KEYFRAME": {
+   "engine": "blender cycles optix",
+   "samples": [
+    16,
+    32
+   ],
+   "resolution": [
+    1280,
+    720
+   ],
+   "denoise": true,
+   "note": "Jolteon path tracing not usable on GPU here"
+  },
+  "P05_ANIMATION_PREVIEW": {
+   "engine": "blender workbench -> eevee",
+   "resolution": [
+    854,
+    480
+   ],
+   "alt_resolution": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "frame_step": [
+    2,
+    3
+   ]
+  }
+ }
+}

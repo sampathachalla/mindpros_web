@@ -1,6 +1,8 @@
 {
  "asset_id": "HW-006",
- "depends_on": [],
+ "depends_on": [
+  "HW-007"
+ ],
  "proposed_parent": null,
  "used_by_components": []
 }

@@ -1,0 +1,498 @@
+{
+ "blend": "06_Master_Workstation/02_Assembly/MW_P00_Master_v021.blend",
+ "preview": "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-11_master_960x540_v021.png",
+ "layout": "reference_layout",
+ "basis": "bounding boxes of the built, render-visible meshes, curves and text (screen content not compared)",
+ "brief_landmarks": [
+  {
+   "landmark": "logo_center",
+   "brief": [
+    50,
+    16
+   ],
+   "projected": [
+    50.13,
+    16.76
+   ],
+   "max_err_pct": 0.76,
+   "status": "PASS"
+  },
+  {
+   "landmark": "government_monitor_bounds",
+   "brief": {
+    "x": [
+     19,
+     36
+    ],
+    "y": [
+     24,
+     74
+    ]
+   },
+   "projected": {
+    "x": [
+     18.75,
+     35.65
+    ],
+    "y": [
+     23.46,
+     73.31
+    ]
+   },
+   "max_err_pct": 0.69,
+   "status": "PASS"
+  },
+  {
+   "landmark": "products_monitor_bounds",
+   "brief": {
+    "x": [
+     36,
+     65
+    ],
+    "y": [
+     34,
+     65
+    ]
+   },
+   "projected": {
+    "x": [
+     35.59,
+     65.01
+    ],
+    "y": [
+     34.51,
+     65.05
+    ]
+   },
+   "max_err_pct": 0.51,
+   "status": "PASS"
+  },
+  {
+   "landmark": "webcam_center",
+   "brief": [
+    50,
+    31
+   ],
+   "projected": [
+    50.31,
+    33.42
+   ],
+   "max_err_pct": 2.42,
+   "status": "PASS"
+  },
+  {
+   "landmark": "tower_bounds",
+   "brief": {
+    "x": [
+     70,
+     96
+    ],
+    "y": [
+     38,
+     86
+    ]
+   },
+   "projected": {
+    "x": [
+     69.14,
+     96.87
+    ],
+    "y": [
+     38.86,
+     83.88
+    ]
+   },
+   "max_err_pct": 2.12,
+   "status": "PASS"
+  },
+  {
+   "landmark": "router_center",
+   "brief": [
+    12,
+    72
+   ],
+   "projected": [
+    12.95,
+    72.0
+   ],
+   "max_err_pct": 0.95,
+   "status": "PASS"
+  },
+  {
+   "landmark": "spark_center",
+   "brief": [
+    64,
+    75
+   ],
+   "projected": [
+    64.12,
+    75.32
+   ],
+   "max_err_pct": 0.32,
+   "status": "PASS"
+  },
+  {
+   "landmark": "codex_center",
+   "brief": [
+    30,
+    85
+   ],
+   "projected": [
+    30.63,
+    84.57
+   ],
+   "max_err_pct": 0.63,
+   "status": "PASS"
+  },
+  {
+   "landmark": "keyboard_center",
+   "brief": [
+    50,
+    84
+   ],
+   "projected": [
+    49.9,
+    84.59
+   ],
+   "max_err_pct": 0.59,
+   "status": "PASS"
+  },
+  {
+   "landmark": "mouse_center",
+   "brief": [
+    70,
+    85
+   ],
+   "projected": [
+    69.81,
+    84.8
+   ],
+   "max_err_pct": 0.2,
+   "status": "PASS"
+  },
+  {
+   "landmark": "front_desk_edge_y",
+   "brief": 95,
+   "projected": 95.85,
+   "max_err_pct": 0.85,
+   "status": "PASS"
+  }
+ ],
+ "projected_bounds_pct": {
+  "sign": {
+   "x": [
+    36.85,
+    63.41
+   ],
+   "y": [
+    7.49,
+    26.02
+   ],
+   "center": [
+    50.13,
+    16.76
+   ]
+  },
+  "government": {
+   "x": [
+    18.75,
+    35.65
+   ],
+   "y": [
+    23.46,
+    73.31
+   ],
+   "center": [
+    27.2,
+    48.39
+   ]
+  },
+  "products": {
+   "x": [
+    35.59,
+    65.01
+   ],
+   "y": [
+    34.51,
+    65.05
+   ],
+   "center": [
+    50.3,
+    49.78
+   ]
+  },
+  "webcam": {
+   "x": [
+    48.96,
+    51.65
+   ],
+   "y": [
+    28.26,
+    38.58
+   ],
+   "center": [
+    50.31,
+    33.42
+   ]
+  },
+  "tower": {
+   "x": [
+    69.14,
+    96.87
+   ],
+   "y": [
+    38.86,
+    83.88
+   ],
+   "center": [
+    83.01,
+    61.37
+   ]
+  },
+  "router": {
+   "x": [
+    8.86,
+    17.04
+   ],
+   "y": [
+    62.21,
+    81.8
+   ],
+   "center": [
+    12.95,
+    72.0
+   ]
+  },
+  "spark": {
+   "x": [
+    60.38,
+    67.86
+   ],
+   "y": [
+    72.63,
+    78.02
+   ],
+   "center": [
+    64.12,
+    75.32
+   ]
+  },
+  "codex": {
+   "x": [
+    25.87,
+    35.39
+   ],
+   "y": [
+    81.4,
+    87.75
+   ],
+   "center": [
+    30.63,
+    84.57
+   ]
+  },
+  "keyboard": {
+   "x": [
+    35.93,
+    63.87
+   ],
+   "y": [
+    81.04,
+    88.15
+   ],
+   "center": [
+    49.9,
+    84.59
+   ]
+  },
+  "mouse": {
+   "x": [
+    66.88,
+    72.74
+   ],
+   "y": [
+    81.45,
+    88.14
+   ],
+   "center": [
+    69.81,
+    84.8
+   ]
+  }
+ },
+ "superseded_landmarks": [
+  {
+   "landmark": "logo_center",
+   "brief": [
+    50,
+    16
+   ],
+   "projected": [
+    53.64,
+    23.56
+   ],
+   "max_err_pct": 7.56,
+   "status": "CONFLICT"
+  },
+  {
+   "landmark": "government_monitor_bounds",
+   "brief": {
+    "x": [
+     19,
+     36
+    ],
+    "y": [
+     24,
+     74
+    ]
+   },
+   "projected": {
+    "x": [
+     18.75,
+     35.65
+    ],
+    "y": [
+     23.46,
+     73.31
+    ]
+   },
+   "max_err_pct": 0.69,
+   "status": "PASS"
+  },
+  {
+   "landmark": "products_monitor_bounds",
+   "brief": {
+    "x": [
+     36,
+     65
+    ],
+    "y": [
+     34,
+     65
+    ]
+   },
+   "projected": {
+    "x": [
+     35.59,
+     65.01
+    ],
+    "y": [
+     34.51,
+     65.05
+    ]
+   },
+   "max_err_pct": 0.51,
+   "status": "PASS"
+  },
+  {
+   "landmark": "webcam_center",
+   "brief": [
+    50,
+    31
+   ],
+   "projected": [
+    50.31,
+    33.42
+   ],
+   "max_err_pct": 2.42,
+   "status": "PASS"
+  },
+  {
+   "landmark": "tower_bounds",
+   "brief": {
+    "x": [
+     70,
+     96
+    ],
+    "y": [
+     38,
+     86
+    ]
+   },
+   "projected": {
+    "x": [
+     69.14,
+     96.87
+    ],
+    "y": [
+     38.86,
+     83.88
+    ]
+   },
+   "max_err_pct": 2.12,
+   "status": "PASS"
+  },
+  {
+   "landmark": "router_center",
+   "brief": [
+    12,
+    72
+   ],
+   "projected": [
+    12.95,
+    72.0
+   ],
+   "max_err_pct": 0.95,
+   "status": "PASS"
+  },
+  {
+   "landmark": "spark_center",
+   "brief": [
+    64,
+    75
+   ],
+   "projected": [
+    64.12,
+    75.32
+   ],
+   "max_err_pct": 0.32,
+   "status": "PASS"
+  },
+  {
+   "landmark": "codex_center",
+   "brief": [
+    30,
+    85
+   ],
+   "projected": [
+    30.63,
+    84.57
+   ],
+   "max_err_pct": 0.63,
+   "status": "PASS"
+  },
+  {
+   "landmark": "keyboard_center",
+   "brief": [
+    50,
+    84
+   ],
+   "projected": [
+    49.9,
+    84.59
+   ],
+   "max_err_pct": 0.59,
+   "status": "PASS"
+  },
+  {
+   "landmark": "mouse_center",
+   "brief": [
+    70,
+    85
+   ],
+   "projected": [
+    69.81,
+    84.8
+   ],
+   "max_err_pct": 0.2,
+   "status": "PASS"
+  },
+  {
+   "landmark": "front_desk_edge_y",
+   "brief": 95,
+   "projected": 95.85,
+   "max_err_pct": 0.85,
+   "status": "PASS"
+  }
+ ]
+}

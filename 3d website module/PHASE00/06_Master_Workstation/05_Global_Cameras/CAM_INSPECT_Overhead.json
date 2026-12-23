@@ -1,0 +1,27 @@
+{
+ "status": "STATIC_INSPECTION_P00_11 (not approved, not animated)",
+ "role": "overhead layout",
+ "location_m": [
+  0.0,
+  0.0,
+  2.35
+ ],
+ "rotation_deg": [
+  0.02,
+  -0.0,
+  0.0
+ ],
+ "target_m": [
+  0.0,
+  0.0005,
+  0.75
+ ],
+ "lens_mm": 24,
+ "sensor_mm": 36,
+ "sensor_fit": "HORIZONTAL",
+ "clip": [
+  0.005,
+  20
+ ],
+ "aspect": "16:9"
+}

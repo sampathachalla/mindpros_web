@@ -1,0 +1,30 @@
+{
+ "component_id": "P03-C02",
+ "name": "Six Core Capabilities",
+ "lcg_id": "LCG03",
+ "status": "PLANNED",
+ "device_id": "DEV-001",
+ "shared_assets": [
+  "DEV-001"
+ ],
+ "local_assets": [],
+ "destinations": [
+  "P10",
+  "P11"
+ ],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 10,
+ "lcg_order": 2,
+ "previous_component": "P03-C01",
+ "next_component": "P10-C01",
+ "path": "07_LCG_Production/LCG03_Capabilities/P03-C02_Six_Core_Capabilities",
+ "web": {
+  "react_dir": "app/src/experiences/LCG03-Capabilities/components/P03-C02-SixCoreCapabilities",
+  "public_dir": "app/public/cinematic/LCG03/P03-C02",
+  "export_dir": "07_LCG_Production/LCG03_Capabilities/P03-C02_Six_Core_Capabilities/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

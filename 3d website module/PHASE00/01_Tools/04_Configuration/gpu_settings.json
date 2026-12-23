@@ -1,0 +1,21 @@
+{
+ "_verified": "2026-12-21",
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "vram_mb": 6141,
+ "driver": "617.14",
+ "igpu": "Intel Arc (visible to Vulkan; not used)",
+ "system_ram_gb": 15.5,
+ "typical_free_ram_gb": 3,
+ "engines": {
+  "blender_cycles": "OPTIX (verified)",
+  "blender_eevee": "GPU",
+  "jolteon": "cpu (Vulkan broken)",
+  "hullyeah": "cpu",
+  "sculta": "cpu"
+ },
+ "rules": [
+  "one heavy GPU job at a time",
+  "no Rust builds during Cycles renders",
+  "1K textures in development"
+ ]
+}

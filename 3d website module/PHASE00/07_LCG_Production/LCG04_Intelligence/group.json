@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG04",
+ "name": "Intelligence",
+ "status": "PLANNED",
+ "components": [
+  "P07-C01",
+  "P07-C02",
+  "P11-C01",
+  "P11-C02",
+  "P11-C03"
+ ],
+ "component_count": 5,
+ "device_ids": [
+  "DEV-002"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "NVIDIA DGX Spark AI supercomputer; AI services and intelligence environment; technology insights.",
+ "previous_lcg": "LCG03",
+ "next_lcg": "LCG05",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG04_Intelligence"
+}

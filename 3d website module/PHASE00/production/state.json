@@ -1,0 +1,25 @@
+{
+ "status": "complete-pending-user-actions",
+ "updated": "2026-12-21",
+ "engines": {
+  "sculta": "0.4.8-dev@729f70e",
+  "hullyeah": "0.4.0@8f1f97c",
+  "jolteon": "0.1.0@211fdc4 (CPU only)",
+  "bonedry": "0.2.0@d9e3474",
+  "blender": "5.3.1 (Cycles OptiX)"
+ },
+ "mcp": {
+  "goal-planner": "configured, awaiting project approval",
+  "blenderwright": "configured 3.1.1, awaiting approval + Blender server start"
+ },
+ "assets": "none yet (registry empty); integration-test assets live only in F:\\3d-stack\\_integration-test",
+ "open_items": [
+  "Approve project MCP servers (goal-planner, blenderwright) in Claude Code",
+  "Verify Blender MCP end to end: open Blender, N-panel > blenderwright > Start Server, then list scene objects",
+  "Recheck Jolteon Vulkan after the next upstream update"
+ ],
+ "next_step": "Wait for user approval to begin MindPros asset production (start with shared assets and the LCG01 reference list)",
+ "superseded_by": "00_Project_Management/04_Project_State/project_state.json (2026-12-22)",
+ "legacy_setup_stage": "environment-setup",
+ "note": "Legacy setup record (2026-12-21). Project phase lives only in 00_Project_Management/04_Project_State/project_state.json and is set by the owner."
+}

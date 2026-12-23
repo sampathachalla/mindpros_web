@@ -1,10 +1,17 @@
 {
- "asset_id": "HW-012",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-012",
+ "unit": "mm",
+ "size": [
+  45.02,
+  29.12,
+  12.05
+ ],
+ "standard": "SMD sizes 1210, 0805, 0402 (3.2x2.5, 2.0x1.25, 1.0x0.5 mm); cans 6.3, 8 and 10 mm; tantalum 7.3x4.3 mm",
+ "estimates": [
+  "heights",
+  "can groove",
+  "base shape",
+  "sample board",
+  "print"
+ ]
 }

@@ -1,0 +1,9 @@
+{
+ "lcg_id": "LCG06",
+ "requires_master_workstation": "MW10_Final_Approval",
+ "previous_lcg": "LCG05",
+ "next_lcg": "LCG07",
+ "device_ids": [
+  "PER-001"
+ ]
+}

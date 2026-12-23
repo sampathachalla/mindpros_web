@@ -1,0 +1,21 @@
+{
+ "_status": "PROPOSED (owner brief section 13). Adapt subcollections to approved asset designs.",
+ "root": "MINDPROS_WORKSTATION",
+ "children": {
+  "00_WORLD": {},
+  "01_ENVIRONMENT": {"DESK": {}, "BACKGROUND": {}, "ACCESSORIES": {}},
+  "02_PC_CABINET": {"FRAME": {}, "GLASS": {}, "DISPLAY": {}, "STRUCTURE": {}},
+  "03_INTERNAL_HARDWARE": {"PROCESSOR": {}, "MOTHERBOARD": {}, "GPU": {}, "RAM": {}, "STORAGE": {}, "COOLING": {}, "PCB": {}, "INTERNAL_CONNECTIONS": {}},
+  "04_CODEX_MICRO": {"ENCLOSURE": {}, "KEYS": {}, "INTERNAL_PCB": {}, "LIGHTING": {}, "CONNECTIONS": {}},
+  "05_DGX_SPARK": {"ENCLOSURE": {}, "INTERNAL_HARDWARE": {}, "AI_PROCESSOR": {}, "COOLING": {}, "CONNECTIONS": {}},
+  "06_DISPLAYS": {"PRODUCTS_MONITOR": {}, "GOVERNMENT_MONITOR": {}, "MONITOR_ARMS": {}},
+  "07_PERIPHERALS": {"KEYBOARD": {}, "MOUSE": {}, "DOCKING_STATION": {}},
+  "08_CONNECTIVITY": {"PHYSICAL_CABLES": {}, "SIGNAL_PATHS": {}, "CONNECTION_ANCHORS": {}},
+  "09_SHARED_EFFECTS": {},
+  "10_GLOBAL_LIGHTING": {},
+  "11_GLOBAL_CAMERAS": {},
+  "12_REFERENCE_OBJECTS": {},
+  "13_VALIDATION_HELPERS": {}
+ },
+ "naming_note": "Blender collection names are global per file; duplicate child names (ENCLOSURE, COOLING, CONNECTIONS...) are prefixed with the parent key's suffix, e.g. CODEX_MICRO.ENCLOSURE, by collection_manager.py."
+}

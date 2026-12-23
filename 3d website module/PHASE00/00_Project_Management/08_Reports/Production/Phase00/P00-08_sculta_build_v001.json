@@ -1,0 +1,38 @@
+{
+ "AST-008": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-008_Webcam\\02_Sculta\\Exports\\AST-008_v001.glb",
+  "source": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-008_Webcam\\02_Sculta\\Scripts\\AST-008_v001.sculta",
+  "sculta_preview": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-008_Webcam\\08_Previews\\Geometry\\AST-008_v001_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-008_Webcam\\08_Previews\\Jolteon\\AST-008_v001_jolteon_cpu.png",
+  "lint": [
+   "LINT: 7 finding(s)",
+   "- [WARN|PART_INTERSECTION] cam_aperture<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_barrel<->cam_face: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_barrel<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_face<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_indicator<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_ring_inner<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] cam_ring_outer<->cam_shell: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "OK [94.5ms cpu:fast] 960x540 hash=a2e6762df08feb43 strict=PASS"
+  ]
+ },
+ "AST-009": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\02_Sculta\\Exports\\AST-009_v001.glb",
+  "source": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\02_Sculta\\Scripts\\AST-009_v001.sculta",
+  "sculta_preview": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\08_Previews\\Geometry\\AST-009_v001_sculta.png",
+  "jolteon_preview": null,
+  "lint": [
+   "LINT: 3 finding(s)",
+   "- [WARN|FLOATING_SHELL] router_marks: 3 disconnected shells in one part (overlap/union or split into named parts)",
+   "- [WARN|THIN_WALL] router_marks: paper-thin geometry (wall_proxy=0.0022 < 0.0050)",
+   "- [WARN|PART_INTERSECTION] router_body<->router_kickstand: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [9.7ms cpu:fast] 960x540 hash=f1d09ef88310cc88 strict=FAIL"
+  ]
+ }
+}

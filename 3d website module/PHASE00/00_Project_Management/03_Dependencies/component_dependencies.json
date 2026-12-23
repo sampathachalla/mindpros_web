@@ -1,0 +1,323 @@
+{
+ "components": {
+  "P01-C01": {
+   "shared_assets": [
+    "HW-001",
+    "CAB-001"
+   ],
+   "continuity_from": null,
+   "lcg": "LCG01",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P02-C01": {
+   "shared_assets": [
+    "HW-001",
+    "CAB-001"
+   ],
+   "continuity_from": "P01-C01",
+   "lcg": "LCG01",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P02-C02": {
+   "shared_assets": [
+    "HW-001",
+    "CAB-001"
+   ],
+   "continuity_from": "P02-C01",
+   "lcg": "LCG01",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P01-C02": {
+   "shared_assets": [
+    "CAB-001"
+   ],
+   "continuity_from": "P02-C02",
+   "lcg": "LCG02",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P03-C03": {
+   "shared_assets": [
+    "CAB-001"
+   ],
+   "continuity_from": "P01-C02",
+   "lcg": "LCG02",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P01-C06": {
+   "shared_assets": [
+    "CAB-001"
+   ],
+   "continuity_from": "P03-C03",
+   "lcg": "LCG02",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C05": {
+   "shared_assets": [
+    "CAB-001"
+   ],
+   "continuity_from": "P01-C06",
+   "lcg": "LCG02",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C06": {
+   "shared_assets": [
+    "CAB-001"
+   ],
+   "continuity_from": "P06-C05",
+   "lcg": "LCG02",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P03-C01": {
+   "shared_assets": [
+    "DEV-001"
+   ],
+   "continuity_from": "P06-C06",
+   "lcg": "LCG03",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P03-C02": {
+   "shared_assets": [
+    "DEV-001"
+   ],
+   "continuity_from": "P03-C01",
+   "lcg": "LCG03",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P10-C01": {
+   "shared_assets": [
+    "DEV-001"
+   ],
+   "continuity_from": "P03-C02",
+   "lcg": "LCG03",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P10-C02": {
+   "shared_assets": [
+    "DEV-001"
+   ],
+   "continuity_from": "P10-C01",
+   "lcg": "LCG03",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P10-C03": {
+   "shared_assets": [
+    "DEV-001"
+   ],
+   "continuity_from": "P10-C02",
+   "lcg": "LCG03",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P07-C01": {
+   "shared_assets": [
+    "DEV-002"
+   ],
+   "continuity_from": "P10-C03",
+   "lcg": "LCG04",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P07-C02": {
+   "shared_assets": [
+    "DEV-002"
+   ],
+   "continuity_from": "P07-C01",
+   "lcg": "LCG04",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P11-C01": {
+   "shared_assets": [
+    "DEV-002"
+   ],
+   "continuity_from": "P07-C02",
+   "lcg": "LCG04",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P11-C02": {
+   "shared_assets": [
+    "DEV-002"
+   ],
+   "continuity_from": "P11-C01",
+   "lcg": "LCG04",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P11-C03": {
+   "shared_assets": [
+    "DEV-002"
+   ],
+   "continuity_from": "P11-C02",
+   "lcg": "LCG04",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P04-C01": {
+   "shared_assets": [
+    "DSP-001"
+   ],
+   "continuity_from": "P11-C03",
+   "lcg": "LCG05",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P04-C03": {
+   "shared_assets": [
+    "DSP-001"
+   ],
+   "continuity_from": "P04-C01",
+   "lcg": "LCG05",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P04-C02": {
+   "shared_assets": [
+    "DSP-001"
+   ],
+   "continuity_from": "P04-C03",
+   "lcg": "LCG05",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P04-C04": {
+   "shared_assets": [
+    "DSP-001"
+   ],
+   "continuity_from": "P04-C02",
+   "lcg": "LCG05",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P04-C05": {
+   "shared_assets": [
+    "DSP-001"
+   ],
+   "continuity_from": "P04-C04",
+   "lcg": "LCG05",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C01": {
+   "shared_assets": [
+    "PER-001"
+   ],
+   "continuity_from": "P04-C05",
+   "lcg": "LCG06",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C02": {
+   "shared_assets": [
+    "PER-001"
+   ],
+   "continuity_from": "P06-C01",
+   "lcg": "LCG06",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C03": {
+   "shared_assets": [
+    "PER-001"
+   ],
+   "continuity_from": "P06-C02",
+   "lcg": "LCG06",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P06-C04": {
+   "shared_assets": [
+    "PER-001"
+   ],
+   "continuity_from": "P06-C03",
+   "lcg": "LCG06",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P02-C03": {
+   "shared_assets": [
+    "PER-001"
+   ],
+   "continuity_from": "P06-C04",
+   "lcg": "LCG06",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P05-C01": {
+   "shared_assets": [
+    "DSP-002"
+   ],
+   "continuity_from": "P02-C03",
+   "lcg": "LCG07",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P05-C02": {
+   "shared_assets": [
+    "DSP-002"
+   ],
+   "continuity_from": "P05-C01",
+   "lcg": "LCG07",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P05-C03": {
+   "shared_assets": [
+    "DSP-002"
+   ],
+   "continuity_from": "P05-C02",
+   "lcg": "LCG07",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P05-C04": {
+   "shared_assets": [
+    "DSP-002"
+   ],
+   "continuity_from": "P05-C03",
+   "lcg": "LCG07",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P08-C01": {
+   "shared_assets": [],
+   "continuity_from": "P05-C04",
+   "lcg": "LCG08",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P08-C04": {
+   "shared_assets": [],
+   "continuity_from": "P08-C01",
+   "lcg": "LCG08",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P08-C02": {
+   "shared_assets": [],
+   "continuity_from": "P08-C04",
+   "lcg": "LCG08",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P08-C03": {
+   "shared_assets": [],
+   "continuity_from": "P08-C02",
+   "lcg": "LCG08",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P08-C05": {
+   "shared_assets": [],
+   "continuity_from": "P08-C03",
+   "lcg": "LCG08",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P09-C01": {
+   "shared_assets": [],
+   "continuity_from": "P08-C05",
+   "lcg": "LCG09",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P09-C05": {
+   "shared_assets": [],
+   "continuity_from": "P09-C01",
+   "lcg": "LCG09",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P09-C02": {
+   "shared_assets": [],
+   "continuity_from": "P09-C05",
+   "lcg": "LCG09",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P09-C03": {
+   "shared_assets": [],
+   "continuity_from": "P09-C02",
+   "lcg": "LCG09",
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "P09-C04": {
+   "shared_assets": [],
+   "continuity_from": "P09-C03",
+   "lcg": "LCG09",
+   "requires_master_workstation": "MW10_Final_Approval"
+  }
+ }
+}

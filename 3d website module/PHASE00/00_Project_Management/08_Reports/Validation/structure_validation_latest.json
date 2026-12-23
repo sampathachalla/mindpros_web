@@ -1,0 +1,163 @@
+{
+ "generated": "2026-12-23T10:41:04",
+ "passed": 26,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "root files present",
+   "ok": true,
+   "detail": "7/7",
+   "items": []
+  },
+  {
+   "check": "14 numbered root directories",
+   "ok": true,
+   "detail": "14/14",
+   "items": []
+  },
+  {
+   "check": "all JSON metadata parses",
+   "ok": true,
+   "detail": "2699 files",
+   "items": []
+  },
+  {
+   "check": "registries match schemas",
+   "ok": true,
+   "detail": "asset/component/lcg/transition",
+   "items": []
+  },
+  {
+   "check": "nine registered LCGs",
+   "ok": true,
+   "detail": "9",
+   "items": []
+  },
+  {
+   "check": "exactly 42 unique components",
+   "ok": true,
+   "detail": "42 unique of 42",
+   "items": []
+  },
+  {
+   "check": "component distribution per LCG",
+   "ok": true,
+   "detail": "{\"LCG01\": 3, \"LCG02\": 5, \"LCG03\": 5, \"LCG04\": 5, \"LCG05\": 5, \"LCG06\": 5, \"LCG07\": 4, \"LCG08\": 5, \"LCG09\": 5}",
+   "items": []
+  },
+  {
+   "check": "narrative order preserved (not sorted by ID)",
+   "ok": true,
+   "detail": "registry order == brief order",
+   "items": []
+  },
+  {
+   "check": "six internal P10/P11 components, no duplicates",
+   "ok": true,
+   "detail": "P10-C01, P10-C02, P10-C03, P11-C01, P11-C02, P11-C03",
+   "items": []
+  },
+  {
+   "check": "8 sequential group transitions",
+   "ok": true,
+   "detail": "8",
+   "items": []
+  },
+  {
+   "check": "7 detail navigation links",
+   "ok": true,
+   "detail": "7",
+   "items": []
+  },
+  {
+   "check": "unique transition IDs",
+   "ok": true,
+   "detail": "15",
+   "items": []
+  },
+  {
+   "check": "dependency references valid",
+   "ok": true,
+   "detail": "174 graph edges",
+   "items": []
+  },
+  {
+   "check": "no duplicate asset IDs or folders",
+   "ok": true,
+   "detail": "67 assets",
+   "items": []
+  },
+  {
+   "check": "entity folders follow templates",
+   "ok": true,
+   "detail": "assets, LCGs, components, transitions",
+   "items": []
+  },
+  {
+   "check": "templates present",
+   "ok": true,
+   "detail": "6/6",
+   "items": []
+  },
+  {
+   "check": "master workstation checkpoint folders",
+   "ok": true,
+   "detail": "10/10",
+   "items": []
+  },
+  {
+   "check": "status values valid",
+   "ok": true,
+   "detail": "",
+   "items": []
+  },
+  {
+   "check": "nothing approved without owner approval",
+   "ok": true,
+   "detail": "",
+   "items": []
+  },
+  {
+   "check": "project state readable",
+   "ok": true,
+   "detail": "phase='PHASE_00_MASTER_WORKSTATION' (set only on owner instruction)",
+   "items": []
+  },
+  {
+   "check": "no invalid .blend files",
+   "ok": true,
+   "detail": "418 .blend file(s)",
+   "items": []
+  },
+  {
+   "check": "no empty placeholder scripts",
+   "ok": true,
+   "detail": "",
+   "items": []
+  },
+  {
+   "check": "script registry truthful",
+   "ok": true,
+   "detail": "60 implemented, 88 planned",
+   "items": []
+  },
+  {
+   "check": "no spaces in generated names",
+   "ok": true,
+   "detail": "",
+   "items": []
+  },
+  {
+   "check": "no exposed credentials",
+   "ok": true,
+   "detail": "pattern scan of text files",
+   "items": []
+  },
+  {
+   "check": "MCP configuration (goal-planner, blenderwright)",
+   "ok": true,
+   "detail": "servers: goal-planner, blenderwright; approval/connection status is checked in Claude Code (claude mcp list)",
+   "items": []
+  }
+ ]
+}

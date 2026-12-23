@@ -1,0 +1,25 @@
+{
+ "component_id": "P09-C05",
+ "name": "Global Presence",
+ "lcg_id": "LCG09",
+ "status": "PLANNED",
+ "device_id": null,
+ "shared_assets": [],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 39,
+ "lcg_order": 2,
+ "previous_component": "P09-C01",
+ "next_component": "P09-C02",
+ "path": "07_LCG_Production/LCG09_Connectivity/P09-C05_Global_Presence",
+ "web": {
+  "react_dir": "app/src/experiences/LCG09-Connectivity/components/P09-C05-GlobalPresence",
+  "public_dir": "app/public/cinematic/LCG09/P09-C05",
+  "export_dir": "07_LCG_Production/LCG09_Connectivity/P09-C05_Global_Presence/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "DSP-003": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\05_Displays\\DSP-003_Monitor_Arms\\02_Sculta\\Exports\\DSP-003_v002.glb",
+  "source": "03_Asset_Library\\05_Displays\\DSP-003_Monitor_Arms\\02_Sculta\\Scripts\\DSP-003_v002.sculta",
+  "sculta_preview": "03_Asset_Library\\05_Displays\\DSP-003_Monitor_Arms\\08_Previews\\Geometry\\DSP-003_v002_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\05_Displays\\DSP-003_Monitor_Arms\\08_Previews\\Jolteon\\DSP-003_v002_jolteon_cpu.png",
+  "lint": [
+   "LINT: 14 finding(s)",
+   "- [WARN|PART_INTERSECTION] arm_base_hub<->arm_pole: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_clamp_jaw<->arm_clamp_screw: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_clamp_jaw<->arm_clamp_spine: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_government_body<->arm_government_hinge_pin: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_government_hinge_pin<->arm_government_lug: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_government_hinge_pin<->arm_government_shoulder: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] arm_government_lug<->arm_government_shoulder: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "OK [166.2ms cpu:fast] 960x540 hash=604f335b97f2a5e3 strict=PASS",
+   "cam: pos=(-0.64,-0.61,0.61) fov=48 clear=999.00m clip=0 nan=0"
+  ],
+  "bytes": 217100
+ }
+}

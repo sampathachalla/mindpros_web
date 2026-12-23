@@ -2,19 +2,65 @@
  "asset_id": "HW-015",
  "name": "Internal Cables",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
- "geometry_source": null,
- "blender_file": null,
- "materials": [],
+ "status": "APPROVED",
+ "version": "v001, in_pc_v001",
+ "dimensions": {
+  "width": 191.48,
+  "height": 145.25,
+  "depth": 11.5,
+  "unit": "mm"
+ },
+ "source_references": [
+  "Standard sizes: power plugs at 4.2 mm pitch (24 and 8 pins), 16-pin plug at 3.0 mm pitch",
+  "Estimates: plug bodies, sleeve thickness, length (short display pieces), combs",
+  "Look: the board, heat sinks and cables of the approved PC (CAB-001); no outside picture and no generated picture used"
+ ],
+ "geometry_source": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-015 (parts in hw_kit.py)",
+ "blender_file": "04_Blender/HW-015_v001.blend",
+ "materials": [
+  "HW_Braid",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_Plastic",
+  "HW_Plastic_Grey"
+ ],
  "dependencies": [],
- "connection_points": [],
- "approved": false,
+ "connection_points": [
+  "CABLE_ATX24_PLUG",
+  "CABLE_CPU_PLUG",
+  "CABLE_GPU_PLUG"
+ ],
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,
  "path": "03_Asset_Library/03_Internal_Hardware/HW-015_Internal_Cables",
- "used_by_components": []
+ "used_by_components": [],
+ "variants": {
+  "in_pc": {
+   "use": "LCG02 cable scenes: 24-pin, two 8-pin and 16-pin cables, each plug seated in its socket",
+   "note": "Placed in the motherboard frame; the ends go behind the board tray",
+   "build_script": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-015_in_pc (parts in hw_closeups.py)",
+   "render_script": "05_Blender/02_Scripts/Assets/render_hw.py",
+   "blender_file": "04_Blender/HW-015_in_pc_v001.blend",
+   "glb": "11_Exports/GLB/HW-015_in_pc_v001.glb",
+   "previews": "08_Previews/Cycles/in_pc_v001",
+   "size_mm": [
+    113.54,
+    253.61,
+    218.8
+   ],
+   "standard": "plug pitch 4.2 mm; graphics card plug 3.0 x 3.2 mm as the socket of HW-003",
+   "estimates": [
+    "route: that of the approved PC",
+    "plugs, combs, sleeves"
+   ],
+   "materials": [
+    "HW_Braid",
+    "HW_Plastic",
+    "HW_Plastic_Grey"
+   ],
+   "triangles": 204488
+  }
+ }
 }

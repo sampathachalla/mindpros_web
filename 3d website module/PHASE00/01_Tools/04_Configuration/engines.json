@@ -1,0 +1,78 @@
+{
+ "_verified": "2026-12-21 (docs/pipeline/setup-report.md)",
+ "root": "F:/3d-stack",
+ "engines": {
+  "sculta": {
+   "repo": "https://github.com/wrong-nebula/sculta",
+   "commit": "729f70e",
+   "version": "0.4.8-dev",
+   "cli": "sculta/target/release/sculta.exe",
+   "mcp": "sculta/target/release/sculta-mcp.exe",
+   "gpu": false,
+   "status": "INSTALLED_AND_VERIFIED",
+   "verified": [
+    "eval --strict --scene",
+    "GLB export with named parts",
+    "quad PNG render",
+    "lint/critique"
+   ]
+  },
+  "hullyeah": {
+   "repo": "https://github.com/wrong-nebula/hullyeah",
+   "commit": "8f1f97c",
+   "version": "0.4.0",
+   "cli": "hullyeah/target/release/hullyeah.exe",
+   "mcp": "hullyeah/target/release/hullyeah-mcp.exe",
+   "gpu": false,
+   "gpu_note": "gpu feature is Apple Metal only",
+   "status": "INSTALLED_AND_VERIFIED",
+   "verified": [
+    "inspect",
+    "weld(preserve_parts)",
+    "fix_normals",
+    "audit",
+    "uv_pack",
+    "assert watertight"
+   ]
+  },
+  "jolteon": {
+   "repo": "https://github.com/wrong-nebula/jolteon",
+   "commit": "211fdc4",
+   "version": "0.1.0",
+   "cli": "jolteon/target/release/jolteon.exe",
+   "mcp": "jolteon/target/release/jolteon-mcp.exe",
+   "gpu": "BROKEN",
+   "gpu_note": "Vulkan: wrong materials/NaN (realtime, fast), path tracing fails (compute.rs:230). Use --backend cpu. jolteon-mcp is CPU-only.",
+   "status": "INSTALLED_PARTIALLY_VERIFIED",
+   "verified": [
+    "render --mode realtime|fast|pt --backend cpu"
+   ]
+  },
+  "bonedry": {
+   "repo": "https://github.com/wrong-nebula/bonedry",
+   "commit": "d9e3474",
+   "version": "0.2.0",
+   "cli": "bonedry/target/release/bonedry.exe",
+   "mcp": "bonedry/target/release/bonedry.exe mcp",
+   "gpu": false,
+   "status": "INSTALLED_AND_VERIFIED",
+   "verified": [
+    "rig_from_parts",
+    "hinge/slider/fixed joints",
+    "animate+actuate",
+    "GLB TRS clip export"
+   ],
+   "caveats": [
+    "GLB export drops TEXCOORD_0/TANGENT",
+    "one material per mesh",
+    "--out relative to script folder"
+   ]
+  },
+  "goal_planner": {
+   "path": "sculta/examples/goal-planner/gateway.py",
+   "python": ">=3.10",
+   "status": "VERIFIED_STANDALONE",
+   "tests": "goal-planner 9/9, rigid-stack 6/6 (2026-12-21)"
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "_about": "Phase 00 master workstation scene configuration (project equivalent of phase00/config/scene.json). Values marked estimate come from MindPROS_Phase00.md and are starting points to be tuned against 00_master.webp; final values are recorded here after matching. Nothing here is approved.",
+ "version": 2,
+ "phase": "PHASE_00_MASTER_WORKSTATION",
+ "brief": "00_Project_Management/01_Documentation/Source_Documents/MindPROS_Phase00.md",
+ "units": {
+  "blender": "metres",
+  "unit_scale": 1.0,
+  "product_dimensions": "mm (this file); converted once to metres at build time (x 0.001)",
+  "fps": 30
+ },
+ "coordinates": {
+  "up": "+Z",
+  "camera_right": "+X",
+  "toward_wall": "+Y",
+  "floor_z": 0.0,
+  "origin": "on the floor, directly below the desk centre",
+  "gltf_interchange": "Y-up GLB, converted by the Blender glTF importer (verified 00.01 round trip)"
+ },
+ "layout_presets": {
+  "active": "reference_layout",
+  "reference_layout": "Government (AST-007) portrait on the left, Products (AST-005) landscape at centre",
+  "dual_landscape": "both panels landscape, same objects; arms and left panel refitted; alternate camera only if needed"
+ },
+ "camera": {
+  "CAM_MASTER": {
+   "status": "FITTED_P00_02 (not approved)",
+   "location_m": [
+    0.0028,
+    -1.1981,
+    1.0343
+   ],
+   "rotation_deg": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "lens_mm": 20.039,
+   "sensor_mm": 36,
+   "sensor_fit": "HORIZONTAL",
+   "shift_x": 0.0,
+   "shift_y": 0.03907,
+   "roll_deg": 0.0,
+   "aspect": "16:9",
+   "reference_resolution": [
+    2048,
+    1152
+   ],
+   "preview_resolution": [
+    960,
+    540
+   ],
+   "fit_file": "06_Master_Workstation/01_Layout/camera_fit_desk095.json",
+   "alternative_fit": "06_Master_Workstation/01_Layout/camera_fit_free_desk.json",
+   "note": "level camera, verticals vertical, framing by lens shift (Blender convention: +shift_y moves the frame up)"
+  },
+  "landmarks_pct_from_top_left": {
+   "logo_center": [
+    50,
+    16
+   ],
+   "government_monitor_bounds": {
+    "x": [
+     19,
+     36
+    ],
+    "y": [
+     24,
+     74
+    ]
+   },
+   "products_monitor_bounds": {
+    "x": [
+     36,
+     65
+    ],
+    "y": [
+     34,
+     65
+    ]
+   },
+   "webcam_center": [
+    50,
+    31
+   ],
+   "tower_bounds": {
+    "x": [
+     70,
+     96
+    ],
+    "y": [
+     38,
+     86
+    ]
+   },
+   "router_center": [
+    12,
+    72
+   ],
+   "spark_center": [
+    64,
+    75
+   ],
+   "codex_center": [
+    30,
+    85
+   ],
+   "keyboard_center": [
+    50,
+    84
+   ],
+   "mouse_center": [
+    70,
+    85
+   ],
+   "front_desk_edge_y": 95
+  },
+  "landmark_tolerance_pct": 3,
+  "CAM_MASTER_brief_estimate": {
+   "location_m": [
+    0.0,
+    -2.65,
+    1.29
+   ],
+   "target_m": [
+    0.0,
+    0.15,
+    1.07
+   ],
+   "sensor_mm": 36,
+   "lens_mm": 40
+  }
+ },
+ "devices_mm": {
+  "AST-012_desk": {
+   "width": 2400,
+   "depth": 950,
+   "top_height": 750,
+   "top_thickness": 40,
+   "status": "width/height/depth kept at brief estimate; depth 0.95 held fixed in fit"
+  },
+  "AST-005_AST-007_panel_active_area": {
+   "width": 700,
+   "height": 394,
+   "status": "estimate",
+   "model": "Samsung Odyssey OLED G8 G80SD 32-inch"
+  },
+  "AST-002_tower": {
+   "width": 320,
+   "depth": 470,
+   "height": 470,
+   "status": "estimate",
+   "model": "HYTE Y70 Touch Infinite"
+  },
+  "AST-004_spark": {
+   "width": 150,
+   "depth": 150,
+   "height": 50.5,
+   "status": "estimate",
+   "model": "NVIDIA DGX Spark"
+  },
+  "AST-006_keyboard": {
+   "width": 446,
+   "depth": 137,
+   "status": "estimate",
+   "model": "Keychron Q6 Max"
+  },
+  "AST-003_codex": {
+   "status": "TBD from reference",
+   "model": "Codex Micro"
+  },
+  "AST-008_webcam": {
+   "status": "TBD from reference",
+   "model": "Dell UltraSharp WB7022"
+  },
+  "AST-009_router": {
+   "status": "TBD from reference",
+   "model": "unverified (upright white wedge; earlier notes said Starlink Gen 3)"
+  },
+  "AST-010_mouse": {
+   "status": "TBD from reference",
+   "model": "Logitech MX Master 4 Graphite"
+  },
+  "AST-013_mat": {
+   "status": "TBD from reference"
+  },
+  "AST-014_sign": {
+   "status": "TBD from reference"
+  }
+ },
+ "asset_id_map": {
+  "_note": "Phase 00 AST IDs map to the existing registry IDs. Registry IDs stay authoritative; AST IDs are kept as aliases on object roots (custom property mp_ast_id).",
+  "AST-001": {
+   "registry": "HW-001",
+   "name": "Processor (CPU package, socket, lid, TIM, cooler)",
+   "parent": "AST-002"
+  },
+  "AST-002": {
+   "registry": "CAB-001",
+   "name": "HYTE Y70 Touch Infinite tower"
+  },
+  "AST-003": {
+   "registry": "DEV-001",
+   "name": "Codex Micro"
+  },
+  "AST-004": {
+   "registry": "DEV-002",
+   "name": "NVIDIA DGX Spark"
+  },
+  "AST-005": {
+   "registry": "DSP-001",
+   "name": "Products display (G80SD instance)"
+  },
+  "AST-006": {
+   "registry": "PER-001",
+   "name": "Keychron Q6 Max"
+  },
+  "AST-007": {
+   "registry": "DSP-002",
+   "name": "Government display (G80SD instance, shares panel model)"
+  },
+  "AST-008": {
+   "registry": "PROPOSED PER-006",
+   "name": "Webcam Dell UltraSharp WB7022",
+   "note": "not in registry yet; create at 00.08"
+  },
+  "AST-009": {
+   "registry": "PROPOSED PER-007",
+   "name": "Router (model unverified)",
+   "note": "not in registry yet; create at 00.08"
+  },
+  "AST-010": {
+   "registry": "PER-002",
+   "name": "Mouse MX Master 4 Graphite"
+  },
+  "AST-011": {
+   "registry": "DSP-003",
+   "name": "Dual monitor arm"
+  },
+  "AST-012": {
+   "registry": "ENV-001",
+   "name": "Desk"
+  },
+  "AST-013": {
+   "registry": "ENV-002",
+   "name": "Desk mat"
+  },
+  "AST-014": {
+   "registry": "PROPOSED ENV-007",
+   "name": "MindPROS wall sign",
+   "note": "not in registry yet; create at 00.03"
+  },
+  "AST-015": {
+   "registry": "ENV-005",
+   "name": "Wall panel and acoustic slats"
+  },
+  "AST-016": {
+   "registry": [
+    "CON-001",
+    "CON-002",
+    "CON-003",
+    "CON-004",
+    "CON-005"
+   ],
+   "name": "Physical cables and connector ends"
+  },
+  "AST-017": {
+   "registry": "CON-006",
+   "name": "Under-desk cable tray"
+  }
+ },
+ "quality_profile": {
+  "active": "development",
+  "development": {
+   "textures": "1K",
+   "bevels": "modest",
+   "instancing": true,
+   "proxies": true,
+   "vram_budget_gb": 6,
+   "ram_budget_gb": 16,
+   "observed_free_ram_gb": 3.0
+  },
+  "close_up": {
+   "textures": "2K-4K only for lettering, screens and macro shots"
+  }
+ },
+ "references": {
+  "dir": "02_Visual_References/02_Workstation/Phase00_References",
+  "manifest": "02_Visual_References/02_Workstation/Phase00_References/reference_manifest.json",
+  "master": "00_master.webp"
+ },
+ "paths": {
+  "config": "06_Master_Workstation/01_Layout",
+  "assets": "03_Asset_Library/<category>/<ID>_<Name>",
+  "exchange": "06_Master_Workstation/02_Assembly/Exchange",
+  "blender": "06_Master_Workstation/02_Assembly",
+  "previews": "06_Master_Workstation/09_Previews",
+  "reports": "00_Project_Management/08_Reports/Production/Phase00",
+  "scripts_orchestration": "09_Automation/03_Asset_Generation/Phase00",
+  "tests": "05_Blender/11_Tests/Phase00_RoundTrip"
+ }
+}

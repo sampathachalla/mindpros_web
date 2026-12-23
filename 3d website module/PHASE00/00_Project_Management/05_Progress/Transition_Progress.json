@@ -1,0 +1,24 @@
+{
+ "generated": "2026-12-23T10:29:07",
+ "total": 15,
+ "by_status": {
+  "PLANNED": 15
+ },
+ "items": {
+  "TR_LCG01_to_LCG02": "PLANNED",
+  "TR_LCG02_to_LCG03": "PLANNED",
+  "TR_LCG03_to_LCG04": "PLANNED",
+  "TR_LCG04_to_LCG05": "PLANNED",
+  "TR_LCG05_to_LCG06": "PLANNED",
+  "TR_LCG06_to_LCG07": "PLANNED",
+  "TR_LCG07_to_LCG08": "PLANNED",
+  "TR_LCG08_to_LCG09": "PLANNED",
+  "TR_P03-C02_to_P10": "PLANNED",
+  "TR_P03-C02_to_P11": "PLANNED",
+  "TR_P04-C05_to_P11": "PLANNED",
+  "TR_P07-C02_to_P11": "PLANNED",
+  "TR_P07-C02_to_P10": "PLANNED",
+  "TR_P07-C02_to_P03": "PLANNED",
+  "TR_P07-C02_to_P05": "PLANNED"
+ }
+}

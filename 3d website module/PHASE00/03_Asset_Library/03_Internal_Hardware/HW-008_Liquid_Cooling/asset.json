@@ -2,19 +2,150 @@
  "asset_id": "HW-008",
  "name": "Liquid Cooling",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
+ "status": "APPROVED",
+ "version": "radiator_v008, tubes_v005, pump_v001",
+ "dimensions": {
+  "radiator_closeup_mm": [
+   142.6,
+   390.5,
+   144.2
+  ],
+  "pump_closeup_mm": [
+   94.2,
+   94.2,
+   46.0
+  ]
+ },
+ "source_references": [
+  "01_References/Nano_Banana/REF-HW-008-01_radiator_fins.png"
+ ],
  "geometry_source": "02_Sculta/Scripts/HW-008_v002.sculta",
  "blender_file": "06_Master_Workstation/02_Assembly/MW_P00_Master_v034.blend",
- "materials": [],
+ "materials": [
+  "HW_Bezel_Plate",
+  "HW_Cold_Plate",
+  "HW_Display_Line",
+  "HW_Display_White",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Plastic",
+  "HW_Pump_Dark",
+  "HW_Pump_Glass",
+  "HW_Pump_Gloss",
+  "HW_Pump_Light",
+  "HW_Pump_Metal",
+  "HW_Pump_Metal_Dark",
+  "HW_Steel",
+  "MP_Rad_Fin",
+  "MP_Rad_Fitting",
+  "MP_Rad_Hose",
+  "MP_Rad_Print",
+  "MP_Rad_Rail",
+  "MP_Rad_Tank",
+  "MP_Rad_Tube"
+ ],
  "dependencies": [],
  "connection_points": [],
- "approved": false,
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,
  "path": "03_Asset_Library/03_Internal_Hardware/HW-008_Liquid_Cooling",
- "used_by_components": []
+ "used_by_components": [],
+ "variants": {
+  "pc_approved": {
+   "note": "plain radiator box and pump inside the approved PC (master v039); unchanged",
+   "geometry_source": "02_Sculta/Scripts/HW-008_v002.sculta"
+  },
+  "radiator_closeup": {
+   "use": "LCG02 scene 08 (camera slides between the fins); standalone, linked only into shot files",
+   "geometry_source": "02_Sculta/Scripts/HW-008_radiator_v002.sculta",
+   "build_script": "04_Blender/Scripts/build_radiator.py",
+   "render_script": "04_Blender/Scripts/render_radiator.py",
+   "blender_file": "04_Blender/HW-008_radiator_v008.blend",
+   "glb": "11_Exports/GLB/HW-008_radiator_v008.glb",
+   "previews": "08_Previews/Cycles/radiator_v008",
+   "superseded": [
+    "radiator_v001",
+    "radiator_v002",
+    "radiator_v003",
+    "radiator_v004",
+    "radiator_v005",
+    "radiator_v006",
+    "radiator_v007"
+   ],
+   "size_mm": [
+    139.6,
+    390.5,
+    144.2
+   ],
+   "pc_frame": "approved PC tower frame = asset frame translated by (-45, 20, 445) mm, no rotation",
+   "core": "12 flat tubes, 13 fin gaps of folded zigzag fins, 16 per inch (estimate), 0.09 mm sheet, black paint with bare metal edges",
+   "materials": [
+    "MP_Rad_Fin",
+    "MP_Rad_Tube",
+    "MP_Rad_Rail",
+    "MP_Rad_Tank",
+    "MP_Rad_Fitting",
+    "MP_Rad_Print",
+    "MP_Rad_Hose"
+   ]
+  },
+  "tubes_bendable": {
+   "use": "LCG01 P01-C01 (prompt 03): the pump lifts off the processor; replaces AST_002_cooler_tubes and AST_002_cooler_collars in shot files",
+   "build_script": "04_Blender/Scripts/build_tubes.py",
+   "render_script": "04_Blender/Scripts/render_tubes.py",
+   "shared": "04_Blender/Scripts/hw008_common.py",
+   "blender_file": "04_Blender/HW-008_tubes_v005.blend",
+   "glb": "11_Exports/GLB/HW-008_tubes_v005.glb (rest state)",
+   "previews": "08_Previews/Cycles/tubes_v005 (front, hero, side at 0, 18, 36 mm lift; *_sheet.jpg)",
+   "superseded": [
+    "tubes_v001",
+    "tubes_v002",
+    "tubes_v003",
+    "tubes_v004"
+   ],
+   "frame": "approved PC tower frame (local frame of AST_002_PC_Tower)",
+   "rig": "NURBS hoses; pump ends hooked to HW-008T__pump_lift (strengths 1, 1, 0.85, 0.5, 0.2); lift axis -x, 36 mm full (FLOW-P01-C01-01)",
+   "checks": "no contact with radiator, board, RAM, roof fans or pump body at 0, 18 and 36 mm; only the pump fittings (designed). Hose length grows 3.8 % (inlet) and 4.9 % (outlet) at full lift"
+  },
+  "pump_closeup": {
+   "use": "LCG01 pump scenes: lit edge, display, copper plate; the whole pump can lift off the processor together with the bendable tubes v005",
+   "note": "In the PC it sits 2.35 mm higher than the plain pump of the approved PC, because it rests on the real processor and socket. The approved PC is unchanged",
+   "build_script": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-008_pump (parts in hw_closeups.py)",
+   "render_script": "05_Blender/02_Scripts/Assets/render_hw.py",
+   "blender_file": "04_Blender/HW-008_pump_v001.blend",
+   "glb": "11_Exports/GLB/HW-008_pump_v001.glb",
+   "previews": "08_Previews/Cycles/pump_v001",
+   "size_mm": [
+    94.2,
+    94.2,
+    46.0
+   ],
+   "standard": "none",
+   "estimates": [
+    "all sizes: those of the approved pump (radius 41 mm, measured in the PC reference)",
+    "studs, springs, power socket and ribs are added detail"
+   ],
+   "materials": [
+    "HW_Bezel_Plate",
+    "HW_Cold_Plate",
+    "HW_Display_Line",
+    "HW_Display_White",
+    "HW_Gold",
+    "HW_Hole",
+    "HW_IC_Print",
+    "HW_Plastic",
+    "HW_Pump_Dark",
+    "HW_Pump_Glass",
+    "HW_Pump_Gloss",
+    "HW_Pump_Light",
+    "HW_Pump_Metal",
+    "HW_Pump_Metal_Dark",
+    "HW_Steel"
+   ],
+   "triangles": 77876
+  }
+ }
 }

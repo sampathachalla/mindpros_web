@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG01",
+ "name": "Identity",
+ "status": "PLANNED",
+ "components": [
+  "P01-C01",
+  "P02-C01",
+  "P02-C02"
+ ],
+ "component_count": 3,
+ "device_ids": [
+  "HW-001"
+ ],
+ "context_asset_ids": [
+  "CAB-001"
+ ],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Main PC processor; processor environment inside the HYTE Y70 workstation.",
+ "previous_lcg": null,
+ "next_lcg": "LCG02",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG01_Identity"
+}

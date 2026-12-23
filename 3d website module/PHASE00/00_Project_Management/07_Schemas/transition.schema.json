@@ -1,0 +1,45 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "transition",
+ "type": "object",
+ "required": [
+  "transition_id",
+  "type",
+  "status",
+  "source",
+  "destination",
+  "source_component",
+  "destination_component"
+ ],
+ "properties": {
+  "transition_id": {
+   "type": "string",
+   "pattern": "^TR_.+_to_.+$"
+  },
+  "status": {
+   "type": "string",
+   "enum": [
+    "PLANNED",
+    "REFERENCE_PENDING",
+    "REFERENCE_READY",
+    "IN_PROGRESS",
+    "PREVIEW_READY",
+    "REVIEW_PENDING",
+    "CHANGES_REQUESTED",
+    "APPROVED",
+    "BLOCKED",
+    "COMPLETED",
+    "ARCHIVED"
+   ]
+  },
+  "type": {
+   "type": "string",
+   "enum": [
+    "SEQUENTIAL",
+    "INTERACTIVE_DETAIL",
+    "RETURN",
+    "INTRA_GROUP"
+   ]
+  }
+ }
+}

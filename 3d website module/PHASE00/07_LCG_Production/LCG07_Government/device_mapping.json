@@ -1,0 +1,9 @@
+{
+ "lcg_id": "LCG07",
+ "device_ids": [
+  "DSP-002"
+ ],
+ "context_asset_ids": [],
+ "assignment": "CONFIRMED",
+ "note": "Vertical government monitor."
+}

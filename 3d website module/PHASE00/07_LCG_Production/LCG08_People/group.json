@@ -1,0 +1,21 @@
+{
+ "lcg_id": "LCG08",
+ "name": "People",
+ "status": "PLANNED",
+ "components": [
+  "P08-C01",
+  "P08-C04",
+  "P08-C02",
+  "P08-C03",
+  "P08-C05"
+ ],
+ "component_count": 5,
+ "device_ids": [],
+ "context_asset_ids": [],
+ "device_assignment": "TBD",
+ "device_note": "TBD: physical device assignment pending final confirmation.",
+ "previous_lcg": "LCG07",
+ "next_lcg": "LCG09",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG08_People"
+}

@@ -1,0 +1,7 @@
+{
+ "lcg_id": "{{LCG_ID}}",
+ "device_ids": [],
+ "context_asset_ids": [],
+ "assignment": "TBD",
+ "note": "{{DEVICE}}"
+}

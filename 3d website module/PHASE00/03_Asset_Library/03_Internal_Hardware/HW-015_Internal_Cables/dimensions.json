@@ -1,10 +1,16 @@
 {
- "asset_id": "HW-015",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-015",
+ "unit": "mm",
+ "size": [
+  191.48,
+  145.25,
+  11.5
+ ],
+ "standard": "power plugs at 4.2 mm pitch (24 and 8 pins), 16-pin plug at 3.0 mm pitch",
+ "estimates": [
+  "plug bodies",
+  "sleeve thickness",
+  "length (short display pieces)",
+  "combs"
+ ]
 }

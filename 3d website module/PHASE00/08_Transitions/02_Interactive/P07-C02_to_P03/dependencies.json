@@ -1,0 +1,9 @@
+{
+ "transition_id": "TR_P07-C02_to_P03",
+ "source": "P07-C02",
+ "destination": "P03",
+ "requires": [
+  "P07-C02",
+  "P03-C01"
+ ]
+}

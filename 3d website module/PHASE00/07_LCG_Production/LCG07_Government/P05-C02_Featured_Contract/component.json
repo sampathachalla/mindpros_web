@@ -1,0 +1,27 @@
+{
+ "component_id": "P05-C02",
+ "name": "Featured Contract",
+ "lcg_id": "LCG07",
+ "status": "PLANNED",
+ "device_id": "DSP-002",
+ "shared_assets": [
+  "DSP-002"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 30,
+ "lcg_order": 2,
+ "previous_component": "P05-C01",
+ "next_component": "P05-C03",
+ "path": "07_LCG_Production/LCG07_Government/P05-C02_Featured_Contract",
+ "web": {
+  "react_dir": "app/src/experiences/LCG07-Government/components/P05-C02-FeaturedContract",
+  "public_dir": "app/public/cinematic/LCG07/P05-C02",
+  "export_dir": "07_LCG_Production/LCG07_Government/P05-C02_Featured_Contract/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

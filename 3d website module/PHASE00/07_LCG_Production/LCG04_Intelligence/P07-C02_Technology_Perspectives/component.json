@@ -1,0 +1,32 @@
+{
+ "component_id": "P07-C02",
+ "name": "Technology Perspectives",
+ "lcg_id": "LCG04",
+ "status": "PLANNED",
+ "device_id": "DEV-002",
+ "shared_assets": [
+  "DEV-002"
+ ],
+ "local_assets": [],
+ "destinations": [
+  "P11",
+  "P10",
+  "P03",
+  "P05"
+ ],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 15,
+ "lcg_order": 2,
+ "previous_component": "P07-C01",
+ "next_component": "P11-C01",
+ "path": "07_LCG_Production/LCG04_Intelligence/P07-C02_Technology_Perspectives",
+ "web": {
+  "react_dir": "app/src/experiences/LCG04-Intelligence/components/P07-C02-TechnologyPerspectives",
+  "public_dir": "app/public/cinematic/LCG04/P07-C02",
+  "export_dir": "07_LCG_Production/LCG04_Intelligence/P07-C02_Technology_Perspectives/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

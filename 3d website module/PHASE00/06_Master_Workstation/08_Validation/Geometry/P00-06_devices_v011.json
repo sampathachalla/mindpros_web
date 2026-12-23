@@ -1,0 +1,364 @@
+{
+ "stage": "06",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v010.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v011.blend",
+ "versions": "DEV-001=v005,DEV-002=v002",
+ "checks": [
+  {
+   "check": "Codex size 121.9 x 121.9 x 33.3 mm (+-1 mm)",
+   "pass": true,
+   "value": [
+    121.9,
+    122.45,
+    33.05
+   ]
+  },
+  {
+   "check": "Spark size 150 x 150 x 50.5 mm (+-0.5 mm)",
+   "pass": false,
+   "value": [
+    150.0,
+    151.35,
+    50.5
+   ]
+  },
+  {
+   "check": "Codex on the desk mat (feet at its root)",
+   "pass": true,
+   "value": 0.753
+  },
+  {
+   "check": "Spark on the desk top (z 0.750)",
+   "pass": true,
+   "value": 0.7499
+  },
+  {
+   "check": "Codex: 12 keys with switches and stems, 6 capability keys, 2 assigned",
+   "pass": true,
+   "value": [
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "check": "Codex keycaps instanced per kind (3 meshes)",
+   "pass": true,
+   "value": 3
+  },
+  {
+   "check": "Codex: every key presses 2 mm without collision (stem follows)",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "Codex keycaps do not touch each other",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "no intersection: Codex vs keyboard",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: Spark vs Products monitor",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: Spark vs monitor arm",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: Spark vs tower",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: Codex vs Government monitor",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "Spark cover is separate and clears the body",
+   "pass": false,
+   "value": [
+    "AST_004_spark_cover"
+   ]
+  },
+  {
+   "check": "CAM_MASTER: Codex top unobstructed (3 rays)",
+   "pass": false,
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "check": "CAM_MASTER: Spark top unobstructed (3 rays)",
+   "pass": true,
+   "value": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "check": "INSIGHTS_HUB inside the Spark shell",
+   "pass": true,
+   "value": [
+    -35.0,
+    20.0,
+    37.0
+   ]
+  },
+  {
+   "check": "AI_ENTRY inside the Spark shell",
+   "pass": true,
+   "value": [
+    35.0,
+    20.0,
+    37.0
+   ]
+  },
+  {
+   "check": "STAFF_ENTRY inside the Codex base",
+   "pass": true,
+   "value": [
+    -10.8,
+    -6.8,
+    15.0
+   ]
+  },
+  {
+   "check": "CODEX_AI sits on its key K_R3C1 (xy offset < 0.5 mm)",
+   "pass": true,
+   "value": [
+    0.0,
+    0.0,
+    10.7
+   ]
+  },
+  {
+   "check": "CODEX_STAFF sits on its key K_R3C2 (xy offset < 0.5 mm)",
+   "pass": true,
+   "value": [
+    0.0,
+    0.0,
+    10.7
+   ]
+  },
+  {
+   "check": "port anchors point outward (+Y), interior/overview anchors look down",
+   "pass": true,
+   "value": {
+    "CODEX_OVERVIEW": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "CODEX_AI": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "CODEX_STAFF": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "CODEX_USB": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "STAFF_ENTRY": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "SPARK_IO": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "INSIGHTS_HUB": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "AI_ENTRY": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    402,
+    402,
+    16
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "AI_ENTRY",
+    "CODEX_AI",
+    "CODEX_OVERVIEW",
+    "CODEX_STAFF",
+    "CODEX_USB",
+    "INSIGHTS_HUB",
+    "SPARK_IO",
+    "STAFF_ENTRY"
+   ]
+  }
+ ],
+ "measures": {
+  "codex_cam_master_pct": [
+   25.87,
+   35.39,
+   81.4,
+   87.75
+  ],
+  "spark_cam_master_pct": [
+   60.38,
+   67.86,
+   72.63,
+   78.02
+  ],
+  "codex_size_mm": [
+   121.9,
+   122.45,
+   33.05
+  ],
+  "spark_size_mm": [
+   150.0,
+   151.35,
+   50.5
+  ]
+ },
+ "codex_keys": {
+  "K_R1C2": {
+   "capability": null
+  },
+  "K_R1C3": {
+   "capability": null
+  },
+  "K_R2C1": {
+   "capability": null
+  },
+  "K_R2C2": {
+   "capability": null
+  },
+  "K_R2C3": {
+   "capability": null
+  },
+  "K_R2C4": {
+   "capability": null
+  },
+  "K_R3C1": {
+   "capability": "CAP_AI_SERVICES"
+  },
+  "K_R3C2": {
+   "capability": "CAP_IT_STAFFING"
+  },
+  "K_R3C3": {
+   "capability": "CAP_3"
+  },
+  "K_R3C4": {
+   "capability": "CAP_4"
+  },
+  "K_R4C23": {
+   "capability": "CAP_5"
+  },
+  "K_R4C4": {
+   "capability": "CAP_6"
+  }
+ },
+ "anchors": {
+  "CODEX_OVERVIEW": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CODEX_AI": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CODEX_STAFF": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CODEX_USB": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "STAFF_ENTRY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SPARK_IO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "INSIGHTS_HUB": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "AI_ENTRY": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "proxies_removed": 2,
+ "anchor_names": [
+  "CODEX_OVERVIEW",
+  "CODEX_AI",
+  "CODEX_STAFF",
+  "CODEX_USB",
+  "STAFF_ENTRY",
+  "SPARK_IO",
+  "INSIGHTS_HUB",
+  "AI_ENTRY"
+ ],
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_front_master_workbench_v011.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_codex_top_eevee_v011.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_codex_desk_height_eevee_v011.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_spark_desk_height_eevee_v011.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_spark_rear_io_eevee_v011.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-06_spark_cover_removed_eevee_v011.png"
+ ],
+ "object_count": 402,
+ "all_pass": false
+}

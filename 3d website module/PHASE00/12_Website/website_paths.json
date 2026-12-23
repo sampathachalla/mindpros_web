@@ -1,0 +1,11 @@
+{
+ "react_app": "F:\\mindpros\\app",
+ "react_app_exists_at_setup": false,
+ "public_assets_dir": "F:\\mindpros\\app\\public\\cinematic",
+ "note": "Existing React app is referenced, never recreated. Recheck before integration.",
+ "react_app_present": true,
+ "react_app_origin": "copied 2026-12-22 from F:/3Dassetgenerator/mindpros_web/app (git HEAD ec86b43, clean); original left untouched",
+ "experiences_dir": "F:\\\\mindpros\\\\app\\\\src\\\\experiences",
+ "structure_map": "12_Website/01_Manifests/react_structure_map.json",
+ "architecture_doc": "00_Project_Management/01_Documentation/React_Component_Architecture.md"
+}

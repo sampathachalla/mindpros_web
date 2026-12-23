@@ -1,0 +1,20 @@
+{
+ "_meta": {
+  "description": "animations registry",
+  "generated_by": "09_Automation/01_Project/initialize_project.py",
+  "status_values": [
+   "PLANNED",
+   "REFERENCE_PENDING",
+   "REFERENCE_READY",
+   "IN_PROGRESS",
+   "PREVIEW_READY",
+   "REVIEW_PENDING",
+   "CHANGES_REQUESTED",
+   "APPROVED",
+   "BLOCKED",
+   "COMPLETED",
+   "ARCHIVED"
+  ]
+ },
+ "animations": []
+}

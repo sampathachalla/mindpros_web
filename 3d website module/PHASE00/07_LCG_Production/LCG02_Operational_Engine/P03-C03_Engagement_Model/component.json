@@ -1,0 +1,27 @@
+{
+ "component_id": "P03-C03",
+ "name": "Engagement Model",
+ "lcg_id": "LCG02",
+ "status": "PLANNED",
+ "device_id": "CAB-001",
+ "shared_assets": [
+  "CAB-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 5,
+ "lcg_order": 2,
+ "previous_component": "P01-C02",
+ "next_component": "P01-C06",
+ "path": "07_LCG_Production/LCG02_Operational_Engine/P03-C03_Engagement_Model",
+ "web": {
+  "react_dir": "app/src/experiences/LCG02-Operations/components/P03-C03-EngagementModel",
+  "public_dir": "app/public/cinematic/LCG02/P03-C03",
+  "export_dir": "07_LCG_Production/LCG02_Operational_Engine/P03-C03_Engagement_Model/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

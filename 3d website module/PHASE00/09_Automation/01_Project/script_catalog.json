@@ -1,0 +1,789 @@
+{
+ "_meta": {
+  "description": "Catalog of project scripts. status/exists are recomputed by initialize_project.py. PLANNED = not written yet (no placeholder files exist). implemented_by = existing verified implementation reused instead of duplicating.",
+  "per_entity_template_scripts": {
+   "asset": [
+    "04_Blender/Scripts/build_geometry.py",
+    "04_Blender/Scripts/import_geometry.py",
+    "04_Blender/Scripts/apply_materials.py",
+    "04_Blender/Scripts/setup_modifiers.py",
+    "04_Blender/Scripts/setup_connections.py",
+    "04_Blender/Scripts/validate_asset.py"
+   ],
+   "scene": [
+    "03_Blender/Scripts/setup_scene.py",
+    "03_Blender/Scripts/setup_camera.py",
+    "03_Blender/Scripts/setup_lighting.py",
+    "03_Blender/Scripts/animate_objects.py",
+    "03_Blender/Scripts/animate_camera.py",
+    "03_Blender/Scripts/validate_scene.py"
+   ],
+   "lcg": [
+    "_Group/03_Assembly/assemble_group.py"
+   ]
+  },
+  "verified_pipeline_tools": [
+   "production/tools/asset.py",
+   "production/tools/blender_preview.py",
+   "production/tools/contact_sheet.py",
+   "production/tools/glb_inspect.py",
+   "production/tools/gp_client.py",
+   "production/tools/gp_selftest.py",
+   "production/tools/Check-Env.ps1",
+   "production/tools/Measure-Run.ps1",
+   "production/tools/Run-IntegrationTests.ps1"
+  ]
+ },
+ "scripts": [
+  {
+   "path": "05_Blender/02_Scripts/Core/initialize_project.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/configure_blender.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/configure_gpu.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/configure_units.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/collection_manager.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/scene_manager.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/project_paths.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/import_asset.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/link_asset.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/update_asset.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/export_asset.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/validate_geometry.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/manage_instances.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/setup_origins.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/manage_modifiers.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/create_pbr_material.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/apply_textures.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/create_glass.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/create_metal.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/create_plastic.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/create_emission.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/material_manager.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/studio_lighting.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/ambient_lighting.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/device_lighting.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/hdri_setup.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/rim_lighting.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Lighting/light_manager.py",
+   "kind": "bpy",
+   "area": "Lighting"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/camera_setup.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/camera_rig.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/camera_path.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/camera_tracking.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/depth_of_field.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/focus_control.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Cameras/camera_continuity.py",
+   "kind": "bpy",
+   "area": "Cameras"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/keyframe_manager.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/motion_curves.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/device_animation.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/mechanical_animation.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/transition_manager.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/timeline_manager.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Animation/animation_validator.py",
+   "kind": "bpy",
+   "area": "Animation"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Connectivity/cable_generator.py",
+   "kind": "bpy",
+   "area": "Connectivity"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Connectivity/connection_anchors.py",
+   "kind": "bpy",
+   "area": "Connectivity"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Connectivity/signal_path.py",
+   "kind": "bpy",
+   "area": "Connectivity"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Connectivity/signal_animation.py",
+   "kind": "bpy",
+   "area": "Connectivity"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Connectivity/route_validator.py",
+   "kind": "bpy",
+   "area": "Connectivity"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Effects/signal_pulse.py",
+   "kind": "bpy",
+   "area": "Effects"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Effects/circuit_glow.py",
+   "kind": "bpy",
+   "area": "Effects"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Effects/particle_system.py",
+   "kind": "bpy",
+   "area": "Effects"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Effects/volumetric_effects.py",
+   "kind": "bpy",
+   "area": "Effects"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Effects/screen_activation.py",
+   "kind": "bpy",
+   "area": "Effects"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/preview_render.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/eevee_render.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/cycles_render.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/batch_render.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/render_queue.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/resume_render.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Rendering/render_validation.py",
+   "kind": "bpy",
+   "area": "Rendering"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Compositing/compositor_setup.py",
+   "kind": "bpy",
+   "area": "Compositing"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Compositing/glare.py",
+   "kind": "bpy",
+   "area": "Compositing"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Compositing/color_grading.py",
+   "kind": "bpy",
+   "area": "Compositing"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Compositing/denoising.py",
+   "kind": "bpy",
+   "area": "Compositing"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Compositing/output_management.py",
+   "kind": "bpy",
+   "area": "Compositing"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/save_checkpoint.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/restore_checkpoint.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/scene_inspector.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/memory_monitor.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/dependency_checker.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/file_validator.py",
+   "kind": "bpy",
+   "area": "Utilities"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Utilities/generate_contact_sheet.py",
+   "kind": "bpy",
+   "area": "Utilities",
+   "implemented_by": "production/tools/contact_sheet.py"
+  },
+  {
+   "path": "09_Automation/01_Project/initialize_project.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/create_asset.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/create_component.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/create_scene.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/create_transition.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/update_registry.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/01_Project/validate_structure.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/generate_asset.py",
+   "kind": "python",
+   "area": "03_Asset_Generation",
+   "implemented_by": "production/tools/asset.py (build; legacy production/ layout, adapt before use)"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/optimize_asset.py",
+   "kind": "python",
+   "area": "03_Asset_Generation",
+   "implemented_by": "production/tools/asset.py (condition; legacy layout)"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/rebuild_asset.py",
+   "kind": "python",
+   "area": "03_Asset_Generation",
+   "implemented_by": "production/tools/asset.py (build --force; legacy layout)"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/validate_asset.py",
+   "kind": "python",
+   "area": "03_Asset_Generation"
+  },
+  {
+   "path": "09_Automation/04_Dependency_Manager/resolve_dependencies.py",
+   "kind": "python",
+   "area": "04_Dependency_Manager"
+  },
+  {
+   "path": "09_Automation/04_Dependency_Manager/check_dependencies.py",
+   "kind": "python",
+   "area": "04_Dependency_Manager"
+  },
+  {
+   "path": "09_Automation/04_Dependency_Manager/detect_changes.py",
+   "kind": "python",
+   "area": "04_Dependency_Manager"
+  },
+  {
+   "path": "09_Automation/04_Dependency_Manager/rebuild_affected.py",
+   "kind": "python",
+   "area": "04_Dependency_Manager"
+  },
+  {
+   "path": "09_Automation/05_Preview_Generation/geometry_preview.py",
+   "kind": "python",
+   "area": "05_Preview_Generation",
+   "implemented_by": "production/tools/asset.py (build: L1 quad; legacy layout)"
+  },
+  {
+   "path": "09_Automation/05_Preview_Generation/fast_preview.py",
+   "kind": "python",
+   "area": "05_Preview_Generation",
+   "implemented_by": "production/tools/asset.py (preview 2|3; legacy layout)"
+  },
+  {
+   "path": "09_Automation/05_Preview_Generation/cinematic_preview.py",
+   "kind": "python",
+   "area": "05_Preview_Generation",
+   "implemented_by": "production/tools/asset.py (preview 4; legacy layout)"
+  },
+  {
+   "path": "09_Automation/05_Preview_Generation/animation_preview.py",
+   "kind": "python",
+   "area": "05_Preview_Generation",
+   "implemented_by": "production/tools/blender_preview.py"
+  },
+  {
+   "path": "09_Automation/05_Preview_Generation/contact_sheet.py",
+   "kind": "python",
+   "area": "05_Preview_Generation",
+   "implemented_by": "production/tools/contact_sheet.py"
+  },
+  {
+   "path": "09_Automation/06_Checkpoint_Manager/create_checkpoint.py",
+   "kind": "python",
+   "area": "06_Checkpoint_Manager"
+  },
+  {
+   "path": "09_Automation/06_Checkpoint_Manager/restore_checkpoint.py",
+   "kind": "python",
+   "area": "06_Checkpoint_Manager"
+  },
+  {
+   "path": "09_Automation/06_Checkpoint_Manager/compare_checkpoints.py",
+   "kind": "python",
+   "area": "06_Checkpoint_Manager"
+  },
+  {
+   "path": "09_Automation/06_Checkpoint_Manager/validate_checkpoint.py",
+   "kind": "python",
+   "area": "06_Checkpoint_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/render_queue.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/render_component.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/render_transition.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/render_group.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/resume_render.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/07_Render_Manager/validate_frames.py",
+   "kind": "python",
+   "area": "07_Render_Manager"
+  },
+  {
+   "path": "09_Automation/08_FFmpeg/extract_frames.py",
+   "kind": "python",
+   "area": "08_FFmpeg"
+  },
+  {
+   "path": "09_Automation/08_FFmpeg/encode_preview.py",
+   "kind": "python",
+   "area": "08_FFmpeg"
+  },
+  {
+   "path": "09_Automation/08_FFmpeg/encode_webm.py",
+   "kind": "python",
+   "area": "08_FFmpeg"
+  },
+  {
+   "path": "09_Automation/08_FFmpeg/encode_mp4.py",
+   "kind": "python",
+   "area": "08_FFmpeg"
+  },
+  {
+   "path": "09_Automation/08_FFmpeg/generate_web_sequences.py",
+   "kind": "python",
+   "area": "08_FFmpeg"
+  },
+  {
+   "path": "09_Automation/09_Validation/validate_assets.py",
+   "kind": "python",
+   "area": "09_Validation"
+  },
+  {
+   "path": "09_Automation/09_Validation/validate_components.py",
+   "kind": "python",
+   "area": "09_Validation"
+  },
+  {
+   "path": "09_Automation/09_Validation/validate_continuity.py",
+   "kind": "python",
+   "area": "09_Validation"
+  },
+  {
+   "path": "09_Automation/09_Validation/validate_project.py",
+   "kind": "python",
+   "area": "09_Validation",
+   "implemented_by": "09_Automation/01_Project/validate_structure.py"
+  },
+  {
+   "path": "09_Automation/01_Project/mp_project.py",
+   "kind": "python",
+   "area": "01_Project"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_environment.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_pc.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_internal_hardware.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_devices.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_displays.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_peripherals.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_connectivity.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "06_Master_Workstation/02_Assembly/assemble_workstation.py",
+   "kind": "bpy",
+   "area": "Master_Workstation"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/ingest_references.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/camera_fit.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/make_overlay.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_blockout.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/11_Tests/Phase00_RoundTrip/roundtrip_check.py",
+   "kind": "bpy",
+   "area": "Tests"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_environment.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_environment.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_displays.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_displays.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_tower.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_tower.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_devices.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_input.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "09_Automation/03_Asset_Generation/Phase00/build_periph.py",
+   "kind": "python",
+   "area": "Phase00"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_devices.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_recheck.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_signals.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_consolidate.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_lighting.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_finalize.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_validate.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Materials/mp_material_library.py",
+   "kind": "bpy",
+   "area": "Materials"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Core/visibility_presets.py",
+   "kind": "bpy",
+   "area": "Core"
+  },
+  {
+   "path": "09_Automation/13_Web_Integration/generate_react_structure.py",
+   "kind": "python",
+   "area": "Web_Integration"
+  },
+  {
+   "path": "09_Automation/13_Web_Integration/cinematic_sync.py",
+   "kind": "python",
+   "area": "Web_Integration"
+  },
+  {
+   "path": "09_Automation/13_Web_Integration/cinematic_validate.py",
+   "kind": "python",
+   "area": "Web_Integration"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_items_detail.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_mouse_form.py",
+   "kind": "bpy",
+   "area": "Assets"
+  },
+  {
+   "path": "05_Blender/02_Scripts/Assets/phase00_ssd_fit.py",
+   "kind": "bpy",
+   "area": "Assets"
+  }
+ ]
+}

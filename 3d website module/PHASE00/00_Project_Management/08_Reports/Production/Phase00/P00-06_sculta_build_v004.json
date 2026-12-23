@@ -1,0 +1,13 @@
+{
+ "DEV-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Exports\\DEV-001_v004.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Scripts\\DEV-001_v004.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Geometry\\DEV-001_v004_sculta.png",
+  "jolteon_preview": null,
+  "lint": [],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [10.8ms cpu:fast] 960x540 hash=7234bce61f5dcb65 strict=FAIL"
+  ]
+ }
+}

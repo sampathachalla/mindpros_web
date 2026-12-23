@@ -1,0 +1,218 @@
+{
+ "glb": "F:\\mindpros\\05_Blender\\11_Tests\\Phase00_RoundTrip\\rt_sculta.glb",
+ "blender": "5.3.1",
+ "fps": 30,
+ "import": {
+  "objects": {
+   "RT_TEST": {
+    "type": "EMPTY",
+    "parent": null,
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "world_location": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rt_body": {
+    "type": "MESH",
+    "parent": "RT_TEST",
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "world_location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox_min": [
+     -0.05,
+     -0.03,
+     0.0
+    ],
+    "bbox_max": [
+     0.05,
+     0.03,
+     0.02
+    ],
+    "dims": [
+     0.1,
+     0.06,
+     0.02
+    ],
+    "materials": [
+     "RT_Body"
+    ],
+    "polys": 92
+   },
+   "rt_child": {
+    "type": "EMPTY",
+    "parent": "RT_TEST",
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "world_location": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rt_child.001": {
+    "type": "MESH",
+    "parent": "rt_child",
+    "location": [
+     0.03,
+     0.015,
+     0.02
+    ],
+    "world_location": [
+     0.03,
+     0.015,
+     0.02
+    ],
+    "bbox_min": [
+     0.022,
+     0.007,
+     0.02
+    ],
+    "bbox_max": [
+     0.038,
+     0.023,
+     0.03
+    ],
+    "dims": [
+     0.016,
+     0.016,
+     0.01
+    ],
+    "materials": [
+     "RT_Child"
+    ],
+    "polys": 124
+   }
+  }
+ },
+ "checks_after_import": [
+  {
+   "check": "body and child imported",
+   "pass": true,
+   "value": "rt_body, rt_child.001"
+  },
+  {
+   "check": "body dims 100x60x20 mm (X long, Z up)",
+   "pass": true,
+   "value": [
+    0.1,
+    0.06,
+    0.02
+   ]
+  },
+  {
+   "check": "body sits on Z=0",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "child off-centre at +X 30 mm, +Y 15 mm",
+   "pass": true,
+   "value": [
+    0.03,
+    0.015
+   ]
+  },
+  {
+   "check": "child Z range 20-30 mm (on top)",
+   "pass": true,
+   "value": [
+    0.02,
+    0.03
+   ]
+  },
+  {
+   "check": "child keeps a parent in hierarchy",
+   "pass": true,
+   "value": "rt_child"
+  },
+  {
+   "check": "body material RT_Body",
+   "pass": true,
+   "value": [
+    "RT_Body"
+   ]
+  },
+  {
+   "check": "child material RT_Child",
+   "pass": true,
+   "value": [
+    "RT_Child"
+   ]
+  }
+ ],
+ "checks_after_reopen": [
+  {
+   "check": "body and child imported",
+   "pass": true,
+   "value": "rt_body, rt_child.001"
+  },
+  {
+   "check": "body dims 100x60x20 mm (X long, Z up)",
+   "pass": true,
+   "value": [
+    0.1,
+    0.06,
+    0.02
+   ]
+  },
+  {
+   "check": "body sits on Z=0",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "child off-centre at +X 30 mm, +Y 15 mm",
+   "pass": true,
+   "value": [
+    0.03,
+    0.015
+   ]
+  },
+  {
+   "check": "child Z range 20-30 mm (on top)",
+   "pass": true,
+   "value": [
+    0.02,
+    0.03
+   ]
+  },
+  {
+   "check": "child keeps a parent in hierarchy",
+   "pass": true,
+   "value": "rt_child"
+  },
+  {
+   "check": "body material RT_Body",
+   "pass": true,
+   "value": [
+    "RT_Body"
+   ]
+  },
+  {
+   "check": "child material RT_Child",
+   "pass": true,
+   "value": [
+    "RT_Child"
+   ]
+  }
+ ],
+ "still": "F:\\mindpros\\05_Blender\\11_Tests\\Phase00_RoundTrip\\rt_blender_workbench.png",
+ "blend": "F:\\mindpros\\05_Blender\\11_Tests\\Phase00_RoundTrip\\rt_test_scene.blend",
+ "all_pass": true
+}

@@ -1,0 +1,1413 @@
+{
+ "generated": "2026-12-23T10:29:07",
+ "nodes": [
+  {
+   "id": "ENV-001",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-002",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-003",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-004",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-005",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-006",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-001",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-002",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-003",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-004",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-005",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-006",
+   "kind": "asset"
+  },
+  {
+   "id": "CAB-007",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-001",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-002",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-003",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-004",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-005",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-006",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-007",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-008",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-009",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-010",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-011",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-012",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-013",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-014",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-015",
+   "kind": "asset"
+  },
+  {
+   "id": "HW-016",
+   "kind": "asset"
+  },
+  {
+   "id": "DEV-001",
+   "kind": "asset"
+  },
+  {
+   "id": "DEV-002",
+   "kind": "asset"
+  },
+  {
+   "id": "DEV-003",
+   "kind": "asset"
+  },
+  {
+   "id": "DEV-004",
+   "kind": "asset"
+  },
+  {
+   "id": "DEV-005",
+   "kind": "asset"
+  },
+  {
+   "id": "DSP-001",
+   "kind": "asset"
+  },
+  {
+   "id": "DSP-002",
+   "kind": "asset"
+  },
+  {
+   "id": "DSP-003",
+   "kind": "asset"
+  },
+  {
+   "id": "DSP-004",
+   "kind": "asset"
+  },
+  {
+   "id": "DSP-005",
+   "kind": "asset"
+  },
+  {
+   "id": "PER-001",
+   "kind": "asset"
+  },
+  {
+   "id": "PER-002",
+   "kind": "asset"
+  },
+  {
+   "id": "PER-003",
+   "kind": "asset"
+  },
+  {
+   "id": "PER-004",
+   "kind": "asset"
+  },
+  {
+   "id": "PER-005",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-001",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-002",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-003",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-004",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-005",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-006",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-007",
+   "kind": "asset"
+  },
+  {
+   "id": "CON-008",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-001",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-002",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-003",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-004",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-005",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-006",
+   "kind": "asset"
+  },
+  {
+   "id": "FX-007",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-001",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-002",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-003",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-004",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-005",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-006",
+   "kind": "asset"
+  },
+  {
+   "id": "COM-007",
+   "kind": "asset"
+  },
+  {
+   "id": "ENV-007",
+   "kind": "asset"
+  },
+  {
+   "id": "MASTER_WORKSTATION",
+   "kind": "workstation"
+  },
+  {
+   "id": "LCG01",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG02",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG03",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG04",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG05",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG06",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG07",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG08",
+   "kind": "lcg"
+  },
+  {
+   "id": "LCG09",
+   "kind": "lcg"
+  },
+  {
+   "id": "P01-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P02-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P02-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P01-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P03-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P01-C06",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C05",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C06",
+   "kind": "component"
+  },
+  {
+   "id": "P03-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P03-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P10-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P10-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P10-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P07-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P07-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P11-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P11-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P11-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P04-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P04-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P04-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P04-C04",
+   "kind": "component"
+  },
+  {
+   "id": "P04-C05",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P06-C04",
+   "kind": "component"
+  },
+  {
+   "id": "P02-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P05-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P05-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P05-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P05-C04",
+   "kind": "component"
+  },
+  {
+   "id": "P08-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P08-C04",
+   "kind": "component"
+  },
+  {
+   "id": "P08-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P08-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P08-C05",
+   "kind": "component"
+  },
+  {
+   "id": "P09-C01",
+   "kind": "component"
+  },
+  {
+   "id": "P09-C05",
+   "kind": "component"
+  },
+  {
+   "id": "P09-C02",
+   "kind": "component"
+  },
+  {
+   "id": "P09-C03",
+   "kind": "component"
+  },
+  {
+   "id": "P09-C04",
+   "kind": "component"
+  },
+  {
+   "id": "TR_LCG01_to_LCG02",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG02_to_LCG03",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG03_to_LCG04",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG04_to_LCG05",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG05_to_LCG06",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG06_to_LCG07",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG07_to_LCG08",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_LCG08_to_LCG09",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P03-C02_to_P10",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P03-C02_to_P11",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P04-C05_to_P11",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P07-C02_to_P11",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P07-C02_to_P10",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P07-C02_to_P03",
+   "kind": "transition"
+  },
+  {
+   "id": "TR_P07-C02_to_P05",
+   "kind": "transition"
+  }
+ ],
+ "edges": [
+  {
+   "from": "CAB-002",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "CAB-003",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "CAB-004",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "CAB-005",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "CAB-006",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "CAB-007",
+   "to": "CAB-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "DEV-003",
+   "to": "DEV-002",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "DEV-004",
+   "to": "DEV-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "PER-004",
+   "to": "PER-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "PER-005",
+   "to": "PER-001",
+   "type": "proposed_part_of"
+  },
+  {
+   "from": "LCG01",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG01",
+   "to": "HW-001",
+   "type": "device"
+  },
+  {
+   "from": "LCG02",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG02",
+   "to": "CAB-001",
+   "type": "device"
+  },
+  {
+   "from": "LCG03",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG03",
+   "to": "DEV-001",
+   "type": "device"
+  },
+  {
+   "from": "LCG04",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG04",
+   "to": "DEV-002",
+   "type": "device"
+  },
+  {
+   "from": "LCG05",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG05",
+   "to": "DSP-001",
+   "type": "device"
+  },
+  {
+   "from": "LCG06",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG06",
+   "to": "PER-001",
+   "type": "device"
+  },
+  {
+   "from": "LCG07",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG07",
+   "to": "DSP-002",
+   "type": "device"
+  },
+  {
+   "from": "LCG08",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "LCG09",
+   "to": "MASTER_WORKSTATION",
+   "type": "requires_approved"
+  },
+  {
+   "from": "P01-C01",
+   "to": "LCG01",
+   "type": "member_of"
+  },
+  {
+   "from": "P01-C01",
+   "to": "HW-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P01-C01",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C01",
+   "to": "LCG01",
+   "type": "member_of"
+  },
+  {
+   "from": "P02-C01",
+   "to": "HW-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C01",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C01",
+   "to": "P01-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P02-C02",
+   "to": "LCG01",
+   "type": "member_of"
+  },
+  {
+   "from": "P02-C02",
+   "to": "HW-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C02",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C02",
+   "to": "P02-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P01-C02",
+   "to": "LCG02",
+   "type": "member_of"
+  },
+  {
+   "from": "P01-C02",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P01-C02",
+   "to": "P02-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P03-C03",
+   "to": "LCG02",
+   "type": "member_of"
+  },
+  {
+   "from": "P03-C03",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P03-C03",
+   "to": "P01-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P01-C06",
+   "to": "LCG02",
+   "type": "member_of"
+  },
+  {
+   "from": "P01-C06",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P01-C06",
+   "to": "P03-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C05",
+   "to": "LCG02",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C05",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C05",
+   "to": "P01-C06",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C06",
+   "to": "LCG02",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C06",
+   "to": "CAB-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C06",
+   "to": "P06-C05",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P03-C01",
+   "to": "LCG03",
+   "type": "member_of"
+  },
+  {
+   "from": "P03-C01",
+   "to": "DEV-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P03-C01",
+   "to": "P06-C06",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P03-C02",
+   "to": "LCG03",
+   "type": "member_of"
+  },
+  {
+   "from": "P03-C02",
+   "to": "DEV-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P03-C02",
+   "to": "P03-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P10-C01",
+   "to": "LCG03",
+   "type": "member_of"
+  },
+  {
+   "from": "P10-C01",
+   "to": "DEV-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P10-C01",
+   "to": "P03-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P10-C02",
+   "to": "LCG03",
+   "type": "member_of"
+  },
+  {
+   "from": "P10-C02",
+   "to": "DEV-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P10-C02",
+   "to": "P10-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P10-C03",
+   "to": "LCG03",
+   "type": "member_of"
+  },
+  {
+   "from": "P10-C03",
+   "to": "DEV-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P10-C03",
+   "to": "P10-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P07-C01",
+   "to": "LCG04",
+   "type": "member_of"
+  },
+  {
+   "from": "P07-C01",
+   "to": "DEV-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P07-C01",
+   "to": "P10-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P07-C02",
+   "to": "LCG04",
+   "type": "member_of"
+  },
+  {
+   "from": "P07-C02",
+   "to": "DEV-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P07-C02",
+   "to": "P07-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P11-C01",
+   "to": "LCG04",
+   "type": "member_of"
+  },
+  {
+   "from": "P11-C01",
+   "to": "DEV-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P11-C01",
+   "to": "P07-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P11-C02",
+   "to": "LCG04",
+   "type": "member_of"
+  },
+  {
+   "from": "P11-C02",
+   "to": "DEV-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P11-C02",
+   "to": "P11-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P11-C03",
+   "to": "LCG04",
+   "type": "member_of"
+  },
+  {
+   "from": "P11-C03",
+   "to": "DEV-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P11-C03",
+   "to": "P11-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P04-C01",
+   "to": "LCG05",
+   "type": "member_of"
+  },
+  {
+   "from": "P04-C01",
+   "to": "DSP-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P04-C01",
+   "to": "P11-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P04-C03",
+   "to": "LCG05",
+   "type": "member_of"
+  },
+  {
+   "from": "P04-C03",
+   "to": "DSP-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P04-C03",
+   "to": "P04-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P04-C02",
+   "to": "LCG05",
+   "type": "member_of"
+  },
+  {
+   "from": "P04-C02",
+   "to": "DSP-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P04-C02",
+   "to": "P04-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P04-C04",
+   "to": "LCG05",
+   "type": "member_of"
+  },
+  {
+   "from": "P04-C04",
+   "to": "DSP-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P04-C04",
+   "to": "P04-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P04-C05",
+   "to": "LCG05",
+   "type": "member_of"
+  },
+  {
+   "from": "P04-C05",
+   "to": "DSP-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P04-C05",
+   "to": "P04-C04",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C01",
+   "to": "LCG06",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C01",
+   "to": "PER-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C01",
+   "to": "P04-C05",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C02",
+   "to": "LCG06",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C02",
+   "to": "PER-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C02",
+   "to": "P06-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C03",
+   "to": "LCG06",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C03",
+   "to": "PER-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C03",
+   "to": "P06-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P06-C04",
+   "to": "LCG06",
+   "type": "member_of"
+  },
+  {
+   "from": "P06-C04",
+   "to": "PER-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P06-C04",
+   "to": "P06-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P02-C03",
+   "to": "LCG06",
+   "type": "member_of"
+  },
+  {
+   "from": "P02-C03",
+   "to": "PER-001",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P02-C03",
+   "to": "P06-C04",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P05-C01",
+   "to": "LCG07",
+   "type": "member_of"
+  },
+  {
+   "from": "P05-C01",
+   "to": "DSP-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P05-C01",
+   "to": "P02-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P05-C02",
+   "to": "LCG07",
+   "type": "member_of"
+  },
+  {
+   "from": "P05-C02",
+   "to": "DSP-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P05-C02",
+   "to": "P05-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P05-C03",
+   "to": "LCG07",
+   "type": "member_of"
+  },
+  {
+   "from": "P05-C03",
+   "to": "DSP-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P05-C03",
+   "to": "P05-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P05-C04",
+   "to": "LCG07",
+   "type": "member_of"
+  },
+  {
+   "from": "P05-C04",
+   "to": "DSP-002",
+   "type": "uses_asset"
+  },
+  {
+   "from": "P05-C04",
+   "to": "P05-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P08-C01",
+   "to": "LCG08",
+   "type": "member_of"
+  },
+  {
+   "from": "P08-C01",
+   "to": "P05-C04",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P08-C04",
+   "to": "LCG08",
+   "type": "member_of"
+  },
+  {
+   "from": "P08-C04",
+   "to": "P08-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P08-C02",
+   "to": "LCG08",
+   "type": "member_of"
+  },
+  {
+   "from": "P08-C02",
+   "to": "P08-C04",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P08-C03",
+   "to": "LCG08",
+   "type": "member_of"
+  },
+  {
+   "from": "P08-C03",
+   "to": "P08-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P08-C05",
+   "to": "LCG08",
+   "type": "member_of"
+  },
+  {
+   "from": "P08-C05",
+   "to": "P08-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P09-C01",
+   "to": "LCG09",
+   "type": "member_of"
+  },
+  {
+   "from": "P09-C01",
+   "to": "P08-C05",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P09-C05",
+   "to": "LCG09",
+   "type": "member_of"
+  },
+  {
+   "from": "P09-C05",
+   "to": "P09-C01",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P09-C02",
+   "to": "LCG09",
+   "type": "member_of"
+  },
+  {
+   "from": "P09-C02",
+   "to": "P09-C05",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P09-C03",
+   "to": "LCG09",
+   "type": "member_of"
+  },
+  {
+   "from": "P09-C03",
+   "to": "P09-C02",
+   "type": "continuity_from"
+  },
+  {
+   "from": "P09-C04",
+   "to": "LCG09",
+   "type": "member_of"
+  },
+  {
+   "from": "P09-C04",
+   "to": "P09-C03",
+   "type": "continuity_from"
+  },
+  {
+   "from": "TR_LCG01_to_LCG02",
+   "to": "P02-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG01_to_LCG02",
+   "to": "P01-C02",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG02_to_LCG03",
+   "to": "P06-C06",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG02_to_LCG03",
+   "to": "P03-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG03_to_LCG04",
+   "to": "P10-C03",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG03_to_LCG04",
+   "to": "P07-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG04_to_LCG05",
+   "to": "P11-C03",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG04_to_LCG05",
+   "to": "P04-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG05_to_LCG06",
+   "to": "P04-C05",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG05_to_LCG06",
+   "to": "P06-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG06_to_LCG07",
+   "to": "P02-C03",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG06_to_LCG07",
+   "to": "P05-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG07_to_LCG08",
+   "to": "P05-C04",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG07_to_LCG08",
+   "to": "P08-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_LCG08_to_LCG09",
+   "to": "P08-C05",
+   "type": "source"
+  },
+  {
+   "from": "TR_LCG08_to_LCG09",
+   "to": "P09-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P03-C02_to_P10",
+   "to": "P03-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P03-C02_to_P10",
+   "to": "P10-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P03-C02_to_P11",
+   "to": "P03-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P03-C02_to_P11",
+   "to": "P11-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P04-C05_to_P11",
+   "to": "P04-C05",
+   "type": "source"
+  },
+  {
+   "from": "TR_P04-C05_to_P11",
+   "to": "P11-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P07-C02_to_P11",
+   "to": "P07-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P07-C02_to_P11",
+   "to": "P11-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P07-C02_to_P10",
+   "to": "P07-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P07-C02_to_P10",
+   "to": "P10-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P07-C02_to_P03",
+   "to": "P07-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P07-C02_to_P03",
+   "to": "P03-C01",
+   "type": "destination"
+  },
+  {
+   "from": "TR_P07-C02_to_P05",
+   "to": "P07-C02",
+   "type": "source"
+  },
+  {
+   "from": "TR_P07-C02_to_P05",
+   "to": "P05-C01",
+   "type": "destination"
+  }
+ ]
+}

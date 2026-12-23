@@ -2,16 +2,46 @@
  "asset_id": "HW-001",
  "name": "Processor",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
- "geometry_source": null,
- "blender_file": null,
- "materials": [],
+ "status": "APPROVED",
+ "version": "v005",
+ "dimensions": {
+  "width": 40.0,
+  "depth": 40.0,
+  "height": 5.2,
+  "unit": "mm",
+  "note": "package 40 x 40 x 1.2 and lid top 5.2 kept from v001"
+ },
+ "source_references": [
+  "REF-HW-001-01 (Nano Banana, owner) for the look of the layers",
+  "v001 (approved PC v034) for the package size and lid height",
+  "Estimates: lid flange and ears, cavity, die 18 x 16 x 0.75, sheet, pad grid 41 x 41 at 0.9 mm, capacitors 0402"
+ ],
+ "geometry_source": "02_Sculta/Scripts/HW-001_v002.sculta (substrate, lid, die, underfill, sheet); 04_Blender/Scripts/build_cpu.py (pads, capacitors, marks, engraving, materials, zones)",
+ "blender_file": "04_Blender/HW-001_v005.blend",
+ "materials": [
+  "MP_CPU_Board_Edge",
+  "MP_CPU_Ceramic",
+  "MP_CPU_Die",
+  "MP_CPU_End_Cap",
+  "MP_CPU_Gold",
+  "MP_CPU_Lid_Etch",
+  "MP_CPU_Lid_Nickel",
+  "MP_CPU_Solder",
+  "MP_CPU_Solder_Mask",
+  "MP_CPU_TIM",
+  "MP_CPU_Trace",
+  "MP_CPU_Underfill"
+ ],
  "dependencies": [],
- "connection_points": [],
- "approved": false,
+ "connection_points": [
+  "CPU_LID_TOP",
+  "CPU_LID_ENGRAVING",
+  "CPU_DIE",
+  "CPU_DIE_TOP",
+  "CPU_CONTACTS",
+  "CPU_SEAT"
+ ],
+ "approved": true,
  "confirmation": "CONFIRMED_DEVICE_ASSIGNMENT",
  "assigned_lcgs": [
   "LCG01"
@@ -19,8 +49,8 @@
  "proposed_parent": null,
  "path": "03_Asset_Library/03_Internal_Hardware/HW-001_Processor",
  "used_by_components": [
-  "P01-C01",
-  "P02-C01",
-  "P02-C02"
+  "P01-C01 (scene 03)",
+  "P02-C01 (scene 04)",
+  "P02-C02 (scene 05)"
  ]
 }

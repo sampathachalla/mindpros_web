@@ -1,0 +1,17 @@
+{
+ "transition_id": "TR_P07-C02_to_P11",
+ "type": "INTERACTIVE_DETAIL",
+ "status": "PLANNED",
+ "source": "P07-C02",
+ "destination": "P11",
+ "destination_name": "AI Services",
+ "source_component": "P07-C02",
+ "destination_component": "P11-C01",
+ "return_path": {
+  "returns_to": "P07-C02",
+  "retain_source_context": true,
+  "status": "PLANNED"
+ },
+ "approved_version": null,
+ "path": "08_Transitions/02_Interactive/P07-C02_to_P11"
+}

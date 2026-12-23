@@ -1,0 +1,9 @@
+{
+ "lcg_id": "LCG05",
+ "requires_master_workstation": "MW10_Final_Approval",
+ "previous_lcg": "LCG04",
+ "next_lcg": "LCG06",
+ "device_ids": [
+  "DSP-001"
+ ]
+}

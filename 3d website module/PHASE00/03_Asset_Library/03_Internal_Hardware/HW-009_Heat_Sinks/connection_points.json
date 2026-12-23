@@ -1,5 +1,62 @@
 {
- "asset_id": "HW-009",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-009",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "HS_VRM_LEFT",
+   "position_mm": [
+    -97,
+    70,
+    18
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_VRM_TOP",
+   "position_mm": [
+    -16,
+    135,
+    18.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_CHIPSET",
+   "position_mm": [
+    57,
+    -110,
+    9
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_PIPE",
+   "position_mm": [
+    -69,
+    112,
+    12
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  }
+ ]
 }

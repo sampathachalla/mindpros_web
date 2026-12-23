@@ -1,0 +1,9 @@
+{
+ "lcg_id": "LCG04",
+ "requires_master_workstation": "MW10_Final_Approval",
+ "previous_lcg": "LCG03",
+ "next_lcg": "LCG05",
+ "device_ids": [
+  "DEV-002"
+ ]
+}

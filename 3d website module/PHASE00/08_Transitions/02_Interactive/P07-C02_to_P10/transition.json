@@ -1,0 +1,17 @@
+{
+ "transition_id": "TR_P07-C02_to_P10",
+ "type": "INTERACTIVE_DETAIL",
+ "status": "PLANNED",
+ "source": "P07-C02",
+ "destination": "P10",
+ "destination_name": "IT Staff Augmentation",
+ "source_component": "P07-C02",
+ "destination_component": "P10-C01",
+ "return_path": {
+  "returns_to": "P07-C02",
+  "retain_source_context": true,
+  "status": "PLANNED"
+ },
+ "approved_version": null,
+ "path": "08_Transitions/02_Interactive/P07-C02_to_P10"
+}

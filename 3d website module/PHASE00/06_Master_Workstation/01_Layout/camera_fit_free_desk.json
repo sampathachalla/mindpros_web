@@ -1,0 +1,454 @@
+{
+ "camera": {
+  "location_m": [
+   0.0022,
+   -1.1059,
+   1.0354
+  ],
+  "rotation_deg": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 18.425,
+  "sensor_mm": 36.0,
+  "shift_x": 0.0,
+  "shift_y": 0.03892,
+  "note": "level camera looking +Y; framing by lens shift (verticals vertical)"
+ },
+ "devices": {
+  "products": {
+   "center_m": [
+    0.0095,
+    0.1512,
+    1.1373
+   ],
+   "dims_m": [
+    0.714,
+    0.03,
+    0.408
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "government": {
+   "center_m": [
+    -0.5933,
+    0.2685,
+    1.1574
+   ],
+   "dims_m": [
+    0.408,
+    0.03,
+    0.714
+   ],
+   "yaw_deg": 15.84,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "tower": {
+   "center_m": [
+    0.7117,
+    0.0857,
+    0.985
+   ],
+   "dims_m": [
+    0.32,
+    0.47,
+    0.47
+   ],
+   "yaw_deg": 7.54,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "keyboard": {
+   "center_m": [
+    0.0007,
+    -0.2212,
+    0.7705
+   ],
+   "dims_m": [
+    0.446,
+    0.137,
+    0.035
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "spark": {
+   "center_m": [
+    0.3536,
+    0.1874,
+    0.7752
+   ],
+   "dims_m": [
+    0.15,
+    0.15,
+    0.0505
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "codex": {
+   "center_m": [
+    -0.3281,
+    -0.2185,
+    0.7692
+   ],
+   "dims_m": [
+    0.1191,
+    0.1191,
+    0.0325
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  },
+  "mouse": {
+   "center_m": [
+    0.3343,
+    -0.2407,
+    0.7715
+   ],
+   "dims_m": [
+    0.0629,
+    0.0924,
+    0.037
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  },
+  "router": {
+   "center_m": [
+    -0.7727,
+    -0.0369,
+    0.8608
+   ],
+   "dims_m": [
+    0.1313,
+    0.0492,
+    0.2216
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  }
+ },
+ "scales": {
+  "codex": 1.083,
+  "mouse": 0.7395,
+  "router": 0.8207
+ },
+ "desk": {
+  "width_m": 2.4,
+  "depth_m": 0.8763,
+  "top_height_m": 0.75,
+  "front_edge_y": -0.4381,
+  "back_edge_y": 0.4381,
+  "depth_source": "fitted (brief estimate 0.95)"
+ },
+ "landmark_errors": [
+  {
+   "landmark": "products.TL",
+   "target_pct": [
+    35.8,
+    34.3
+   ],
+   "fitted_pct": [
+    35.59,
+    34.51
+   ],
+   "max_err_pct": 0.21
+  },
+  {
+   "landmark": "products.TR",
+   "target_pct": [
+    64.8,
+    34.3
+   ],
+   "fitted_pct": [
+    65.01,
+    34.51
+   ],
+   "max_err_pct": 0.21
+  },
+  {
+   "landmark": "products.BL",
+   "target_pct": [
+    35.8,
+    64.6
+   ],
+   "fitted_pct": [
+    35.59,
+    64.39
+   ],
+   "max_err_pct": 0.21
+  },
+  {
+   "landmark": "products.BR",
+   "target_pct": [
+    64.8,
+    64.6
+   ],
+   "fitted_pct": [
+    65.01,
+    64.39
+   ],
+   "max_err_pct": 0.21
+  },
+  {
+   "landmark": "government.TL",
+   "target_pct": [
+    19.1,
+    23.8
+   ],
+   "fitted_pct": [
+    19.09,
+    23.51
+   ],
+   "max_err_pct": 0.29
+  },
+  {
+   "landmark": "government.TR",
+   "target_pct": [
+    35.7,
+    26.4
+   ],
+   "fitted_pct": [
+    35.71,
+    26.13
+   ],
+   "max_err_pct": 0.27
+  },
+  {
+   "landmark": "government.BL",
+   "target_pct": [
+    19.1,
+    73.9
+   ],
+   "fitted_pct": [
+    19.09,
+    73.31
+   ],
+   "max_err_pct": 0.59
+  },
+  {
+   "landmark": "government.BR",
+   "target_pct": [
+    35.7,
+    70.8
+   ],
+   "fitted_pct": [
+    35.71,
+    72.02
+   ],
+   "max_err_pct": 1.22
+  },
+  {
+   "landmark": "tower.bbox",
+   "target_pct": [
+    70.1,
+    95.9,
+    38.2,
+    85.0
+   ],
+   "fitted_pct": [
+    68.96,
+    96.96,
+    39.0,
+    84.61
+   ],
+   "max_err_pct": 1.14
+  },
+  {
+   "landmark": "keyboard.bbox",
+   "target_pct": [
+    36.1,
+    63.7,
+    80.0,
+    88.9
+   ],
+   "fitted_pct": [
+    35.92,
+    63.88,
+    80.53,
+    88.4
+   ],
+   "max_err_pct": 0.53
+  },
+  {
+   "landmark": "codex.bbox",
+   "target_pct": [
+    26.3,
+    34.9,
+    80.3,
+    88.5
+   ],
+   "fitted_pct": [
+    25.89,
+    35.36,
+    80.93,
+    87.95
+   ],
+   "max_err_pct": 0.63
+  },
+  {
+   "landmark": "mouse.bbox",
+   "target_pct": [
+    66.9,
+    72.7,
+    81.4,
+    88.3
+   ],
+   "fitted_pct": [
+    66.88,
+    72.72,
+    81.41,
+    88.29
+   ],
+   "max_err_pct": 0.02
+  },
+  {
+   "landmark": "spark.bbox",
+   "target_pct": [
+    59.0,
+    69.1,
+    70.4,
+    79.2
+   ],
+   "fitted_pct": [
+    60.34,
+    67.91,
+    72.54,
+    78.23
+   ],
+   "max_err_pct": 2.14
+  },
+  {
+   "landmark": "router.bbox",
+   "target_pct": [
+    9.1,
+    16.5,
+    62.1,
+    81.9
+   ],
+   "fitted_pct": [
+    8.81,
+    16.81,
+    62.23,
+    81.78
+   ],
+   "max_err_pct": 0.31
+  },
+  {
+   "landmark": "tower.near_corner_x",
+   "target_pct": 82.0,
+   "fitted_pct": 81.75,
+   "max_err_pct": 0.25
+  },
+  {
+   "landmark": "desk.front_edge_y",
+   "target_pct": 95.8,
+   "fitted_pct": 95.8,
+   "max_err_pct": 0.0
+  },
+  {
+   "landmark": "desk.back_edge_y (wall line)",
+   "target_pct": 75.5,
+   "fitted_pct": 73.73,
+   "max_err_pct": 1.77
+  }
+ ],
+ "rms_pct": 0.841,
+ "worst": {
+  "landmark": "spark.bbox",
+  "target_pct": [
+   59.0,
+   69.1,
+   70.4,
+   79.2
+  ],
+  "fitted_pct": [
+   60.34,
+   67.91,
+   72.54,
+   78.23
+  ],
+  "max_err_pct": 2.14
+ },
+ "targets": {
+  "products_corners": {
+   "TL": [
+    35.8,
+    34.3
+   ],
+   "TR": [
+    64.8,
+    34.3
+   ],
+   "BL": [
+    35.8,
+    64.6
+   ],
+   "BR": [
+    64.8,
+    64.6
+   ]
+  },
+  "government_corners": {
+   "TL": [
+    19.1,
+    23.8
+   ],
+   "TR": [
+    35.7,
+    26.4
+   ],
+   "BL": [
+    19.1,
+    73.9
+   ],
+   "BR": [
+    35.7,
+    70.8
+   ]
+  },
+  "bbox": {
+   "tower": [
+    70.1,
+    95.9,
+    38.2,
+    85.0
+   ],
+   "keyboard": [
+    36.1,
+    63.7,
+    80.0,
+    88.9
+   ],
+   "codex": [
+    26.3,
+    34.9,
+    80.3,
+    88.5
+   ],
+   "mouse": [
+    66.9,
+    72.7,
+    81.4,
+    88.3
+   ],
+   "spark": [
+    59.0,
+    69.1,
+    70.4,
+    79.2
+   ],
+   "router": [
+    9.1,
+    16.5,
+    62.1,
+    81.9
+   ]
+  },
+  "tower_near_corner_x": 82.0,
+  "desk_front_edge_y": 95.8,
+  "desk_back_edge_y": 75.5
+ }
+}

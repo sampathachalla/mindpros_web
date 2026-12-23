@@ -1,0 +1,27 @@
+{
+ "status": "STATIC_INSPECTION_P00_11 (not approved, not animated)",
+ "role": "DGX Spark front",
+ "location_m": [
+  0.2531,
+  -0.1573,
+  0.8952
+ ],
+ "rotation_deg": [
+  72.194,
+  -0.0,
+  -15.524
+ ],
+ "target_m": [
+  0.3531,
+  0.2027,
+  0.7752
+ ],
+ "lens_mm": 50,
+ "sensor_mm": 36,
+ "sensor_fit": "HORIZONTAL",
+ "clip": [
+  0.005,
+  20
+ ],
+ "aspect": "16:9"
+}

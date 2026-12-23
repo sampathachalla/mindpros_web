@@ -1,0 +1,18 @@
+{
+ "stack": [
+  "React",
+  "Vite",
+  "Tailwind CSS",
+  "GSAP",
+  "ScrollTrigger"
+ ],
+ "playback": "scroll-controlled video / image sequences",
+ "status": "PLANNED",
+ "deploy_excludes": [
+  "*.blend",
+  "01_Tools",
+  "10_Cache",
+  "raw textures",
+  "intermediate renders"
+ ]
+}

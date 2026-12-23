@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "components": 42,
+ "transitions": 15,
+ "active": [
+  "PHASE00"
+ ],
+ "pending_count": 57,
+ "errors": []
+}

@@ -1,0 +1,27 @@
+{
+ "component_id": "P06-C03",
+ "name": "Delivery Context",
+ "lcg_id": "LCG06",
+ "status": "PLANNED",
+ "device_id": "PER-001",
+ "shared_assets": [
+  "PER-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 26,
+ "lcg_order": 3,
+ "previous_component": "P06-C02",
+ "next_component": "P06-C04",
+ "path": "07_LCG_Production/LCG06_Clients/P06-C03_Delivery_Context",
+ "web": {
+  "react_dir": "app/src/experiences/LCG06-Clients/components/P06-C03-DeliveryContext",
+  "public_dir": "app/public/cinematic/LCG06/P06-C03",
+  "export_dir": "07_LCG_Production/LCG06_Clients/P06-C03_Delivery_Context/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

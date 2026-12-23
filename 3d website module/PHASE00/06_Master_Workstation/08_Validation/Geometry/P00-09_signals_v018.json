@@ -1,0 +1,237 @@
+{
+  "stage": "09",
+  "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v016.blend",
+  "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v018.blend",
+  "versions": "AST-009=v006",
+  "checks": [
+    {
+      "check": "physical: 10 cables, every endpoint on its port (< 0.5 mm)",
+      "pass": true,
+      "value": 20
+    },
+    {
+      "check": "physical: every cable passes through the AST-017 tray",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "physical: gentle bends (min radius >= 12 mm)",
+      "pass": true,
+      "value": {
+        "C01": 12.8,
+        "C02": 12.8,
+        "C03": 12.8,
+        "C04": 12.8,
+        "C05": 12.8,
+        "C06": 12.8,
+        "C07": 12.8,
+        "C08": 12.8,
+        "C09": 12.8,
+        "C10": 12.8
+      }
+    },
+    {
+      "check": "physical: cables clear of devices, desk, tray and wall",
+      "pass": true,
+      "value": {}
+    },
+    {
+      "check": "physical: plug boots clear of everything except their own device",
+      "pass": true,
+      "value": {}
+    },
+    {
+      "check": "physical: cables do not pass through each other",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "physical: foreground clean (no cable in front of the Codex rear, y < -0.19 m)",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "navigation: exactly S01-S07",
+      "pass": true,
+      "value": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "check": "navigation: all anchors resolve and every step's guide joins its anchors (< 0.5 mm)",
+      "pass": true,
+      "value": {
+        "unresolved": [],
+        "max_gap_mm": 0.0
+      }
+    },
+    {
+      "check": "navigation: five cross-device and two internal routes",
+      "pass": true,
+      "value": {
+        "S01": "internal",
+        "S02": "cross-device",
+        "S03": "cross-device",
+        "S04": "cross-device",
+        "S05": "internal",
+        "S06": "cross-device",
+        "S07": "cross-device"
+      }
+    },
+    {
+      "check": "navigation: two P10 entries converge on STAFF_ENTRY, three P11 entries on AI_ENTRY",
+      "pass": true,
+      "value": [
+        [
+          "STAFF_ENTRY"
+        ],
+        [
+          "AI_ENTRY"
+        ]
+      ]
+    },
+    {
+      "check": "navigation: no duplicate entry rooms",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "navigation: one reusable Codex-Spark guide used by S02 (forward), S03 and S04 (reverse)",
+      "pass": true,
+      "value": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "check": "navigation: GOVERNMENT_SCREEN and PRODUCTS_AI alias the display anchors",
+      "pass": true,
+      "value": null
+    },
+    {
+      "check": "navigation: S04 framing shows the whole control deck (35 mm, inside 3-97 %)",
+      "pass": true,
+      "value": [
+        12.7,
+        88.2,
+        42.3,
+        63.4
+      ]
+    },
+    {
+      "check": "navigation: guide collection hidden and non-rendering",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "reopen: object count and roots unchanged",
+      "pass": true,
+      "value": [
+        968,
+        968,
+        17
+      ]
+    },
+    {
+      "check": "reopen: no missing external files",
+      "pass": true,
+      "value": []
+    },
+    {
+      "check": "reopen: no temporary validation objects saved",
+      "pass": true,
+      "value": null
+    },
+    {
+      "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+      "pass": true,
+      "value": null
+    },
+    {
+      "check": "reopen: stage anchors present",
+      "pass": true,
+      "value": [
+        "FRAMING_S04_CONTROL_DECK",
+        "GOVERNMENT_SCREEN",
+        "G_CODEX_AI__CODEX_USB",
+        "G_CODEX_STAFF__STAFF_ENTRY",
+        "G_CODEX_USB__CODEX_OVERVIEW",
+        "G_CODEX_USB__SPARK_IO",
+        "G_CODEX_USB__STAFF_ENTRY",
+        "G_INSIGHTS_HUB__AI_ENTRY",
+        "G_INSIGHTS_HUB__SPARK_IO",
+        "G_PRODUCTS_AI__SPARK_IO",
+        "G_SPARK_IO__AI_ENTRY",
+        "G_SPARK_IO__GOVERNMENT_SCREEN",
+        "PRODUCTS_AI"
+      ]
+    }
+  ],
+  "measures": {
+    "cable_lengths_m": {
+      "C01": 2.242,
+      "C02": 2.472,
+      "C03": 2.961,
+      "C04": 2.262,
+      "C05": 2.634,
+      "C06": 2.417,
+      "C07": 0.916,
+      "C08": 1.355,
+      "C09": 1.801,
+      "C10": 1.182
+    },
+    "min_bend_mm": {
+      "C01": 12.8,
+      "C02": 12.8,
+      "C03": 12.8,
+      "C04": 12.8,
+      "C05": 12.8,
+      "C06": 12.8,
+      "C07": 12.8,
+      "C08": 12.8,
+      "C09": 12.8,
+      "C10": 12.8
+    }
+  },
+  "router_rebuilt": {
+    "version": "v006",
+    "meshes_replaced": 10
+  },
+  "anchor_names": [
+    "GOVERNMENT_SCREEN",
+    "PRODUCTS_AI",
+    "FRAMING_S04_CONTROL_DECK",
+    "G_CODEX_STAFF__STAFF_ENTRY",
+    "G_CODEX_AI__CODEX_USB",
+    "G_CODEX_USB__SPARK_IO",
+    "G_SPARK_IO__AI_ENTRY",
+    "G_INSIGHTS_HUB__SPARK_IO",
+    "G_CODEX_USB__STAFF_ENTRY",
+    "G_CODEX_USB__CODEX_OVERVIEW",
+    "G_INSIGHTS_HUB__AI_ENTRY",
+    "G_SPARK_IO__GOVERNMENT_SCREEN",
+    "G_PRODUCTS_AI__SPARK_IO"
+  ],
+  "outputs": {
+    "physical_cable_map": "06_Master_Workstation\\03_Connectivity\\physical_cable_map.json",
+    "signal_manifest": "06_Master_Workstation\\03_Connectivity\\signal_manifest.json"
+  },
+  "previews": [
+    "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_front_master_workbench_v018.png",
+    "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_rear_cables_eevee_v018.png",
+    "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_tray_underside_eevee_v018.png",
+    "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_debug_routes_v018.png"
+  ],
+  "object_count": 968,
+  "all_pass": true,
+  "preview_notes": {
+    "P00-09_tray_underside_eevee_v018.png": "re-rendered from the saved v018 (not resaved): first under-desk camera was blocked by the front rail; replaced by a cutaway view (desk top hidden for that render only); stage script camera updated to match"
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "lcg_id": "{{LCG_ID}}",
+ "requires_master_workstation": "MW10_Final_Approval",
+ "previous_lcg": null,
+ "next_lcg": null,
+ "device_ids": []
+}

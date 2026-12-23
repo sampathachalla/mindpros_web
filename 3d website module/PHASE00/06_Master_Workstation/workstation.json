@@ -1,0 +1,20 @@
+{
+ "id": "MASTER_WORKSTATION",
+ "status": "PLANNED",
+ "blender_file": null,
+ "version": null,
+ "assets": [],
+ "approved": false,
+ "checkpoints": [
+  "MW01_Environment",
+  "MW02_PC_Hardware",
+  "MW03_Displays",
+  "MW04_Computing_Devices",
+  "MW05_Peripherals",
+  "MW06_Connectivity",
+  "MW07_Materials",
+  "MW08_Lighting",
+  "MW09_Camera_Composition",
+  "MW10_Final_Approval"
+ ]
+}

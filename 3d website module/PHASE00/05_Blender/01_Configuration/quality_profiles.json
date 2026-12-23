@@ -1,0 +1,15 @@
+{
+ "development": {
+  "texture_max_px": 1024,
+  "max_subdivision_render": 1,
+  "proxies": true
+ },
+ "approved_hero": {
+  "texture_max_px": 2048,
+  "max_subdivision_render": 2
+ },
+ "final": {
+  "texture_max_px": 4096,
+  "only_for": "approved close-up hero assets"
+ }
+}

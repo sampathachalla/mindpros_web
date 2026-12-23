@@ -1,0 +1,318 @@
+{
+ "_meta": {
+  "description": "Shared material library",
+  "generated_by": "09_Automation/01_Project/initialize_project.py",
+  "status_values": [
+   "PLANNED",
+   "REFERENCE_PENDING",
+   "REFERENCE_READY",
+   "IN_PROGRESS",
+   "PREVIEW_READY",
+   "REVIEW_PENDING",
+   "CHANGES_REQUESTED",
+   "APPROVED",
+   "BLOCKED",
+   "COMPLETED",
+   "ARCHIVED"
+  ]
+ },
+ "materials": [
+  {
+   "material_id": "MAT_Metal_Brushed_Aluminum",
+   "name": "Brushed Aluminum",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Brushed_Aluminum"
+  },
+  {
+   "material_id": "MAT_Metal_Anodized_Aluminum",
+   "name": "Anodized Aluminum",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Anodized_Aluminum"
+  },
+  {
+   "material_id": "MAT_Metal_Stainless_Steel",
+   "name": "Stainless Steel",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Stainless_Steel"
+  },
+  {
+   "material_id": "MAT_Metal_Copper",
+   "name": "Copper",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Copper"
+  },
+  {
+   "material_id": "MAT_Metal_Gold",
+   "name": "Gold",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Gold"
+  },
+  {
+   "material_id": "MAT_Metal_Painted_Metal",
+   "name": "Painted Metal",
+   "family": "Metals",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/01_Metals/Painted_Metal"
+  },
+  {
+   "material_id": "MAT_Glass_Tempered_Glass",
+   "name": "Tempered Glass",
+   "family": "Glass",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/02_Glass/Tempered_Glass"
+  },
+  {
+   "material_id": "MAT_Glass_Smoked_Glass",
+   "name": "Smoked Glass",
+   "family": "Glass",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/02_Glass/Smoked_Glass"
+  },
+  {
+   "material_id": "MAT_Glass_Display_Glass",
+   "name": "Display Glass",
+   "family": "Glass",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/02_Glass/Display_Glass"
+  },
+  {
+   "material_id": "MAT_Plastic_Matte_Plastic",
+   "name": "Matte Plastic",
+   "family": "Plastics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/03_Plastics/Matte_Plastic"
+  },
+  {
+   "material_id": "MAT_Plastic_Glossy_Plastic",
+   "name": "Glossy Plastic",
+   "family": "Plastics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/03_Plastics/Glossy_Plastic"
+  },
+  {
+   "material_id": "MAT_Plastic_ABS",
+   "name": "ABS",
+   "family": "Plastics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/03_Plastics/ABS"
+  },
+  {
+   "material_id": "MAT_Plastic_Keycap_Plastic",
+   "name": "Keycap Plastic",
+   "family": "Plastics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/03_Plastics/Keycap_Plastic"
+  },
+  {
+   "material_id": "MAT_Electronic_Silicon",
+   "name": "Silicon",
+   "family": "Electronics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/04_Electronics/Silicon"
+  },
+  {
+   "material_id": "MAT_Electronic_PCB",
+   "name": "PCB",
+   "family": "Electronics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/04_Electronics/PCB"
+  },
+  {
+   "material_id": "MAT_Electronic_Circuit_Traces",
+   "name": "Circuit Traces",
+   "family": "Electronics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/04_Electronics/Circuit_Traces"
+  },
+  {
+   "material_id": "MAT_Electronic_Solder",
+   "name": "Solder",
+   "family": "Electronics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/04_Electronics/Solder"
+  },
+  {
+   "material_id": "MAT_Electronic_Electronic_Contacts",
+   "name": "Electronic Contacts",
+   "family": "Electronics",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/04_Electronics/Electronic_Contacts"
+  },
+  {
+   "material_id": "MAT_Emissive_LED",
+   "name": "LED",
+   "family": "Emissive",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/05_Emissive/LED"
+  },
+  {
+   "material_id": "MAT_Emissive_RGB",
+   "name": "RGB",
+   "family": "Emissive",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/05_Emissive/RGB"
+  },
+  {
+   "material_id": "MAT_Emissive_Screen_Emission",
+   "name": "Screen Emission",
+   "family": "Emissive",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/05_Emissive/Screen_Emission"
+  },
+  {
+   "material_id": "MAT_Emissive_Signal_Emission",
+   "name": "Signal Emission",
+   "family": "Emissive",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/05_Emissive/Signal_Emission"
+  },
+  {
+   "material_id": "MAT_Emissive_Circuit_Emission",
+   "name": "Circuit Emission",
+   "family": "Emissive",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/05_Emissive/Circuit_Emission"
+  },
+  {
+   "material_id": "MAT_Env_Wood",
+   "name": "Wood",
+   "family": "Environment",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/06_Environment/Wood"
+  },
+  {
+   "material_id": "MAT_Env_Rubber",
+   "name": "Rubber",
+   "family": "Environment",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/06_Environment/Rubber"
+  },
+  {
+   "material_id": "MAT_Env_Fabric",
+   "name": "Fabric",
+   "family": "Environment",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/06_Environment/Fabric"
+  },
+  {
+   "material_id": "MAT_Env_Desk_Surface",
+   "name": "Desk Surface",
+   "family": "Environment",
+   "status": "PLANNED",
+   "version": null,
+   "blender_material": null,
+   "textures": [],
+   "approved": false,
+   "path": "04_Material_Library/06_Environment/Desk_Surface"
+  }
+ ]
+}

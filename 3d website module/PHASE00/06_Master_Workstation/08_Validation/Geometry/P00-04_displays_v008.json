@@ -1,0 +1,527 @@
+{
+ "base": "06_Master_Workstation\\02_Assembly\\MW_P00_Master_v005.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v008.blend",
+ "glb_version": "v001",
+ "checks": [
+  {
+   "check": "dual_landscape: products VESA plate seated on the panel (gap mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "dual_landscape: products plate parallel to the panel back and rotated with it",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "dual_landscape: products content upright (up . Z, right . root X)",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "dual_landscape: products test card aspect matches the display (circle stays round)",
+   "pass": true,
+   "value": [
+    1.7778,
+    1.7766
+   ]
+  },
+  {
+   "check": "dual_landscape: products arm clear of the products panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: products arm clear of the government panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: government VESA plate seated on the panel (gap mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "dual_landscape: government plate parallel to the panel back and rotated with it",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "dual_landscape: government content upright (up . Z, right . root X)",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "dual_landscape: government test card aspect matches the display (circle stays round)",
+   "pass": true,
+   "value": [
+    1.7778,
+    1.7766
+   ]
+  },
+  {
+   "check": "dual_landscape: government arm clear of the products panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: government arm clear of the government panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: panels do not intersect",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: arms do not intersect each other",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: displays and arm clear of the wall slats (m)",
+   "pass": true,
+   "value": 0.036
+  },
+  {
+   "check": "dual_landscape: panels above the desk top (m)",
+   "pass": true,
+   "value": 0.1736
+  },
+  {
+   "check": "dual_landscape: sign clear of products in CAM_MASTER (overlap %^2)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: sign clear of government in CAM_MASTER (overlap %^2)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "dual_landscape: both panels inside CAM_MASTER (no alternate camera needed)",
+   "pass": true,
+   "value": {
+    "products": [
+     35.59,
+     65.01,
+     34.51,
+     65.05
+    ],
+    "government": [
+     3.96,
+     35.09,
+     33.98,
+     64.68
+    ]
+   }
+  },
+  {
+   "check": "dual_landscape: panels side by side without overlap in CAM_MASTER",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "reference_layout: products VESA plate seated on the panel (gap mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "reference_layout: products plate parallel to the panel back and rotated with it",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "reference_layout: products content upright (up . Z, right . root X)",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "reference_layout: products test card aspect matches the display (circle stays round)",
+   "pass": true,
+   "value": [
+    1.7778,
+    1.7766
+   ]
+  },
+  {
+   "check": "reference_layout: products arm clear of the products panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: products arm clear of the government panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: government VESA plate seated on the panel (gap mm)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "reference_layout: government plate parallel to the panel back and rotated with it",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "reference_layout: government content upright (up . Z, right . root X)",
+   "pass": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "reference_layout: government test card aspect matches the display (circle stays round)",
+   "pass": true,
+   "value": [
+    0.5625,
+    0.5629
+   ]
+  },
+  {
+   "check": "reference_layout: government arm clear of the products panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: government arm clear of the government panel",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: panels do not intersect",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: arms do not intersect each other",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: displays and arm clear of the wall slats (m)",
+   "pass": true,
+   "value": 0.036
+  },
+  {
+   "check": "reference_layout: panels above the desk top (m)",
+   "pass": true,
+   "value": 0.0499
+  },
+  {
+   "check": "reference_layout: sign clear of products in CAM_MASTER (overlap %^2)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: sign clear of government in CAM_MASTER (overlap %^2)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "switch back: Products side unchanged between layouts",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reference_layout: government panel within 3 % of the brief landmarks",
+   "pass": true,
+   "value": {
+    "got": [
+     18.75,
+     35.65,
+     23.46,
+     73.31
+    ],
+    "target": [
+     19,
+     36,
+     24,
+     74
+    ],
+    "max_err": 0.69
+   }
+  },
+  {
+   "check": "reference_layout: products panel within 3 % of the brief landmarks",
+   "pass": true,
+   "value": {
+    "got": [
+     35.59,
+     65.01,
+     34.51,
+     65.05
+    ],
+    "target": [
+     36,
+     65,
+     34,
+     65
+    ],
+    "max_err": 0.51
+   }
+  },
+  {
+   "check": "clamp: pad presses the desk underside (z = 0.710)",
+   "pass": true,
+   "value": 0.71
+  },
+  {
+   "check": "clamp: top plate sits on the desk top (z = 0.750)",
+   "pass": true,
+   "value": 0.75
+  },
+  {
+   "check": "clamp: spine against the desk back edge",
+   "pass": true,
+   "value": 0.475
+  },
+  {
+   "check": "clamp jaw/pad do not penetrate the desk top",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "arm clamp clear of the cable tray",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "housing geometry shared between both displays",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "screens are separate meshes with separate materials",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "active display plane 0.700 x 0.394 m",
+   "pass": true,
+   "value": [
+    0.7,
+    0.394
+   ]
+  },
+  {
+   "check": "products: UV_Panel spans exactly 0-1",
+   "pass": true,
+   "value": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "check": "government: UV_Panel spans exactly 0-1",
+   "pass": true,
+   "value": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "check": "screen anchors present (P04-C05 Products, P05-C01 Government)",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    218,
+    218,
+    [
+     "AST-001",
+     "AST-002",
+     "AST-003",
+     "AST-004",
+     "AST-005",
+     "AST-006",
+     "AST-007",
+     "AST-008",
+     "AST-009",
+     "AST-010",
+     "AST-011",
+     "AST-012",
+     "AST-013",
+     "AST-014",
+     "AST-015",
+     "AST-017"
+    ]
+   ]
+  },
+  {
+   "check": "reopen: reference_layout restored and saved (Government transforms identical)",
+   "pass": true,
+   "value": 4.664764404194166e-07
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active",
+   "pass": true,
+   "value": null
+  }
+ ],
+ "measures": {
+  "dual_landscape": {
+   "products": {
+    "panel_bbox": [
+     [
+      -0.3469,
+      0.1528,
+      0.9236
+     ],
+     [
+      0.3671,
+      0.1878,
+      1.3406
+     ]
+    ],
+    "cam_master_pct": [
+     35.59,
+     65.01,
+     34.51,
+     65.05
+    ]
+   },
+   "government": {
+    "panel_bbox": [
+     [
+      -1.0924,
+      0.1215,
+      0.9236
+     ],
+     [
+      -0.4104,
+      0.356,
+      1.3406
+     ]
+    ],
+    "cam_master_pct": [
+     3.96,
+     35.09,
+     33.98,
+     64.68
+    ]
+   },
+   "cam_master_panel_overlap_pct2": 0.0,
+   "inside_cam_master": true
+  },
+  "reference_layout": {
+   "products": {
+    "panel_bbox": [
+     [
+      -0.3469,
+      0.1528,
+      0.9236
+     ],
+     [
+      0.3671,
+      0.1878,
+      1.3406
+     ]
+    ],
+    "cam_master_pct": [
+     35.59,
+     65.01,
+     34.51,
+     65.05
+    ]
+   },
+   "government": {
+    "panel_bbox": [
+     [
+      -0.7941,
+      0.2166,
+      0.7999
+     ],
+     [
+      -0.3954,
+      0.3604,
+      1.5139
+     ]
+    ],
+    "cam_master_pct": [
+     18.75,
+     35.65,
+     23.46,
+     73.31
+    ]
+   },
+   "cam_master_panel_overlap_pct2": 1.889,
+   "inside_cam_master": true
+  }
+ },
+ "proxies_removed": 8,
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-04_test_dual_landscape_v008.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-04_front_reference_layout_v008.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-04_rear_mount_cables_v008.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-04_clamp_detail_v008.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-04_oblique_front_left_v008.png"
+ ],
+ "object_count": 218,
+ "all_pass": true
+}

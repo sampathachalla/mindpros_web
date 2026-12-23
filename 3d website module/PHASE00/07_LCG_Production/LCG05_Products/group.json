@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG05",
+ "name": "Products",
+ "status": "PLANNED",
+ "components": [
+  "P04-C01",
+  "P04-C03",
+  "P04-C02",
+  "P04-C04",
+  "P04-C05"
+ ],
+ "component_count": 5,
+ "device_ids": [
+  "DSP-001"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Samsung Odyssey OLED G8, 32-inch G80SD; product presentation environment.",
+ "previous_lcg": "LCG04",
+ "next_lcg": "LCG06",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG05_Products"
+}

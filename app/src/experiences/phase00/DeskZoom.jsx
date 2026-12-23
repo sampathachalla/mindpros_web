@@ -11,8 +11,10 @@ import { useScene } from '../../core/rendering/SceneContext'
 import { cappedDPR, projectAnchor } from '../../core/responsive/ViewportManager'
 import { getLenis } from '../../core/scrolling/LenisProvider'
 import { getScrollState, onProgress } from '../../core/scrolling/ScrollManager'
+import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { assetUrl } from '../../services/manifestService'
 import { recordError } from '../../devtools/runtimeStats'
+import DeskScreens from './DeskScreens'
 
 const ZOOM_IN_SECONDS = 1.1
 const ZOOM_OUT_SECONDS = 0.8
@@ -21,15 +23,27 @@ const MIN_TARGET = 44 // px, smallest comfortable touch target
 
 export default function DeskZoom() {
   const { config, manifest, anchors, stageEl, layout } = useScene()
+  const { mobile } = useDeviceProfile()
   const zoom = manifest?.zoom
   const [atStart, setAtStart] = useState(true)
   const [active, setActive] = useState(null)
+  // Computers get an object's high-quality pictures where they exist.
+  const move = (!mobile && zoom?.desktop?.[active]) || zoom
   const [phase, setPhase] = useState('idle') // idle (also while loading) | moving | open
   const canvasRef = useRef(null)
   const backRef = useRef(null)
   const returnFocus = useRef(null)
   const player = useRef({ frames: null, at: 0, tween: null })
   const rectRef = useRef(null)
+
+  // Which zoom picture is on screen, for the live monitor content.
+  const getZoom = useCallback(() => {
+    const { frames, at } = player.current
+    if (!frames || !active || !move) return null
+    const last = move.count - 1
+    const index = frames.length < 2 ? last : Math.round(at)
+    return { item: active, frame: move.start + index, progress: index / last }
+  }, [active, move])
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current
@@ -78,13 +92,13 @@ export default function DeskZoom() {
 
   // Load the move, hold the page still and play it.
   useEffect(() => {
-    if (!active || !zoom) return undefined
+    if (!active || !move) return undefined
     const p = player.current
     const controller = new AbortController()
     let loaded = []
-    const urlFor = (i) => assetUrl(manifest.publicDir, frameName(zoom.pattern.replace('{item}', active), i), manifest.asset_version)
-    const last = zoom.start + zoom.count - 1
-    const wanted = prefersReducedMotion() ? [last] : Array.from({ length: zoom.count }, (_, i) => zoom.start + i)
+    const urlFor = (i) => assetUrl(manifest.publicDir, frameName(move.pattern.replace('{item}', active), i), manifest.asset_version)
+    const last = move.start + move.count - 1
+    const wanted = prefersReducedMotion() ? [last] : Array.from({ length: move.count }, (_, i) => move.start + i)
     getLenis()?.stop()
     Promise.all(wanted.map((i) => loadImage(urlFor(i), { signal: controller.signal }).then((frame) => {
       if (controller.signal.aborted) releaseImage(frame.image)
@@ -115,7 +129,7 @@ export default function DeskZoom() {
       getLenis()?.start()
       setPhase('idle')
     }
-  }, [active, zoom, manifest, config.sceneId, draw, play])
+  }, [active, move, manifest, config.sceneId, draw, play])
 
   // Escape or a scroll gesture moves back out instead of scrolling the page.
   useEffect(() => {
@@ -179,15 +193,17 @@ export default function DeskZoom() {
       </div>
       <div className={`absolute inset-0 cursor-zoom-out ${showing ? '' : 'invisible'}`} onClick={close}>
         <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
-        <button
-          ref={backRef}
-          type="button"
-          className={`mp-zoom-back ${phase === 'open' ? 'is-open' : ''}`}
-          aria-label={`Back to the desk${label ? ` from ${label}` : ''}`}
-        >
-          ← Back to desk
-        </button>
       </div>
+      <DeskScreens getZoom={getZoom} />
+      <button
+        ref={backRef}
+        type="button"
+        className={`mp-zoom-back ${phase === 'open' ? 'is-open' : ''} ${showing ? '' : 'invisible'}`}
+        aria-label={`Back to the desk${label ? ` from ${label}` : ''}`}
+        onClick={close}
+      >
+        ← Back to desk
+      </button>
     </>,
     stageEl,
   )

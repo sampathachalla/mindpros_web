@@ -1,10 +1,13 @@
 {
- "asset_id": "HW-009",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-009",
+ "unit": "mm",
+ "size": [
+  213.0,
+  292.5,
+  16.55
+ ],
+ "standard": "none",
+ "estimates": [
+  "all sizes; outlines and heights are those of the approved PC board"
+ ]
 }

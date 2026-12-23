@@ -1,0 +1,14 @@
+{
+ "component_id": "P01-C01",
+ "shared": [
+  {
+   "asset_id": "HW-001",
+   "version": null
+  },
+  {
+   "asset_id": "CAB-001",
+   "version": null
+  }
+ ],
+ "local": []
+}

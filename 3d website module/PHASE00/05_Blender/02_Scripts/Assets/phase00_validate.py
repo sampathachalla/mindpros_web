@@ -344,7 +344,7 @@ def r7(scene):
 def r3_r5(scene, r3, r5):
     O = bpy.data.objects
     # ---- requirement 5 (pivots, independence)
-    fan = O["AST_002_fan_front_rotor_0"]
+    fan = O.get("AST_002_fan_front_rotor_0") or O["HW-007__rotor"]  # HW-007 since desk v051
     def centroid(o):
         return sum((o.matrix_world @ v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
     def axis_of(o, unique=True):
@@ -388,13 +388,13 @@ def r3_r5(scene, r3, r5):
     chk(r5, "independent display swap: Products content replaced, Government untouched (separate materials)",
         mp != mg and mg.node_tree.nodes["MP_Screen_Content"].image.name == g_img and mp.node_tree.nodes["MP_Screen_Content"].image == test,
         {"products": test.name, "government": g_img})
-    cooler = tree("AST_001_Cooler")
+    cooler = tree("SET_pump" if "SET_pump" in O else "AST_001_Cooler")  # SET_pump and HW-001 since desk v051
     vis0 = {o.name: o.hide_render for o in O}
     for o in cooler:
         o.hide_render = True
     changed = [n for n, v in vis0.items() if O[n].hide_render != v]
     chk(r5, "cooler visibility change hides only the cooler (CPU and tower unaffected)",
-        set(changed) == {o.name for o in cooler if not vis0[o.name]} and not O["AST_001_cpu_lid"].hide_render, {"hidden": len(changed)})
+        set(changed) == {o.name for o in cooler if not vis0[o.name]} and not (O.get("AST_001_cpu_lid") or O["HW-001__lid"]).hide_render, {"hidden": len(changed)})
     # ---- requirement 3 (both layouts) on the same disposable copy
     S = {"img_landscape": test, "img_portrait": bpy.data.images.load(str(dsp.TEX_DIR / "TEST_screen_grid_portrait_576x1024.png"), check_existing=True),
          "joints": {}}

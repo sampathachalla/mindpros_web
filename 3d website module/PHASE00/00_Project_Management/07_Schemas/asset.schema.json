@@ -1,0 +1,58 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "asset",
+ "type": "object",
+ "required": [
+  "asset_id",
+  "name",
+  "category",
+  "status",
+  "version",
+  "dimensions",
+  "approved",
+  "path"
+ ],
+ "properties": {
+  "asset_id": {
+   "type": "string",
+   "pattern": "^(ENV|CAB|HW|DEV|DSP|PER|CON|FX|COM)-\\d{3}$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string",
+   "enum": [
+    "PLANNED",
+    "REFERENCE_PENDING",
+    "REFERENCE_READY",
+    "IN_PROGRESS",
+    "PREVIEW_READY",
+    "REVIEW_PENDING",
+    "CHANGES_REQUESTED",
+    "APPROVED",
+    "BLOCKED",
+    "COMPLETED",
+    "ARCHIVED"
+   ]
+  },
+  "version": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "approved": {
+   "type": "boolean"
+  },
+  "dimensions": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "path": {
+   "type": "string"
+  }
+ }
+}

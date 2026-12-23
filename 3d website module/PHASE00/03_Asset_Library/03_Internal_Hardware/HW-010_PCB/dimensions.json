@@ -1,10 +1,47 @@
 {
- "asset_id": "HW-010",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-010",
+ "unit": "mm",
+ "size": [
+  244.02,
+  305.02,
+  1.74
+ ],
+ "standard": "ATX board 305 x 244 mm, 1.6 mm thick",
+ "estimates": [
+  "hole places (as in the approved PC)",
+  "track plan",
+  "pads"
+ ],
+ "track_groups": {
+  "CPU_TO_MEMORY": [
+   10,
+   10
+  ],
+  "CPU_TO_PCIE": [
+   7,
+   7
+  ],
+  "CPU_TO_CHIPSET": [
+   2,
+   2
+  ],
+  "CHIPSET_TO_SLOTS": [
+   3,
+   3
+  ],
+  "CHIPSET_TO_EDGE": [
+   4,
+   4
+  ],
+  "POWER_IN": [
+   3,
+   3
+  ],
+  "FILL": [
+   0,
+   0
+  ]
+ },
+ "tracks": 2795,
+ "vias": 2510
 }

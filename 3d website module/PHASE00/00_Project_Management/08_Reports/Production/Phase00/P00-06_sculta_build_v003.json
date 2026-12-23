@@ -1,0 +1,13 @@
+{
+ "DEV-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Exports\\DEV-001_v003.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Scripts\\DEV-001_v003.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Geometry\\DEV-001_v003_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Jolteon\\DEV-001_v003_jolteon_cpu.png",
+  "lint": [],
+  "jolteon": [
+   "OK [83.7ms cpu:fast] 960x540 hash=6ff52f1a6025a1db strict=PASS"
+  ]
+ }
+}

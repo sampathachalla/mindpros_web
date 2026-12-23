@@ -1,0 +1,11 @@
+{
+ "scene_id": "{{SCENE_ID}}",
+ "component_id": "P07-C01",
+ "name": "{{SCENE_NAME}}",
+ "status": "PLANNED",
+ "frame_start": null,
+ "frame_end": null,
+ "fps": 30,
+ "blender_file": null,
+ "approved_version": null
+}

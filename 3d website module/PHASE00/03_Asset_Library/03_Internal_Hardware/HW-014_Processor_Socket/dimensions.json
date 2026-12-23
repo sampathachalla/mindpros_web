@@ -1,10 +1,17 @@
 {
- "asset_id": "HW-014",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-014",
+ "unit": "mm",
+ "size": [
+  70.03,
+  93.68,
+  63.66
+ ],
+ "standard": "contacts, keys and opening follow the processor of this project (HW-001 v004: 40 x 40 mm, 0.9 mm pitch)",
+ "estimates": [
+  "spring shape",
+  "frame",
+  "load plate",
+  "lever",
+  "screws"
+ ]
 }

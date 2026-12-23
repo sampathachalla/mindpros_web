@@ -1,0 +1,11 @@
+{
+ "component_id": "{{COMPONENT_ID}}",
+ "name": "{{COMPONENT_NAME}}",
+ "lcg_id": "{{LCG_ID}}",
+ "narrative_index": null,
+ "device_id": null,
+ "destinations": [],
+ "shared_assets": [],
+ "previous_component": null,
+ "next_component": null
+}

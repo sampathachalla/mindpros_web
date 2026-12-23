@@ -1,0 +1,94 @@
+{
+ "roots": {
+  "AST_001_Processor": {
+   "id": "AST-001",
+   "collection": "PROCESSOR",
+   "parent": "AST_002_mb_pcb"
+  },
+  "AST_002_PC_Tower": {
+   "id": "AST-002",
+   "collection": "FRAME",
+   "parent": null
+  },
+  "AST_003_Codex_Micro": {
+   "id": "AST-003",
+   "collection": "CODEX_MICRO.ENCLOSURE",
+   "parent": null
+  },
+  "AST_004_DGX_Spark": {
+   "id": "AST-004",
+   "collection": "DGX_SPARK.ENCLOSURE",
+   "parent": null
+  },
+  "AST_005_Display_Products": {
+   "id": "AST-005",
+   "collection": "PRODUCTS_MONITOR",
+   "parent": null
+  },
+  "AST_006_Keyboard": {
+   "id": "AST-006",
+   "collection": "KEYBOARD",
+   "parent": null
+  },
+  "AST_007_Display_Government": {
+   "id": "AST-007",
+   "collection": "GOVERNMENT_MONITOR",
+   "parent": null
+  },
+  "AST_008_Webcam": {
+   "id": "AST-008",
+   "collection": "WEBCAM",
+   "parent": "AST_005_Panel"
+  },
+  "AST_009_Router": {
+   "id": "AST-009",
+   "collection": "ROUTER",
+   "parent": null
+  },
+  "AST_010_Mouse": {
+   "id": "AST-010",
+   "collection": "MOUSE",
+   "parent": null
+  },
+  "AST_011_Monitor_Arm": {
+   "id": "AST-011",
+   "collection": "MONITOR_ARMS",
+   "parent": null
+  },
+  "AST_012_Desk": {
+   "id": "AST-012",
+   "collection": "DESK",
+   "parent": null
+  },
+  "AST_013_Desk_Mat": {
+   "id": "AST-013",
+   "collection": "DESK",
+   "parent": null
+  },
+  "AST_014_Wall_Sign": {
+   "id": "AST-014",
+   "collection": "BACKGROUND",
+   "parent": null
+  },
+  "AST_015_Wall": {
+   "id": "AST-015",
+   "collection": "BACKGROUND",
+   "parent": null
+  },
+  "AST_016_Cables": {
+   "id": "AST-016",
+   "collection": "PHYSICAL_CABLES",
+   "parent": null
+  },
+  "AST_017_Cable_Tray": {
+   "id": "AST-017",
+   "collection": "PHYSICAL_CABLES",
+   "parent": null
+  }
+ },
+ "changes": {
+  "AST_008_Webcam": 18,
+  "AST_009_Router": 18,
+  "removed_empty_collection": "mindpros-logo.svg"
+ }
+}

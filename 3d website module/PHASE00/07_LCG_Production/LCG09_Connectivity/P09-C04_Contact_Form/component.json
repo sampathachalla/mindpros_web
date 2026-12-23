@@ -1,0 +1,25 @@
+{
+ "component_id": "P09-C04",
+ "name": "Contact Form",
+ "lcg_id": "LCG09",
+ "status": "PLANNED",
+ "device_id": null,
+ "shared_assets": [],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 42,
+ "lcg_order": 5,
+ "previous_component": "P09-C03",
+ "next_component": null,
+ "path": "07_LCG_Production/LCG09_Connectivity/P09-C04_Contact_Form",
+ "web": {
+  "react_dir": "app/src/experiences/LCG09-Connectivity/components/P09-C04-ContactForm",
+  "public_dir": "app/public/cinematic/LCG09/P09-C04",
+  "export_dir": "07_LCG_Production/LCG09_Connectivity/P09-C04_Contact_Form/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

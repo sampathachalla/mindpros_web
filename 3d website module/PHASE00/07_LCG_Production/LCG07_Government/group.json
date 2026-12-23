@@ -1,0 +1,22 @@
+{
+ "lcg_id": "LCG07",
+ "name": "Government",
+ "status": "PLANNED",
+ "components": [
+  "P05-C01",
+  "P05-C02",
+  "P05-C03",
+  "P05-C04"
+ ],
+ "component_count": 4,
+ "device_ids": [
+  "DSP-002"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Vertical government monitor.",
+ "previous_lcg": "LCG06",
+ "next_lcg": "LCG08",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG07_Government"
+}

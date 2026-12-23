@@ -1,0 +1,13 @@
+{
+ "PER-002": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\06_Peripherals\\PER-002_Mouse\\02_Sculta\\Exports\\PER-002_v004.glb",
+  "source": "03_Asset_Library\\06_Peripherals\\PER-002_Mouse\\02_Sculta\\Scripts\\PER-002_v004.sculta",
+  "sculta_preview": "03_Asset_Library\\06_Peripherals\\PER-002_Mouse\\08_Previews\\Geometry\\PER-002_v004_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\06_Peripherals\\PER-002_Mouse\\08_Previews\\Jolteon\\PER-002_v004_jolteon_cpu.png",
+  "lint": [],
+  "jolteon": [
+   "OK [84.1ms cpu:fast] 960x540 hash=c337290f38e15463 strict=PASS"
+  ]
+ }
+}

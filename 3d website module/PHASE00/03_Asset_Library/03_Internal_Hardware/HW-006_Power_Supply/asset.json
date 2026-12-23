@@ -2,16 +2,44 @@
  "asset_id": "HW-006",
  "name": "Power Supply",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
- "geometry_source": null,
- "blender_file": null,
- "materials": [],
- "dependencies": [],
- "connection_points": [],
- "approved": false,
+ "status": "APPROVED",
+ "version": "v001",
+ "dimensions": {
+  "width": 150.3,
+  "height": 145.27,
+  "depth": 88.62,
+  "unit": "mm"
+ },
+ "source_references": [
+  "Standard sizes: ATX power supply 150 x 86 mm, here 140 mm deep",
+  "Estimates: socket layout, fan grille, honeycomb, labels; 1000 W is a placeholder",
+  "Look: the board, heat sinks and cables of the approved PC (CAB-001); no outside picture and no generated picture used"
+ ],
+ "geometry_source": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-006 (parts in hw_kit.py)",
+ "blender_file": "04_Blender/HW-006_v001.blend",
+ "materials": [
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Label",
+  "HW_Plastic",
+  "HW_Powder",
+  "HW_Slash",
+  "HW_Steel_Dark",
+  "HW_Tin",
+  "HW_White",
+  "MP_Fan_Blade",
+  "MP_Fan_Cap",
+  "MP_Fan_Print"
+ ],
+ "dependencies": [
+  "HW-007"
+ ],
+ "connection_points": [
+  "PSU_FAN",
+  "PSU_PANEL",
+  "PSU_MAINS"
+ ],
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,

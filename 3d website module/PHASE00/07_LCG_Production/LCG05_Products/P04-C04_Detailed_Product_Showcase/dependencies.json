@@ -1,0 +1,9 @@
+{
+ "component_id": "P04-C04",
+ "shared_assets": [
+  "DSP-001"
+ ],
+ "previous_component": "P04-C02",
+ "next_component": "P04-C05",
+ "master_workstation_version": null
+}

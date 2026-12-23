@@ -1,0 +1,11 @@
+{
+ "cycles_compute_device_type": "OPTIX",
+ "fallback": [
+  "CUDA",
+  "CPU"
+ ],
+ "use_only_device_types": [
+  "OPTIX"
+ ],
+ "verified": "2026-12-21 render report: OPTIX: NVIDIA GeForce RTX 4050 Laptop GPU"
+}

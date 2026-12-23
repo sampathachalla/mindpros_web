@@ -1,0 +1,248 @@
+{
+ "stage": "07",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v012.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v013.blend",
+ "versions": "PER-001=v002,PER-002=v004",
+ "checks": [
+  {
+   "check": "keyboard footprint 446 x 137 mm (+-1 mm), height 35 +-1.5 mm",
+   "pass": true,
+   "value": [
+    446.0,
+    137.0,
+    34.24
+   ]
+  },
+  {
+   "check": "keyboard on the desk mat (z = root)",
+   "pass": true,
+   "value": 0.753
+  },
+  {
+   "check": "108 keys: one cap, switch and stem per ID, matched within 0.05 mm",
+   "pass": true,
+   "value": {
+    "caps": 108,
+    "dup": [],
+    "worst_mm": 0.0077
+   }
+  },
+  {
+   "check": "every key with a printed legend has its own legend object",
+   "pass": true,
+   "value": 107
+  },
+  {
+   "check": "keycap meshes reused by row/size/colour (independent transforms)",
+   "pass": false,
+   "value": [
+    16,
+    21
+   ]
+  },
+  {
+   "check": "client map: 43 distinct 1 u keys, provisional",
+   "pass": true,
+   "value": 43
+  },
+  {
+   "check": "replacing K_G artwork leaves its neighbours unchanged",
+   "pass": true,
+   "value": [
+    "K_F",
+    "K_H",
+    "K_T",
+    "K_B",
+    "K_Y",
+    "K_V"
+   ]
+  },
+  {
+   "check": "every key presses 3.5 mm without collision; all restored to rest",
+   "pass": false,
+   "value": [
+    "K_BACKSPACE",
+    "K_NUMPLUS",
+    "K_ENTER",
+    "K_NUMENTER",
+    "K_LSHIFT"
+   ]
+  },
+  {
+   "check": "keycaps do not touch each other",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "mouse size from the fit 64.6 x 95 x 38 mm (+-3 mm)",
+   "pass": false,
+   "value": [
+    63.0,
+    91.7,
+    38.0
+   ]
+  },
+  {
+   "check": "mouse on the desk mat",
+   "pass": true,
+   "value": 0.753
+  },
+  {
+   "check": "mouse right of the keyboard with a clear gap",
+   "pass": true,
+   "value": 77.5
+  },
+  {
+   "check": "no intersection: keyboard vs Codex",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: mouse vs keyboard",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "no intersection: keyboard vs Products monitor",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "exposure mechanism on AST_006_Keyboard: full exposure leaves inner parts, level 0 restores",
+   "pass": true,
+   "value": [
+    "AST_006_kb_case",
+    "AST_006_kb_feet",
+    "AST_006_kb_pcb",
+    "AST_006_kb_pcb_mcu"
+   ]
+  },
+  {
+   "check": "exposure mechanism on AST_004_DGX_Spark: full exposure leaves inner parts, level 0 restores",
+   "pass": true,
+   "value": [
+    "AST_004_spark_chassis",
+    "AST_004_spark_feet",
+    "AST_004_spark_grille",
+    "AST_004_spark_recess_left"
+   ]
+  },
+  {
+   "check": "exposure mechanism on AST_003_Codex_Micro: full exposure leaves inner parts, level 0 restores",
+   "pass": true,
+   "value": [
+    "AST_003_codex_base",
+    "AST_003_codex_feet",
+    "AST_003_codex_controller",
+    "AST_003_codex_usb_c"
+   ]
+  },
+  {
+   "check": "CAM_MASTER: keyboard and mouse unobstructed",
+   "pass": true,
+   "value": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    868,
+    868,
+    16
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "KEYBOARD_WIDE",
+    "KEY_FIELD",
+    "NUMPAD_STATS",
+    "PCB_MACRO"
+   ]
+  }
+ ],
+ "measures": {
+  "keyboard_cam_master_pct": [
+   35.93,
+   63.87,
+   81.04,
+   88.15
+  ],
+  "mouse_cam_master_pct": [
+   66.96,
+   72.65,
+   81.49,
+   88.09
+  ],
+  "keyboard_size_mm": [
+   446.0,
+   137.0,
+   34.24
+  ],
+  "mouse_size_mm": [
+   62.95,
+   91.74,
+   37.98
+  ]
+ },
+ "client_map": "06_Master_Workstation\\01_Layout\\keyboard_client_map.json",
+ "anchor_names": [
+  "KEYBOARD_WIDE",
+  "KEY_FIELD",
+  "PCB_MACRO",
+  "NUMPAD_STATS"
+ ],
+ "anchors": {
+  "KEYBOARD_WIDE": [
+   0.0012,
+   -0.6612,
+   1.013
+  ],
+  "KEY_FIELD": [
+   -0.0941,
+   -0.2839,
+   0.903
+  ],
+  "PCB_MACRO": [
+   -0.0508,
+   -0.2292,
+   0.768
+  ],
+  "NUMPAD_STATS": [
+   0.1679,
+   -0.2789,
+   0.893
+  ]
+ },
+ "proxies_removed": 2,
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-07_front_master_workbench_v013.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-07_input_overhead_eevee_v013.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-07_key_switch_wheel_macro_eevee_v013.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-07_keyboard_pcb_exposed_eevee_v013.png"
+ ],
+ "object_count": 868,
+ "all_pass": false
+}

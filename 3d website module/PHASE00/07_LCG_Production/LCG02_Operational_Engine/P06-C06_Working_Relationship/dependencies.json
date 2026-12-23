@@ -1,0 +1,9 @@
+{
+ "component_id": "P06-C06",
+ "shared_assets": [
+  "CAB-001"
+ ],
+ "previous_component": "P06-C05",
+ "next_component": "P03-C01",
+ "master_workstation_version": null
+}

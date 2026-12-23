@@ -1,0 +1,273 @@
+{
+ "_meta": "depends_on = confirmed dependencies; proposed_parent = unapproved inference",
+ "assets": {
+  "ENV-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-006": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CAB-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CAB-002": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "CAB-003": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "CAB-004": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "CAB-005": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "CAB-006": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "CAB-007": {
+   "depends_on": [],
+   "proposed_parent": "CAB-001"
+  },
+  "HW-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-006": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-007": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-008": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-009": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-010": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-011": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-012": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-013": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-014": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-015": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "HW-016": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DEV-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DEV-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DEV-003": {
+   "depends_on": [],
+   "proposed_parent": "DEV-002"
+  },
+  "DEV-004": {
+   "depends_on": [],
+   "proposed_parent": "DEV-001"
+  },
+  "DEV-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DSP-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DSP-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DSP-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DSP-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "DSP-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "PER-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "PER-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "PER-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "PER-004": {
+   "depends_on": [],
+   "proposed_parent": "PER-001"
+  },
+  "PER-005": {
+   "depends_on": [],
+   "proposed_parent": "PER-001"
+  },
+  "CON-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-006": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-007": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "CON-008": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-006": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "FX-007": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-001": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-002": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-003": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-004": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-005": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-006": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "COM-007": {
+   "depends_on": [],
+   "proposed_parent": null
+  },
+  "ENV-007": {
+   "depends_on": [],
+   "proposed_parent": null
+  }
+ }
+}

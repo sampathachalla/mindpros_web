@@ -1,5 +1,20 @@
 {
- "asset_id": "HW-012",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-012",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "CAP_MAIN",
+   "position_mm": [
+    0,
+    0,
+    8
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "top of the 8 mm can"
+  }
+ ]
 }

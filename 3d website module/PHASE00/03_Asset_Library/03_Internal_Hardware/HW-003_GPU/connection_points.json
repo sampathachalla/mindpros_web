@@ -1,5 +1,148 @@
 {
  "asset_id": "HW-003",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "connection_points": [
+  {
+   "name": "GPU_R1",
+   "position_mm": [
+    -80.0,
+    167.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "power stage"
+  },
+  {
+   "name": "GPU_R2",
+   "position_mm": [
+    -80.0,
+    69.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "GPU and memory"
+  },
+  {
+   "name": "GPU_R3",
+   "position_mm": [
+    -80.0,
+    -28.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "data traces"
+  },
+  {
+   "name": "GPU_POWER_SOCKET",
+   "position_mm": [
+    -57.0,
+    20.0,
+    187.4
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "16-pin opening: the HW-015 plug goes in along -z"
+  }
+ ],
+ "notes": "GPU internals anchors (EMPTYs, forward = local -Z, up = local +Y), PC tower frame, mm.",
+ "anchors_parts": [
+  {
+   "name": "CARD_CENTRE",
+   "position_mm": [
+    0,
+    0,
+    20
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "middle of the card"
+  },
+  {
+   "name": "CARD_CHIP",
+   "position_mm": [
+    -2.0,
+    0.0,
+    2.1
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die of the graphics chip"
+  },
+  {
+   "name": "CARD_POWER_SOCKET",
+   "position_mm": [
+    47.5,
+    61.0,
+    25.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "opening of the 16-pin socket"
+  },
+  {
+   "name": "CARD_FAN_1",
+   "position_mm": [
+    -100.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  },
+  {
+   "name": "CARD_FAN_2",
+   "position_mm": [
+    -2.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  },
+  {
+   "name": "CARD_FAN_3",
+   "position_mm": [
+    96.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  }
+ ]
 }

@@ -1,0 +1,12 @@
+{
+ "rust_engines": "F:/3d-stack",
+ "cargo": "%USERPROFILE%/.cargo/bin",
+ "mingw_bin": "F:/3d-stack/toolchain/mingw64/bin",
+ "python": "C:/Users/sampa/AppData/Local/Programs/Python/Python313/python.exe",
+ "blender": "C:/Users/sampa/AppData/Local/Programs/Blender Foundation/Blender 5.3/blender.exe",
+ "blender_extensions": "C:/Users/sampa/AppData/Roaming/Blender Foundation/Blender/5.3/extensions",
+ "uvx": "C:/Users/sampa/AppData/Local/Microsoft/WinGet/Packages/astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe/uv.exe",
+ "ffmpeg": null,
+ "legacy_toolkit": "production/tools",
+ "integration_test_sandbox": "F:/3d-stack/_integration-test"
+}

@@ -1,0 +1,6 @@
+# P02-C01 — Company Introduction
+
+LCG: LCG01  |  Narrative position: 2 of 42
+Status: PLANNED (see state.json)
+Physical device: HW-001
+Detail-link destinations: none

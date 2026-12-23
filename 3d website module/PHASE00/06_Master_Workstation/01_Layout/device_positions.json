@@ -1,0 +1,139 @@
+{
+ "status": "BLOCKOUT_P00_02 (not approved)",
+ "units": "m",
+ "source": "06_Master_Workstation/01_Layout/camera_fit_desk095.json",
+ "devices": {
+  "products": {
+   "center_m": [
+    0.0101,
+    0.1678,
+    1.1366
+   ],
+   "dims_m": [
+    0.714,
+    0.03,
+    0.408
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "government": {
+   "center_m": [
+    -0.5939,
+    0.2974,
+    1.1569
+   ],
+   "dims_m": [
+    0.408,
+    0.03,
+    0.714
+   ],
+   "yaw_deg": 18.2,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "tower": {
+   "center_m": [
+    0.7054,
+    0.0744,
+    0.985
+   ],
+   "dims_m": [
+    0.32,
+    0.47,
+    0.47
+   ],
+   "yaw_deg": 8.58,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "keyboard": {
+   "center_m": [
+    0.0012,
+    -0.2412,
+    0.7705
+   ],
+   "dims_m": [
+    0.446,
+    0.137,
+    0.035
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "spark": {
+   "center_m": [
+    0.3531,
+    0.2027,
+    0.7752
+   ],
+   "dims_m": [
+    0.15,
+    0.15,
+    0.0505
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "brief/estimate (fixed)"
+  },
+  "codex": {
+   "center_m": [
+    -0.3261,
+    -0.238,
+    0.7696
+   ],
+   "dims_m": [
+    0.1219,
+    0.1219,
+    0.0333
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  },
+  "mouse": {
+   "center_m": [
+    0.3332,
+    -0.2622,
+    0.772
+   ],
+   "dims_m": [
+    0.0646,
+    0.095,
+    0.038
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  },
+  "router": {
+   "center_m": [
+    -0.7681,
+    -0.0417,
+    0.8608
+   ],
+   "dims_m": [
+    0.1313,
+    0.0492,
+    0.2215
+   ],
+   "yaw_deg": 0.0,
+   "dims_source": "fitted scale on base guess (unverified)"
+  }
+ },
+ "desk": {
+  "width_m": 2.4,
+  "depth_m": 0.95,
+  "top_height_m": 0.75,
+  "front_edge_y": -0.475,
+  "back_edge_y": 0.475,
+  "depth_source": "fixed (brief estimate)"
+ },
+ "derived": {
+  "sign_bounds_m": {
+   "width": 0.8037,
+   "height": 0.3065
+  },
+  "mat_m": {
+   "width": 0.8501,
+   "depth_assumed": 0.4
+  },
+  "slat_clear_centre_m": 1.4157,
+  "webcam_radius_m": 0.0319
+ }
+}

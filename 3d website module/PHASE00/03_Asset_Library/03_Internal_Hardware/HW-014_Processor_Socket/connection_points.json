@@ -1,5 +1,48 @@
 {
- "asset_id": "HW-014",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-014",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "CPU_SEAT",
+   "position_mm": [
+    0,
+    0,
+    2.6
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "underside of the processor, 40 x 40 mm (HW-001)"
+  },
+  {
+   "name": "CPU_PLATE_HINGE",
+   "position_mm": [
+    0,
+    31.0,
+    3.0
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "load plate turns about X: +112 deg closes it"
+  },
+  {
+   "name": "CPU_LEVER_HINGE",
+   "position_mm": [
+    0,
+    26.0,
+    3.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "lever turns about X: +100 deg closes it"
+  }
+ ]
 }

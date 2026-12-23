@@ -1,0 +1,502 @@
+{
+ "layer": "navigation",
+ "convention": "anchor forward = local -Z, up = local +Y",
+ "routes": [
+  {
+   "id": "S01",
+   "link_id": "P03-C02-I01",
+   "destination_page": "P10",
+   "anchors": [
+    "CODEX_STAFF",
+    "STAFF_ENTRY"
+   ],
+   "steps": [
+    {
+     "guide": "G_CODEX_STAFF__STAFF_ENTRY",
+     "direction": "forward",
+     "from": "CODEX_STAFF",
+     "to": "STAFF_ENTRY"
+    }
+   ],
+   "type": "internal",
+   "devices": [
+    "AST-003"
+   ],
+   "entry_transform": "STAFF_ENTRY",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on STAFF_ENTRY"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S02",
+   "link_id": "P03-C02-I02",
+   "destination_page": "P11",
+   "anchors": [
+    "CODEX_AI",
+    "CODEX_USB",
+    "SPARK_IO",
+    "AI_ENTRY"
+   ],
+   "steps": [
+    {
+     "guide": "G_CODEX_AI__CODEX_USB",
+     "direction": "forward",
+     "from": "CODEX_AI",
+     "to": "CODEX_USB"
+    },
+    {
+     "guide": "G_CODEX_USB__SPARK_IO",
+     "direction": "forward",
+     "from": "CODEX_USB",
+     "to": "SPARK_IO"
+    },
+    {
+     "guide": "G_SPARK_IO__AI_ENTRY",
+     "direction": "forward",
+     "from": "SPARK_IO",
+     "to": "AI_ENTRY"
+    }
+   ],
+   "type": "cross-device",
+   "devices": [
+    "AST-003",
+    "AST-004"
+   ],
+   "entry_transform": "AI_ENTRY",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on AI_ENTRY"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S03",
+   "link_id": "P07-C02-I02",
+   "destination_page": "P10",
+   "anchors": [
+    "INSIGHTS_HUB",
+    "SPARK_IO",
+    "CODEX_USB",
+    "STAFF_ENTRY"
+   ],
+   "steps": [
+    {
+     "guide": "G_INSIGHTS_HUB__SPARK_IO",
+     "direction": "forward",
+     "from": "INSIGHTS_HUB",
+     "to": "SPARK_IO"
+    },
+    {
+     "guide": "G_CODEX_USB__SPARK_IO",
+     "direction": "reverse",
+     "from": "SPARK_IO",
+     "to": "CODEX_USB"
+    },
+    {
+     "guide": "G_CODEX_USB__STAFF_ENTRY",
+     "direction": "forward",
+     "from": "CODEX_USB",
+     "to": "STAFF_ENTRY"
+    }
+   ],
+   "type": "cross-device",
+   "devices": [
+    "AST-003",
+    "AST-004"
+   ],
+   "entry_transform": "STAFF_ENTRY",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on STAFF_ENTRY"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S04",
+   "link_id": "P07-C02-I03",
+   "destination_page": "P03",
+   "anchors": [
+    "INSIGHTS_HUB",
+    "SPARK_IO",
+    "CODEX_USB",
+    "CODEX_OVERVIEW"
+   ],
+   "steps": [
+    {
+     "guide": "G_INSIGHTS_HUB__SPARK_IO",
+     "direction": "forward",
+     "from": "INSIGHTS_HUB",
+     "to": "SPARK_IO"
+    },
+    {
+     "guide": "G_CODEX_USB__SPARK_IO",
+     "direction": "reverse",
+     "from": "SPARK_IO",
+     "to": "CODEX_USB"
+    },
+    {
+     "guide": "G_CODEX_USB__CODEX_OVERVIEW",
+     "direction": "forward",
+     "from": "CODEX_USB",
+     "to": "CODEX_OVERVIEW"
+    }
+   ],
+   "type": "cross-device",
+   "devices": [
+    "AST-003",
+    "AST-004"
+   ],
+   "entry_transform": "CODEX_OVERVIEW",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "entire control deck (FRAMING_S04_CONTROL_DECK)"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S05",
+   "link_id": "P07-C02-I01",
+   "destination_page": "P11",
+   "anchors": [
+    "INSIGHTS_HUB",
+    "AI_ENTRY"
+   ],
+   "steps": [
+    {
+     "guide": "G_INSIGHTS_HUB__AI_ENTRY",
+     "direction": "forward",
+     "from": "INSIGHTS_HUB",
+     "to": "AI_ENTRY"
+    }
+   ],
+   "type": "internal",
+   "devices": [
+    "AST-004"
+   ],
+   "entry_transform": "AI_ENTRY",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on AI_ENTRY"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S06",
+   "link_id": "P07-C02-I04",
+   "destination_page": "P05",
+   "anchors": [
+    "INSIGHTS_HUB",
+    "SPARK_IO",
+    "GOVERNMENT_SCREEN"
+   ],
+   "steps": [
+    {
+     "guide": "G_INSIGHTS_HUB__SPARK_IO",
+     "direction": "forward",
+     "from": "INSIGHTS_HUB",
+     "to": "SPARK_IO"
+    },
+    {
+     "guide": "G_SPARK_IO__GOVERNMENT_SCREEN",
+     "direction": "forward",
+     "from": "SPARK_IO",
+     "to": "GOVERNMENT_SCREEN"
+    }
+   ],
+   "type": "cross-device",
+   "devices": [
+    "AST-004",
+    "AST-007"
+   ],
+   "entry_transform": "GOVERNMENT_SCREEN",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on GOVERNMENT_SCREEN"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  },
+  {
+   "id": "S07",
+   "link_id": "P04-C05-I01",
+   "destination_page": "P11",
+   "anchors": [
+    "PRODUCTS_AI",
+    "SPARK_IO",
+    "AI_ENTRY"
+   ],
+   "steps": [
+    {
+     "guide": "G_PRODUCTS_AI__SPARK_IO",
+     "direction": "forward",
+     "from": "PRODUCTS_AI",
+     "to": "SPARK_IO"
+    },
+    {
+     "guide": "G_SPARK_IO__AI_ENTRY",
+     "direction": "forward",
+     "from": "SPARK_IO",
+     "to": "AI_ENTRY"
+    }
+   ],
+   "type": "cross-device",
+   "devices": [
+    "AST-004",
+    "AST-005"
+   ],
+   "entry_transform": "AI_ENTRY",
+   "camera": {
+    "forward": "along the guide in the step direction; at the end, the end anchor's forward (-Z local)",
+    "framing": "end on AI_ENTRY"
+   },
+   "note": "navigation only; physical cables are in physical_cable_map.json"
+  }
+ ],
+ "guides": {
+  "G_CODEX_STAFF__STAFF_ENTRY": [
+   "CODEX_STAFF",
+   "STAFF_ENTRY"
+  ],
+  "G_CODEX_AI__CODEX_USB": [
+   "CODEX_AI",
+   "CODEX_USB"
+  ],
+  "G_CODEX_USB__SPARK_IO": [
+   "CODEX_USB",
+   "SPARK_IO"
+  ],
+  "G_SPARK_IO__AI_ENTRY": [
+   "SPARK_IO",
+   "AI_ENTRY"
+  ],
+  "G_INSIGHTS_HUB__SPARK_IO": [
+   "INSIGHTS_HUB",
+   "SPARK_IO"
+  ],
+  "G_CODEX_USB__STAFF_ENTRY": [
+   "CODEX_USB",
+   "STAFF_ENTRY"
+  ],
+  "G_CODEX_USB__CODEX_OVERVIEW": [
+   "CODEX_USB",
+   "CODEX_OVERVIEW"
+  ],
+  "G_INSIGHTS_HUB__AI_ENTRY": [
+   "INSIGHTS_HUB",
+   "AI_ENTRY"
+  ],
+  "G_SPARK_IO__GOVERNMENT_SCREEN": [
+   "SPARK_IO",
+   "GOVERNMENT_SCREEN"
+  ],
+  "G_PRODUCTS_AI__SPARK_IO": [
+   "PRODUCTS_AI",
+   "SPARK_IO"
+  ]
+ },
+ "aliases": {
+  "GOVERNMENT_SCREEN": "ANCHOR_P05-C01_Screen",
+  "PRODUCTS_AI": "ANCHOR_P04-C05_Screen"
+ },
+ "anchors": {
+  "AI_ENTRY": {
+   "world": [
+    0.3881,
+    0.2227,
+    0.7869
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "inside the Spark; P11 AI Services entries converge here"
+  },
+  "CODEX_AI": {
+   "world": [
+    -0.3585,
+    -0.2448,
+    0.7876
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "AI Services key (K_R3C1)"
+  },
+  "CODEX_OVERVIEW": {
+   "world": [
+    -0.3261,
+    -0.238,
+    0.913
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "overview of the Codex from above"
+  },
+  "CODEX_STAFF": {
+   "world": [
+    -0.3369,
+    -0.2448,
+    0.7876
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "IT Staffing key (K_R3C2)"
+  },
+  "CODEX_USB": {
+   "world": [
+    -0.3261,
+    -0.176,
+    0.761
+   ],
+   "forward": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "Codex USB-C port, outward normal (+Y)"
+  },
+  "FRAMING_S04_CONTROL_DECK": {
+   "world": [
+    -0.0108,
+    -0.8415,
+    1.591
+   ],
+   "forward": [
+    0.0,
+    0.6,
+    -0.8
+   ],
+   "up": [
+    0.0,
+    0.8,
+    0.6
+   ],
+   "role": "S04 end framing: reveals the entire control deck (Codex, keyboard, mouse); 35 mm lens"
+  },
+  "GOVERNMENT_SCREEN": {
+   "world": [
+    -0.5891,
+    0.2828,
+    1.1569
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    -0.3123,
+    0.95,
+    0.0
+   ],
+   "role": "ANCHOR_P05-C01_Screen"
+  },
+  "INSIGHTS_HUB": {
+   "world": [
+    0.3181,
+    0.2227,
+    0.7869
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "inside the Spark; Technology Perspectives (P07-C02) reserve"
+  },
+  "PRODUCTS_AI": {
+   "world": [
+    0.0101,
+    0.1524,
+    1.1366
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "ANCHOR_P04-C05_Screen"
+  },
+  "SPARK_IO": {
+   "world": [
+    0.3531,
+    0.2792,
+    0.7699
+   ],
+   "forward": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "role": "Spark rear I/O, outward normal (+Y)"
+  },
+  "STAFF_ENTRY": {
+   "world": [
+    -0.3369,
+    -0.2448,
+    0.7679
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "role": "inside the Codex at controller-board level; P10 entries converge here"
+  }
+ }
+}

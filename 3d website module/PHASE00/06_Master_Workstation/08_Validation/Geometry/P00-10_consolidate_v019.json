@@ -1,0 +1,244 @@
+{
+ "stage": "10",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v018.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v019.blend",
+ "versions": "",
+ "checks": [
+  {
+   "check": "second assembly run preserves counts, IDs, material assignments, cameras, sockets and collections",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "consolidation changes no object transform",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "every object lives in exactly one collection",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "collections for environment, devices, cables, lights, cameras, route guides and diagnostics exist",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "router and webcam organised under 07_PERIPHERALS",
+   "pass": true,
+   "value": {
+    "AST_008_Webcam": 18,
+    "AST_009_Router": 18,
+    "removed_empty_collection": "mindpros-logo.svg"
+   }
+  },
+  {
+   "check": "17 asset roots, each ID exactly once",
+   "pass": true,
+   "value": [
+    "AST-001",
+    "AST-002",
+    "AST-003",
+    "AST-004",
+    "AST-005",
+    "AST-006",
+    "AST-007",
+    "AST-008",
+    "AST-009",
+    "AST-010",
+    "AST-011",
+    "AST-012",
+    "AST-013",
+    "AST-014",
+    "AST-015",
+    "AST-016",
+    "AST-017"
+   ]
+  },
+  {
+   "check": "AST-001 sits inside AST-002",
+   "pass": true,
+   "value": [
+    "AST_002_mb_pcb",
+    "AST_002_motherboard",
+    "AST_002_PC_Tower"
+   ]
+  },
+  {
+   "check": "one PC tower (not duplicated)",
+   "pass": true,
+   "value": [
+    "AST_002_PC_Tower"
+   ]
+  },
+  {
+   "check": "both displays share one panel model (mesh data)",
+   "pass": true,
+   "value": [
+    6,
+    6
+   ]
+  },
+  {
+   "check": "library linked: 13 MPL materials via a relative path that resolves",
+   "pass": true,
+   "value": [
+    13,
+    "//..\\..\\04_Material_Library\\MP_Material_Library_v001.blend"
+   ]
+  },
+  {
+   "check": "remapped materials are gone and their library targets are used",
+   "pass": true,
+   "value": {
+    "MP_Anodized_Black": "MPL_Black_Anodized_Metal",
+    "MP_Black_Anodized": "MPL_Black_Anodized_Metal",
+    "MP_Cable_Braid_Black": "MPL_Braided_Cable",
+    "MP_Cable_Braided_Black": "MPL_Braided_Cable",
+    "MP_Graphite_Matte": "MPL_Matte_Graphite",
+    "MP_Champagne_Gold": "MPL_Champagne_Gold",
+    "MP_Woven_Textile": "MPL_Woven_Textile",
+    "MP_Optical_Glass": "MPL_Optical_Glass",
+    "MP_Router_White_Polymer": "MPL_White_Polymer",
+    "MP_White_PBT": "MPL_Textured_PBT",
+    "MP_Spark_Grille": "MPL_Spark_Grille_Perforated"
+   }
+  },
+  {
+   "check": "no empty material slots",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "normals: closed meshes face outward (signed volume > 0)",
+   "pass": true,
+   "value": {
+    "closed_meshes": 23,
+    "inverted": []
+   }
+  },
+  {
+   "check": "imported transforms valid (no zero or mirrored scale)",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "screen UV orientation: content up = world up, right = world +x (monitors)",
+   "pass": true,
+   "value": {
+    "AST_005_Screen": {
+     "up_z": 1.0,
+     "right_x": 1.0,
+     "ok": true
+    },
+    "AST_007_Screen": {
+     "up_z": 1.0,
+     "right_x": 0.95,
+     "ok": true
+    },
+    "AST_002_Corner_Screen": {
+     "up_z": 1.0,
+     "right_x": 0.961,
+     "ok": true
+    }
+   }
+  },
+  {
+   "check": "screen content sizes match the 00.04 screen aspects (576x1024 portrait, 1024x576 landscape)",
+   "pass": true,
+   "value": {
+    "MP_Screen_Government": [
+     576,
+     1024
+    ],
+    "MP_Screen_Products": [
+     1024,
+     576
+    ]
+   }
+  },
+  {
+   "check": "reference 00_master.webp is comparison only (no material uses it)",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "presets: preview hides microgeometry, detail shows only the inspected device, full restores; transforms fixed",
+   "pass": true,
+   "value": {
+    "preview_hidden": 149,
+    "detail_keyboard": true
+   }
+  },
+  {
+   "check": "preview preset leaves the CAM_MASTER image unchanged (< 0.1 % pixels differ)",
+   "pass": true,
+   "value": 0.066
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    968,
+    968,
+    17
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "CAM_MASTER"
+   ]
+  },
+  {
+   "check": "test copy closes/reopens: linked library and textures resolve, relative paths, 17 roots, same count",
+   "pass": false,
+   "value": {
+    "missing_libs": [],
+    "missing_images": [],
+    "absolute": [
+     "F:\\mindpros\\03_Asset_Library\\05_Displays\\DSP-005_Display_Surfaces\\06_Textures\\SCR_Government_Overview_v001_576x1024.png",
+     "F:\\mindpros\\03_Asset_Library\\05_Displays\\DSP-005_Display_Surfaces\\06_Textures\\SCR_Products_Software_v001_1024x576.png"
+    ],
+    "roots": 17,
+    "linked_materials": 9,
+    "objects": 968
+   }
+  }
+ ],
+ "measures": {
+  "linked": 13,
+  "remapped": 11,
+  "local_materials": 85,
+  "materials_total": 98,
+  "preview_hidden_objects": 149
+ },
+ "anchor_names": [
+  "CAM_MASTER"
+ ],
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-10_front_master_eevee_v019.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-10_screens_eevee_v019.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-10_spark_grille_macro_eevee_v019.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-10_keycaps_macro_eevee_v019.png"
+ ],
+ "object_count": 968,
+ "all_pass": false
+}

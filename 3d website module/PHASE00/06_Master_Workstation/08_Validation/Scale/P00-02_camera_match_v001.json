@@ -1,0 +1,456 @@
+{
+ "blend": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Blockout_v001.blend",
+ "preview": "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-02_blockout_v001.png",
+ "layout": "reference_layout",
+ "fit": "06_Master_Workstation\\01_Layout\\camera_fit_desk095.json",
+ "camera": {
+  "location_m": [
+   -0.0012,
+   -1.2003,
+   1.0354
+  ],
+  "rotation_deg": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 20.068,
+  "sensor_mm": 36.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0384,
+  "note": "level camera looking +Y; framing by lens shift (verticals vertical)"
+ },
+ "desk": {
+  "width_m": 2.4,
+  "depth_m": 0.95,
+  "top_height_m": 0.75,
+  "front_edge_y": -0.475,
+  "back_edge_y": 0.475,
+  "depth_source": "fixed (brief estimate)"
+ },
+ "derived": {
+  "sign_bounds_m": {
+   "width": 0.8036,
+   "height": 0.3064
+  },
+  "mat_m": {
+   "width": 0.8507,
+   "depth_assumed": 0.4
+  },
+  "slat_clear_centre_m": 1.4155,
+  "webcam_radius_m": 0.0319
+ },
+ "projected_bounds_pct": {
+  "desk": {
+   "x": [
+    -42.14,
+    142.32
+   ],
+   "y": [
+    73.71,
+    189.17
+   ],
+   "center": [
+    50.09,
+    131.44
+   ]
+  },
+  "mat": {
+   "x": [
+    18.4,
+    80.2
+   ],
+   "y": [
+    80.8,
+    93.69
+   ],
+   "center": [
+    49.3,
+    87.24
+   ]
+  },
+  "wall": {
+   "x": [
+    -30.27,
+    130.35
+   ],
+   "y": [
+    -55.37,
+    117.26
+   ],
+   "center": [
+    50.04,
+    30.95
+   ]
+  },
+  "sign": {
+   "x": [
+    36.94,
+    63.56
+   ],
+   "y": [
+    10.21,
+    25.24
+   ],
+   "center": [
+    50.25,
+    17.73
+   ]
+  },
+  "products": {
+   "x": [
+    35.59,
+    65.01
+   ],
+   "y": [
+    34.5,
+    64.39
+   ],
+   "center": [
+    50.3,
+    49.44
+   ]
+  },
+  "government": {
+   "x": [
+    19.15,
+    35.65
+   ],
+   "y": [
+    23.45,
+    73.26
+   ],
+   "center": [
+    27.4,
+    48.36
+   ]
+  },
+  "arm": {
+   "x": [
+    25.16,
+    42.8
+   ],
+   "y": [
+    11.8,
+    75.01
+   ],
+   "center": [
+    33.98,
+    43.4
+   ]
+  },
+  "webcam": {
+   "x": [
+    48.96,
+    51.66
+   ],
+   "y": [
+    28.24,
+    35.06
+   ],
+   "center": [
+    50.31,
+    31.65
+   ]
+  },
+  "tower": {
+   "x": [
+    69.94,
+    96.08
+   ],
+   "y": [
+    38.55,
+    85.08
+   ],
+   "center": [
+    83.01,
+    61.82
+   ]
+  },
+  "spark": {
+   "x": [
+    60.38,
+    67.86
+   ],
+   "y": [
+    72.61,
+    78.17
+   ],
+   "center": [
+    64.12,
+    75.39
+   ]
+  },
+  "codex": {
+   "x": [
+    25.87,
+    35.39
+   ],
+   "y": [
+    80.97,
+    87.9
+   ],
+   "center": [
+    30.63,
+    84.44
+   ]
+  },
+  "keyboard": {
+   "x": [
+    35.93,
+    63.87
+   ],
+   "y": [
+    80.7,
+    88.28
+   ],
+   "center": [
+    49.9,
+    84.49
+   ]
+  },
+  "mouse": {
+   "x": [
+    66.87,
+    72.72
+   ],
+   "y": [
+    81.42,
+    88.28
+   ],
+   "center": [
+    69.8,
+    84.85
+   ]
+  },
+  "router": {
+   "x": [
+    8.85,
+    16.75
+   ],
+   "y": [
+    62.2,
+    81.79
+   ],
+   "center": [
+    12.8,
+    71.99
+   ]
+  },
+  "cpu": {
+   "x": [
+    79.22,
+    80.4
+   ],
+   "y": [
+    53.95,
+    58.74
+   ],
+   "center": [
+    79.81,
+    56.35
+   ]
+  }
+ },
+ "brief_landmarks": [
+  {
+   "landmark": "logo_center",
+   "brief": [
+    50,
+    16
+   ],
+   "projected": [
+    50.25,
+    17.73
+   ],
+   "max_err_pct": 1.73,
+   "status": "PASS"
+  },
+  {
+   "landmark": "government_monitor_bounds",
+   "brief": {
+    "x": [
+     19,
+     36
+    ],
+    "y": [
+     24,
+     74
+    ]
+   },
+   "projected": {
+    "x": [
+     19.15,
+     35.65
+    ],
+    "y": [
+     23.45,
+     73.26
+    ]
+   },
+   "max_err_pct": 0.74,
+   "status": "PASS"
+  },
+  {
+   "landmark": "products_monitor_bounds",
+   "brief": {
+    "x": [
+     36,
+     65
+    ],
+    "y": [
+     34,
+     65
+    ]
+   },
+   "projected": {
+    "x": [
+     35.59,
+     65.01
+    ],
+    "y": [
+     34.5,
+     64.39
+    ]
+   },
+   "max_err_pct": 0.61,
+   "status": "PASS"
+  },
+  {
+   "landmark": "webcam_center",
+   "brief": [
+    50,
+    31
+   ],
+   "projected": [
+    50.31,
+    31.65
+   ],
+   "max_err_pct": 0.65,
+   "status": "PASS"
+  },
+  {
+   "landmark": "tower_bounds",
+   "brief": {
+    "x": [
+     70,
+     96
+    ],
+    "y": [
+     38,
+     86
+    ]
+   },
+   "projected": {
+    "x": [
+     69.94,
+     96.08
+    ],
+    "y": [
+     38.55,
+     85.08
+    ]
+   },
+   "max_err_pct": 0.92,
+   "status": "PASS"
+  },
+  {
+   "landmark": "router_center",
+   "brief": [
+    12,
+    72
+   ],
+   "projected": [
+    12.8,
+    71.99
+   ],
+   "max_err_pct": 0.8,
+   "status": "PASS"
+  },
+  {
+   "landmark": "spark_center",
+   "brief": [
+    64,
+    75
+   ],
+   "projected": [
+    64.12,
+    75.39
+   ],
+   "max_err_pct": 0.39,
+   "status": "PASS"
+  },
+  {
+   "landmark": "codex_center",
+   "brief": [
+    30,
+    85
+   ],
+   "projected": [
+    30.63,
+    84.44
+   ],
+   "max_err_pct": 0.63,
+   "status": "PASS"
+  },
+  {
+   "landmark": "keyboard_center",
+   "brief": [
+    50,
+    84
+   ],
+   "projected": [
+    49.9,
+    84.49
+   ],
+   "max_err_pct": 0.49,
+   "status": "PASS"
+  },
+  {
+   "landmark": "mouse_center",
+   "brief": [
+    70,
+    85
+   ],
+   "projected": [
+    69.8,
+    84.85
+   ],
+   "max_err_pct": 0.2,
+   "status": "PASS"
+  },
+  {
+   "landmark": "front_desk_edge_y",
+   "brief": 95,
+   "projected": 95.82,
+   "max_err_pct": 0.82,
+   "status": "PASS"
+  }
+ ],
+ "brief_pass": 11,
+ "brief_total": 11,
+ "panel_mesh_shared": true,
+ "reopen": {
+  "objects_before": 96,
+  "objects_after": 96,
+  "ast_roots": [
+   "AST-001",
+   "AST-002",
+   "AST-003",
+   "AST-004",
+   "AST-005",
+   "AST-006",
+   "AST-007",
+   "AST-008",
+   "AST-009",
+   "AST-010",
+   "AST-011",
+   "AST-012",
+   "AST-013",
+   "AST-014",
+   "AST-015"
+  ],
+  "camera": "CAM_MASTER",
+  "consistent": true
+ }
+}

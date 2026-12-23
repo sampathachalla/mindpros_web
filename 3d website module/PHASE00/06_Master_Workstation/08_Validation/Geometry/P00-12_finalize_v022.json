@@ -1,0 +1,77 @@
+{
+ "stage": "12",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v021.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v022.blend",
+ "versions": "",
+ "checks": [
+  {
+   "check": "tagline converted to curve outlines (same name, transform, materials)",
+   "pass": true,
+   "value": {
+    "type": "CURVE",
+    "text": "THE PROFESSIONAL MINDS"
+   }
+  },
+  {
+   "check": "no external font remains (only the built-in font)",
+   "pass": true,
+   "value": [
+    [
+     "Bfont Regular",
+     "<builtin>"
+    ]
+   ]
+  },
+  {
+   "check": "CAM_MASTER picture unchanged by the conversion (< 0.05 % pixels differ)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    983,
+    983,
+    17
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "AST_014_Sign_Tagline",
+    "CAM_MASTER"
+   ]
+  }
+ ],
+ "measures": {
+  "converted": {
+   "text": "THE PROFESSIONAL MINDS",
+   "font": "Century Gothic Bold",
+   "font_path": "C:\\Windows\\Fonts\\GOTHICB.TTF"
+  }
+ },
+ "anchor_names": [
+  "CAM_MASTER",
+  "AST_014_Sign_Tagline"
+ ],
+ "previews": [],
+ "object_count": 983,
+ "all_pass": true
+}

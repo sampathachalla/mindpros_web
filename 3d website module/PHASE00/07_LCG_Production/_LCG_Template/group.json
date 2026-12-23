@@ -1,0 +1,10 @@
+{
+ "lcg_id": "{{LCG_ID}}",
+ "name": "{{LCG_NAME}}",
+ "components": [],
+ "device_ids": [],
+ "context_asset_ids": [],
+ "device_note": "{{DEVICE}}",
+ "previous_lcg": null,
+ "next_lcg": null
+}

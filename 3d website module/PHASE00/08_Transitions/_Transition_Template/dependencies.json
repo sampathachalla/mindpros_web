@@ -1,0 +1,9 @@
+{
+ "transition_id": "{{TRANSITION_ID}}",
+ "source": "{{SOURCE}}",
+ "destination": "{{DESTINATION}}",
+ "requires": [
+  "{{SOURCE_COMPONENT}}",
+  "{{DESTINATION_COMPONENT}}"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "library": "MP_Material_Library_v001.blend",
+ "version": "v001",
+ "materials": {
+  "MPL_Matte_Graphite": {
+   "family": "Environment/Desk_Surface",
+   "description": "matte graphite (desk top, dark hard surfaces)"
+  },
+  "MPL_Black_Anodized_Metal": {
+   "family": "Metals/Anodized_Aluminum",
+   "description": "black anodized metal"
+  },
+  "MPL_Champagne_Gold": {
+   "family": "Metals/Gold",
+   "description": "champagne gold anodized metal"
+  },
+  "MPL_Brushed_Silver": {
+   "family": "Metals/Brushed_Aluminum",
+   "description": "brushed silver aluminium"
+  },
+  "MPL_White_Polymer": {
+   "family": "Plastics/Matte_Plastic",
+   "description": "white polymer housing"
+  },
+  "MPL_Textured_PBT": {
+   "family": "Plastics/Keycap_Plastic",
+   "description": "textured PBT keycap plastic (white)"
+  },
+  "MPL_Braided_Cable": {
+   "family": "Environment/Fabric",
+   "description": "braided cable sleeve (black)"
+  },
+  "MPL_Woven_Textile": {
+   "family": "Environment/Fabric",
+   "description": "woven textile (desk mat)"
+  },
+  "MPL_Tempered_Glass": {
+   "family": "Glass/Tempered_Glass",
+   "description": "4 mm tempered glass panel"
+  },
+  "MPL_Optical_Glass": {
+   "family": "Glass/Display_Glass",
+   "description": "coated optical glass (lens elements)"
+  },
+  "MPL_LED": {
+   "family": "Emissive/LED",
+   "description": "LED indicator (cool white)"
+  },
+  "MPL_Emissive_Screen": {
+   "family": "Emissive/Screen_Emission",
+   "description": "emissive display surface (content image set per asset)"
+  },
+  "MPL_Spark_Grille_Perforated": {
+   "family": "Metals/Gold",
+   "description": "champagne gold front grille with procedural perforation mask"
+  }
+ },
+ "node_groups": [
+  "MPL_Perforation_Mask"
+ ],
+ "textures": "none (procedural only)",
+ "note": "Bevel nodes are for Cycles; EEVEE previews rely on geometric bevels. Not approved."
+}

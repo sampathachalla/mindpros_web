@@ -1,0 +1,44 @@
+{
+ "DEV-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Exports\\DEV-001_v001.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Scripts\\DEV-001_v001.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Geometry\\DEV-001_v001_sculta.png",
+  "jolteon_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Jolteon\\DEV-001_v001_jolteon_cpu.png",
+  "lint": [
+   "LINT: 13 finding(s)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_0<->codex_stem_0: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_1<->codex_stem_1: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_2<->codex_stem_2: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_3<->codex_stem_3: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_4<->codex_stem_4: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_translucent_5<->codex_stem_5: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_0<->codex_stem_6: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_1<->codex_stem_7: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_2<->codex_stem_8: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_3<->codex_stem_9: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_4<->codex_stem_11: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_cap_white_wide<->codex_stem_10: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] codex_knob<->codex_knob_collar: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "OK [83.4ms cpu:fast] 960x540 hash=e0363a15f96ad15d strict=PASS"
+  ]
+ },
+ "DEV-002": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\02_Sculta\\Exports\\DEV-002_v001.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\02_Sculta\\Scripts\\DEV-002_v001.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\08_Previews\\Geometry\\DEV-002_v001_sculta.png",
+  "jolteon_preview": null,
+  "lint": [
+   "LINT: 3 finding(s)",
+   "- [WARN|FLOATING_SHELL] spark_recess_frames: 2 disconnected shells in one part (overlap/union or split into named parts)",
+   "- [WARN|PART_INTERSECTION] spark_grille<->spark_recess_frames: parts volumetrically interpenetrate (add clearance or boolean-union)",
+   "- [WARN|PART_INTERSECTION] spark_recess_fins<->spark_recess_frames: parts volumetrically interpenetrate (add clearance or boolean-union)"
+  ],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [9.9ms cpu:fast] 960x540 hash=650a0e7c24a71a73 strict=FAIL"
+  ]
+ }
+}

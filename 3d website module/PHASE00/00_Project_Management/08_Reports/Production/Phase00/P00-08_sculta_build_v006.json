@@ -1,0 +1,18 @@
+{
+ "AST-009": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\02_Sculta\\Exports\\AST-009_v006.glb",
+  "source": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\02_Sculta\\Scripts\\AST-009_v006.sculta",
+  "sculta_preview": "03_Asset_Library\\06_Peripherals\\_Proposed\\AST-009_Router\\08_Previews\\Geometry\\AST-009_v006_sculta.png",
+  "jolteon_preview": null,
+  "lint": [
+   "LINT: 3 finding(s)",
+   "- [WARN|THIN_WALL] router_mark_inner: paper-thin geometry (wall_proxy=0.0030 < 0.0050)",
+   "- [WARN|THIN_WALL] router_mark_outer: paper-thin geometry (wall_proxy=0.0022 < 0.0050)",
+   "- [WARN|THIN_WALL] router_mark_ring: paper-thin geometry (wall_proxy=0.0027 < 0.0050)"
+  ],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [9.6ms cpu:fast] 960x540 hash=85a40244c3a6d8de strict=FAIL"
+  ]
+ }
+}

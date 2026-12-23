@@ -1,0 +1,26 @@
+{
+ "lcg_id": "LCG02",
+ "fps": 30,
+ "components": [
+  {
+   "component_id": "P01-C02",
+   "frames": null
+  },
+  {
+   "component_id": "P03-C03",
+   "frames": null
+  },
+  {
+   "component_id": "P01-C06",
+   "frames": null
+  },
+  {
+   "component_id": "P06-C05",
+   "frames": null
+  },
+  {
+   "component_id": "P06-C06",
+   "frames": null
+  }
+ ]
+}

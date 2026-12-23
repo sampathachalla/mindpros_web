@@ -2,16 +2,41 @@
  "asset_id": "HW-014",
  "name": "Processor Socket",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
- "geometry_source": null,
- "blender_file": null,
- "materials": [],
- "dependencies": [],
- "connection_points": [],
- "approved": false,
+ "status": "APPROVED",
+ "version": "v002",
+ "dimensions": {
+  "width": 70.03,
+  "height": 93.68,
+  "depth": 63.66,
+  "unit": "mm"
+ },
+ "source_references": [
+  "Standard sizes: opening for the 40 x 40 mm processor of this project (HW-001)",
+  "Estimates: contact count and pitch 0.88 mm, frame, load plate, lever, screws",
+  "Look: the board, heat sinks and cables of the approved PC (CAB-001); no outside picture and no generated picture used"
+ ],
+ "geometry_source": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-014 (parts in hw_kit.py)",
+ "blender_file": "04_Blender/HW-014_v002.blend",
+ "materials": [
+  "HW_Ceramic",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Plastic",
+  "HW_Solder",
+  "HW_Steel",
+  "HW_Steel_Dark",
+  "HW_Tin"
+ ],
+ "dependencies": [
+  "HW-001"
+ ],
+ "connection_points": [
+  "CPU_SEAT",
+  "CPU_PLATE_HINGE",
+  "CPU_LEVER_HINGE"
+ ],
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,

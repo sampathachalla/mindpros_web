@@ -1,0 +1,12 @@
+units("mm")
+# HW-001 processor v002 (MindPROS), close-up version for LCG01 scenes 03-05. The approved PC keeps v001.
+# Frame: z = 0 at the contact plane (underside of the substrate), +z away from the board, origin at the package centre.
+# Kept from v001: 40 x 40 x 1.2 substrate, lid top at z 5.2, 32 x 32 lid top. Lid flange, ears, cavity, die 18 x 16 and sheet sizes are estimates (look: REF-HW-001-01).
+_corners = [(18,18,0),(-18,18,0),(18,-18,0),(-18,-18,0)]
+cpu_substrate = box(40,40,1.2) | bevel(vertical,0.4,segs=3) | cut(cyl(0.9,4,segs=48), at=[(-20,7,0),(20,7,0)]) | move(0,0,0.6) | mat("SUBSTRATE") | group("SRC_HW001v2/package")
+_top = box(32,32,3.0) | bevel(vertical,2.5,segs=8) | move(0,0,3.7)
+_flange = box(36,36,1.0) | bevel(vertical,1.2,segs=6) | cut(box(10,10,3), at=_corners) | move(0,0,1.7)
+cpu_lid = _top | add(_flange) | cut(box(19,17,1.94), at=[(0,0,1.2)]) | cut(box(26,0.45,0.24), at=[(0,13.4,5.2),(0,-13.4,5.2)]) | cut(box(0.45,26,0.24), at=[(13.4,0,5.2),(-13.4,0,5.2)]) | mat("NICKEL") | group("SRC_HW001v2/lid")
+cpu_die = box(18,16,0.75) | move(0,0,1.645) | mat("DIE") | group("SRC_HW001v2/die")
+cpu_underfill = box(18.6,16.6,0.07) | bevel(vertical,0.3,segs=3) | move(0,0,1.235) | mat("UNDERFILL") | group("SRC_HW001v2/die")
+cpu_tim = box(18.4,16.4,0.15) | bevel(vertical,0.4,segs=3) | move(0,0,2.095) | mat("TIM") | group("SRC_HW001v2/tim")

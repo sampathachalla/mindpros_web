@@ -1,0 +1,220 @@
+{
+ "status": "PROVISIONAL: slots reserved, client list not approved; ordinary legends stay in the master",
+ "slots": [
+  {
+   "slot": "CLIENT_01",
+   "key_id": "K_A",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_02",
+   "key_id": "K_B",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_03",
+   "key_id": "K_C",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_04",
+   "key_id": "K_D",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_05",
+   "key_id": "K_E",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_06",
+   "key_id": "K_F",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_07",
+   "key_id": "K_G",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_08",
+   "key_id": "K_H",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_09",
+   "key_id": "K_I",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_10",
+   "key_id": "K_J",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_11",
+   "key_id": "K_K",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_12",
+   "key_id": "K_L",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_13",
+   "key_id": "K_M",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_14",
+   "key_id": "K_N",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_15",
+   "key_id": "K_O",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_16",
+   "key_id": "K_P",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_17",
+   "key_id": "K_Q",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_18",
+   "key_id": "K_R",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_19",
+   "key_id": "K_S",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_20",
+   "key_id": "K_T",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_21",
+   "key_id": "K_U",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_22",
+   "key_id": "K_V",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_23",
+   "key_id": "K_W",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_24",
+   "key_id": "K_X",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_25",
+   "key_id": "K_Y",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_26",
+   "key_id": "K_Z",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_27",
+   "key_id": "K_1",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_28",
+   "key_id": "K_2",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_29",
+   "key_id": "K_3",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_30",
+   "key_id": "K_4",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_31",
+   "key_id": "K_5",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_32",
+   "key_id": "K_6",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_33",
+   "key_id": "K_7",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_34",
+   "key_id": "K_8",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_35",
+   "key_id": "K_9",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_36",
+   "key_id": "K_0",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_37",
+   "key_id": "K_MINUS",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_38",
+   "key_id": "K_EQUAL",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_39",
+   "key_id": "K_LBRACKET",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_40",
+   "key_id": "K_RBRACKET",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_41",
+   "key_id": "K_SEMICOLON",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_42",
+   "key_id": "K_QUOTE",
+   "client": null
+  },
+  {
+   "slot": "CLIENT_43",
+   "key_id": "K_COMMA",
+   "client": null
+  }
+ ]
+}

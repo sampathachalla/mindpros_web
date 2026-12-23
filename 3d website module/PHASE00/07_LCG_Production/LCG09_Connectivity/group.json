@@ -1,0 +1,21 @@
+{
+ "lcg_id": "LCG09",
+ "name": "Connectivity",
+ "status": "PLANNED",
+ "components": [
+  "P09-C01",
+  "P09-C05",
+  "P09-C02",
+  "P09-C03",
+  "P09-C04"
+ ],
+ "component_count": 5,
+ "device_ids": [],
+ "context_asset_ids": [],
+ "device_assignment": "TBD",
+ "device_note": "TBD: physical device assignment pending final confirmation. Global connectivity remains present throughout the project.",
+ "previous_lcg": "LCG08",
+ "next_lcg": null,
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG09_Connectivity"
+}

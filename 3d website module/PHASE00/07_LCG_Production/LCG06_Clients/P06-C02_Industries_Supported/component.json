@@ -1,0 +1,27 @@
+{
+ "component_id": "P06-C02",
+ "name": "Industries Supported",
+ "lcg_id": "LCG06",
+ "status": "PLANNED",
+ "device_id": "PER-001",
+ "shared_assets": [
+  "PER-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 25,
+ "lcg_order": 2,
+ "previous_component": "P06-C01",
+ "next_component": "P06-C03",
+ "path": "07_LCG_Production/LCG06_Clients/P06-C02_Industries_Supported",
+ "web": {
+  "react_dir": "app/src/experiences/LCG06-Clients/components/P06-C02-IndustriesSupported",
+  "public_dir": "app/public/cinematic/LCG06/P06-C02",
+  "export_dir": "07_LCG_Production/LCG06_Clients/P06-C02_Industries_Supported/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

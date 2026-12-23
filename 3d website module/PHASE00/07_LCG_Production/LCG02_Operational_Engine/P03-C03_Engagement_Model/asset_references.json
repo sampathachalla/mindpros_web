@@ -1,0 +1,10 @@
+{
+ "component_id": "P03-C03",
+ "shared": [
+  {
+   "asset_id": "CAB-001",
+   "version": null
+  }
+ ],
+ "local": []
+}

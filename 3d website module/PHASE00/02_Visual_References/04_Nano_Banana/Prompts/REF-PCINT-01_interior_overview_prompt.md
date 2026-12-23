@@ -1,0 +1,8 @@
+Reference ID:   REF-PCINT-01
+Filename:       REF-PCINT-01_interior_overview.png
+Purpose:        scenes 01, 02, 10 and 11: look and lighting of the PC_INTERIOR_OVERVIEW shot (camera inside the case between GPU and cooler); layout stays the approved PC v034
+Dimensions:     16:9, largest size offered
+Viewing angle:  interior, three-quarter, camera just inside the side glass
+Attach:         02_Visual_References/02_Workstation/Phase00_References/01_pc.png
+Prompt:         Cinematic photograph taken from inside the attached PC case, as if the camera has passed through the side glass: a three-quarter view looking toward the motherboard, positioned between the vertical graphics card at lower left and the liquid-cooler pump at upper middle. Keep exactly the same components and layout as the attached photo: the round pump with its cyan ring on the processor, the two memory sticks with light bars to its right, the black motherboard with heatsinks, the black cooling tubes rising to the roof radiator with fans, the vertical triple-fan graphics card, and the braided black power cables entering from the right. Deep black interior, cool cyan-blue accent light from the parts themselves, a soft overhead light from the roof, gentle haze-free reflections on metal, the inner side of the glass reflecting faintly at the frame edge. Photorealistic, 24 mm lens, f/4, slight depth of field with the pump sharp. Remove every brand name, logo and readable text, replace any screen content with plain dark glass, no hands, no watermark.
+Destination:    F:\mindpros\02_Visual_References\04_Nano_Banana\Generated\Phase00_Items

@@ -2,16 +2,39 @@
  "asset_id": "HW-009",
  "name": "Heat Sinks",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
- "source_references": [],
- "geometry_source": null,
- "blender_file": null,
- "materials": [],
+ "status": "APPROVED",
+ "version": "v001",
+ "dimensions": {
+  "width": 213.0,
+  "height": 292.5,
+  "depth": 16.55,
+  "unit": "mm"
+ },
+ "source_references": [
+  "Standard sizes: none",
+  "Estimates: all sizes; outlines and heights are those of the approved PC board",
+  "Look: the board, heat sinks and cables of the approved PC (CAB-001); no outside picture and no generated picture used"
+ ],
+ "geometry_source": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-009 (parts in hw_kit.py)",
+ "blender_file": "04_Blender/HW-009_v001.blend",
+ "materials": [
+  "HW_Copper",
+  "HW_Heatsink",
+  "HW_Heatsink_Cut",
+  "HW_Hole",
+  "HW_Mark",
+  "HW_Slash",
+  "HW_Thermal",
+  "HW_Tin"
+ ],
  "dependencies": [],
- "connection_points": [],
- "approved": false,
+ "connection_points": [
+  "HS_VRM_LEFT",
+  "HS_VRM_TOP",
+  "HS_CHIPSET",
+  "HS_PIPE"
+ ],
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,

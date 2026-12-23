@@ -1,0 +1,261 @@
+{
+ "stage": "11",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v020.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v021.blend",
+ "versions": "",
+ "checks": [
+  {
+   "check": "seven static inspection cameras: target visible and in frame, transforms saved, not animated",
+   "pass": true,
+   "value": {
+    "CAM_INSPECT_PC_Internals": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_Keyboard_Keypad": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_DGX_Spark": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_Webcam": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_Router": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_Rear_Cables": {
+     "target_hit": true,
+     "in_frame": true
+    },
+    "CAM_INSPECT_Overhead": {
+     "target_hit": true,
+     "in_frame": true
+    }
+   }
+  },
+  {
+   "check": "light rig named and grouped (key/fill, accents, screen spill), not animated",
+   "pass": true,
+   "value": {
+    "LGT_Fill_Right": [
+     "LIGHTS_KEY_FILL",
+     16.0
+    ],
+    "LGT_Key_Soft": [
+     "LIGHTS_KEY_FILL",
+     90.0
+    ],
+    "LGT_Logo_Halo": [
+     "LIGHTS_ACCENT",
+     7.0
+    ],
+    "LGT_Rim_Blue_PC": [
+     "LIGHTS_ACCENT",
+     45.0
+    ],
+    "LGT_Screen_Spill_Government": [
+     "LIGHTS_SCREEN_SPILL",
+     2.5
+    ],
+    "LGT_Screen_Spill_Products": [
+     "LIGHTS_SCREEN_SPILL",
+     2.5
+    ],
+    "LGT_Slat_Graze_L": [
+     "LIGHTS_ACCENT",
+     45.0
+    ],
+    "LGT_Slat_Graze_R": [
+     "LIGHTS_ACCENT",
+     45.0
+    ]
+   }
+  },
+  {
+   "check": "screens light the scene without clipping (< 0.5 % clipped pixels per screen)",
+   "pass": true,
+   "value": {
+    "frame_pct": 0.0,
+    "AST_005_Screen": 0.0,
+    "AST_007_Screen": 0.0,
+    "AST_002_Corner_Screen": 0.0
+   }
+  },
+  {
+   "check": "built silhouettes match the brief landmarks (<= 3 % of the frame)",
+   "pass": true,
+   "value": {
+    "logo_center": 0.76,
+    "government_monitor_bounds": 0.69,
+    "products_monitor_bounds": 0.51,
+    "webcam_center": 2.42,
+    "tower_bounds": 2.12,
+    "router_center": 0.95,
+    "spark_center": 0.32,
+    "codex_center": 0.63,
+    "keyboard_center": 0.59,
+    "mouse_center": 0.2,
+    "front_desk_edge_y": 0.85
+   },
+   "superseded_result": {
+    "pass": false,
+    "value": {
+     "logo_center": 7.56,
+     "government_monitor_bounds": 0.69,
+     "products_monitor_bounds": 0.51,
+     "webcam_center": 2.42,
+     "tower_bounds": 2.12,
+     "router_center": 0.95,
+     "spark_center": 0.32,
+     "codex_center": 0.63,
+     "keyboard_center": 0.59,
+     "mouse_center": 0.2,
+     "front_desk_edge_y": 0.85
+    },
+    "reason": "first run measured meshes only; the sign letters are curves (now included)"
+   }
+  },
+  {
+   "check": "CAM_MASTER framing unchanged, depth of field off, active, reference_layout",
+   "pass": true,
+   "value": "reference_layout"
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    983,
+    983,
+    17
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "CAM_INSPECT_DGX_Spark",
+    "CAM_INSPECT_Keyboard_Keypad",
+    "CAM_INSPECT_Overhead",
+    "CAM_INSPECT_PC_Internals",
+    "CAM_INSPECT_Rear_Cables",
+    "CAM_INSPECT_Router",
+    "CAM_INSPECT_Webcam",
+    "CAM_MASTER",
+    "LGT_Fill_Right",
+    "LGT_Key_Soft",
+    "LGT_Logo_Halo",
+    "LGT_Rim_Blue_PC",
+    "LGT_Screen_Spill_Government",
+    "LGT_Screen_Spill_Products",
+    "LGT_Slat_Graze_L",
+    "LGT_Slat_Graze_R"
+   ]
+  }
+ ],
+ "measures": {
+  "render_seconds": {
+   "master_1920x1080_64spp_s": 7.5,
+   "master_960x540_32spp_s": 0.8,
+   "CAM_INSPECT_PC_Internals": 0.6,
+   "CAM_INSPECT_Keyboard_Keypad": 0.5,
+   "CAM_INSPECT_DGX_Spark": 0.5,
+   "CAM_INSPECT_Webcam": 0.5,
+   "CAM_INSPECT_Router": 0.4,
+   "CAM_INSPECT_Rear_Cables": 0.5,
+   "CAM_INSPECT_Overhead": 0.5
+  },
+  "colour": "AgX/None/exposure 0.0",
+  "eevee_samples": {
+   "still": 64,
+   "comparison": 32,
+   "inspection": 16
+  },
+  "spill_colours": {
+   "AST_005_Screen": [
+    0.412,
+    0.614,
+    1.0
+   ],
+   "AST_007_Screen": [
+    0.172,
+    0.434,
+    1.0
+   ]
+  },
+  "wall_y_behind_sign": 0.527,
+  "rig": {
+   "key": 90.0,
+   "key_spread_deg": 50.0,
+   "fill": 16.0,
+   "rim": 45.0,
+   "slat": 45.0,
+   "halo": 7.0,
+   "spill": 2.5,
+   "world": 0.002,
+   "screen_rough": 0.3,
+   "screen_spec": 0.15,
+   "look": "None"
+  }
+ },
+ "anchor_names": [
+  "CAM_MASTER",
+  "LGT_Key_Soft",
+  "LGT_Fill_Right",
+  "LGT_Rim_Blue_PC",
+  "LGT_Slat_Graze_L",
+  "LGT_Slat_Graze_R",
+  "LGT_Logo_Halo",
+  "LGT_Screen_Spill_Products",
+  "LGT_Screen_Spill_Government",
+  "CAM_INSPECT_PC_Internals",
+  "CAM_INSPECT_Keyboard_Keypad",
+  "CAM_INSPECT_DGX_Spark",
+  "CAM_INSPECT_Webcam",
+  "CAM_INSPECT_Router",
+  "CAM_INSPECT_Rear_Cables",
+  "CAM_INSPECT_Overhead"
+ ],
+ "previews": [],
+ "object_count": 983,
+ "all_pass": true,
+ "rechecks": [
+  {
+   "check": "built silhouettes match the brief landmarks (<= 3 % of the frame)",
+   "pass": true,
+   "value": {
+    "logo_center": 0.76,
+    "government_monitor_bounds": 0.69,
+    "products_monitor_bounds": 0.51,
+    "webcam_center": 2.42,
+    "tower_bounds": 2.12,
+    "router_center": 0.95,
+    "spark_center": 0.32,
+    "codex_center": 0.63,
+    "keyboard_center": 0.59,
+    "mouse_center": 0.2,
+    "front_desk_edge_y": 0.85
+   },
+   "blend": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v021.blend"
+  }
+ ]
+}

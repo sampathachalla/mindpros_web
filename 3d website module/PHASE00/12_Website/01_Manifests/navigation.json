@@ -1,0 +1,74 @@
+{
+ "detail_links": [
+  {
+   "source": "P03-C02",
+   "destination_page": "P10",
+   "destination_name": "IT Staff Augmentation",
+   "destination_component": "P10-C01",
+   "transition_id": "TR_P03-C02_to_P10",
+   "return_to_source": true
+  },
+  {
+   "source": "P03-C02",
+   "destination_page": "P11",
+   "destination_name": "AI Services",
+   "destination_component": "P11-C01",
+   "transition_id": "TR_P03-C02_to_P11",
+   "return_to_source": true
+  },
+  {
+   "source": "P04-C05",
+   "destination_page": "P11",
+   "destination_name": "AI Services",
+   "destination_component": "P11-C01",
+   "transition_id": "TR_P04-C05_to_P11",
+   "return_to_source": true
+  },
+  {
+   "source": "P07-C02",
+   "destination_page": "P11",
+   "destination_name": "AI Services",
+   "destination_component": "P11-C01",
+   "transition_id": "TR_P07-C02_to_P11",
+   "return_to_source": true
+  },
+  {
+   "source": "P07-C02",
+   "destination_page": "P10",
+   "destination_name": "IT Staff Augmentation",
+   "destination_component": "P10-C01",
+   "transition_id": "TR_P07-C02_to_P10",
+   "return_to_source": true
+  },
+  {
+   "source": "P07-C02",
+   "destination_page": "P03",
+   "destination_name": "Capabilities",
+   "destination_component": "P03-C01",
+   "transition_id": "TR_P07-C02_to_P03",
+   "return_to_source": true
+  },
+  {
+   "source": "P07-C02",
+   "destination_page": "P05",
+   "destination_name": "Government",
+   "destination_component": "P05-C01",
+   "transition_id": "TR_P07-C02_to_P05",
+   "return_to_source": true
+  }
+ ],
+ "site_wide_links": [],
+ "ctas": [],
+ "external_destinations": [],
+ "forms": [
+  {
+   "component_id": "P08-C05",
+   "name": "Talent Network Form"
+  },
+  {
+   "component_id": "P09-C04",
+   "name": "Contact Form"
+  }
+ ],
+ "note": "Site-wide links, CTAs and external destinations are filled from the original site copy; none invented."
+}

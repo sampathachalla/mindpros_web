@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG02",
+ "name": "Operational Engine",
+ "status": "PLANNED",
+ "components": [
+  "P01-C02",
+  "P03-C03",
+  "P01-C06",
+  "P06-C05",
+  "P06-C06"
+ ],
+ "component_count": 5,
+ "device_ids": [
+  "CAB-001"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Transparent HYTE Y70 Touch Infinite cabinet; internal computer hardware and delivery ecosystem.",
+ "previous_lcg": "LCG01",
+ "next_lcg": "LCG03",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG02_Operational_Engine"
+}

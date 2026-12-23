@@ -1,0 +1,23 @@
+{
+ "lcg_id": "LCG03",
+ "name": "Capabilities",
+ "status": "PLANNED",
+ "components": [
+  "P03-C01",
+  "P03-C02",
+  "P10-C01",
+  "P10-C02",
+  "P10-C03"
+ ],
+ "component_count": 5,
+ "device_ids": [
+  "DEV-001"
+ ],
+ "context_asset_ids": [],
+ "device_assignment": "CONFIRMED",
+ "device_note": "Codex Micro-inspired configurable capability key box; six core capability controls; IT staffing content inside the capability device.",
+ "previous_lcg": "LCG02",
+ "next_lcg": "LCG04",
+ "approved_version": null,
+ "path": "07_LCG_Production/LCG03_Capabilities"
+}

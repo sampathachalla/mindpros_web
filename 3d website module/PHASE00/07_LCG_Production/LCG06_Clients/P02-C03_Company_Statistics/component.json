@@ -1,0 +1,27 @@
+{
+ "component_id": "P02-C03",
+ "name": "Company Statistics",
+ "lcg_id": "LCG06",
+ "status": "PLANNED",
+ "device_id": "PER-001",
+ "shared_assets": [
+  "PER-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 28,
+ "lcg_order": 5,
+ "previous_component": "P06-C04",
+ "next_component": "P05-C01",
+ "path": "07_LCG_Production/LCG06_Clients/P02-C03_Company_Statistics",
+ "web": {
+  "react_dir": "app/src/experiences/LCG06-Clients/components/P02-C03-CompanyStatistics",
+  "public_dir": "app/public/cinematic/LCG06/P02-C03",
+  "export_dir": "07_LCG_Production/LCG06_Clients/P02-C03_Company_Statistics/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

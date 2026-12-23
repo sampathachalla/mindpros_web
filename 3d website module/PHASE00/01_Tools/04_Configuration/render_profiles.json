@@ -1,0 +1,104 @@
+{
+ "profiles": {
+  "P06_FINAL_PRODUCTION": {
+   "engine": "blender cycles",
+   "device": "OPTIX",
+   "resolution": [
+    1920,
+    1080
+   ],
+   "fps": 30,
+   "samples": [
+    64,
+    128
+   ],
+   "adaptive_sampling": true,
+   "denoise": true,
+   "motion_blur": "per shot",
+   "depth_of_field": "per shot",
+   "view_transform": "AgX",
+   "output": "PNG 16-bit sequence (resumable), frame %06d",
+   "status": "NOT_STARTED - requires approved animation checkpoints"
+  }
+ },
+ "web_encoding": {
+  "status": "BLOCKED - ffmpeg not installed",
+  "targets": [
+   "MP4 H.264",
+   "WebM VP9/AV1",
+   "WebP posters"
+  ]
+ },
+ "rendering_levels": {
+  "L01_ASSET_CONSTRUCTION": {
+   "tools": [
+    "sculta",
+    "hullyeah",
+    "blender (as needed)"
+   ],
+   "resolution": [
+    512,
+    512
+   ]
+  },
+  "L02_INITIAL_SCENE_PREVIEW": {
+   "tools": [
+    "jolteon --backend cpu"
+   ],
+   "fallback": [
+    "blender workbench",
+    "blender eevee selected frames"
+   ],
+   "resolution": [
+    960,
+    540
+   ],
+   "enhanced": [
+    1280,
+    720
+   ]
+  },
+  "L03_COMPONENT_DEVELOPMENT": {
+   "tools": [
+    "blender mcp",
+    "bpy",
+    "geometry nodes",
+    "shader nodes"
+   ],
+   "validation": [
+    "viewport playblasts",
+    "selected frames",
+    "camera paths",
+    "low-res motion"
+   ],
+   "full_eevee_renders": false
+  },
+  "L04_COMPLETED_LCG_PREVIEW": {
+   "engine": "BLENDER_EEVEE",
+   "resolution": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "output": "11_Renders/04_Animation_Previews/<LCG>"
+  },
+  "L05_COMPLETE_PROJECT_PREVIEW": {
+   "engine": "BLENDER_EEVEE",
+   "resolution": [
+    1920,
+    1080
+   ],
+   "fallback_resolution": [
+    1280,
+    720
+   ],
+   "fps": 30
+  },
+  "L06_FINAL_PRODUCTION": {
+   "profile": "P06_FINAL_PRODUCTION",
+   "requires": "owner approval of complete project"
+  },
+  "exception": "low-sample Cycles keyframes (16-32 spp, 720p) allowed in development for critical materials/glass/reflections/lighting; full Cycles animation only for approved final production unless the owner asks",
+  "source": "00_Project_Management/01_Documentation/Rendering_Strategy.md"
+ }
+}

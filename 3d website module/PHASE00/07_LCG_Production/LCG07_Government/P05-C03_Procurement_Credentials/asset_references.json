@@ -1,0 +1,10 @@
+{
+ "component_id": "P05-C03",
+ "shared": [
+  {
+   "asset_id": "DSP-002",
+   "version": null
+  }
+ ],
+ "local": []
+}

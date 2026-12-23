@@ -1,0 +1,11 @@
+{
+ "lcg_id": "LCG01",
+ "device_ids": [
+  "HW-001"
+ ],
+ "context_asset_ids": [
+  "CAB-001"
+ ],
+ "assignment": "CONFIRMED",
+ "note": "Main PC processor; processor environment inside the HYTE Y70 workstation."
+}

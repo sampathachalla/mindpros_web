@@ -1,5 +1,34 @@
 {
- "asset_id": "HW-010",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-010",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "PCB_CPU",
+   "position_mm": [
+    -13.0,
+    62.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "socket centre"
+  },
+  {
+   "name": "PCB_CHIPSET",
+   "position_mm": [
+    57,
+    -110,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "chipset centre"
+  }
+ ]
 }

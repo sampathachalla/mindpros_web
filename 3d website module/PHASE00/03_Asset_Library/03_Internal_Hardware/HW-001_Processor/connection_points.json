@@ -1,5 +1,90 @@
 {
- "asset_id": "HW-001",
- "connection_points": [],
- "notes": "Named anchors (CON-008 conventions) added once geometry exists."
+ "asset": "HW-001",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "CPU_LID_TOP",
+   "position_mm": [
+    0,
+    0,
+    5.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "lid surface centre; the cooler cold plate sits here"
+  },
+  {
+   "name": "CPU_LID_ENGRAVING",
+   "position_mm": [
+    0,
+    5.4,
+    5.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "MindPROS engraving"
+  },
+  {
+   "name": "CPU_DIE",
+   "position_mm": [
+    0,
+    0,
+    1.645
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die centre (same name as the v001 handoff)"
+  },
+  {
+   "name": "CPU_DIE_TOP",
+   "position_mm": [
+    0,
+    0,
+    2.02
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die surface; six light zones"
+  },
+  {
+   "name": "CPU_CONTACTS",
+   "position_mm": [
+    0,
+    0,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "contact plane, looks up at the pads from below"
+  },
+  {
+   "name": "CPU_SEAT",
+   "position_mm": [
+    0,
+    0,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "seat on the socket contacts (HW-014 CPU_SEAT)"
+  }
+ ]
 }

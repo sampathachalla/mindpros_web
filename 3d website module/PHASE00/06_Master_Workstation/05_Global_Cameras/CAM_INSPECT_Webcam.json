@@ -1,0 +1,27 @@
+{
+ "status": "STATIC_INSPECTION_P00_11 (not approved, not animated)",
+ "role": "webcam",
+ "location_m": [
+  0.0801,
+  -0.1422,
+  1.3835
+ ],
+ "rotation_deg": [
+  84.438,
+  -0.0,
+  13.134
+ ],
+ "target_m": [
+  0.0101,
+  0.1578,
+  1.3535
+ ],
+ "lens_mm": 50,
+ "sensor_mm": 36,
+ "sensor_fit": "HORIZONTAL",
+ "clip": [
+  0.005,
+  20
+ ],
+ "aspect": "16:9"
+}

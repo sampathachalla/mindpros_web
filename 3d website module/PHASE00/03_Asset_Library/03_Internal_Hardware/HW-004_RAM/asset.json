@@ -2,19 +2,95 @@
  "asset_id": "HW-004",
  "name": "RAM",
  "category": "Internal Hardware",
- "status": "PLANNED",
- "version": null,
- "dimensions": null,
+ "status": "APPROVED",
+ "version": "closeup_v001",
+ "dimensions": {
+  "closeup_mm": [
+   154.0,
+   8.96,
+   42.23
+  ]
+ },
  "source_references": [],
  "geometry_source": "02_Sculta/Scripts/HW-004_v001.sculta",
  "blender_file": "06_Master_Workstation/02_Assembly/MW_P00_Master_v034.blend",
- "materials": [],
+ "materials": [
+  "HW_Ceramic",
+  "HW_Choke",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC",
+  "HW_IC_Print",
+  "HW_Mask",
+  "HW_Plastic",
+  "HW_Plastic_Grey",
+  "HW_RAM_Bank",
+  "HW_RAM_Body",
+  "HW_RAM_Edge",
+  "HW_RAM_LED",
+  "HW_RAM_Panel",
+  "HW_RAM_Print",
+  "HW_RAM_Trace",
+  "HW_Resistor",
+  "HW_Silk",
+  "HW_Solder",
+  "HW_Tin"
+ ],
  "dependencies": [],
  "connection_points": [],
- "approved": false,
+ "approved": true,
  "confirmation": "PENDING_WORKSTATION_DESIGN",
  "assigned_lcgs": [],
  "proposed_parent": null,
  "path": "03_Asset_Library/03_Internal_Hardware/HW-004_RAM",
- "used_by_components": []
+ "used_by_components": [],
+ "variants": {
+  "pc_approved": {
+   "note": "plain memory sticks inside the approved PC; unchanged",
+   "geometry_source": "02_Sculta/Scripts/HW-004_v001.sculta"
+  },
+  "closeup": {
+   "use": "LCG02 memory scenes: front cover slides off, chips and signal tracks can light in four groups",
+   "note": "Only a close-up of the approved PC memory stick; the approved PC is unchanged",
+   "build_script": "05_Blender/02_Scripts/Assets/build_hw.py --asset HW-004_closeup (parts in hw_closeups.py)",
+   "render_script": "05_Blender/02_Scripts/Assets/render_hw.py",
+   "blender_file": "04_Blender/HW-004_closeup_v001.blend",
+   "glb": "11_Exports/GLB/HW-004_closeup_v001.glb",
+   "previews": "08_Previews/Cycles/closeup_v001",
+   "size_mm": [
+    154.0,
+    8.96,
+    42.23
+   ],
+   "standard": "DDR5 module board 1.2 mm thick",
+   "estimates": [
+    "module 133 x 7 mm and slot as in the approved PC",
+    "chips 10 x 11 mm, contact pitch, tracks and spreaders",
+    "32 GB and 6400 are placeholders"
+   ],
+   "materials": [
+    "HW_Ceramic",
+    "HW_Choke",
+    "HW_Gold",
+    "HW_Hole",
+    "HW_IC",
+    "HW_IC_Print",
+    "HW_Mask",
+    "HW_Plastic",
+    "HW_Plastic_Grey",
+    "HW_RAM_Bank",
+    "HW_RAM_Body",
+    "HW_RAM_Edge",
+    "HW_RAM_LED",
+    "HW_RAM_Panel",
+    "HW_RAM_Print",
+    "HW_RAM_Trace",
+    "HW_Resistor",
+    "HW_Silk",
+    "HW_Solder",
+    "HW_Tin"
+   ],
+   "triangles": 323308
+  }
+ }
 }

@@ -1,10 +1,53 @@
 {
  "id": "HW-008",
  "kind": "asset",
- "status": "PLANNED",
- "current_version": null,
- "approved_version": null,
- "current_checkpoint": null,
- "updated": "2026-12-22T00:07:31",
- "history": []
+ "status": "APPROVED",
+ "current_version": "radiator_v008, tubes_v005, pump_v001",
+ "approved_version": "radiator_v008, tubes_v005, pump_v001",
+ "current_checkpoint": "A08_Final_Asset_Approved/v001",
+ "updated": "2026-12-23T10:05:20",
+ "history": [
+  {
+   "at": "2026-12-22T23:15:47",
+   "from": "PLANNED",
+   "to": "REVIEW_PENDING",
+   "note": "360 radiator close-up v004 for LCG02 scene 08 (v001-v003 superseded); approved PC keeps its plain radiator and pump",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-22T23:27:32",
+   "from": "REVIEW_PENDING",
+   "to": "REVIEW_PENDING",
+   "note": "radiator close-up v006: hoses in the fittings, fan cables routed clear of the rails, neutral preview light (v004, v005 superseded)",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-23T09:19:12",
+   "from": "REVIEW_PENDING",
+   "to": "REVIEW_PENDING",
+   "note": "Pump close-up v001; previews in 08_Previews/Cycles/pump_v001, waiting for the owner's review",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-23T10:01:39",
+   "from": "REVIEW_PENDING",
+   "to": "REVIEW_PENDING",
+   "note": "radiator v008: visible zigzag fins, rim with screw tabs, new light; waiting for the owner's review",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-23T10:03:04",
+   "from": "REVIEW_PENDING",
+   "to": "REVIEW_PENDING",
+   "note": "Owner approved the radiator v008 on 2026-12-23; tubes v005 and pump v001 still wait for review",
+   "user_approved": true
+  },
+  {
+   "at": "2026-12-23T10:05:20",
+   "from": "REVIEW_PENDING",
+   "to": "APPROVED",
+   "note": "Owner approved radiator_v008, tubes_v005, pump_v001 on 2026-12-23",
+   "user_approved": true
+  }
+ ]
 }

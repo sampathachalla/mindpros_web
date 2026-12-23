@@ -1,0 +1,28 @@
+{
+ "component_id": "P02-C01",
+ "name": "Company Introduction",
+ "lcg_id": "LCG01",
+ "status": "PLANNED",
+ "device_id": "HW-001",
+ "shared_assets": [
+  "HW-001",
+  "CAB-001"
+ ],
+ "local_assets": [],
+ "destinations": [],
+ "scenes": [],
+ "approved_version": null,
+ "current_checkpoint": null,
+ "master_workstation_version": null,
+ "narrative_index": 2,
+ "lcg_order": 2,
+ "previous_component": "P01-C01",
+ "next_component": "P02-C02",
+ "path": "07_LCG_Production/LCG01_Identity/P02-C01_Company_Introduction",
+ "web": {
+  "react_dir": "app/src/experiences/LCG01-Identity/components/P02-C01-CompanyIntroduction",
+  "public_dir": "app/public/cinematic/LCG01/P02-C01",
+  "export_dir": "07_LCG_Production/LCG01_Identity/P02-C01_Company_Introduction/11_Exports/Web",
+  "web_status": "PENDING"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "DEV-001": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Exports\\DEV-001_v006.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\02_Sculta\\Scripts\\DEV-001_v006.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-001_Codex_Micro\\08_Previews\\Geometry\\DEV-001_v006_sculta.png",
+  "jolteon_preview": null,
+  "lint": [],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [11.0ms cpu:fast] 960x540 hash=90fbe8e06e39ff03 strict=FAIL"
+  ]
+ },
+ "DEV-002": {
+  "status": "OK",
+  "glb": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\02_Sculta\\Exports\\DEV-002_v006.glb",
+  "source": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\02_Sculta\\Scripts\\DEV-002_v006.sculta",
+  "sculta_preview": "03_Asset_Library\\04_Computing_Devices\\DEV-002_NVIDIA_DGX_Spark\\08_Previews\\Geometry\\DEV-002_v006_sculta.png",
+  "jolteon_preview": null,
+  "lint": [],
+  "jolteon": [
+   "jolteon-mcp.EXE: FAIL [10.0ms cpu:fast] 960x540 hash=9ae3a5d09543622f strict=FAIL"
+  ]
+ }
+}

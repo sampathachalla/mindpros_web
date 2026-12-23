@@ -1,0 +1,12 @@
+{
+ "transition_id": "TR_LCG01_to_LCG02",
+ "type": "SEQUENTIAL",
+ "status": "PLANNED",
+ "source": "LCG01",
+ "destination": "LCG02",
+ "source_component": "P02-C02",
+ "destination_component": "P01-C02",
+ "return_path": null,
+ "approved_version": null,
+ "path": "08_Transitions/01_Sequential/LCG01_to_LCG02"
+}

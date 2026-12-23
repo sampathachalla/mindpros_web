@@ -1,0 +1,63 @@
+{
+ "lcgs": {
+  "LCG01": {
+   "previous_lcg": null,
+   "device_ids": [
+    "HW-001"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG02": {
+   "previous_lcg": "LCG01",
+   "device_ids": [
+    "CAB-001"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG03": {
+   "previous_lcg": "LCG02",
+   "device_ids": [
+    "DEV-001"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG04": {
+   "previous_lcg": "LCG03",
+   "device_ids": [
+    "DEV-002"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG05": {
+   "previous_lcg": "LCG04",
+   "device_ids": [
+    "DSP-001"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG06": {
+   "previous_lcg": "LCG05",
+   "device_ids": [
+    "PER-001"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG07": {
+   "previous_lcg": "LCG06",
+   "device_ids": [
+    "DSP-002"
+   ],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG08": {
+   "previous_lcg": "LCG07",
+   "device_ids": [],
+   "requires_master_workstation": "MW10_Final_Approval"
+  },
+  "LCG09": {
+   "previous_lcg": "LCG08",
+   "device_ids": [],
+   "requires_master_workstation": "MW10_Final_Approval"
+  }
+ }
+}

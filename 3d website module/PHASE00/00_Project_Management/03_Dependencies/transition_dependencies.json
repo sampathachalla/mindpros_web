@@ -1,0 +1,64 @@
+{
+ "transitions": {
+  "TR_LCG01_to_LCG02": {
+   "source_component": "P02-C02",
+   "destination_component": "P01-C02"
+  },
+  "TR_LCG02_to_LCG03": {
+   "source_component": "P06-C06",
+   "destination_component": "P03-C01"
+  },
+  "TR_LCG03_to_LCG04": {
+   "source_component": "P10-C03",
+   "destination_component": "P07-C01"
+  },
+  "TR_LCG04_to_LCG05": {
+   "source_component": "P11-C03",
+   "destination_component": "P04-C01"
+  },
+  "TR_LCG05_to_LCG06": {
+   "source_component": "P04-C05",
+   "destination_component": "P06-C01"
+  },
+  "TR_LCG06_to_LCG07": {
+   "source_component": "P02-C03",
+   "destination_component": "P05-C01"
+  },
+  "TR_LCG07_to_LCG08": {
+   "source_component": "P05-C04",
+   "destination_component": "P08-C01"
+  },
+  "TR_LCG08_to_LCG09": {
+   "source_component": "P08-C05",
+   "destination_component": "P09-C01"
+  },
+  "TR_P03-C02_to_P10": {
+   "source_component": "P03-C02",
+   "destination_component": "P10-C01"
+  },
+  "TR_P03-C02_to_P11": {
+   "source_component": "P03-C02",
+   "destination_component": "P11-C01"
+  },
+  "TR_P04-C05_to_P11": {
+   "source_component": "P04-C05",
+   "destination_component": "P11-C01"
+  },
+  "TR_P07-C02_to_P11": {
+   "source_component": "P07-C02",
+   "destination_component": "P11-C01"
+  },
+  "TR_P07-C02_to_P10": {
+   "source_component": "P07-C02",
+   "destination_component": "P10-C01"
+  },
+  "TR_P07-C02_to_P03": {
+   "source_component": "P07-C02",
+   "destination_component": "P03-C01"
+  },
+  "TR_P07-C02_to_P05": {
+   "source_component": "P07-C02",
+   "destination_component": "P05-C01"
+  }
+ }
+}

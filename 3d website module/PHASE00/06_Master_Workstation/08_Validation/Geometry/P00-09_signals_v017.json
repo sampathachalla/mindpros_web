@@ -1,0 +1,293 @@
+{
+ "stage": "09",
+ "base": "06_Master_Workstation/02_Assembly/MW_P00_Master_v016.blend",
+ "out": "F:\\mindpros\\06_Master_Workstation\\02_Assembly\\MW_P00_Master_v017.blend",
+ "versions": "AST-009=v006",
+ "checks": [
+  {
+   "check": "physical: 10 cables, every endpoint on its port (< 0.5 mm)",
+   "pass": true,
+   "value": 20
+  },
+  {
+   "check": "physical: every cable passes through the AST-017 tray",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "physical: gentle bends (min radius >= 12 mm)",
+   "pass": false,
+   "value": {
+    "C01": 0.6,
+    "C02": 10.2,
+    "C03": 10.2,
+    "C04": 2.4,
+    "C05": 5.5,
+    "C06": 14.6,
+    "C07": 9.0,
+    "C08": 1.7,
+    "C09": 3.1,
+    "C10": 9.0
+   }
+  },
+  {
+   "check": "physical: cables clear of devices, desk, tray and wall",
+   "pass": false,
+   "value": {
+    "C01": [
+     "desk_top",
+     "mat_stitch"
+    ],
+    "C02": [
+     "desk_top"
+    ],
+    "C03": [
+     "desk_top"
+    ],
+    "C04": [
+     "AST_011_arm_clamp_jaw",
+     "AST_011_arm_clamp_spine",
+     "AST_011_arm_products_guides",
+     "desk_top"
+    ],
+    "C05": [
+     "AST_007_dsp_back_shell",
+     "desk_top"
+    ],
+    "C06": [
+     "AST_011_arm_products_body",
+     "AST_011_arm_products_guides"
+    ],
+    "C07": [
+     "desk_top"
+    ],
+    "C09": [
+     "AST_007_dsp_back_shell",
+     "AST_007_dsp_connector_ports",
+     "AST_011_arm_clamp_jaw",
+     "AST_011_arm_clamp_spine"
+    ],
+    "C10": [
+     "desk_top",
+     "tray_body"
+    ]
+   }
+  },
+  {
+   "check": "physical: plug boots clear of everything except their own device",
+   "pass": true,
+   "value": {}
+  },
+  {
+   "check": "physical: cables do not pass through each other",
+   "pass": false,
+   "value": [
+    [
+     "C02",
+     "C03"
+    ],
+    [
+     "C03",
+     "C06"
+    ],
+    [
+     "C04",
+     "C05"
+    ],
+    [
+     "C05",
+     "C09"
+    ],
+    [
+     "C06",
+     "C08"
+    ]
+   ]
+  },
+  {
+   "check": "physical: foreground clean (no cable in front of the Codex rear, y < -0.19 m)",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "navigation: exactly S01-S07",
+   "pass": true,
+   "value": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+   ]
+  },
+  {
+   "check": "navigation: all anchors resolve and every step's guide joins its anchors (< 0.5 mm)",
+   "pass": true,
+   "value": {
+    "unresolved": [],
+    "max_gap_mm": 0.0
+   }
+  },
+  {
+   "check": "navigation: five cross-device and two internal routes",
+   "pass": true,
+   "value": {
+    "S01": "internal",
+    "S02": "cross-device",
+    "S03": "cross-device",
+    "S04": "cross-device",
+    "S05": "internal",
+    "S06": "cross-device",
+    "S07": "cross-device"
+   }
+  },
+  {
+   "check": "navigation: two P10 entries converge on STAFF_ENTRY, three P11 entries on AI_ENTRY",
+   "pass": true,
+   "value": [
+    [
+     "STAFF_ENTRY"
+    ],
+    [
+     "AI_ENTRY"
+    ]
+   ]
+  },
+  {
+   "check": "navigation: no duplicate entry rooms",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "navigation: one reusable Codex-Spark guide used by S02 (forward), S03 and S04 (reverse)",
+   "pass": true,
+   "value": [
+    "S02",
+    "S03",
+    "S04"
+   ]
+  },
+  {
+   "check": "navigation: GOVERNMENT_SCREEN and PRODUCTS_AI alias the display anchors",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "navigation: S04 framing shows the whole control deck (35 mm, inside 3-97 %)",
+   "pass": false,
+   "value": [
+    0.1,
+    101.5,
+    39.3,
+    68.0
+   ]
+  },
+  {
+   "check": "navigation: guide collection hidden and non-rendering",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: object count and roots unchanged",
+   "pass": true,
+   "value": [
+    969,
+    969,
+    17
+   ]
+  },
+  {
+   "check": "reopen: no missing external files",
+   "pass": true,
+   "value": []
+  },
+  {
+   "check": "reopen: no temporary validation objects saved",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: CAM_MASTER active and nothing left hidden from render",
+   "pass": true,
+   "value": null
+  },
+  {
+   "check": "reopen: stage anchors present",
+   "pass": true,
+   "value": [
+    "FRAMING_S04_CONTROL_DECK",
+    "GOVERNMENT_SCREEN",
+    "G_CODEX_AI__CODEX_USB",
+    "G_CODEX_STAFF__STAFF_ENTRY",
+    "G_CODEX_USB__CODEX_OVERVIEW",
+    "G_CODEX_USB__SPARK_IO",
+    "G_CODEX_USB__STAFF_ENTRY",
+    "G_INSIGHTS_HUB__AI_ENTRY",
+    "G_INSIGHTS_HUB__SPARK_IO",
+    "G_PRODUCTS_AI__SPARK_IO",
+    "G_SPARK_IO__AI_ENTRY",
+    "G_SPARK_IO__GOVERNMENT_SCREEN",
+    "PRODUCTS_AI"
+   ]
+  }
+ ],
+ "measures": {
+  "cable_lengths_m": {
+   "C01": 2.181,
+   "C02": 2.513,
+   "C03": 3.082,
+   "C04": 2.414,
+   "C05": 2.55,
+   "C06": 2.819,
+   "C07": 0.806,
+   "C08": 1.439,
+   "C09": 1.669,
+   "C10": 1.139
+  },
+  "min_bend_mm": {
+   "C01": 0.6,
+   "C02": 10.2,
+   "C03": 10.2,
+   "C04": 2.4,
+   "C05": 5.5,
+   "C06": 14.6,
+   "C07": 9.0,
+   "C08": 1.7,
+   "C09": 3.1,
+   "C10": 9.0
+  }
+ },
+ "router_rebuilt": {
+  "version": "v006",
+  "meshes_replaced": 10
+ },
+ "anchor_names": [
+  "GOVERNMENT_SCREEN",
+  "PRODUCTS_AI",
+  "FRAMING_S04_CONTROL_DECK",
+  "G_CODEX_STAFF__STAFF_ENTRY",
+  "G_CODEX_AI__CODEX_USB",
+  "G_CODEX_USB__SPARK_IO",
+  "G_SPARK_IO__AI_ENTRY",
+  "G_INSIGHTS_HUB__SPARK_IO",
+  "G_CODEX_USB__STAFF_ENTRY",
+  "G_CODEX_USB__CODEX_OVERVIEW",
+  "G_INSIGHTS_HUB__AI_ENTRY",
+  "G_SPARK_IO__GOVERNMENT_SCREEN",
+  "G_PRODUCTS_AI__SPARK_IO"
+ ],
+ "outputs": {
+  "physical_cable_map": "06_Master_Workstation\\03_Connectivity\\physical_cable_map.json",
+  "signal_manifest": "06_Master_Workstation\\03_Connectivity\\signal_manifest.json"
+ },
+ "previews": [
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_front_master_workbench_v017.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_rear_cables_eevee_v017.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_tray_underside_eevee_v017.png",
+  "F:\\mindpros\\06_Master_Workstation\\09_Previews\\Front\\P00-09_debug_routes_v017.png"
+ ],
+ "object_count": 969,
+ "all_pass": false
+}
