@@ -1,0 +1,64 @@
+/* P02-C01 · Company introduction. Layout shared with the Hero. */
+.root {
+  composes: root from '../P01-C01-Hero/styles.module.css';
+}
+
+.overlay {
+  composes: overlay from '../P01-C01-Hero/styles.module.css';
+}
+
+.shade {
+  composes: shade from '../P01-C01-Hero/styles.module.css';
+}
+
+.copy {
+  composes: copy from '../P01-C01-Hero/styles.module.css';
+}
+
+.eyebrow {
+  composes: eyebrow from '../P01-C01-Hero/styles.module.css';
+}
+
+.mask {
+  composes: mask from '../P01-C01-Hero/styles.module.css';
+}
+
+.accent {
+  composes: accent from '../P01-C01-Hero/styles.module.css';
+}
+
+.copy .headline {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, min(3.4vw, 7.5vh), 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.copy .mask {
+  white-space: normal;
+}
+
+.paragraph {
+  max-width: 30rem;
+  margin: 1.75rem 0 0;
+  color: #d5deea;
+  font-size: clamp(1rem, min(1.4vw, 2.6vh), 1.25rem);
+  line-height: 1.55;
+}
+
+.mark {
+  background: linear-gradient(#7dd3fc, #7dd3fc) 0 100% / 100% 1px no-repeat;
+}
+
+/* Phones: hardware above, text below (same rule as DeviceProfile.js). */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .copy .headline {
+    margin-top: 0.625rem;
+  }
+
+  .paragraph {
+    margin-top: 0.875rem;
+  }
+}

@@ -1,51 +1,21 @@
 // P01-C01 · Hero (LCG01). HTML text over the pinned stage, moved by the same
 // scroll progress as the pictures. Reduced motion shows all of it at once.
-import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { getGSAP } from '../../../../core/animation/GSAPController'
-import { isPublishable } from '../../../../core/navigation/SceneManager'
-import { useScene } from '../../../../core/rendering/SceneContext'
 import { scrollToY } from '../../../../core/scrolling/LenisProvider'
-import { getScrollState, onProgress } from '../../../../core/scrolling/ScrollManager'
-import { useDeviceProfile } from '../../../../hooks/cinematic/useCinematic'
+import { getScrollState } from '../../../../core/scrolling/ScrollManager'
+import { useSceneText } from '../../../../hooks/cinematic/useSceneText'
 import { createAnimation, HOLD } from './animation.gsap'
 import { content } from './content'
+import { sceneConfig } from './scene.config'
 import styles from './styles.module.css'
 
-const JUMP = 0.12 // a bigger step is a jump: go there directly, without playing the skipped text
-
 export default function Overlay() {
-  const { config, manifest, stageEl } = useScene()
-  const { reducedMotion } = useDeviceProfile()
-  const ref = useRef(null)
-  const visible = !!stageEl && isPublishable(manifest)
-
-  useLayoutEffect(() => {
-    if (!visible || reducedMotion) return undefined
-    const { gsap } = getGSAP()
-    let off
-    const ctx = gsap.context(() => {
-      const timeline = createAnimation({ gsap, scope: ref.current })
-      timeline.progress(getScrollState(config.sceneId).progress)
-      off = onProgress(config.sceneId, (p) => {
-        if (Math.abs(p - timeline.progress()) > JUMP) {
-          gsap.killTweensOf(timeline)
-          timeline.progress(p)
-        } else {
-          gsap.to(timeline, { progress: p, duration: 0.3, ease: 'power2.out', overwrite: true })
-        }
-      })
-    }, ref)
-    return () => {
-      off?.()
-      ctx.revert()
-    }
-  }, [visible, reducedMotion, config.sceneId])
-
+  const { ref, visible, stageEl } = useSceneText(createAnimation)
   // Keyboard focus on a button that is not on screen yet moves the scene to it.
   const showActions = () => {
-    const trigger = getGSAP().ScrollTrigger.getById(`scene:${config.sceneId}`)
-    const { progress } = getScrollState(config.sceneId)
+    const trigger = getGSAP().ScrollTrigger.getById(`scene:${sceneConfig.sceneId}`)
+    const { progress } = getScrollState(sceneConfig.sceneId)
     if (trigger && (progress < HOLD.from || progress > HOLD.to)) {
       scrollToY(trigger.start + (trigger.end - trigger.start) * ((HOLD.from + HOLD.to) / 2), { immediate: true })
     }

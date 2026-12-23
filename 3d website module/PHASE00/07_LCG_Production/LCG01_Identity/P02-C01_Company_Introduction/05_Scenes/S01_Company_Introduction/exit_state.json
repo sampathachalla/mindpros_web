@@ -1,0 +1,24 @@
+{
+ "id": "LCG01_P02-C01_S01",
+ "state": "exit",
+ "defined": true,
+ "camera_position": "orbit in mm from the processor seat (HW-002 board frame): aim (0, 4, 16), distance 330, azimuth -32, elevation 20",
+ "camera_rotation": "from the orbit, core_set.orbit()",
+ "focal_length_mm": 74,
+ "focus_distance_m": "on (0, -10, 8) mm from the seat",
+ "aperture_fstop": 11,
+ "lighting_state": "company_s01.py CARDS at t=1: rise set 78 %, chip and lid sets off",
+ "material_state": null,
+ "device_activation_state": "pump ring 15 %, processor die off",
+ "signal_state": null,
+ "simulation_state": null,
+ "animation_timing": "150 frames, 500vh of scroll",
+ "object_transforms": "pump lifted 200 mm (out of the picture), processor seated, load plate closed",
+ "environment_version": null,
+ "asset_versions": {
+  "HW-001": "v005",
+  "HW-002": "v003",
+  "HW-008_pump": "v001",
+  "master_workstation": "v051"
+ }
+}

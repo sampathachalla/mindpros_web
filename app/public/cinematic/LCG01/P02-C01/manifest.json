@@ -1,0 +1,37 @@
+{
+ "scene_id": "P02-C01",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 960,
+  "height": 540,
+  "count": 150,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0069.webp"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 360,
+  "height": 540,
+  "count": 150,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0069.webp"
+ },
+ "poster": "v001/desktop/frames/frame_0069.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "500vh"
+ },
+ "camera": "CAM_COMPANY",
+ "alt": "The MindPROS processor opens into its layers and six areas of the chip light up",
+ "source": "LCG01_P02-C01_S01: company_s01.py (Cycles draft; full quality comes with the final LCG0102 render)"
+}

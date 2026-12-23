@@ -5,6 +5,7 @@ import SiteLayout from './layouts/SiteLayout'
 import { siteRoutes } from './routes/siteRoutes'
 import MasterWorkstation from './experiences/phase00/MasterWorkstation'
 import Hero from './experiences/LCG01-Identity/components/P01-C01-Hero'
+import CompanyIntroduction from './experiences/LCG01-Identity/components/P02-C01-CompanyIntroduction'
 
 // Development previews (/dev/...), left out of production builds.
 const DevRoutes = import.meta.env.DEV ? lazy(() => import('./devtools/DevRoutes')) : null
@@ -19,7 +20,7 @@ export default function App() {
         <Route element={<SiteLayout />}>
           <Route index element={siteRoutes.map(({ section }) => (
             section === 'section-1'
-              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><Hero /></div>
+              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><Hero /><CompanyIntroduction /></div>
               : <section key={section} id={section} />
           ))} />
           {siteRoutes.filter(({ path }) => path !== '/').map(({ path, section }) => (
