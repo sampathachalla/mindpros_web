@@ -3,6 +3,7 @@
 //   /dev/workstation           Phase 00 master workstation
 //   /dev/lcg/01/P01-C01        LCG01 Hero
 //   /dev/lcg/01/P02-C01        LCG01 Company introduction
+//   /dev/lcg/01/P02-C02        LCG01 Operating philosophy
 //   /dev/review                close-up assets approved by the owner
 import { useEffect } from 'react'
 import AssetReview from './review/AssetReview'
@@ -11,6 +12,7 @@ import LenisProvider from '../core/scrolling/LenisProvider'
 import MasterWorkstation from '../experiences/phase00/MasterWorkstation'
 import Hero from '../experiences/LCG01-Identity/components/P01-C01-Hero'
 import CompanyIntroduction from '../experiences/LCG01-Identity/components/P02-C01-CompanyIntroduction'
+import OperatingPhilosophy from '../experiences/LCG01-Identity/components/P02-C02-OperatingPhilosophy'
 import '../styles/cinematic.css'
 
 export default function DevRoutes() {
@@ -24,6 +26,7 @@ export default function DevRoutes() {
         <Route path="workstation" element={<MasterWorkstation />} />
         <Route path="lcg/01/P01-C01" element={<Hero />} />
         <Route path="lcg/01/P02-C01" element={<CompanyIntroduction />} />
+        <Route path="lcg/01/P02-C02" element={<OperatingPhilosophy />} />
         <Route path="review" element={<AssetReview />} />
         <Route path="*" element={<p className="p-8 font-mono text-sm text-slate-400">Unknown dev route.</p>} />
       </Routes>

@@ -1,0 +1,228 @@
+/* P02-C02 · Operating philosophy. Layout shared with the Hero. */
+.root {
+  composes: root from '../P01-C01-Hero/styles.module.css';
+}
+
+.overlay {
+  composes: overlay from '../P01-C01-Hero/styles.module.css';
+}
+
+.shade {
+  composes: shade from '../P01-C01-Hero/styles.module.css';
+}
+
+.mask {
+  composes: mask from '../P01-C01-Hero/styles.module.css';
+}
+
+/* Held at the top, so opening a block never moves the headline. */
+.copy {
+  position: absolute;
+  top: 15%;
+  left: 7%;
+  width: 34%;
+  color: #f1f5f9;
+  pointer-events: auto;
+}
+
+.section {
+  composes: eyebrow from '../P01-C01-Hero/styles.module.css';
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.headline {
+  margin: 0.375rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, min(3.1vw, 6.6vh), 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.copy .mask {
+  white-space: normal;
+}
+
+/* The old text fades in 120 ms, then the next one appears in 220 ms. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.34s;
+}
+
+.panel > p {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.panel[data-open='true'] > p {
+  opacity: 1;
+  transition: opacity 0.22s 0.12s;
+}
+
+.intro {
+  max-width: 30rem;
+  color: #d5deea;
+  font-size: clamp(1rem, min(1.25vw, 2.3vh), 1.125rem);
+  line-height: 1.5;
+}
+
+.intro::before {
+  display: block;
+  height: 1.125rem;
+  content: '';
+}
+
+.blocks {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.block::before,
+.block::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: rgb(148 163 184 / 0.25);
+  content: '';
+}
+
+.block::after {
+  background: #7dd3fc;
+  transform: scaleY(0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.block[data-active='true']::after {
+  transform: none;
+}
+
+.block h3 {
+  margin: 0;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.label {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+.title {
+  display: block;
+  color: #b6c3d4;
+  font-size: clamp(1.0625rem, min(1.5vw, 2.7vh), 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.block[data-active='true'] .label {
+  color: #7dd3fc;
+}
+
+.block[data-active='true'] .title,
+.choice:hover .title {
+  color: #f1f5f9;
+}
+
+.section:focus-visible,
+.choice:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.body {
+  max-width: 28rem;
+  color: #d5deea;
+  font-size: clamp(0.9375rem, min(1.2vw, 2.2vh), 1.0625rem);
+  line-height: 1.5;
+}
+
+.body::after {
+  display: block;
+  height: 0.75rem;
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open] > p,
+  .block::after {
+    transition: none;
+  }
+}
+
+/* Phones: hardware above, text below (same rule as DeviceProfile.js). */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .copy {
+    top: 45%;
+    right: 1.25rem;
+    left: 1.25rem;
+    width: auto;
+  }
+
+  .headline {
+    margin-top: 0;
+    font-size: clamp(1.5rem, min(7vw, 3.6vh), 2.25rem);
+  }
+
+  .intro::before {
+    height: 0.625rem;
+  }
+
+  .intro {
+    font-size: clamp(0.875rem, 1.9vh, 1.0625rem);
+  }
+
+  .blocks {
+    margin-top: 0.875rem;
+  }
+
+  .choice {
+    padding: 0.25rem 0;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .body {
+    font-size: clamp(0.875rem, 1.8vh, 1rem);
+  }
+}

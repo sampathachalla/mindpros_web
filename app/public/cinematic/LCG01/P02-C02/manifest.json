@@ -1,0 +1,37 @@
+{
+ "scene_id": "P02-C02",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 960,
+  "height": 540,
+  "count": 180,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0155.webp"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 360,
+  "height": 540,
+  "count": 180,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0155.webp"
+ },
+ "poster": "v001/desktop/frames/frame_0155.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "750vh"
+ },
+ "camera": "CAM_PHILOSOPHY",
+ "alt": "The processor socket opens to show its gold contacts, then closes and locks again under the pump",
+ "source": "LCG01_P02-C02_S01 philosophy_s01.py, draft; phone pictures cropped from desktop"
+}
