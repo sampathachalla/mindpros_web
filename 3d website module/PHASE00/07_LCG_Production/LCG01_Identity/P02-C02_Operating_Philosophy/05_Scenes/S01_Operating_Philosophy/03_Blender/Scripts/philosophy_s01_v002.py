@@ -135,6 +135,8 @@ def fade_in(objects):
             if src.name not in done:
                 m = done[src.name] = src.copy()
                 N, k = m.node_tree.nodes, m.node_tree.links
+                if src.name == "HW_RAM_LED":              # nearly white in the part file; blue here, like the rest of the light
+                    N["Principled BSDF"].inputs["Emission Color"].default_value = (*BLUE, 1)
                 out = next(n for n in N if n.type == "OUTPUT_MATERIAL" and n.is_active_output)
                 full, a, t, x = out.inputs["Surface"].links[0].from_socket, N.new("ShaderNodeAttribute"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader")
                 a.attribute_type, a.attribute_name = "OBJECT", "mp_fade"
@@ -305,7 +307,7 @@ def build(P):
                     o["mp_glow"] = ring
                 elif n.startswith("RAM"):
                     late = .012 * (n[3] == "2")
-                    o["mp_glow"] = ease(.848 + late, .875 + late, t) * (.3 if "light_bar" in n else .8)
+                    o["mp_glow"] = ease(.848 + late, .875 + late, t) * .8
                 o.update_tag()
         for a, grp, w in lights:
             a.data.energy = w * level(grp, t)

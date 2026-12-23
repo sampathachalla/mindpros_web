@@ -1,0 +1,179 @@
+/* P01-C02 · Connected delivery system. Layout shared with the Hero. */
+.root {
+  composes: root from '../../../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.overlay {
+  composes: overlay from '../../../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.shade {
+  composes: shade from '../../../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.eyebrow {
+  composes: eyebrow from '../../../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.mask {
+  composes: mask from '../../../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+/* The board needs more room here, so the dark side is narrower. */
+.overlay .shade {
+  background: linear-gradient(90deg, rgb(3 7 16 / 0.94) 0%, rgb(3 7 16 / 0.82) 22%, rgb(3 7 16 / 0.4) 34%, transparent 46%);
+}
+
+.copy {
+  position: absolute;
+  top: 13%;
+  left: 5%;
+  width: 25%;
+  color: #f1f5f9;
+  pointer-events: auto;
+}
+
+.headline {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(2.7vw, 6vh), 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.copy .mask {
+  white-space: normal;
+}
+
+.subtitle {
+  margin: 0.75rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.routes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 1.375rem;
+  color: #8493a8;
+  font-size: clamp(1rem, min(1.3vw, 2.5vh), 1.25rem);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.route::before {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #334155;
+  content: '';
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.route button {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.route[data-state='done'] {
+  color: #b6c3d4;
+}
+
+.route[data-state='done']::before {
+  background: #3b82b6;
+}
+
+.route[data-state='active'],
+.route button:hover {
+  color: #fff;
+}
+
+.route[data-state='active']::before {
+  background: #7dd3fc;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.route button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.closing {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, min(1.25vw, 2.4vh), 1.125rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.label {
+  position: absolute;
+  padding: 0.4em 0.9em;
+  border: 1px solid rgb(125 211 252 / 0.55);
+  border-radius: 999px;
+  background: rgb(3 7 16 / 0.88);
+  color: #fff;
+  font-size: clamp(0.875rem, 1.4vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.centre {
+  composes: label;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+/* Phones: hardware above, text below (same rule as DeviceProfile.js). */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .overlay .shade {
+    background: linear-gradient(0deg, rgb(3 7 16 / 0.96) 0%, rgb(3 7 16 / 0.92) 42%, rgb(3 7 16 / 0.6) 50%, transparent 58%);
+  }
+
+  .copy {
+    top: 52%;
+    right: 1.25rem;
+    left: 1.25rem;
+    width: auto;
+  }
+
+  .headline {
+    margin-top: 0.375rem;
+    font-size: clamp(1.5rem, min(7vw, 3.6vh), 2.25rem);
+  }
+
+  .subtitle {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+  }
+
+  .routes {
+    margin-top: 0.625rem;
+  }
+
+  .route {
+    font-size: 1rem;
+  }
+
+  .closing {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
