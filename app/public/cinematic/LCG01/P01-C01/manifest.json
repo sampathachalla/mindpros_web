@@ -1,0 +1,37 @@
+{
+ "scene_id": "P01-C01",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 960,
+  "height": 540,
+  "count": 150,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0138.webp"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 360,
+  "height": 540,
+  "count": 150,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0138.webp"
+ },
+ "poster": "v001/desktop/frames/frame_0138.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "450vh"
+ },
+ "camera": "CAM_HERO",
+ "alt": "The liquid cooler pump rises from the MindPROS processor and light crosses its brushed metal lid",
+ "source": "LCG01_P01-C01_S01: hero_s01.py and join_s01.py, from MW_P00_Master_v051.blend and the approved parts (Cycles, draft until the final LCG0102 render)"
+}

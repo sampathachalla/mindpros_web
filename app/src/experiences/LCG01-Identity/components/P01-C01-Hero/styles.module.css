@@ -1,0 +1,172 @@
+/* P01-C01 · Hero. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow-x: clip;
+}
+
+.overlay {
+  --shade: 1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  opacity: var(--shade);
+  background: linear-gradient(90deg, rgb(3 7 16 / 0.94) 0%, rgb(3 7 16 / 0.86) 30%, rgb(3 7 16 / 0.45) 44%, transparent 58%);
+}
+
+.copy {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  width: 36%;
+  color: #f1f5f9;
+  transform: translateY(-50%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: #7dd3fc;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.headline {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, min(4.6vw, 10.5vh), 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+/* Clipping mask for one headline line; the padding keeps descenders visible. */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  white-space: nowrap;
+}
+
+.mask > span {
+  display: block;
+}
+
+.accent {
+  color: #7dd3fc;
+}
+
+.lead {
+  max-width: 32rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1rem, min(1.4vw, 2.6vh), 1.25rem);
+  line-height: 1.5;
+}
+
+.paragraph {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  color: #b6c3d4;
+  font-size: clamp(1rem, min(1.2vw, 2.2vh), 1.0625rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  pointer-events: auto;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.primary {
+  background: #7dd3fc;
+  color: #04101f;
+}
+
+.primary:hover {
+  background: #bae6fd;
+}
+
+.secondary {
+  border-color: rgb(125 211 252 / 0.4);
+  color: #e0f2fe;
+}
+
+.secondary:hover {
+  border-color: #7dd3fc;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* Same rule as the phone pictures (DeviceProfile.js): hardware above, text below. */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .shade {
+    background: linear-gradient(0deg, rgb(3 7 16 / 0.96) 0%, rgb(3 7 16 / 0.92) 42%, rgb(3 7 16 / 0.6) 54%, transparent 66%);
+  }
+
+  .copy {
+    top: auto;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    left: 1.25rem;
+    width: auto;
+    right: 1.25rem;
+    transform: none;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .headline {
+    margin-top: 0.625rem;
+    font-size: clamp(2rem, 10vw, 2.5rem);
+  }
+
+  .lead {
+    margin-top: 0.875rem;
+  }
+
+  .paragraph {
+    margin-top: 0.625rem;
+  }
+
+  .actions {
+    gap: 0.625rem;
+    margin-top: 1.125rem;
+  }
+
+  .primary,
+  .secondary {
+    padding: 0 0.875rem;
+    font-size: 0.9375rem;
+  }
+}

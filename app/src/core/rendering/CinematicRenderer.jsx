@@ -47,7 +47,7 @@ export default function CinematicRenderer({ sceneId, manifest, label, alt, fit =
   if (!manifest || !variant) return <PendingScene sceneId={sceneId} label={label} />
 
   const common = { sceneId, fit, focal, maxCrop, onLayout }
-  const posterStill = variant.poster ?? manifest.poster
+  const posterStill = variant.still ?? variant.poster ?? manifest.poster
   if (manifest.model && variant.type === 'static' && !profile.saveData) {
     return <ModelScene sceneId={sceneId} model={manifest.model} still={variant} common={{ ...common, alt }} />
   }

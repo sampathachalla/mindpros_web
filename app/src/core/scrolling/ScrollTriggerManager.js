@@ -18,7 +18,7 @@ export function createSceneTrigger({
 }) {
   if (!trigger || !(distance > 0)) return null
   const { ScrollTrigger } = getGSAP()
-  return ScrollTrigger.create({
+  const instance = ScrollTrigger.create({
     id: `scene:${sceneId}`,
     trigger,
     start,
@@ -33,6 +33,10 @@ export function createSceneTrigger({
     onEnterBack,
     onLeaveBack,
   })
+  // Manifests load in any order; measure pinned scenes in page order.
+  ScrollTrigger.sort()
+  ScrollTrigger.refresh()
+  return instance
 }
 
 // Distance in px from a config value: a number is px, "150vh" is viewport-relative.

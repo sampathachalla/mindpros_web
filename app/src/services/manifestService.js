@@ -21,6 +21,7 @@ function resolveVariant(variant, publicDir, version) {
   const out = { ...variant }
   if (variant.src) out.src = assetUrl(publicDir, variant.src, version)
   if (variant.poster) out.poster = assetUrl(publicDir, variant.poster, version)
+  if (variant.still) out.still = assetUrl(publicDir, variant.still, version)
   if (Array.isArray(variant.srcset)) {
     out.srcset = variant.srcset.map((s) => ({ ...s, src: assetUrl(publicDir, s.src, version) }))
   }

@@ -1,0 +1,11 @@
+{
+ "scene_id": "LCG01_P01-C01_S01",
+ "component_id": "P01-C01",
+ "name": "Hero",
+ "status": "PLANNED",
+ "frame_start": 0,
+ "frame_end": 149,
+ "fps": 30,
+ "blender_file": "03_Blender/LCG01_P01-C01_S01_v001.blend",
+ "approved_version": null
+}
