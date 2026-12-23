@@ -1,7 +1,9 @@
 // Development preview routes. Mounted by App.jsx only when import.meta.env.DEV
 // is true, so nothing here ships in the production build.
 //   /dev/workstation           Phase 00 master workstation
+//   /dev/review                close-up assets approved by the owner
 import { useEffect } from 'react'
+import AssetReview from './review/AssetReview'
 import { Route, Routes } from 'react-router-dom'
 import LenisProvider from '../core/scrolling/LenisProvider'
 import MasterWorkstation from '../experiences/phase00/MasterWorkstation'
@@ -16,6 +18,7 @@ export default function DevRoutes() {
     <LenisProvider>
       <Routes>
         <Route path="workstation" element={<MasterWorkstation />} />
+        <Route path="review" element={<AssetReview />} />
         <Route path="*" element={<p className="p-8 font-mono text-sm text-slate-400">Unknown dev route.</p>} />
       </Routes>
     </LenisProvider>

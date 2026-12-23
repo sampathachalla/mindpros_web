@@ -1,0 +1,93 @@
+// Close-up assets approved by the owner, shown at /dev/review (development only).
+// Files live in ./assets/<folder>/: Cycles stills as JPG, the GLB as model.glb, the reference as reference.jpg.
+// Source of truth stays in F:\mindpros\03_Asset_Library; these are copies for viewing.
+export const reviewItems = [
+  {
+    id: 'HW-008',
+    folder: 'HW-008_tubes_v005',
+    title: 'Bendable cooling tubes',
+    version: 'tubes v005',
+    use: 'LCG01 P01-C01 (prompt 03): the pump lifts off the processor and the tubes bend with it.',
+    status: 'Approved on 23 December 2026',
+    reference: 'Your pump-lift video (frames)',
+    notes: [
+      'Two sleeved hoses from the pump fittings to the radiator, on the approved PC tube route, with collars at both ends.',
+      'The pump lifts 36 mm straight off the board, about its own height, as in your video. The hose ends follow it and the bend spreads down each tube.',
+      'Checked at rest, half and full lift: the hoses touch only the pump fittings, never the radiator, board, memory, roof fans or pump body.',
+      'At full lift the hoses lengthen by up to 4.9 %; a real hose would straighten its bends instead. Hard to see, but noted.',
+      'The pump and PC parts in the pictures are copies from the approved PC, for context only.',
+    ],
+    stills: [
+      ['front_sheet', 'From the front: rest, 18 mm, 36 mm'],
+      ['hero_sheet', 'From the glass side: rest, 18 mm, 36 mm'],
+      ['side_sheet', 'Straight on: rest, 18 mm, 36 mm'],
+      ['hero_lift00', 'Rest'],
+      ['hero_lift36', 'Full lift'],
+    ],
+  },
+  {
+    id: 'HW-003',
+    folder: 'HW-003_internals_v003',
+    title: 'Graphics card internals',
+    version: 'internals v003',
+    use: 'LCG02 P06-C05 (prompt 09): three cutaway regions across the card, then the power socket.',
+    status: 'Approved on 23 December 2026',
+    notes: [
+      'Inside the approved card shell: board, GPU with stiffener and die, 8 memory chips, power stage, small parts, data traces, cooler and fin stack.',
+      'Three cutaways, one per fan: R1 power stage (structured routing), R2 GPU and memory (distributed processing), R3 data traces (linked data paths). The traces and die can glow.',
+      'The 16-pin socket sits on a small riser board in the approved power port, ready for the braided plug.',
+      'To confirm: real boards sit against the backplate, so this one does. The approved PC’s gold contacts sit at mid-thickness, below the shell and out of this shot.',
+      'The 3D model is the internals only; the shell and fans in the pictures come from the approved PC.',
+    ],
+    stills: [
+      ['hero_closed', 'Closed card'],
+      ['hero_open', 'All three regions open'],
+      ['R1', 'R1: power stage'],
+      ['R2', 'R2: GPU and memory'],
+      ['R3', 'R3: data traces (glow on)'],
+      ['plug', '16-pin socket in the power port'],
+    ],
+  },
+  {
+    id: 'HW-008',
+    folder: 'HW-008_radiator_v008',
+    title: '360 radiator, close-up',
+    version: 'radiator v008',
+    use: 'LCG02 scene 08: the camera slides along the fins.',
+    status: 'Approved on 23 December 2026',
+    notes: [
+      '129 × 390.5 × 34.7 mm, same outside size as the radiator in the approved PC.',
+      '12 flat tubes, open zigzag fins at 16 per inch (estimate) with bare metal edges, narrow rim with screw tabs, end tank with two fittings.',
+      'Hoses sit in the fittings and follow the approved PC tube route to the pump. They are a separate part, replaced in scene 03 by the bendable tubes.',
+      'The fans in the pictures are only a preview: the approved HW-007 fan, with cables routed down the frame.',
+    ],
+    stills: [
+      ['hero', 'Overview of the fin side'],
+      ['macro', 'Fin close-up'],
+      ['low', 'Fins from a low angle'],
+      ['tank', 'Tank, fittings and hoses'],
+      ['side', 'Side rail print'],
+      ['fans', 'Fan side with preview fans'],
+    ],
+  },
+  {
+    id: 'HW-001',
+    folder: 'HW-001_processor_v005',
+    title: 'Processor',
+    version: 'v005',
+    use: 'LCG01 scenes 03 to 05.',
+    status: 'Approved on 23 December 2026',
+    notes: [
+      '40 × 40 mm package: substrate, nickel lid with MindPROS engraving, die, thermal sheet, 1,642 gold contacts.',
+      'Layers separate for the exploded view (lid 22 mm, sheet 14 mm, die 7 mm).',
+      'v005: same shape as v004, with a dark laser print and finer brushing so the lid text reads.',
+    ],
+    stills: [
+      ['hero', 'Overview'],
+      ['layers', 'Layers separated'],
+      ['lid', 'Lid engraving'],
+      ['die', 'Die close-up'],
+      ['under', 'Contacts underneath'],
+    ],
+  },
+]

@@ -5,7 +5,7 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v010",
+ "asset_version": "v011",
  "previous_versions": [
   "v002",
   "v003",
@@ -14,7 +14,8 @@
   "v006",
   "v007",
   "v008",
-  "v009"
+  "v009",
+  "v010"
  ],
  "desktop": {
   "type": "frames",
@@ -22,8 +23,8 @@
   "height": 1080,
   "count": 90,
   "start": 0,
-  "pattern": "v010/desktop/frames/frame_{index:04}.webp",
-  "poster": "v010/desktop/frames/frame_0000.webp"
+  "pattern": "v011/desktop/frames/frame_{index:04}.webp",
+  "poster": "v011/desktop/frames/frame_0000.webp"
  },
  "mobile": {
   "type": "frames",
@@ -31,10 +32,10 @@
   "height": 720,
   "count": 90,
   "start": 0,
-  "pattern": "v010/mobile/frames/frame_{index:04}.webp",
-  "poster": "v010/mobile/frames/frame_0000.webp"
+  "pattern": "v011/mobile/frames/frame_{index:04}.webp",
+  "poster": "v011/mobile/frames/frame_0000.webp"
  },
- "poster": "v010/desktop/frames/frame_0000.webp",
+ "poster": "v011/desktop/frames/frame_0000.webp",
  "thumbnail": "v003/thumbnail.webp",
  "anchors": "anchors.json",
  "fps": 30,
@@ -44,77 +45,77 @@
  },
  "camera": "CAM_PUSH_IN_TEST",
  "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
- "source": "MW_P00_Master_v050.blend, 3d website module/PHASE00/scripts/push_in.py (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
+ "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/push_in.py (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
  "zoom": {
   "width": 1280,
   "height": 720,
   "start": 1,
   "count": 30,
-  "pattern": "v010/zoom-mobile/{item}/frame_{index:04}.webp",
-  "source": "MW_P00_Master_v050.blend, 3d website module/PHASE00/scripts/fly_to.py (Cycles)",
+  "pattern": "v011/zoom-mobile/{item}/frame_{index:04}.webp",
+  "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/fly_to.py (Cycles)",
   "desktop": {
    "pc": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/pc/frame_{index:04}.webp"
+    "pattern": "v011/zoom/pc/frame_{index:04}.webp"
    },
    "monitor-left": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/monitor-left/frame_{index:04}.webp"
+    "pattern": "v011/zoom/monitor-left/frame_{index:04}.webp"
    },
    "monitor-main": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/monitor-main/frame_{index:04}.webp"
+    "pattern": "v011/zoom/monitor-main/frame_{index:04}.webp"
    },
    "keyboard": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/keyboard/frame_{index:04}.webp"
+    "pattern": "v011/zoom/keyboard/frame_{index:04}.webp"
    },
    "codex": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/codex/frame_{index:04}.webp"
+    "pattern": "v011/zoom/codex/frame_{index:04}.webp"
    },
    "spark": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/spark/frame_{index:04}.webp"
+    "pattern": "v011/zoom/spark/frame_{index:04}.webp"
    },
    "mouse": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/mouse/frame_{index:04}.webp"
+    "pattern": "v011/zoom/mouse/frame_{index:04}.webp"
    },
    "router": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/router/frame_{index:04}.webp"
+    "pattern": "v011/zoom/router/frame_{index:04}.webp"
    },
    "webcam": {
     "width": 1920,
     "height": 1080,
     "start": 1,
     "count": 30,
-    "pattern": "v010/zoom/webcam/frame_{index:04}.webp"
+    "pattern": "v011/zoom/webcam/frame_{index:04}.webp"
    }
   }
  },
@@ -127,6 +128,6 @@
   "shift_y": 0.03907
  },
  "screens": {
-  "src": "v010/screens.json"
+  "src": "v011/screens.json"
  }
 }
