@@ -1,10 +1,28 @@
 {
- "asset_id": "HW-007",
- "units": "mm",
- "approved": false,
- "width": null,
- "depth": null,
- "height": null,
- "source": null,
- "notes": "Not determined. Do not invent; derive from verified product data."
+ "asset": "HW-007",
+ "unit": "mm",
+ "frame": [
+  120,
+  120,
+  25
+ ],
+ "with_pads": [
+  120,
+  120,
+  25.6
+ ],
+ "hole_spacing": 105,
+ "hole_diameter": 4.3,
+ "bore_radius": 58.2,
+ "blade_tip_radius": 57.043,
+ "tip_clearance": 1.157,
+ "estimates": [
+  "hub",
+  "blades",
+  "bore",
+  "struts",
+  "pads",
+  "cable",
+  "plug"
+ ]
 }

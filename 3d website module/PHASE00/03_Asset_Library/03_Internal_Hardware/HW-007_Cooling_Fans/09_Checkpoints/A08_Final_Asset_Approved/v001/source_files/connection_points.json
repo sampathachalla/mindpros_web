@@ -1,0 +1,76 @@
+{
+ "asset": "HW-007",
+ "convention": "forward = local -Z, up = local +Y",
+ "anchors": [
+  {
+   "name": "FAN_FRONT",
+   "position_mm": [
+    0,
+    0,
+    60
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "looks into the fan along the airflow"
+  },
+  {
+   "name": "FAN_HUB",
+   "position_mm": [
+    0,
+    0,
+    10.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "cap centre"
+  },
+  {
+   "name": "FAN_BACK",
+   "position_mm": [
+    0,
+    0,
+    -60
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "looks at the rear label"
+  },
+  {
+   "name": "FAN_AIR_OUT",
+   "position_mm": [
+    0,
+    0,
+    -12.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "airflow exit, back face"
+  },
+  {
+   "name": "FAN_PLUG",
+   "position_mm": [
+    117.88,
+    17.09,
+    -36.02
+   ],
+   "forward": [
+    0.76,
+    -0.608,
+    -0.228
+   ],
+   "use": "plug front, pin side"
+  }
+ ]
+}

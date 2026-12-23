@@ -1,0 +1,7 @@
+Reference ID:   REF-HW-006-01
+Filename:       REF-HW-006-01_psu_angle.png
+Purpose:        look of the power supply (HW-006): fan grille, vents, modular port panel, label area; the box size comes from the ATX standard (150 x 86 x 140 mm)
+Dimensions:     1:1, largest size offered
+Viewing angle:  three-quarter, from above at about 30 degrees, showing the fan side and the modular port side
+Prompt:         A premium fully modular ATX computer power supply on a dark surface, seen at three-quarter view from about 30 degrees above, so the large 135 mm fan side and the modular connector panel are both visible. Matte black powder-coated steel case with slightly rounded edges, a fan grille of fine concentric rings with a black fan behind it, a honeycomb vent area on the opposite end with the AC socket and a power switch, and on the connector panel neat rows of black modular sockets of different sizes (24-pin, 8-pin, 6-pin) with small white printed outlines. Visible screws, panel seams and a small blank matte label area. Dark studio, one soft key light from the upper left and a faint cool blue rim light from behind, deep blacks, subtle reflections. Photorealistic commercial product photograph, 85 mm lens, everything in sharp focus. Remove every brand name, logo and readable text, no cables plugged in, no hands, no watermark.
+Destination:    F:\mindpros\03_Asset_Library\03_Internal_Hardware\HW-006_Power_Supply\01_References\Nano_Banana

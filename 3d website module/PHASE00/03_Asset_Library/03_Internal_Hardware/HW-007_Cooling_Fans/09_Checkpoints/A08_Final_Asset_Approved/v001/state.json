@@ -1,0 +1,25 @@
+{
+ "id": "HW-007",
+ "kind": "asset",
+ "status": "APPROVED",
+ "current_version": "v002",
+ "approved_version": null,
+ "current_checkpoint": null,
+ "updated": "2026-12-22T22:26:10",
+ "history": [
+  {
+   "at": "2026-12-22T21:45:03",
+   "from": "PLANNED",
+   "to": "REVIEW_PENDING",
+   "note": "120 mm fan v002 built (standard 120 x 120 x 25 mm, 105 mm holes; v001 superseded: frame corner shading), waiting for the owner's review",
+   "user_approved": false
+  },
+  {
+   "at": "2026-12-22T22:26:10",
+   "from": "REVIEW_PENDING",
+   "to": "APPROVED",
+   "note": "Owner approved the 120 mm fan v002 on 2026-12-22",
+   "user_approved": true
+  }
+ ]
+}

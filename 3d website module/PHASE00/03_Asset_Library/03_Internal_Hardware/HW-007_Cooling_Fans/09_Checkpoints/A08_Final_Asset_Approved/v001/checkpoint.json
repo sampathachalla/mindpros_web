@@ -1,0 +1,116 @@
+{
+ "checkpoint_id": "A08_Final_Asset_Approved",
+ "version": "v001",
+ "target": "03_Asset_Library/03_Internal_Hardware/HW-007_Cooling_Fans",
+ "target_id": "HW-007",
+ "target_kind": "asset",
+ "created": "2026-12-22T22:26:10",
+ "approved": true,
+ "approved_by": "owner",
+ "files": [
+  {
+   "path": "01_References/Nano_Banana/REF-HW-007-01_fan_angle_prompt.md",
+   "sha256": "4cb0a2c4daef72019fe34d7fafd2b243b876f3ce826bcb0bdf8a246525aa9c55",
+   "size": 1369,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Exports/HW-007_v001.glb",
+   "sha256": "23b38370e6013a0ca7351a8adcf14a8827ab55df2cf18c119f96882a0e984f7b",
+   "size": 368008,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Exports/HW-007_v002.glb",
+   "sha256": "694d9062f4cc602747a8295d43e924043cae1d65456e6454eac7f987d9acb1fa",
+   "size": 372600,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/HW-007_v001.sculta",
+   "sha256": "b537c0eddf76a0999e4a3565f56247afa009a26c828671d463221c94a5b00477",
+   "size": 1292,
+   "stored": "copy"
+  },
+  {
+   "path": "02_Sculta/Scripts/HW-007_v002.sculta",
+   "sha256": "26fee10ff2f8882b677bab4e52ea0d7ebaee0b073730fd097e8f8bc2a9e9722c",
+   "size": 1295,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/HW-007_v001.blend",
+   "sha256": "16a8a0a09f15dace2068a38b99b6ff00f36fc46eaa0f857b07a92fa297a4fb97",
+   "size": 888257,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/HW-007_v002.blend",
+   "sha256": "806cc9f8eae7541cb3b095dee67e946322b1258977f711942befcff4391e1dd4",
+   "size": 892297,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/Scripts/build_fan.py",
+   "sha256": "1ad22b27f97dd8cebed1e7f23b9960ad17b963aa19862b63b1cceebbf6e2dbee",
+   "size": 19001,
+   "stored": "copy"
+  },
+  {
+   "path": "04_Blender/Scripts/render_fan.py",
+   "sha256": "59ffed5f8501c75c77b6c7ac616ba4dacf53f378d3ee9f680613c88c1314f408",
+   "size": 1009,
+   "stored": "copy"
+  },
+  {
+   "path": "11_Exports/GLB/HW-007_v001.glb",
+   "sha256": "891f3f7b8cc14893303ca52623a18c1e6dc691a2e5ff0388998ac104a1078f46",
+   "size": 1801772,
+   "stored": "copy"
+  },
+  {
+   "path": "11_Exports/GLB/HW-007_v002.glb",
+   "sha256": "986f327d006d929e3e10f3147c620cde3ee5518da730d2956429272d3a1b6b9f",
+   "size": 1883696,
+   "stored": "copy"
+  },
+  {
+   "path": "asset.json",
+   "sha256": "4c62d9fdd8fc8bd49b58a1f1dcab207037ab5c0a5fccc18816efb29ae4c4fc2b",
+   "size": 1433,
+   "stored": "copy"
+  },
+  {
+   "path": "ASSET.md",
+   "sha256": "336188ab7a54d5c0e472aa038cc41c11aefdfda025890ddf268fa2de3a160c94",
+   "size": 1152,
+   "stored": "copy"
+  },
+  {
+   "path": "connection_points.json",
+   "sha256": "ef7c9e4f30fbaf99b25893b72092b00df9606e0e5e85ed51af10f812e00071e2",
+   "size": 986,
+   "stored": "copy"
+  },
+  {
+   "path": "dependencies.json",
+   "sha256": "6ca336737f1615d464bdfa6ac3bc6873a8c5f97d552a36541b0250cff488fa98",
+   "size": 104,
+   "stored": "copy"
+  },
+  {
+   "path": "dimensions.json",
+   "sha256": "3eb2e9c634f74d8e246d385b41439e33aae5ae9cd548d9810d848a6071e667f5",
+   "size": 354,
+   "stored": "copy"
+  },
+  {
+   "path": "state.json",
+   "sha256": "1dd7a1145ad00097756af6b9d12077ef633a3a5b43b46c824d3a5c76635a67b0",
+   "size": 667,
+   "stored": "copy"
+  }
+ ],
+ "file_count": 17,
+ "note": "Fan v002 approved by the owner on 2026-12-22"
+}

@@ -1,0 +1,51 @@
+{
+ "asset_id": "HW-007",
+ "name": "Cooling Fans",
+ "category": "Internal Hardware",
+ "status": "APPROVED",
+ "version": "v002",
+ "dimensions": {
+  "width": 120.0,
+  "height": 120.0,
+  "depth": 25.0,
+  "depth_with_pads": 25.6,
+  "unit": "mm"
+ },
+ "source_references": [
+  "120 mm fan standard: frame 120 x 120 x 25 mm, 4.3 mm mounting holes on a 105 mm square; 4-pin PWM fan plug, 2.54 mm pitch. Hub, blades, cable and plug sizes are estimates",
+  "Look: the 7-blade black fans in CAB-001 (approved PC v034)"
+ ],
+ "geometry_source": "02_Sculta/Scripts/HW-007_v002.sculta (frame, pads); 04_Blender/Scripts/build_fan.py (rotor, label, cable, plug)",
+ "blender_file": "04_Blender/HW-007_v002.blend",
+ "materials": [
+  "MPL_Braided_Cable",
+  "MP_Fan_Blade",
+  "MP_Fan_Cap",
+  "MP_Fan_Frame",
+  "MP_Fan_Heatshrink",
+  "MP_Fan_Hole",
+  "MP_Fan_Label",
+  "MP_Fan_Label_Blue",
+  "MP_Fan_Label_White",
+  "MP_Fan_Pin",
+  "MP_Fan_Plug",
+  "MP_Fan_Print",
+  "MP_Fan_Rubber"
+ ],
+ "dependencies": [
+  "04_Material_Library/MP_Material_Library_v002.blend (MPL_Braided_Cable, linked)"
+ ],
+ "connection_points": [
+  "FAN_FRONT",
+  "FAN_HUB",
+  "FAN_BACK",
+  "FAN_AIR_OUT",
+  "FAN_PLUG"
+ ],
+ "approved": true,
+ "confirmation": "PENDING_WORKSTATION_DESIGN",
+ "assigned_lcgs": [],
+ "proposed_parent": null,
+ "path": "03_Asset_Library/03_Internal_Hardware/HW-007_Cooling_Fans",
+ "used_by_components": []
+}

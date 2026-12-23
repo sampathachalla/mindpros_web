@@ -1,0 +1,8 @@
+Reference ID:   REF-HW-002-01
+Filename:       REF-HW-002-01_board_top.png
+Purpose:        layout and density of the whole motherboard (HW-002), and of the board surface parts (HW-010 to HW-013); sizes come from the ATX standard, not from this picture
+Dimensions:     4:3, largest size offered
+Viewing angle:  top, straight down (flat lay)
+Attach:         02_Visual_References/02_Workstation/Phase00_References/01_pc.png
+Prompt:         A premium full-size ATX gaming motherboard photographed from directly above, perfectly flat and square to the camera, the whole board filling the frame with a thin dark margin. Same style as the motherboard inside the attached PC photo: matte black circuit board, dark gunmetal and black heatsinks with fine brushed texture. Show clearly: the CPU socket with its metal load plate near the top centre, large heatsinks over the power stages to the left and above the socket, four memory slots to the right of the socket, the 24-pin power connector on the right edge, an 8-pin power connector at the top left, a rear I/O cover on the left edge, two long PCIe slots (the top one reinforced with metal), three M.2 covers with heatsinks, the chipset heatsink at the lower right, small capacitors, chokes and chips around the socket, thin silkscreen lines and small white print, mounting holes with metal rings. Even soft studio lighting from above, no harsh glare, true colours, every part sharp. Photorealistic commercial product photograph, 100 mm lens, no perspective distortion. Remove every brand name, logo and readable text, no RGB colours, no cables, no CPU in the socket, no hands, no watermark.
+Destination:    F:\mindpros\03_Asset_Library\03_Internal_Hardware\HW-002_Motherboard\01_References\Nano_Banana

@@ -1,0 +1,143 @@
+{
+ "size_mm_without_cable": [
+  120.0,
+  120.0,
+  25.6
+ ],
+ "min": [
+  -60.0,
+  -60.0,
+  -12.8
+ ],
+ "max": [
+  60.0,
+  60.0,
+  12.8
+ ],
+ "blade_radius_max": 57.043,
+ "bore_radius": 58.2,
+ "tip_clearance": 1.157,
+ "rotor_z": [
+  -7.2,
+  10.508
+ ],
+ "strut_back_face_z": -8.5,
+ "blade_touch": [],
+ "rotor_hits_frame_at_deg": [],
+ "cable_hits_frame": false,
+ "cable_hits_pads": false,
+ "plug_hits_frame": false,
+ "objects": 12,
+ "triangles": 67522,
+ "anchors": [
+  {
+   "name": "FAN_FRONT",
+   "position_mm": [
+    0,
+    0,
+    60
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "looks into the fan along the airflow"
+  },
+  {
+   "name": "FAN_HUB",
+   "position_mm": [
+    0,
+    0,
+    10.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "cap centre"
+  },
+  {
+   "name": "FAN_BACK",
+   "position_mm": [
+    0,
+    0,
+    -60
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "looks at the rear label"
+  },
+  {
+   "name": "FAN_AIR_OUT",
+   "position_mm": [
+    0,
+    0,
+    -12.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "airflow exit, back face"
+  },
+  {
+   "name": "FAN_PLUG",
+   "position_mm": [
+    117.88,
+    17.09,
+    -36.02
+   ],
+   "forward": [
+    0.76,
+    -0.608,
+    -0.228
+   ],
+   "use": "plug front, pin side"
+  }
+ ],
+ "parameters": {
+  "blades": 7,
+  "hub_r": 20.5,
+  "hub_z": [
+   -7.2,
+   10.0
+  ],
+  "cap_r": 16.2,
+  "cap_h": 0.5,
+  "root_r": 19.6,
+  "tip_r": 56.9,
+  "z_mid": 1.6,
+  "h_root": 17.0,
+  "h_tip": 15.0,
+  "span_root": 44.0,
+  "span_tip": 41.0,
+  "sweep": 16.0,
+  "camber": 1.4,
+  "t_mid": 1.5,
+  "t_edge": 0.35,
+  "cable_r": 1.5,
+  "bore_r": 58.2,
+  "strut_back": -8.5
+ },
+ "materials": [
+  "MPL_Braided_Cable",
+  "MP_Fan_Blade",
+  "MP_Fan_Cap",
+  "MP_Fan_Frame",
+  "MP_Fan_Heatshrink",
+  "MP_Fan_Hole",
+  "MP_Fan_Label",
+  "MP_Fan_Label_Blue",
+  "MP_Fan_Label_White",
+  "MP_Fan_Pin",
+  "MP_Fan_Plug",
+  "MP_Fan_Print",
+  "MP_Fan_Rubber"
+ ]
+}
