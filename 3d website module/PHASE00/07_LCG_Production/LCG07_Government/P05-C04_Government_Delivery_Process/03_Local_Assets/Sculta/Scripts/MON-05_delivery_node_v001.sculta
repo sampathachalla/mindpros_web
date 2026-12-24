@@ -1,0 +1,28 @@
+units("mm")
+# MON-05 delivery node v001 (LCG07, P05-C04). Stylised design sizes; 1 scene unit = 100 mm.
+# X right, Y up, +Z towards the visitor; Z 0 is the board surface.
+# One body used four times down the route. The four symbols lie on top of each other here;
+# each node shows its own one. The two target rings turn until their gaps line up.
+
+node_base = cyl(6.6,1.0,segs=72) | bevel(all,0.15) | move(0,0,0.5) | mat("SOCKET") | group("SRC_MON05/body")
+node_ring = pipe(6.1,4.95,1.1,segs=96) | move(0,0,1.5) | mat("SILVER") | group("SRC_MON05/body")
+node_face = cyl(4.85,0.4,segs=72) | move(0,0,1.15) | mat("WINDOW") | group("SRC_MON05/body")
+node_light = pipe(4.75,4.45,0.25,segs=96) | move(0,0,1.45) | mat("GOLD") | group("SRC_MON05/light")
+node_tabs = [box(2.2,1.4,0.3) | move(0,-7.0+14.0*i,0.15) for i in range(2)] | mat("GOLD") | group("SRC_MON05/body")
+
+# B01 align: a target
+target_outer = pipe(3.5,3.0,0.35,segs=72) | cut(box(0.8,9,2)) | cut(box(9,0.8,2)) | move(0,0,1.5) | mat("SYMBOL") | group("SRC_MON05/sym_target")
+target_inner = pipe(2.2,1.75,0.35,segs=72) | cut(box(0.8,9,2)) | cut(box(9,0.8,2)) | move(0,0,1.5) | mat("SYMBOL") | group("SRC_MON05/sym_target")
+target_core = cyl(0.85,0.35,segs=36) | move(0,0,1.5) | mat("SYMBOL") | group("SRC_MON05/sym_target")
+
+# B02 respond: three connected people
+_bust = cyl(0.85,0.35,segs=32) | cut(box(4,2,2) | move(0,-1,0))
+team_people = [cyl(0.55,0.35,segs=28) | move(0,2.75,1.5), _bust | move(0,1.15,1.5), cyl(0.55,0.35,segs=28) | move(-2.4,-0.9,1.5), _bust | move(-2.4,-2.5,1.5), cyl(0.55,0.35,segs=28) | move(2.4,-0.9,1.5), _bust | move(2.4,-2.5,1.5)] | mat("SYMBOL") | group("SRC_MON05/sym_team")
+team_links = [box(0.3,1.35,0.25) | move(0,0.475,1.45), box(4.8,0.3,0.25) | move(0,-0.05,1.45)] | mat("GOLD") | group("SRC_MON05/sym_team")
+
+# B03 mobilize: the activation mark
+activation_mark = [pipe(2.9,2.3,0.35,segs=72) | cut(box(2.2,4,2) | move(0,2.4,0)) | move(0,0,1.5), box(0.62,2.9,0.35) | move(0,2.0,1.5)] | mat("SYMBOL") | group("SRC_MON05/sym_activation")
+
+# B04 manage: a small chart; its line is separate, so it can draw itself
+chart_bars = [box(0.95,1.2+0.75*i,0.35) | move(-2.1+1.4*i,-2.6+0.5*(1.2+0.75*i),1.5) for i in range(4)] | mat("SYMBOL") | group("SRC_MON05/sym_chart")
+chart_line = extrude2d([(-2.9,-0.25),(-0.9,0.75),(0.5,0.75),(2.7,2.45),(2.45,2.8),(0.35,1.18),(-1.0,1.18),(-3.1,0.13)],1.33,1.68) | mat("GOLD") | group("SRC_MON05/sym_chart")

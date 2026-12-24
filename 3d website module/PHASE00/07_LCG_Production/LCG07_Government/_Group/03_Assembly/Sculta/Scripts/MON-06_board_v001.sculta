@@ -1,0 +1,37 @@
+units("mm")
+# MON-06 controller board v001 (LCG07). Stylised design sizes; 1 scene unit = 100 mm.
+# X right, Y up, +Z towards the visitor; Z 0 is the board surface, centred on 0, 0.
+# Small parts stay beyond X +-78; the middle is clear for the processor (0,35), the four
+# modules (+-17,-14 and +-17,-48) and the four nodes (0,-76 -97 -118 -139).
+# The copper traces and the gold route are curves with their own animation, not part of this file.
+
+_holes = [(-82,152,0),(82,152,0),(-82,0,0),(82,0,0),(-82,-152,0),(82,-152,0)]
+board_pcb = box(180,320,2.4) | bevel(vertical,4,segs=5) | cut(cyl(1.7,8,segs=32), at=_holes) | move(0,0,-1.2) | mat("PCB") | group("SRC_MON06/board")
+board_rail = box(184,324,4.2) | bevel(vertical,6,segs=5) | bevel(all,0.3) | cut(box(180.4,320.4,9) | bevel(vertical,4.2,segs=5)) | move(0,0,-1.3) | mat("SILVER") | group("SRC_MON06/board")
+_screw = cyl(3.2,1.3,segs=40) | bevel(all,0.25,segs=2) | cut(box(3.8,0.75,1) | move(0,0,0.5)) | cut(box(0.75,3.8,1) | move(0,0,0.5)) | move(0,0,0.65)
+board_screws = [_screw | move(x,y,0) for (x,y) in [(-82,152),(82,152),(-82,0),(82,0),(-82,-152),(82,-152)]] | mat("STEEL") | group("SRC_MON06/board")
+
+# Display connector at the upper edge: the gold route starts under it.
+display_connector = box(44,7,3.2) | bevel(all,0.3) | cut(box(39,3,2) | move(0,2.6,0.6)) | move(0,154.5,1.6) | mat("SOCKET") | group("SRC_MON06/connector")
+display_contacts = [box(0.7,2.2,0.3) | move(-18.4+1.6*i,150.2,0.15) for i in range(11)] + [box(0.7,2.2,0.3) | move(2.4+1.6*i,150.2,0.15) for i in range(11)] | mat("GOLD") | group("SRC_MON06/connector")
+
+# Driver chips with legs, four on each side.
+_chip = box(6.4,8.4,1.4) | bevel(all,0.15) | cut(cyl(0.45,0.4,segs=20) | move(-2.2,3.2,0.7))
+_cpos = [(-83.6,-120),(-83.6,-60),(-83.6,40),(-83.6,100),(83.6,-120),(83.6,-60),(83.6,40),(83.6,100)]
+driver_chips = [_chip | move(x,y,0.95) for (x,y) in _cpos] | mat("CHIP") | group("SRC_MON06/parts")
+_leg = box(1.0,0.5,0.3)
+driver_legs = [_leg | move(x-3.6,y-3.0,0.2) for (x,y) in _cpos] + [_leg | move(x-3.6,y-1.8,0.2) for (x,y) in _cpos] + [_leg | move(x-3.6,y-0.6,0.2) for (x,y) in _cpos] + [_leg | move(x-3.6,y+0.6,0.2) for (x,y) in _cpos] + [_leg | move(x-3.6,y+1.8,0.2) for (x,y) in _cpos] + [_leg | move(x-3.6,y+3.0,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y-3.0,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y-1.8,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y-0.6,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y+0.6,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y+1.8,0.2) for (x,y) in _cpos] + [_leg | move(x+3.6,y+3.0,0.2) for (x,y) in _cpos] | mat("SOLDER") | group("SRC_MON06/parts")
+
+# Coils and can capacitors: the power row of each side.
+_coil = box(6.6,6.6,3.0) | bevel(vertical,0.7,segs=2) | bevel(all,0.2) | cut(cyl(1.9,0.8,segs=36) | move(0,0,1.5))
+coils = [_coil | move(-83.6,y,1.55) for y in [-138,-88,70,130]] + [_coil | move(83.6,y,1.55) for y in [-138,-88,70,130]] | mat("FERRITE") | group("SRC_MON06/parts")
+_can = cyl(2.9,5.2,segs=44) | bevel(all,0.3,segs=2) | cut(box(4.2,0.35,0.5) | move(0,0,2.6)) | cut(box(0.35,4.2,0.5) | move(0,0,2.6))
+capacitor_cans = [_can | move(-83.6+167.2*(i%2),-34+9*(i//2),3.2) for i in range(6)] | mat("BRUSHED") | group("SRC_MON06/parts")
+capacitor_bases = [box(6.4,6.4,0.7) | bevel(vertical,0.8) | move(-83.6+167.2*(i%2),-34+9*(i//2),0.35) for i in range(6)] | mat("SOCKET") | group("SRC_MON06/parts")
+
+# Small capacitors in two short columns beside the parts they serve.
+_sy = [-108,-104.5,-101,-76,-72.5,-48,-44.5,14,17.5,21,24.5,54,57.5,84,87.5,114,117.5,142]
+_small = box(1.6,1.6,0.9)
+small_parts = [_small | move(-86,y,0.47) for y in _sy] + [_small | move(-81.2,y,0.47) for y in _sy] + [_small | move(81.2,y,0.47) for y in _sy] + [_small | move(86,y,0.47) for y in _sy] | mat("CERAMIC") | group("SRC_MON06/parts")
+_end = box(0.45,1.7,1.0)
+small_ends = [_end | move(-87.0,y,0.5) for y in _sy] + [_end | move(-85.0,y,0.5) for y in _sy] + [_end | move(-82.2,y,0.5) for y in _sy] + [_end | move(-80.2,y,0.5) for y in _sy] + [_end | move(80.2,y,0.5) for y in _sy] + [_end | move(82.2,y,0.5) for y in _sy] + [_end | move(85.0,y,0.5) for y in _sy] + [_end | move(87.0,y,0.5) for y in _sy] | mat("SOLDER") | group("SRC_MON06/parts")
