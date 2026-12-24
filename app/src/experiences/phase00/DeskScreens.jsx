@@ -8,17 +8,20 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import { useScene } from '../../core/rendering/SceneContext'
 import { recordError, sceneStats } from '../../devtools/runtimeStats'
 import { assetUrl } from '../../services/manifestService'
+import MainDashboard from './MainDashboard'
 import { cornersToMatrix3d, placeCorners } from './screenGeometry'
 
 const picture = (file) => <img src={`${import.meta.env.BASE_URL}cinematic/phase00/screens/${file}`} alt="" className="h-full w-full" />
 
 // Back to front: the main monitor stands in front of the left one.
+// The main screen is dark until the visitor clicks the main monitor.
 const SCREENS = [
-  { id: 'left', width: 576, height: 1024, content: picture('left.webp') },
-  { id: 'main', width: 1024, height: 576, content: picture('main.webp') },
+  { id: 'left', width: 576, height: 1024, content: () => picture('left.webp') },
+  { id: 'main', width: 1024, height: 576, content: (mainOn) => <MainDashboard on={mainOn} /> },
 ]
 
 const SLEEP_BY = 0.35 // share of a zoom to another object after which the monitors are dark
+const MAIN_ON_AT = 0.6 // share of the zoom into the main monitor at which its dashboard powers on
 
 // The left screen fades as the main monitor starts to cover it.
 function leftVisibility(corners) {
@@ -31,6 +34,8 @@ function leftVisibility(corners) {
 export default function DeskScreens({ getZoom }) {
   const { config, manifest, layout } = useScene()
   const [places, setPlaces] = useState(null)
+  // Once on, the dashboard stays on for the rest of the visit.
+  const [mainOn, setMainOn] = useState(false)
   const refs = useRef({})
   const src = manifest?.screens?.src
   const rect = layout?.rect
@@ -52,6 +57,7 @@ export default function DeskScreens({ getZoom }) {
     let shown = ''
     return subscribeFrame(() => {
       const zoom = getZoom()
+      if (zoom?.item === 'monitor-main' && zoom.progress >= MAIN_ON_AT) setMainOn(true)
       const frame = zoom ? zoom.frame : sceneStats(config.sceneId).frame ?? 0
       const key = `${zoom?.item ?? ''}:${frame}`
       if (key === shown) return
@@ -73,7 +79,7 @@ export default function DeskScreens({ getZoom }) {
   if (!places) return null
   return SCREENS.map(({ id, width, height, content }) => (
     <div key={id} ref={(el) => { refs.current[id] = el }} className="mp-desk-screen" style={{ width, height }} aria-hidden="true">
-      {content}
+      {content(mainOn)}
     </div>
   ))
 }

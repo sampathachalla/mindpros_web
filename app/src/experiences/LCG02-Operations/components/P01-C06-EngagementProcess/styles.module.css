@@ -1,0 +1,72 @@
+/* P01-C06 · Engagement process. Text layout shared with Operating philosophy. */
+.root {
+  composes: root from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.overlay {
+  composes: overlay from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.shade {
+  composes: shade from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.mask {
+  composes: mask from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.copy {
+  composes: copy from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.section {
+  composes: section from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.headline {
+  composes: headline from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.panel {
+  composes: panel from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.intro {
+  composes: intro from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.blocks {
+  composes: blocks from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.block {
+  composes: block from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.choice {
+  composes: choice from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.label {
+  composes: label from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.title {
+  composes: title from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.body {
+  composes: body from '../../../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+/* The cooling loop is wide, so the text column is narrower on computers. */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1025px) {
+  .overlay .copy {
+    left: 5%;
+    width: 28%;
+  }
+
+  .overlay .headline {
+    font-size: clamp(1.75rem, min(2.5vw, 5.6vh), 2.75rem);
+  }
+}

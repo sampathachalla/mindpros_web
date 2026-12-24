@@ -1,6 +1,6 @@
 // P01-C02 · Connected delivery system (LCG02). HTML text over the pinned stage.
 // The labels follow the parts: labels.json holds their place in the pictures,
-// written by delivery_s01.py. A route button scrolls to its route.
+// written by delivery_s01_v002.py. A route button scrolls to its route.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getGSAP } from '../../../../core/animation/GSAPController'
@@ -15,7 +15,7 @@ import labels from './labels.json'
 import { sceneConfig } from './scene.config'
 import styles from './styles.module.css'
 
-const STILL = 0.95 // reduced motion shows the picture with all four routes lit
+const STILL = 0.95 // reduced motion shows the picture with all four parts in and lit
 const EDGE = 16 // px between a label and the edge of the screen
 
 function placeLabels(root, rect, kind, progress) {

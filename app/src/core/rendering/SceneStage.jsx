@@ -34,7 +34,7 @@ export default function SceneStage({ scroll, animation }) {
     })
     if (!el || typeof IntersectionObserver === 'undefined') return undefined
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setActiveScene(config.sceneId)
+      if (entry.isIntersecting && !el.closest('[data-waiting]')) setActiveScene(config.sceneId)
     }, { threshold: 0.5 })
     io.observe(el)
     return () => io.disconnect()

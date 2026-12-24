@@ -7,6 +7,24 @@
   background: #000;
 }
 
+/* From the desk into the PC (PcEntrance.jsx): this step and the Hero
+   lie over the scene before them and show only when it is their turn. */
+.mp-pc-entrance,
+.mp-after-desk {
+  position: relative;
+  margin-top: -100svh;
+}
+
+[data-waiting] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mp-entrance-picture {
+  position: absolute;
+  max-width: none;
+}
+
 /* Live monitor content (DeskScreens.jsx), added to the dark glass so its reflections stay. */
 .mp-desk-screen {
   position: absolute;
@@ -79,11 +97,10 @@
 }
 
 .mp-zoom-back {
-  left: 50%;
-  bottom: 1.5rem;
+  left: clamp(1rem, 2vw, 1.5rem);
+  top: clamp(1rem, 2vw, 1.5rem);
   min-height: 44px;
   padding: 0 1.25rem;
-  transform: translateX(-50%);
   border: 1px solid rgb(125 211 252 / 0.4);
   cursor: pointer;
   opacity: 0;
@@ -94,7 +111,33 @@
   opacity: 1;
 }
 
+.mp-zoom-back.is-fixed {
+  position: fixed;
+  z-index: 40;
+}
+
 .mp-zoom-back:focus-visible {
   outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.mp-zoom-inside {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #7dd3fc;
+  color: #05070b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mp-zoom-inside:focus-visible {
+  outline: 2px solid #e0f2fe;
   outline-offset: 2px;
 }

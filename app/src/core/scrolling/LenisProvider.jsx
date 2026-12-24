@@ -20,7 +20,8 @@ export default function LenisProvider({ enabled = true, children }) {
   useEffect(() => {
     if (!enabled || prefersReducedMotion() || liveInstance) return undefined
     const { gsap, ScrollTrigger } = getGSAP()
-    const instance = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false })
+    // anchors: a link to a section also works while the page is still gliding.
+    const instance = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false, anchors: { immediate: true } })
     const raf = (time) => instance.raf(time * 1000)
     instance.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(raf)

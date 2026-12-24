@@ -1,0 +1,23 @@
+{
+ "scene_id": "P06-C05",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "live3d",
+ "asset_version": "draft_v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "static",
+  "width": 1920,
+  "height": 1080,
+  "src": "draft_v001/card.glb"
+ },
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "850vh"
+ },
+ "alt": "A graphics card put together from its parts: power stage, processor and memory, data lines, cooler and cover",
+ "source": "Live 3D draft: approved HW-003_parts_v001, lightened with Hullyeah; movement in motion.js; not rendered"
+}

@@ -18,9 +18,9 @@ export const workstationConfig = {
   maxCrop: 0.12,
 }
 
-// Scroll plays the Blender push-in while the stage stays pinned.
+// Scroll moves the camera in to the PC, the same pictures as a click on it.
 export const workstationScroll = {
-  distance: '250vh',
+  distance: '140vh',
   pin: true,
   scrub: true,
 }

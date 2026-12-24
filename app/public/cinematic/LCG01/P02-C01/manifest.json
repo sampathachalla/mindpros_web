@@ -5,16 +5,18 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v001",
- "previous_versions": [],
+ "asset_version": "v002",
+ "previous_versions": [
+  "v001"
+ ],
  "desktop": {
   "type": "frames",
-  "width": 960,
-  "height": 540,
+  "width": 1920,
+  "height": 1080,
   "count": 150,
   "start": 0,
-  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
-  "still": "v001/desktop/frames/frame_0069.webp"
+  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "still": "v002/desktop/frames/frame_0069.webp"
  },
  "mobile": {
   "type": "frames",
@@ -25,7 +27,7 @@
   "pattern": "v001/mobile/frames/frame_{index:04}.webp",
   "still": "v001/mobile/frames/frame_0069.webp"
  },
- "poster": "v001/desktop/frames/frame_0069.webp",
+ "poster": "v002/desktop/frames/frame_0069.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
@@ -33,5 +35,5 @@
  },
  "camera": "CAM_COMPANY",
  "alt": "The MindPROS processor opens into its layers and six areas of the chip light up",
- "source": "LCG01_P02-C01_S01: company_s01.py (Cycles draft; full quality comes with the final LCG0102 render)"
+ "source": "LCG01_P02-C01_S01 full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures still the v001 draft"
 }

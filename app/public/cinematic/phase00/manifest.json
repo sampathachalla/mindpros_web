@@ -5,7 +5,7 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v011",
+ "asset_version": "v012",
  "previous_versions": [
   "v002",
   "v003",
@@ -15,24 +15,25 @@
   "v007",
   "v008",
   "v009",
-  "v010"
+  "v010",
+  "v011"
  ],
  "desktop": {
   "type": "frames",
   "width": 1920,
   "height": 1080,
-  "count": 90,
-  "start": 0,
-  "pattern": "v011/desktop/frames/frame_{index:04}.webp",
+  "count": 30,
+  "start": 1,
+  "pattern": "v011/zoom/pc/frame_{index:04}.webp",
   "poster": "v011/desktop/frames/frame_0000.webp"
  },
  "mobile": {
   "type": "frames",
   "width": 1280,
   "height": 720,
-  "count": 90,
-  "start": 0,
-  "pattern": "v011/mobile/frames/frame_{index:04}.webp",
+  "count": 30,
+  "start": 1,
+  "pattern": "v011/zoom-mobile/pc/frame_{index:04}.webp",
   "poster": "v011/mobile/frames/frame_0000.webp"
  },
  "poster": "v011/desktop/frames/frame_0000.webp",
@@ -41,11 +42,11 @@
  "fps": 30,
  "duration": null,
  "scroll": {
-  "distance": "250vh"
+  "distance": "140vh"
  },
- "camera": "CAM_PUSH_IN_TEST",
+ "camera": "CAM_FLY_TO",
  "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
- "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/push_in.py (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
+ "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/fly_to.py, item pc (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
  "zoom": {
   "width": 1280,
   "height": 720,
@@ -128,6 +129,6 @@
   "shift_y": 0.03907
  },
  "screens": {
-  "src": "v011/screens.json"
+  "src": "v012/screens.json"
  }
 }

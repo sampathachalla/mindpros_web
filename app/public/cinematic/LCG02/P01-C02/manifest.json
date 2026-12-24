@@ -1,0 +1,40 @@
+{
+ "scene_id": "P01-C02",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v003",
+ "previous_versions": [
+  "v001",
+  "v002"
+ ],
+ "desktop": {
+  "type": "frames",
+  "width": 1920,
+  "height": 1080,
+  "count": 240,
+  "start": 0,
+  "pattern": "v003/desktop/frames/frame_{index:04}.webp",
+  "still": "v003/desktop/frames/frame_0239.webp"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 720,
+  "height": 1080,
+  "count": 240,
+  "start": 0,
+  "pattern": "v003/mobile/frames/frame_{index:04}.webp",
+  "still": "v003/mobile/frames/frame_0239.webp"
+ },
+ "poster": "v003/desktop/frames/frame_0239.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "850vh"
+ },
+ "camera": "CAM_PHILOSOPHY",
+ "alt": "The motherboard put together from its parts: memory, graphics card, pump and power plug in place and lit, with a blue line round the board",
+ "source": "LCG02_P01-C02_S01 full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures scaled from them"
+}

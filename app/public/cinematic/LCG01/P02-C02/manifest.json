@@ -5,33 +5,35 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v001",
- "previous_versions": [],
+ "asset_version": "v002",
+ "previous_versions": [
+  "v001"
+ ],
  "desktop": {
   "type": "frames",
-  "width": 960,
-  "height": 540,
-  "count": 180,
+  "width": 1920,
+  "height": 1080,
+  "count": 210,
   "start": 0,
-  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
-  "still": "v001/desktop/frames/frame_0155.webp"
+  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "still": "v002/desktop/frames/frame_0193.webp"
  },
  "mobile": {
   "type": "frames",
-  "width": 360,
-  "height": 540,
-  "count": 180,
+  "width": 720,
+  "height": 1080,
+  "count": 210,
   "start": 0,
-  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
-  "still": "v001/mobile/frames/frame_0155.webp"
+  "pattern": "v002/mobile/frames/frame_{index:04}.webp",
+  "still": "v002/mobile/frames/frame_0193.webp"
  },
- "poster": "v001/desktop/frames/frame_0155.webp",
+ "poster": "v002/desktop/frames/frame_0193.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
   "distance": "750vh"
  },
  "camera": "CAM_PHILOSOPHY",
- "alt": "The processor socket opens to show its gold contacts, then closes and locks again under the pump",
- "source": "LCG01_P02-C02_S01 philosophy_s01.py, draft; phone pictures cropped from desktop"
+ "alt": "Blue light outlines the processor socket, fills it as the processor drops in, then runs on to the memory and the pump",
+ "source": "LCG01_P02-C02_S01 full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures cropped from them"
 }

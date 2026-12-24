@@ -2,6 +2,7 @@
 // Escape, a click or a scroll moves it out again. Each move is a short
 // Blender-rendered sequence (scripts/fly_to.py) that starts on the opening desk
 // picture, so the objects are clickable only while that picture is showing.
+// The open PC also leads inside it, to the first scene.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getGSAP, prefersReducedMotion } from '../../core/animation/GSAPController'
@@ -9,7 +10,7 @@ import { loadImage, releaseImage } from '../../core/loading/AssetLoader'
 import { frameName } from '../../core/rendering/FrameSequencePlayer'
 import { useScene } from '../../core/rendering/SceneContext'
 import { cappedDPR, projectAnchor } from '../../core/responsive/ViewportManager'
-import { getLenis } from '../../core/scrolling/LenisProvider'
+import { getLenis, scrollToY } from '../../core/scrolling/LenisProvider'
 import { getScrollState, onProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { assetUrl } from '../../services/manifestService'
@@ -20,6 +21,14 @@ const ZOOM_IN_SECONDS = 1.1
 const ZOOM_OUT_SECONDS = 0.8
 const AT_START = 0.01 // scroll progress that still shows the opening picture
 const MIN_TARGET = 44 // px, smallest comfortable touch target
+// Objects that lead on into a section: the PC opens onto the Hero (up to its
+// finished text); the main monitor, once its dashboard has powered on, opens
+// onto the products (LCG05), by itself after `auto` seconds or on a click.
+const INSIDE = {
+  pc: { scene: 'P01-C01', trigger: 'scene:P01-C01', via: 'scene:PHASE00', rest: 0.88, seconds: 6, label: 'Go inside the PC' },
+  // The products opening has no scrubbed build to play through: a direct cut.
+  'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
+}
 
 export default function DeskZoom() {
   const { config, manifest, anchors, stageEl, layout } = useScene()
@@ -27,8 +36,8 @@ export default function DeskZoom() {
   const zoom = manifest?.zoom
   const [atStart, setAtStart] = useState(true)
   const [active, setActive] = useState(null)
-  // Computers get an object's high-quality pictures where they exist.
-  const move = (!mobile && zoom?.desktop?.[active]) || zoom
+  // An object's own pictures for this screen where they exist.
+  const move = zoom?.[mobile ? 'mobile' : 'desktop']?.[active] || zoom
   const [phase, setPhase] = useState('idle') // idle (also while loading) | moving | open
   const canvasRef = useRef(null)
   const backRef = useRef(null)
@@ -89,6 +98,57 @@ export default function DeskZoom() {
     // Reversing halfway in takes only the time already travelled.
     play(0, ZOOM_OUT_SECONDS * (p.at / (p.frames.length - 1)), () => setActive(null))
   }, [play])
+
+  // From the close-up straight to the scene it leads to, which then plays.
+  const goInside = () => {
+    const inside = INSIDE[active]
+    const section = inside && document.getElementById(inside.scene)
+    if (!section) {
+      close()
+      return
+    }
+    returnFocus.current = null
+    const { gsap, ScrollTrigger } = getGSAP()
+    const trigger = ScrollTrigger.getById(inside.trigger)
+    setActive(null)
+    getLenis()?.start()
+    if (!trigger || prefersReducedMotion()) {
+      section.scrollIntoView({ behavior: 'instant' })
+      return
+    }
+    // Scroll through the scene for the visitor until they touch anything.
+    const stop = new AbortController()
+    // The close-up is one of the scroll pictures of the desk: go on from there.
+    const desk = ScrollTrigger.getById(inside.via)
+    const pictures = (mobile && manifest.mobile) || manifest.desktop
+    const reached = Math.min(1, (move.start + move.count - 1 - (pictures.start ?? 0)) / (pictures.count - 1))
+    const at = { y: desk ? desk.start + (desk.end - desk.start) * reached : trigger.start }
+    const step = () => scrollToY(at.y, { immediate: true })
+    step()
+    const tween = gsap.to(at, {
+      y: trigger.start + (trigger.end - trigger.start) * inside.rest,
+      duration: inside.seconds,
+      delay: 0.3,
+      ease: 'none',
+      onUpdate: step,
+      onComplete: () => stop.abort(),
+    })
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, () => { tween.kill(); stop.abort() }, { passive: true, signal: stop.signal })
+    }
+  }
+  const goInsideRef = useRef(goInside)
+  useEffect(() => {
+    goInsideRef.current = goInside
+  })
+
+  // The main monitor leads on by itself once its dashboard has powered on.
+  useEffect(() => {
+    const auto = INSIDE[active]?.auto
+    if (phase !== 'open' || !auto) return undefined
+    const timer = setTimeout(() => goInsideRef.current(), auto * 1000)
+    return () => clearTimeout(timer)
+  }, [active, phase])
 
   // Load the move, hold the page still and play it.
   useEffect(() => {
@@ -163,6 +223,7 @@ export default function DeskZoom() {
   const targets = anchors.filter((a) => Array.isArray(a.box) && a.box.length === 4)
   const showing = phase === 'moving' || phase === 'open'
   const label = targets.find((a) => a.id === active)?.label
+  const canEnter = Boolean(INSIDE[active]) && phase === 'open'
 
   return createPortal(
     <>
@@ -191,10 +252,11 @@ export default function DeskZoom() {
         })}
         {!active && <p className="mp-zoom-hint">Select an object to look closer</p>}
       </div>
-      <div className={`absolute inset-0 cursor-zoom-out ${showing ? '' : 'invisible'}`} onClick={close}>
+      <div className={`absolute inset-0 ${canEnter ? 'cursor-zoom-in' : 'cursor-zoom-out'} ${showing ? '' : 'invisible'}`} onClick={canEnter ? goInside : close}>
         <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
       </div>
       <DeskScreens getZoom={getZoom} />
+      {canEnter && <button type="button" className="mp-zoom-inside" onClick={goInside}>{INSIDE[active].label}</button>}
       <button
         ref={backRef}
         type="button"
