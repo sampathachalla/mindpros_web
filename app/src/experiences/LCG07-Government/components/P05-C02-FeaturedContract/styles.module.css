@@ -1,0 +1,105 @@
+/* P05-C02 · the contract panel, which opens out of the sheet in the scene. */
+.panel {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  overflow: hidden;
+  border: 1px solid rgb(125 211 252 / 0.28);
+  border-radius: 0.875rem;
+  background: rgb(6 12 22 / 0.92);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.55);
+  transform-origin: 30% 50%;
+}
+
+.side,
+.main {
+  padding: clamp(1.25rem, 2.2vw, 2.5rem);
+}
+
+.side {
+  background: linear-gradient(150deg, #0d1a2e, #17375a);
+}
+
+.number {
+  margin: clamp(1rem, 4vw, 4rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.1vw, 2.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.subject,
+.status {
+  margin: 0.75rem 0 0;
+  line-height: 1.4;
+}
+
+.status {
+  color: #bae6fd;
+}
+
+.status::before {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: #7dd3fc;
+  content: '';
+}
+
+.main h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.main p {
+  margin: 0.875rem 0 0;
+  color: #b6c3d4;
+  font-size: clamp(0.9375rem, 1.1vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.375rem;
+  padding: 0 1.25rem;
+  border-radius: 0.4375rem;
+  background: #7dd3fc;
+  color: #04121f;
+  font-weight: 600;
+}
+
+.link:focus-visible {
+  outline: 2px solid #f1f5f9;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .side,
+  .main {
+    padding: 1rem 1.125rem;
+  }
+
+  .number {
+    margin-top: 0.25rem;
+  }
+
+  .main p {
+    margin-top: 0.5rem;
+  }
+
+  .link {
+    margin-top: 0.75rem;
+  }
+}

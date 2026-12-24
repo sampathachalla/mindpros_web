@@ -24,14 +24,17 @@ const MIN_TARGET = 44 // px, smallest comfortable touch target
 // Objects that lead on into a section: the PC opens onto its overview (up
 // to its finished text); the main monitor, once its dashboard has powered on, opens
 // onto the products (LCG05), by itself after `auto` seconds or on a click.
+// The left monitor leads into its own picture, the government city (LCG07);
+// `prepare` starts loading that world during the zoom.
 const INSIDE = {
   pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 4, label: 'Go inside the PC' },
   // The products opening has no scrubbed build to play through: a direct cut.
   'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
+  'monitor-left': { scene: 'LCG07', trigger: 'scene:TR_LCG06_to_LCG07', via: 'none', rest: 1.4, seconds: 10.6, label: 'Enter Government', auto: 1, prepare: () => import('../LCG07-Government/world/World') },
 }
 
 // Objects that stand for a part of the site show its name instead of their own.
-const TITLES = { pc: ['Explore MindPROS', 'Identity & Operations'] }
+const TITLES = { pc: ['Explore MindPROS', 'Identity & Operations'], 'monitor-left': ['Government', 'Technology services'] }
 
 export default function DeskZoom() {
   const { config, manifest, anchors, stageEl, layout } = useScene()
@@ -163,6 +166,7 @@ export default function DeskZoom() {
     const last = move.start + move.count - 1
     const wanted = prefersReducedMotion() ? [last] : Array.from({ length: move.count }, (_, i) => move.start + i)
     getLenis()?.stop()
+    INSIDE[active]?.prepare?.().catch(() => {}) // the section itself reports a failed load
     Promise.all(wanted.map((i) => loadImage(urlFor(i), { signal: controller.signal }).then((frame) => {
       if (controller.signal.aborted) releaseImage(frame.image)
       else loaded.push(frame)
