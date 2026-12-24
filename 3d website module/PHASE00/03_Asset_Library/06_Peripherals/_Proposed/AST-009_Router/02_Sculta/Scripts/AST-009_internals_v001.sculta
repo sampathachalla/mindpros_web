@@ -1,0 +1,66 @@
+units("mm")
+# AST-009 router internals v001, made to fit inside the v007 body. ESTIMATED layout: no internal reference exists.
+# Panel frame before the lean: X right, +Y to the rear, Z up. Free space: x +-63.6, y 2.1 to the sloped rear wall, z 2..216.
+# Rear inner wall: y = 22 up to z 26, then 22 - 13.5*(z-26)/192. Board front face y 11, rear face y 12.6.
+
+# --- main board, with notches for the rear ports
+_board = box(108,1.6,143) | move(0,11.8,80.5) | cut(box(30,6,15) | move(-30,11.8,15.5)) | cut(box(13,6,15) | move(30,11.8,15.5))
+_holes = cyl(1.7,6,axis=y)
+int_pcb = _board | cut(_holes | move(-50,11.8,148)) | cut(_holes | move(50,11.8,148)) | cut(_holes | move(-50,11.8,28)) | cut(_holes | move(50,11.8,28)) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_PCB",color=(0.01,0.03,0.05),roughness=0.45) | group("SRC_AST009/internals/board")
+
+# --- processor, memory, storage
+int_soc = box(19,1.4,19) | move(0,10.3,95) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Chip",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/board")
+_ram = box(9,1.0,13)
+int_memory = [_ram | move(x,10.5,95) | rot(-6,0,0) | move(0,-22.6,5) for x in [-22,22]] | mat("MP_RouterInt_Chip",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/board")
+int_flash = box(12,1.0,10) | move(-36,10.5,56) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Chip",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/board")
+int_eth_switch = box(11,1.0,11) | move(-30,10.5,43) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Chip",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/board")
+
+# --- cooling: pad and finned heat sink over the processor and memory
+int_thermal_pad = box(18,1.6,18) | move(0,8.8,95) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Pad",color=(0.35,0.45,0.55),roughness=0.8) | group("SRC_AST009/internals/cooling")
+_fins = box(1.1,4.2,52)
+_sink = box(77,1.5,52) | move(0,7.25,95) | add([_fins | move(-36+4*i,4.9,95) for i in range(19)])
+int_heatsink = _sink | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Aluminium",color=(0.55,0.57,0.6),metallic=1,roughness=0.35) | group("SRC_AST009/internals/cooling")
+_post = cyl(1.4,3,axis=y)
+int_heatsink_posts = [_post | move(-35+70*(i%2),9.5,73+44*(i//2)) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Steel",color=(0.6,0.6,0.62),metallic=1,roughness=0.3) | group("SRC_AST009/internals/cooling")
+
+# --- radio shields (two bands)
+_can = box(34,2.4,18) | bevel(all,0.5,segs=2)
+int_radio_shields = [_can | move(x,9.8,134) | rot(-6,0,0) | move(0,-22.6,5) for x in [-22,22]] | mat("MP_RouterInt_Shield",color=(0.7,0.7,0.72),metallic=1,roughness=0.28) | group("SRC_AST009/internals/radio")
+
+# --- four antennas on a carrier, joined to the board by coax
+int_antenna_carrier = box(120,1.5,54) | move(0,6.55,185) | cut(box(20,6,30), at=[(-45,6.55,185),(-15,6.55,185),(15,6.55,185),(45,6.55,185)]) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Carrier",color=(0.05,0.05,0.055),roughness=0.55) | group("SRC_AST009/internals/radio")
+_ant = box(24,0.8,44)
+int_antenna_boards = [_ant | move(-45+30*i,5.4,185) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_PCB",color=(0.01,0.03,0.05),roughness=0.45) | group("SRC_AST009/internals/radio")
+_trace = box(18,0.2,3) | move(0,0,16) | add(box(3,0.2,34) | move(-7.5,0,0)) | add(box(3,0.2,22) | move(0,0,5)) | add(box(10.5,0.2,3) | move(-3.75,0,-15.5))
+int_antenna_traces = [_trace | move(-45+30*i,4.9,185) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Copper",color=(0.8,0.45,0.2),metallic=1,roughness=0.3) | group("SRC_AST009/internals/radio")
+_ufl = cyl(1.5,1.2,axis=y)
+int_coax_plugs = [_ufl | move(-36+24*i,10.4,147.5) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Gold",color=(0.9,0.68,0.3),metallic=1,roughness=0.25) | group("SRC_AST009/internals/radio")
+int_coax = [tube([(-36+24*i,9.2,147.5),(-37+24.7*i,8.4,150.5),(-39+26*i,6.4,154),(-42+28*i,4.2,158),(-44+29.3*i,3.6,163),(-45+30*i,3.9,168)],r=0.6) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Cable",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/radio")
+
+# --- ports: two network jacks at ROUTER_IN +-7 mm, and power
+_jack = box(13.4,17,12) | cut(box(11,14,8.5) | move(0,4,0))
+int_lan_jacks = [_jack | move(x,14.5,15) | rot(-6,0,0) | move(0,-22.6,5) for x in [-37,-23]] | mat("MP_RouterInt_Steel",color=(0.6,0.6,0.62),metallic=1,roughness=0.3) | group("SRC_AST009/internals/ports")
+_pin = box(0.5,5,0.4)
+int_lan_pins = [_pin | move(-40.5+1.0*(i%8)+14*(i//8),14,18.4) | rot(-6,0,0) | move(0,-22.6,5) for i in range(16)] | mat("MP_RouterInt_Gold",color=(0.9,0.68,0.3),metallic=1,roughness=0.25) | group("SRC_AST009/internals/ports")
+int_power_jack = box(10,16,11) | cut(cyl(3.4,12,axis=y) | move(0,3,0)) | move(30,15,15) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_Plastic",color=(0.02,0.02,0.022),roughness=0.55) | group("SRC_AST009/internals/ports")
+_mag = box(12,5,8) | bevel(all,0.4)
+int_lan_magnetics = [_mag | move(x,8.5,30) | rot(-6,0,0) | move(0,-22.6,5) for x in [-37,-23]] | mat("MP_RouterInt_Plastic",color=(0.02,0.02,0.022),roughness=0.55) | group("SRC_AST009/internals/ports")
+
+# --- power section
+_cap = cyl(3.1,6.4,axis=y,segs=40)
+int_capacitors = [_cap | move(20+8*i,7.8,56) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Aluminium",color=(0.55,0.57,0.6),metallic=1,roughness=0.35) | group("SRC_AST009/internals/power")
+_ind = box(7,3.4,7) | bevel(all,0.6,segs=2)
+int_inductors = [_ind | move(20+10*i,9.3,43) | rot(-6,0,0) | move(0,-22.6,5) for i in range(3)] | mat("MP_RouterInt_Ferrite",color=(0.07,0.07,0.075),roughness=0.6) | group("SRC_AST009/internals/power")
+int_power_ics = [box(5,0.9,5) | move(20+10*i,10.55,33) | rot(-6,0,0) | move(0,-22.6,5) for i in range(3)] | mat("MP_RouterInt_Chip",color=(0.02,0.02,0.022),roughness=0.5) | group("SRC_AST009/internals/power")
+
+# --- small parts
+_smd = box(1.0,0.6,0.6)
+int_smd_parts = [_smd | move(-14+2.4*(i%12),10.7,40+3.2*(i//12)) | rot(-6,0,0) | move(0,-22.6,5) for i in range(72)] | mat("MP_RouterInt_Ceramic",color=(0.45,0.33,0.22),roughness=0.5) | group("SRC_AST009/internals/board")
+
+# --- status light: LED on the board and a light pipe to the front face
+int_led = box(2.2,0.8,1.6) | move(0,10.6,13) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_Indicator_White",color=(1,1,1),emissive=(1,1,1),emissive_strength=1.5) | group("SRC_AST009/internals/light")
+int_light_pipe = cyl(1.1,7.8,axis=y) | move(0,6.2,13) | rot(-6,0,0) | move(0,-22.6,5) | mat("MP_RouterInt_LightPipe",color=(0.9,0.93,0.96),roughness=0.1) | group("SRC_AST009/internals/light")
+
+# --- board screws
+_screw = cyl(2.6,1.2,axis=y) | move(0,10.4,0) | add(cyl(1.4,2.4,axis=y) | move(0,12.0,0)) | cut(box(3.4,0.8,0.7) | move(0,9.9,0)) | cut(box(0.7,0.8,3.4) | move(0,9.9,0))
+int_screws = [_screw | move(-50+100*(i%2),0,28+120*(i//2)) | rot(-6,0,0) | move(0,-22.6,5) for i in range(4)] | mat("MP_RouterInt_Steel",color=(0.6,0.6,0.62),metallic=1,roughness=0.3) | group("SRC_AST009/internals/board")

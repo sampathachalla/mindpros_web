@@ -1,0 +1,165 @@
+units("mm")
+# DSP-002 left monitor v001: the outer shell of the approved desk monitor (DSP-001_v001), now hollow, with everything inside.
+# Outside sizes, screen plane, mount holes and port places are the approved ones. The inside is an ESTIMATED layout: no teardown reference.
+# PANEL FRAME (landscape, as in the master): X right seen from the front, -Y towards the viewer, Z up. Desk use turns it upright.
+# Depth map: glass -14.9, panel -14.2, graphite -13, heat plate -12.6..-11, source boards -10.15..-9.35, rear sheet -4.5..-3,
+# boards from -2.6 (parts stand towards +Y), mount plate 8.5..10, light board 12.6, shell inside 15, shell outside 17.
+
+# ============ 1 GLASS AND PANEL
+glass_cover = box(706,0.7,400) | move(0,-14.55,0) | mat("GLASS") | group("DSP002/L01_glass")
+glass_border = box(706,0.1,400) | cut(box(700,1,394)) | move(0,-14.13,0) | mat("BLACK") | group("DSP002/L01_glass")
+bezel_gasket = box(710,1.9,404) | cut(box(706.4,5,400.4)) | move(0,-13.65,0) | mat("BLACK") | group("DSP002/L05_frame")
+panel_oled = box(702,1,396) | move(0,-13.55,0) | mat("OLED") | group("DSP002/L02_panel")
+_film = extrude2d([(-12.98,-194.5),(-12.98,-197.6),(-12.2,-199.3),(-10.9,-200),(-9.7,-199.3),(-9.2,-197.6),(-9.2,-186),(-9.33,-186),(-9.33,-197.5),(-9.8,-199.1),(-10.9,-199.8),(-12.05,-199.1),(-12.83,-197.5),(-12.83,-194.5)],-12,12) | rot(90,0,0) | rot(0,0,90)
+panel_films = [_film | move(-290+50*i,0,0) for i in range(6)] + [_film | move(40+50*i,0,0) for i in range(6)] | mat("FLEX") | group("DSP002/L02_panel")
+_driver = box(15,0.5,1.7) | move(0,-8.94,-193)
+panel_drivers = [_driver | move(-290+50*i,0,0) for i in range(6)] + [_driver | move(40+50*i,0,0) for i in range(6)] | mat("CHIP") | group("DSP002/L02_panel")
+
+# ============ 2 COOLING BEHIND THE PANEL
+graphite_sheet = box(690,0.36,384) | move(0,-12.8,0) | mat("GRAPHITE") | group("DSP002/L03_graphite")
+_so = [(-100,-22),(90,-22),(-100,-132),(90,-132),(118,-124),(240,-124),(118,-2),(240,-2),(-240,-130),(-120,-130),(-240,-70),(-120,-70)]
+heat_plate = box(690,1.6,384) | move(0,-11.8,0) | add([box(600,0.7,5) | bevel(all,0.2) | move(0,-10.7,150), box(600,0.7,5) | bevel(all,0.2) | move(0,-10.7,164), box(600,0.7,5) | bevel(all,0.2) | move(0,-10.7,-160)]) | mat("ALUMINIUM") | group("DSP002/L04_heat")
+_leg = box(440,2.4,4.6) | bevel(all,0.7,segs=2)
+_turn = box(4.6,2.4,17.6) | bevel(all,0.7,segs=2)
+heat_pipe = _leg | move(0,-9.75,30.5) | add([_leg | move(0,-9.75,43.5+13*i) for i in range(7)]) | add([_turn | move(217.7,-9.75,37+26*i) for i in range(4)]) | add([_turn | move(-217.7,-9.75,50+26*i) for i in range(3)]) | mat("COPPER") | group("DSP002/L04_heat")
+_post = cyl(2.7,8.4,axis=y,segs=32) | cut(cyl(1.3,6,axis=y,segs=20) | move(0,2.2,0))
+board_posts = [_post | move(x,-6.8,z) for (x,z) in _so] | mat("STEEL") | group("DSP002/L04_heat")
+_vpost = cyl(4,19.5,axis=y,segs=40) | cut(cyl(2.05,12,axis=y,segs=24) | move(0,4,0))
+mount_posts = [_vpost | move(-50+100*(i%2),-1.25,-50+100*(i//2)) for i in range(4)] | mat("STEEL") | group("DSP002/L04_heat")
+
+# ============ 3 METAL FRAME: rim, ledge for the panel, open at the bottom for the flex films
+_rim = box(714,12,408) | bevel(all,1.5,segs=2) | move(0,-9,0)
+frame_rim = _rim | cut(box(710,4,404) | move(0,-14.6,0)) | cut(box(698,30,396) | move(0,-9,-4)) | cut(box(710,12,404) | move(0,-5,0)) | cut(cyl(1.8,8,segs=28) | move(0,-6.8,-203)) | mat("SILVER") | group("DSP002/L05_frame")
+frame_chin = box(90,8,9) | bevel(all,1.5,segs=2) | cut(box(9,5,12) | move(0,3.5,0)) | move(0,-11,-208.5) | mat("BLACK") | group("DSP002/L05_frame")
+
+# ============ 4 SOURCE BOARDS AND JOYSTICK
+_sc = [-137,-83,-28,28,83,137]
+_src = box(312,0.8,19) | cut(cyl(1.3,3,axis=y,segs=20), at=[(-152,0,5.5),(152,0,5.5)]) | move(0,-9.75,-181.5)
+source_boards = [_src | move(-165,0,0), _src | move(165,0,0)] | mat("PCB") | group("DSP002/L06_source")
+_ffc = box(42,2.2,4.6) | bevel(all,0.2) | cut(box(38,0.6,3) | move(0,0.2,2))
+source_sockets = [_ffc | move(-165,-8.25,-175.5), _ffc | move(165,-8.25,-175.5)] | mat("SOCKET") | group("DSP002/L06_source")
+_r1 = box(1.6,0.8,0.9)
+source_small = [_r1 | move(-308+9.5*i,-8.95,-182.5) for i in range(31)] + [_r1 | move(22+9.5*i,-8.95,-182.5) for i in range(31)] | mat("CERAMIC") | group("DSP002/L06_source")
+source_chips = [box(6,1,6) | bevel(all,0.12) | move(-250+170*(i%2)+330*(i//2),-8.85,-176) for i in range(4)] | mat("CHIP") | group("DSP002/L06_source")
+stick_board = box(15,0.8,20) | move(0,-9.0,-184) | mat("PCB") | group("DSP002/L06_source")
+stick_body = box(9,3.6,9) | bevel(all,0.4) | move(0,-6.8,-186) | mat("SOCKET") | group("DSP002/L06_source")
+stick_shaft = cyl(1.2,18,segs=24) | move(0,-6.8,-199.4) | cut(box(9,9,3) | move(0,-6.8,-210)) | mat("BLACK") | group("DSP002/L06_source")
+
+# ============ 5 MAINBOARD (x -105..95, z -137..-17, parts stand on y -1)
+_mh = cyl(1.6,6,axis=y,segs=24)
+_vh = cyl(4.8,6,axis=y,segs=40)
+main_board = box(200,1.6,120) | move(-5,-1.8,-77) | cut(_mh, at=[(-100,-1.8,-22),(90,-1.8,-22),(-100,-1.8,-132),(90,-1.8,-132)]) | cut(_vh, at=[(-50,-1.8,-50),(50,-1.8,-50)]) | mat("PCB") | group("DSP002/L07_main")
+soc_carrier = box(31,1.2,31) | move(0,-0.4,-62) | mat("SUBSTRATE") | group("DSP002/L07_main")
+soc_lid = box(24,0.8,24) | bevel(all,0.15) | move(0,0.6,-62) | mat("NICKEL") | group("DSP002/L07_main")
+soc_small = [_r1 | move(-13.5+3*(i%10),0.55,-76.3+28.6*(i//10)) for i in range(20)] | mat("CERAMIC") | group("DSP002/L07_main")
+_ram = box(10,1.1,14) | cut(cyl(0.5,0.3,axis=y,segs=16) | move(-3.8,0.55,5.6))
+main_memory = [_ram | move(-26,-0.45,-54), _ram | move(-26,-0.45,-71), _ram | move(26,-0.45,-54), _ram | move(26,-0.45,-71)] | mat("CHIP") | group("DSP002/L07_main")
+soc_pad = box(24,0.6,24) | move(0,1.3,-62) | mat("PAD") | group("DSP002/L07_main")
+_fin = box(1.1,4.0,62)
+main_heatsink = box(82,2,62) | move(0,2.6,-62) | add([_fin | move(-40+4*i,5.5,-62) for i in range(21)]) | cut(box(90,3.8,1.8), at=[(0,5.7,-73),(0,5.7,-51)]) | cut(box(11,20,11), at=[(-41,5,-50),(41,5,-50)]) | mat("ALUMINIUM") | group("DSP002/L07_main")
+
+# ---- chips with legs, flash, storage
+_qfn = box(9,1.0,9) | bevel(all,0.12) | cut(cyl(0.5,0.3,axis=y,segs=16) | move(-3.4,0.5,3.4))
+main_chips = [_qfn | move(-25,-0.5,-112), _qfn | move(5,-0.5,-112), _qfn | move(50,-0.5,-108), _qfn | move(70,-0.5,-44), box(12,1.0,14) | bevel(all,0.12) | move(70,-0.5,-68)] | mat("CHIP") | group("DSP002/L07_main")
+_lead = box(0.45,0.3,0.9)
+main_leads = [_lead | move(-28.5+1.0*(i%8)+30*((i//8)%2),-0.85,-116.9+9.8*(i//16)) for i in range(32)] + [_lead | move(46.5+1.0*(i%8),-0.85,-112.9+9.8*(i//8)) for i in range(16)] + [_lead | move(66.5+1.0*(i%8),-0.85,-48.9+9.8*(i//8)) for i in range(16)] | mat("SOLDER") | group("DSP002/L07_main")
+
+# ---- power corner of the mainboard: coils, cans, regulators
+_coil = box(7,3.4,7) | bevel(all,0.5,segs=2) | cut(cyl(1.6,0.6,axis=y,segs=28) | move(0,1.7,0))
+main_coils = [_coil | move(-90+11*(i%3),0.7,-40-11*(i//3)) for i in range(6)] | mat("FERRITE") | group("DSP002/L07_main")
+_can = cyl(3.1,6.6,axis=y,segs=44) | bevel(all,0.25,segs=2) | cut(box(4.6,0.5,0.35) | move(0,3.3,0)) | cut(box(0.35,0.5,4.6) | move(0,3.3,0))
+main_cans = [_can | move(-91+8.5*i,3.0,-66) for i in range(4)] | mat("ALUMINIUM") | group("DSP002/L07_main")
+main_can_bases = [box(6.8,0.7,6.8) | move(-91+8.5*i,-0.65,-66) for i in range(4)] | mat("SOCKET") | group("DSP002/L07_main")
+main_regulators = [box(5,0.9,5) | bevel(all,0.12) | move(-90+11*i,-0.55,-30) for i in range(3)] | mat("CHIP") | group("DSP002/L07_main")
+main_small = [_r1 | move(-92+5*(i%8),-0.6,-75-4*(i//8)) for i in range(16)] + [_r1 | move(-60+7*(i%18),-0.6,-122) for i in range(18)] + [_r1 | move(60+4*(i%7),-0.6,-55-24*(i//7)) for i in range(14)] | mat("CERAMIC") | group("DSP002/L07_main")
+main_small_ends = [box(0.4,0.85,1.0) | move(-92+5*(i%8)+0.75,-0.58,-75-4*(i//8)) for i in range(16)] + [box(0.4,0.85,1.0) | move(-60.75+7*(i%18),-0.58,-122) for i in range(18)] | mat("SOLDER") | group("DSP002/L07_main")
+
+# ---- sockets for the cables
+_ffc_v = box(4.6,2.2,34) | bevel(all,0.2) | cut(box(3,0.6,30) | move(-2,0.2,0))
+main_sockets = [_ffc_v | move(-99.5,0.1,-102), box(16,4.5,5) | cut(box(14,3,4) | move(0,1.2,1.4)) | move(-68,1.25,-22), box(12,4.5,5) | cut(box(10,3,4) | move(0,1.2,1.4)) | move(66,1.25,-22), box(9,4.5,5) | cut(box(7,3,4) | move(0,1.2,1.4)) | move(-86,1.25,-22), box(5,4.5,9) | cut(box(4,3,7) | move(-1.4,1.2,0)) | move(-88,1.25,-127), box(9,4.5,5) | cut(box(7,3,4) | move(0,1.2,1.4)) | move(-70,1.25,-95)] | mat("SOCKET") | group("DSP002/L07_main")
+main_power_socket = box(6,7,26) | cut(box(4.4,5.6,24) | move(1.4,1,0)) | move(91,2.5,-84) | mat("NYLON") | group("DSP002/L07_main")
+main_power_pins = [box(3,0.6,0.6) | move(91.2,3,-93.75+2.5*i) for i in range(8)] | mat("GOLD") | group("DSP002/L07_main")
+
+# ============ 6 PORTS, facing down at the approved places
+_hdmi = box(15,5.6,16.6) | cut(box(13.8,4.4,15) | move(0,0,-1.6))
+port_shells = [_hdmi | move(-40,1.8,-134.2), _hdmi | move(-10,1.8,-134.2), box(16,5.6,16.6) | cut(box(14.8,4.4,15) | move(0,0,-1.6)) | move(20,1.8,-134.2), box(14.4,13.4,16.6) | cut(box(13.2,5.4,15), at=[(0,-3.2,-1.6),(0,3.2,-1.6)]) | move(55,5.7,-134.2)] | mat("NICKEL") | group("DSP002/L08_ports")
+port_tongues = [box(11,1.4,12) | move(-40,1.8,-134.5), box(11,1.4,12) | move(-10,1.8,-134.5), box(12,1.4,12) | move(20,1.8,-134.5), box(11.4,1.8,12) | move(55,3.4,-134.5), box(11.4,1.8,12) | move(55,9.8,-134.5)] | mat("SOCKET") | group("DSP002/L08_ports")
+port_contacts = [box(0.5,0.2,9) | move(-44.5+1.0*(i%10)+30*(i//10),2.55,-135.5) for i in range(30)] + [box(1.1,0.25,9) | move(51.25+2.5*(i%4),4.35+6.4*(i//4),-135.5) for i in range(8)] | mat("GOLD") | group("DSP002/L08_ports")
+port_power = box(11,11,16) | bevel(vertical,0.6) | cut(cyl(3.6,13,segs=40) | move(0,0,-3)) | move(-70,4.5,-134.4) | mat("SOCKET") | group("DSP002/L08_ports")
+port_power_pin = cyl(1.0,10,segs=24) | move(-70,4.5,-133.5) | mat("GOLD") | group("DSP002/L08_ports")
+port_plate = box(196,15,0.8) | cut(box(15.4,6,3), at=[(-40,-5.2,0),(-10,-5.2,0)]) | cut(box(16.4,6,3) | move(20,-5.2,0)) | cut(box(14.8,13.6,3) | move(55,-1.4,0)) | cut(cyl(4.4,3,segs=40) | move(-70,-2.5,0)) | move(0,7,-143.1) | mat("STEEL") | group("DSP002/L08_ports")
+
+# ============ 7 PANEL CONTROLLER (x -245..-115, z -135..-65)
+tcon_board = box(130,1.2,70) | move(-180,-2.0,-100) | cut(cyl(1.6,6,axis=y,segs=24), at=[(-240,-2,-130),(-120,-2,-130),(-240,-2,-70),(-120,-2,-70)]) | mat("PCB") | group("DSP002/L09_tcon")
+tcon_carrier = box(21,1.0,21) | move(-182,-0.9,-96) | mat("SUBSTRATE") | group("DSP002/L09_tcon")
+tcon_lid = box(17,0.8,17) | bevel(all,0.15) | move(-182,0,-96) | mat("NICKEL") | group("DSP002/L09_tcon")
+tcon_chips = [_ram | move(-158,-0.85,-88), _ram | move(-158,-0.85,-106), _ram | move(-206,-0.85,-88), box(8,1,8) | bevel(all,0.12) | move(-206,-0.9,-107), box(5,1,4) | bevel(all,0.1) | move(-226,-0.9,-108)] | mat("CHIP") | group("DSP002/L09_tcon")
+tcon_coils = [box(6,3,6) | bevel(all,0.4,segs=2) | cut(cyl(1.4,0.6,axis=y,segs=28) | move(0,1.5,0)) | move(-228+9*i,0.1,-78) for i in range(2)] + [box(6,3,6) | bevel(all,0.4,segs=2) | cut(cyl(1.4,0.6,axis=y,segs=28) | move(0,1.5,0)) | move(-228,0.1,-96)] | mat("FERRITE") | group("DSP002/L09_tcon")
+tcon_sockets = [_ffc | move(-214,-0.3,-131), _ffc | move(-165,-0.3,-131), box(4.6,2.2,34) | bevel(all,0.2) | cut(box(3,0.6,30) | move(2,0.2,0)) | move(-118.5,-0.3,-102)] | mat("SOCKET") | group("DSP002/L09_tcon")
+tcon_small = [_r1 | move(-198+4*(i%9),-1.0,-80-32*(i//9)) for i in range(18)] + [_r1 | move(-232+5*i,-1.0,-120) for i in range(21)] | mat("CERAMIC") | group("DSP002/L09_tcon")
+
+# ============ 8 POWER BOARD (x 112..246, z -130..4)
+power_board = box(134,1.6,134) | move(179,-1.8,-63) | cut(_mh, at=[(118,-1.8,-124),(240,-1.8,-124),(118,-1.8,-2),(240,-1.8,-2)]) | cut(box(2.4,6,46), at=[(172,-1.8,-30),(172,-1.8,-98)]) | mat("PCB_POWER") | group("DSP002/L10_power")
+power_transformer_core = box(33,3.6,32) | bevel(all,0.5) | move(172,0.8,-64) | add(box(33,3.0,32) | bevel(all,0.5) | move(172,10.3,-64)) | add(box(5,9,32) | move(158,5.5,-64)) | add(box(5,9,32) | move(186,5.5,-64)) | mat("FERRITE") | group("DSP002/L10_power")
+power_transformer_coil = box(21.6,6.0,38) | bevel(all,1.2,segs=2) | move(172,5.7,-64) | mat("TAPE") | group("DSP002/L10_power")
+_bulk = cyl(6.2,30,segs=56) | bevel(all,0.7,segs=2) | cut(pipe(7,5.8,1.2) | move(0,0,11))
+power_bulk = [_bulk | move(206,5.4,-34), _bulk | move(220,5.4,-34), _bulk | move(234,5.4,-34)] | mat("SLEEVE") | group("DSP002/L10_power")
+power_bulk_tops = [cyl(5.2,0.4,segs=48) | move(206+14*i,5.4,-18.9) for i in range(3)] | mat("ALUMINIUM") | group("DSP002/L10_power")
+_sink = box(3,12,44) | add([box(5,1,44) | move(3.5,-3.5+3*i,0) for i in range(4)])
+power_sinks = [_sink | move(196,5,-98), _sink | move(130,5,-98)] | mat("ALUMINIUM") | group("DSP002/L10_power")
+_fet = box(1.9,9.4,10) | bevel(all,0.2)
+power_transistors = [_fet | move(193.5,4.6,-110), _fet | move(193.5,4.6,-90), _fet | move(127.5,4.6,-110), _fet | move(127.5,4.6,-90)] | mat("CHIP") | group("DSP002/L10_power")
+power_film = [box(17,10,7) | bevel(all,0.8,segs=2) | move(226,4,-62), box(17,10,7) | bevel(all,0.8,segs=2) | move(226,4,-74)] | mat("FILM") | group("DSP002/L10_power")
+_ring = pipe(8.5,4.2,6.4) | bevel(all,0.5)
+power_filter_core = _ring | rot(90,0,0) | move(224,3.1,-94) | mat("FERRITE") | group("DSP002/L10_power")
+_w = box(6.2,0.8,1.0) | move(6.35,3.7,0) | add(box(6.2,0.8,1.0) | move(6.35,-3.7,0)) | add(box(0.8,8.2,1.0) | move(9.05,0,0)) | add(box(0.8,8.2,1.0) | move(3.65,0,0))
+power_filter_wire = [_w | rot(0,-50+20*i,0) | move(224,3.1,-94) for i in range(6)] + [_w | rot(0,130+20*i,0) | move(224,3.1,-94) for i in range(6)] | mat("COPPER") | group("DSP002/L10_power")
+power_fuse = cyl(2.4,18,segs=32) | move(238,1.7,-108) | mat("CERAMIC") | group("DSP002/L10_power")
+power_fuse_caps = [cyl(2.7,3.6,segs=32) | move(238,1.7,-116+16*i) for i in range(2)] | mat("NICKEL") | group("DSP002/L10_power")
+power_cans = [_can | move(142+9*i,3.0,-34) for i in range(3)] + [_can | move(142+9*i,3.0,-24) for i in range(3)] | mat("ALUMINIUM") | group("DSP002/L10_power")
+power_chips = [_qfn | move(148,-0.5,-92), box(6,1,8) | bevel(all,0.1) | move(148,-0.5,-108), box(5,2.4,9) | bevel(all,0.2) | move(172,0.2,-124)] | mat("CHIP") | group("DSP002/L10_power")
+power_small = [_r1 | move(136+4.5*(i%5),-0.6,-80-4*(i//5)) for i in range(5)] + [_r1 | move(204+4.5*(i%4),-0.6,-122) for i in range(4)] | mat("CERAMIC") | group("DSP002/L10_power")
+power_out_socket = box(6,7,26) | cut(box(4.4,5.6,24) | move(-1.4,1,0)) | move(116,2.5,-60) | mat("NYLON") | group("DSP002/L10_power")
+
+# ============ 9 SPEAKERS, WIRELESS
+_spk = box(92,20,34) | bevel(all,2,segs=3) | cut(cyl(13.5,3,axis=y,segs=64) | move(-26,10,0)) | cut(box(34,2,12) | bevel(all,0.5) | move(22,10,0))
+speaker_boxes = [_spk | move(-196,3.6,110), _spk | rot(0,0,0) | move(196,3.6,110)] | mat("BLACK") | group("DSP002/L11_sound")
+_cone = pipe(13.2,10.4,1.4) | rot(90,0,0) | bevel(all,0.3) | move(0,12.7,0)
+speaker_surrounds = [_cone | move(-222,0,110), _cone | move(170,0,110)] | mat("RUBBER") | group("DSP002/L11_sound")
+speaker_cones = [cyl(10.3,0.6,axis=y,segs=56) | add(cyl(4.6,0.9,axis=y,segs=40) | bevel(all,0.3) | move(0,0.6,0)) | move(-222,12.4,110), cyl(10.3,0.6,axis=y,segs=56) | add(cyl(4.6,0.9,axis=y,segs=40) | bevel(all,0.3) | move(0,0.6,0)) | move(170,12.4,110)] | mat("CONE") | group("DSP002/L11_sound")
+speaker_ports = [box(33,0.8,11) | cut(box(1.6,3,8), at=[(-14+4*i,0,0) for i in range(8)]) | move(-174,13.0,110), box(33,0.8,11) | cut(box(1.6,3,8), at=[(-14+4*i,0,0) for i in range(8)]) | move(218,13.0,110)] | mat("STEEL") | group("DSP002/L11_sound")
+wifi_board = box(34,1.0,24) | move(-180,-2.1,20) | mat("PCB") | group("DSP002/L11_sound")
+wifi_shield = box(20,2.2,17) | bevel(all,0.3) | cut(cyl(0.6,2,axis=y,segs=14), at=[(-6+3*(i%5),1,-4.5+3*(i//5)) for i in range(20)]) | move(-184,-0.5,20) | mat("NICKEL") | group("DSP002/L11_sound")
+wifi_sockets = [cyl(1.1,0.9,axis=y,segs=24) | move(-168,-1.15,14+6*i) for i in range(2)] | mat("GOLD") | group("DSP002/L11_sound")
+wifi_posts = [cyl(2.2,8.4,axis=y,segs=28) | move(-195+30*i,-6.8,20) for i in range(2)] | mat("STEEL") | group("DSP002/L11_sound")
+
+# ============ 10 MOUNT PLATE AND LIGHT BOARD
+mount_plate = box(120,1.5,120) | cut(cyl(2.3,6,axis=y,segs=28), at=[(-50,0,-50),(50,0,-50),(-50,0,50),(50,0,50)]) | cut(box(44,6,10), at=[(0,0,42),(0,0,-42)]) | move(0,9.25,0) | mat("STEEL") | group("DSP002/L12_mount")
+light_board = pipe(117,103,0.8,segs=160) | rot(90,0,0) | move(0,13.0,0) | mat("PCB_WHITE") | group("DSP002/L13_light")
+_led = box(3.5,1.1,3.5) | cut(cyl(1.3,0.5,axis=y,segs=20) | move(0,0.5,0))
+light_leds = [_led | move(110,13.9,0) | rot(0,10*i,0) for i in range(36)] | mat("LED") | group("DSP002/L13_light")
+
+# ============ 11 REAR SHEET, SHELL, LIGHT RING
+_sv = box(3,8,16) | bevel(all,0.3)
+rear_sheet = box(708,1.5,402) | cut(box(502,6,282)) | cut(box(3,6,16), at=[(-180+6*i,0,171) for i in range(61)]) | cut(cyl(1.7,6,axis=y,segs=24), at=[(-340,0,186),(0,0,186),(340,0,186),(-340,0,0),(340,0,0),(-340,0,-150),(340,0,-150)]) | move(0,-3.75,0) | mat("SHELL") | group("DSP002/L14_shell")
+_outer = box(520,20,300) | bevel(all,10,segs=5) | move(0,7,0)
+_inner = box(516,16,296) | bevel(all,7.9,segs=5) | move(0,7,0)
+_hollow = _outer | cut(_inner) | cut(box(496,10,276)) | add(box(125,5.2,125) | move(0,12.7,0))
+_pocket = _hollow | cut(box(120,10,120) | move(0,17,0)) | cut(cyl(2.6,20,axis=y,segs=28), at=[(-50,10,-50),(50,10,-50),(-50,10,50),(50,10,50)]) | cut(box(200,16,14) | move(0,7,-150)) | cut(box(200,14.4,10) | move(0,6.2,-143))
+_slot = pipe(113.6,106.4,8,segs=160) | rot(90,0,0) | cut([box(240,20,9) | rot(0,15*i,0) for i in range(12)]) | move(0,16,0)
+shell_back = _pocket | cut(_slot) | cut(box(2.6,12,24), at=[(-150+6*i,16,132) for i in range(51)]) | cut(cyl(1.1,8,axis=y,segs=14), at=[(-231+4.5*(i%5),16,101+4.5*(i//5)) for i in range(25)]) | cut(cyl(1.1,8,axis=y,segs=14), at=[(161+4.5*(i%5),16,101+4.5*(i//5)) for i in range(25)]) | mat("SHELL") | group("DSP002/L14_shell")
+light_ring = pipe(115,105,3,segs=160) | rot(90,0,0) | move(0,18.5,0) | mat("DIFFUSER") | group("DSP002/L15_ring")
+# ============ 12 SCREWS, STANDOFFS, SUPPORTS
+_head = cyl(2.6,1.3,axis=y,segs=36) | bevel(all,0.25,segs=2) | cut(box(3,1,0.6) | move(0,0.6,0)) | cut(box(0.6,1,3) | move(0,0.6,0)) | move(0,0.65,0)
+_screw = _head | add(cyl(1.15,5.6,axis=y,segs=24) | move(0,-2.7,0))
+_screw_short = _head | add(cyl(1.15,1.6,axis=y,segs=24) | move(0,-0.7,0))
+screws_boards = [_screw | move(x,-1.0,z) for (x,z) in [(-100,-22),(90,-22),(-100,-132),(90,-132),(118,-124),(240,-124),(118,-2),(240,-2)]] + [_screw | move(x,-1.4,z) for (x,z) in [(-240,-130),(-120,-130),(-240,-70),(-120,-70)]] | mat("STEEL") | group("DSP002/L07_main")
+_sbp = [(-317,-176),(-13,-176),(13,-176),(317,-176)]
+screws_source = [_screw_short | move(x,-9.35,z) for (x,z) in _sbp] | mat("STEEL") | group("DSP002/L06_source")
+source_standoffs = [cyl(2.4,0.85,axis=y,segs=28) | cut(cyl(1.3,3,axis=y,segs=20)) | move(x,-10.575,z) for (x,z) in _sbp] | mat("STEEL") | group("DSP002/L06_source")
+stick_standoff = box(11,1.6,12) | move(0,-10.2,-184) | mat("RUBBER") | group("DSP002/L06_source")
+_rsp = [(-340,186),(0,186),(340,186),(-340,0),(340,0),(-340,-150),(340,-150)]
+screws_rear = [_screw | move(x,-3,z) for (x,z) in _rsp] | mat("STEEL") | group("DSP002/L14_shell")
+rear_posts = [cyl(2.7,6.5,axis=y,segs=32) | cut(cyl(1.3,5.5,axis=y,segs=20) | move(0,1,0)) | move(x,-7.75,z) for (x,z) in _rsp] | mat("STEEL") | group("DSP002/L04_heat")
+speaker_feet = [cyl(4,4.6,axis=y,segs=32) | move(-232+464*(i//2),-8.7,102+16*(i%2)) for i in range(4)] + [box(6,2.15,28) | move(-160+320*i,-7.475,110) for i in range(2)] | mat("RUBBER") | group("DSP002/L11_sound")
+antennas = [box(12,0.5,44) | move(-235,14.7,32), box(12,0.5,44) | move(-235,14.7,-24)] | mat("FILM") | group("DSP002/L11_sound")

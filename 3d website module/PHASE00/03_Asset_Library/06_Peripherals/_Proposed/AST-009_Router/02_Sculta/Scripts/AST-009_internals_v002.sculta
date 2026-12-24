@@ -1,0 +1,146 @@
+units("mm")
+# AST-009 router v002: detailed internals plus an opening body. ESTIMATED layout: no internal reference exists.
+# PANEL FRAME, not leaned: X right, +Y to the rear, Z up. Blender leans the root 6 deg and moves it to (0,-22.6,5),
+# so every part slides out along its own local Y. Board front face y 11, rear face y 12.6.
+
+# ============ BODY (outside identical to v007, now hollow)
+_w = extrude2d([(0,0),(24,0),(24,26),(10.5,218),(0,218)],-65.65,65.65) | rot(90,0,0) | rot(0,0,90)
+_inside = extrude2d([(2.0,4.5),(22,4.5),(22,25.8),(8.8,213.5),(2.0,213.5)],-61.7,61.7) | rot(90,0,0) | rot(0,0,90)
+_open = _w | bevel(all,1.4,segs=3) | cut(box(126.5,4.2,213.4) | move(0,0,109)) | cut(_inside)
+_ports = _open | cut(box(28,8,12.6) | move(-30,23,15)) | cut(box(10.6,8,11.6) | move(30,23,15)) | cut(cyl(0.9,8,axis=y) | move(8,23,20))
+_vents = _ports | cut(box(2,16,46), at=[(-50+4.2*i,22.5,100) for i in range(14)]) | cut(box(2,20,24), at=[(-52.5+4.2*i,18,184) for i in range(26)])
+_boss_lo = cyl(3,9.8,axis=y) | cut(cyl(1.45,3,axis=y) | move(0,-4,0))
+_boss_hi = cyl(3,1.4,axis=y) | cut(cyl(1.45,3,axis=y))
+_bossed = _vents | add([_boss_lo | move(-50,17.5,28), _boss_lo | move(50,17.5,28), _boss_hi | move(-50,13.3,148), _boss_hi | move(50,13.3,148)])
+_boss_a = cyl(2.6,5.6,axis=y) | cut(cyl(1.05,4,axis=y) | move(0,-1.8,0))
+_boss_b = cyl(2.6,2.6,axis=y) | cut(cyl(1.05,3,axis=y) | move(0,-0.5,0))
+shell_rear_housing = _bossed | add([_boss_a | move(-30,10.1,164), _boss_a | move(30,10.1,164), _boss_b | move(-30,8.6,208), _boss_b | move(30,8.6,208)]) | mat("SHELL") | group("SRC_AST009/body")
+shell_front_panel = box(126.3,1.0,213.2) | move(0,1.5,109) | cut(cyl(1.15,4,axis=y) | move(0,1.5,13)) | mat("FACE") | group("SRC_AST009/body")
+_lean = _w | rot(-6,0,0) | move(0,-22.6,5)
+_foot = cyl(5,0.8)
+_stand = loft([(0,[(-70,-52),(70,-52),(70,-6),(-70,-6)]),(2.2,[(-70,-52),(70,-52),(70,-6),(-70,-6)]),(16,[(-65.8,-24.2),(65.8,-24.2),(65.8,-6),(-65.8,-6)])]) | cut(_lean)
+shell_stand = _stand | cut(_foot, at=[(-58,-42,0.4),(58,-42,0.4),(-58,-16,0.4),(58,-16,0.4)]) | move(0,22.6,-5) | rot(6,0,0) | mat("SHELL") | group("SRC_AST009/body")
+shell_rubber_feet = [_foot | move(-58+116*(i%2),-42+26*(i//2),0.4) | move(0,22.6,-5) | rot(6,0,0) for i in range(4)] | mat("RUBBER") | group("SRC_AST009/body")
+
+_leg = box(46,3.2,112) | bevel(vertical,1,segs=2) | cut(box(38,2,102) | move(0,1.4,0)) | cut(box(26,8,62) | move(0,0,-10))
+shell_kickstand = _leg | move(0,0,-56) | rot(18.45,0,0) | move(38,8.72,107.4) | move(0,22.6,-5) | rot(6,0,0) | mat("SHELL") | group("SRC_AST009/body")
+
+# ============ MAIN BOARD
+_hole = cyl(1.7,6,axis=y)
+_pinhole = cyl(1.15,6,axis=y)
+int_pcb = box(108,1.6,143) | move(0,11.8,80.5) | cut(box(30,6,15) | move(-30,11.8,15.5)) | cut(box(13,6,15) | move(30,11.8,15.5)) | cut(_hole, at=[(-50,11.8,148),(50,11.8,148),(-50,11.8,28),(50,11.8,28)]) | cut(_pinhole, at=[(-35,11.8,73),(35,11.8,73),(-35,11.8,117),(35,11.8,117)]) | mat("PCB") | group("SRC_AST009/board")
+
+# ---- processor: solder balls, carrier, metal lid, tiny capacitors
+_ball = cyl(0.25,0.3,axis=y,segs=10)
+int_soc_balls = [_ball | move(-8.25+1.1*(i%16),10.85,86.3+17.4*(i//16)) for i in range(32)] + [_ball | move(-8.7+17.4*(i//14),10.85,87.85+1.1*(i%14)) for i in range(28)] | mat("SOLDER") | group("SRC_AST009/board")
+int_soc_carrier = box(19,0.6,19) | move(0,10.4,95) | mat("SUBSTRATE") | group("SRC_AST009/board")
+int_soc_lid = box(14,0.5,14) | bevel(all,0.12) | move(0,9.85,95) | mat("NICKEL") | group("SRC_AST009/board")
+int_soc_capacitors = [box(1.1,0.4,0.6) | move(-6+4*(i%4),9.9,86.9+16.2*(i//4)) for i in range(8)] | mat("CERAMIC") | group("SRC_AST009/board")
+
+# ---- memory, flash, network switch, power controller
+_ram = box(9,0.7,13) | cut(cyl(0.5,0.2,axis=y) | move(-3.6,-0.35,5.6))
+int_memory = [_ram | move(-22+44*i,10.35,95) for i in range(2)] | mat("CHIP") | group("SRC_AST009/board")
+int_memory_balls = [_ball | move(-25.5+1.0*(i%8)+44*(i//16),10.85,89+12*((i//8)%2)) for i in range(32)] | mat("SOLDER") | group("SRC_AST009/board")
+_flash = box(12,1.2,10) | bevel(all,0.15) | cut(cyl(0.6,0.2,axis=y) | move(-4.8,-0.6,3.8))
+int_flash = _flash | move(-36,10.25,56) | mat("CHIP") | group("SRC_AST009/board")
+int_flash_leads = [box(0.95,0.35,0.45) | move(-42.48+12.96*(i//8),10.8,51.8+1.2*(i%8)) for i in range(16)] | mat("SOLDER") | group("SRC_AST009/board")
+_switch = box(11,1.1,11) | bevel(all,0.15) | cut(cyl(0.7,0.2,axis=y) | move(-4,-0.55,4))
+int_eth_switch = _switch | move(-30,10.3,43) | mat("CHIP") | group("SRC_AST009/board")
+int_eth_switch_leads = [box(0.35,0.35,0.95) | move(-34.4+0.8*(i%12),10.8,37.02+11.96*(i//12)) for i in range(24)] + [box(0.95,0.35,0.35) | move(-35.98+11.96*(i//12),10.8,38.6+0.8*(i%12)) for i in range(24)] | mat("SOLDER") | group("SRC_AST009/board")
+_pmic = box(7,1.0,7) | bevel(all,0.12) | cut(cyl(0.45,0.2,axis=y) | move(-2.5,-0.5,2.5))
+int_power_controller = _pmic | move(4,10.35,50) | mat("CHIP") | group("SRC_AST009/power")
+int_power_controller_leads = [box(0.3,0.35,0.7) | move(1.55+0.7*(i%8),10.8,46.15+7.7*(i//8)) for i in range(16)] + [box(0.7,0.35,0.3) | move(0.15+7.7*(i//8),10.8,47.55+0.7*(i%8)) for i in range(16)] | mat("SOLDER") | group("SRC_AST009/power")
+
+# ---- clock crystals, debug header, reset button (rear), choke, fuse
+int_crystals = [box(5,1.2,3.2) | bevel(all,0.3,segs=2) | move(-12,10.4,60), box(3.2,0.9,2.5) | bevel(all,0.2,segs=2) | move(-14,10.55,75)] | mat("NICKEL") | group("SRC_AST009/board")
+int_debug_header = box(10.4,2.5,2.6) | cut(cyl(0.4,6,axis=y), at=[(-3.81,0,0),(-1.27,0,0),(1.27,0,0),(3.81,0,0)]) | move(-6,9.75,30) | mat("PLASTIC") | group("SRC_AST009/board")
+int_debug_pins = [cyl(0.32,6,axis=y,segs=12) | move(-9.81+2.54*i,8,30) for i in range(4)] | mat("GOLD") | group("SRC_AST009/board")
+int_reset_button = box(5,2,5) | bevel(all,0.2) | move(8,13.6,20) | mat("NICKEL") | group("SRC_AST009/board")
+int_reset_plunger = cyl(1.2,2.4,axis=y) | move(8,15.8,20) | mat("PLASTIC") | group("SRC_AST009/board")
+int_choke = box(7,4,7) | bevel(vertical,0.6) | cut(cyl(2.4,1,axis=y) | move(0,-2,0)) | move(11.5,9,31) | mat("FERRITE") | group("SRC_AST009/power")
+int_choke_coil = pipe(2.3,1.2,0.4) | rot(90,0,0) | move(11.5,7.3,31) | mat("COPPER") | group("SRC_AST009/power")
+int_fuse = box(4,2,2.6) | move(44,10,20) | mat("CERAMIC") | group("SRC_AST009/power")
+int_fuse_ends = [box(1,2,2.6) | move(41.5+5*i,10,20) for i in range(2)] | mat("SOLDER") | group("SRC_AST009/power")
+
+# ---- small capacitors and resistors, placed around the chip they serve
+_c = box(1.0,0.75,0.8)
+_r = box(1.0,0.45,0.8)
+_e = box(0.3,0.8,0.82)
+_f = box(0.3,0.5,0.82)
+_cpos = [(-8,82),(-5.4,82),(-2.8,82),(2.8,82),(5.4,82),(8,82),(-8,108),(-5.4,108),(5.4,108),(8,108),(-29.5,90),(-29.5,93),(-29.5,96),(29.5,90),(29.5,93),(29.5,96),(-20,39),(-20,41.5),(-20,44),(-40.5,40),(-40.5,43),(-2,45),(-2,48),(-2,51),(11,46),(11,49),(11,52),(18.5,37.5),(28.5,37.5),(38.5,37.5),(18,62.5),(26,62.5),(34,62.5),(42,62.5),(-39,145),(-15,145),(9,145),(33,145)]
+_rpos = [(0,82),(0,79.5),(-5.4,79.5),(5.4,79.5),(-2,108),(2,108),(-29.5,99),(29.5,99),(-20,46.5),(-40.5,46),(-40,63.5),(-37,63.5),(-34,63.5),(-2,54),(2,56.5),(5,56.5),(8,56.5),(2,43.3),(5,43.3),(21.5,37.5),(31.5,37.5),(41.5,37.5),(22,62.5),(30,62.5),(38,62.5),(-33,145),(-9,145),(15,145),(39,145),(4,13),(-4,13),(-17.5,60),(-18,75)]
+int_small_capacitors = [_c | move(x,10.625,z) for (x,z) in _cpos] | mat("CERAMIC") | group("SRC_AST009/board")
+int_small_resistors = [_r | move(x,10.775,z) for (x,z) in _rpos] | mat("CHIP") | group("SRC_AST009/board")
+int_small_part_ends = [_e | move(x-0.65,10.6,z) for (x,z) in _cpos] + [_e | move(x+0.65,10.6,z) for (x,z) in _cpos] + [_f | move(x-0.65,10.75,z) for (x,z) in _rpos] + [_f | move(x+0.65,10.75,z) for (x,z) in _rpos] | mat("SOLDER") | group("SRC_AST009/board")
+# back of the board, under the processor and memory
+int_rear_capacitors = [_c | move(-6+3*(i%5),12.975,89+3*(i//5)) for i in range(25)] + [_c | move(-24+4*(i%2)+44*(i//8),12.975,89.5+3.6*((i//2)%4)) for i in range(16)] | mat("CERAMIC") | group("SRC_AST009/board")
+int_rear_capacitor_ends = [_e | move(-6.65+3*(i%5),13.0,89+3*(i//5)) for i in range(25)] + [_e | move(-5.35+3*(i%5),13.0,89+3*(i//5)) for i in range(25)] + [_e | move(-24.65+4*(i%2)+44*(i//8),13.0,89.5+3.6*((i//2)%4)) for i in range(16)] + [_e | move(-23.35+4*(i%2)+44*(i//8),13.0,89.5+3.6*((i//2)%4)) for i in range(16)] | mat("SOLDER") | group("SRC_AST009/board")
+
+# ============ COOLING: finned sink with cross cuts, pad, spring push pins
+_fin = box(1.1,4.2,52)
+_pins = [(-35,73),(35,73),(-35,117),(35,117)]
+_sink = box(77,1.5,52) | move(0,7.25,95) | add([_fin | move(-36+4*i,4.9,95) for i in range(19)]) | cut(box(80,3.8,1.6), at=[(0,4.6,86),(0,4.6,104)])
+int_heatsink = _sink | cut(cyl(3.2,3.8,axis=y), at=[(-35,4.6,73),(35,4.6,73),(-35,4.6,117),(35,4.6,117)]) | cut(cyl(1.15,6,axis=y), at=[(-35,7,73),(35,7,73),(-35,7,117),(35,7,117)]) | mat("ALUMINIUM") | group("SRC_AST009/cooling")
+int_thermal_pad = box(15,1.6,15) | move(0,8.8,95) | mat("PAD") | group("SRC_AST009/cooling")
+_pushpin = cyl(2.3,0.7,axis=y) | move(0,3.45,0) | add(cyl(1.0,10.4,axis=y) | move(0,8.6,0)) | add(cone(1.6,0.7,1.6) | rot(-90,0,0) | move(0,13.4,0))
+int_push_pins = [_pushpin | move(x,0,z) for (x,z) in _pins] | mat("PLASTIC") | group("SRC_AST009/cooling")
+_turn = torus(1.6,0.2) | rot(90,0,0)
+int_push_pin_springs = [_turn | move(-35+70*((i//5)%2),4.1+0.5*(i%5),73+44*(i//10)) for i in range(20)] | mat("STEEL") | group("SRC_AST009/cooling")
+_spacer = pipe(1.9,1.15,3) | rot(90,0,0)
+int_heatsink_spacers = [_spacer | move(x,9.5,z) for (x,z) in _pins] | mat("STEEL") | group("SRC_AST009/cooling")
+
+# ============ RADIO: shield frames, perforated lids, radio chips inside, coax, antennas
+_fence = box(34,2.1,18) | cut(box(33.2,4,17.2))
+int_radio_shield_frames = [_fence | move(-22+44*i,9.95,134) for i in range(2)] | mat("NICKEL") | group("SRC_AST009/radio")
+_lid = box(34.4,0.3,18.4) | cut(cyl(0.55,2,axis=y,segs=16), at=[(-15+2.5*(i%13),0,-6.25+2.5*(i//13)) for i in range(78)])
+int_radio_shield_lids = [_lid | move(-22+44*i,8.75,134) for i in range(2)] | mat("NICKEL") | group("SRC_AST009/radio")
+int_radio_chips = [box(9,0.9,9) | bevel(all,0.12) | move(-22+44*i,10.55,134) for i in range(2)] | mat("CHIP") | group("SRC_AST009/radio")
+int_radio_amplifiers = [box(3,0.8,3) | move(-33+7.33*(i%4)+44*(i//4),10.6,140.3) for i in range(8)] | mat("CHIP") | group("SRC_AST009/radio")
+_socket = box(2.6,0.4,2.6) | move(0,10.8,0) | add(cyl(1.0,0.5,axis=y) | move(0,10.35,0))
+int_coax_sockets = [_socket | move(-36+24*i,0,147.8) for i in range(4)] | mat("GOLD") | group("SRC_AST009/radio")
+_plug = cyl(1.35,0.9,axis=y) | move(0,9.65,0) | add(box(1.3,0.8,2.2) | move(0,9.65,1.7))
+int_coax_plugs = [_plug | move(-36+24*i,0,147.8) for i in range(4)] | mat("NICKEL") | group("SRC_AST009/radio")
+int_coax = [tube([(-36+24*i,9.65,150.65),(-36.3+24.2*i,9.4,152.6),(-37.5+25*i,8.4,154.8),(-39.5+26.3*i,6.6,157),(-41.8+27.9*i,4.9,159.2),(-43.8+29.2*i,4.15,161.8),(-44.8+29.87*i,4.1,164.6),(-45+30*i,4.1,167.6)],r=0.55) for i in range(4)] | mat("CABLE") | group("SRC_AST009/radio")
+int_antenna_solder = [box(2.4,0.7,1.8) | bevel(all,0.25,segs=2) | move(-45+30*i,4.4,168.55) for i in range(4)] | mat("SOLDER") | group("SRC_AST009/radio")
+_window = box(20,6,30)
+_carrier = box(120,1.5,52) | cut(_window, at=[(-45,0,-1),(-15,0,-1),(15,0,-1),(45,0,-1)]) | cut(cyl(1.15,6,axis=y), at=[(-30,0,-22),(30,0,-22),(-30,0,22),(30,0,22)])
+int_antenna_carrier = _carrier | bevel(vertical,0.1) | move(0,6.55,186) | mat("CARRIER") | group("SRC_AST009/radio")
+int_antenna_boards = [box(24,0.8,44) | cut(box(1.2,4,14) | move(4.5,0,2)) | cut(box(5,4,1.2) | move(7,0,-6)) | move(-45+30*i,5.4,185) for i in range(4)] | mat("PCB") | group("SRC_AST009/radio")
+_trace = box(18,0.2,3) | move(0,0,16) | add(box(3,0.2,34) | move(-7.5,0,0)) | add(box(3,0.2,22) | move(0,0,5)) | add(box(10.5,0.2,3) | move(-3.75,0,-15.5))
+int_antenna_traces = [_trace | move(-45+30*i,4.9,185) for i in range(4)] | mat("COPPER") | group("SRC_AST009/radio")
+_rivet = cyl(1.2,0.6,axis=y) | bevel(all,0.15)
+int_antenna_rivets = [_rivet | move(-35+30*i,4.7,165) for i in range(4)] + [_rivet | move(-55+30*i,4.7,205) for i in range(4)] | mat("PLASTIC") | group("SRC_AST009/radio")
+_cscrew = cyl(1.8,1.1,axis=y) | move(0,5.25,0) | add(cyl(1.0,3.2,axis=y) | move(0,7.4,0)) | cut(box(2.4,1,0.5) | move(0,4.9,0)) | cut(box(0.5,1,2.4) | move(0,4.9,0))
+int_carrier_screws = [_cscrew | move(-30+60*(i%2),0,164+44*(i//2)) for i in range(4)] | mat("STEEL") | group("SRC_AST009/radio")
+
+# ============ PORTS: metal shell, plastic insert, sprung contacts, link lights
+_ear = box(3,0.4,4)
+_shell = box(27.4,17,12) | cut(box(12.4,17,11), at=[(-7,0.5,0),(7,0.5,0)]) | add([_ear | move(-15,-3.7,2), _ear | move(15,-3.7,2)])
+int_lan_shell = _shell | move(-30,14.5,15) | mat("NICKEL") | group("SRC_AST009/ports")
+_insert = box(12.4,16,11) | cut(box(11.2,12,7.2) | move(0,3,0.5)) | cut(box(6,12,2.4) | move(0,3,-3.9)) | cut(box(2.6,2,1.2), at=[(-4.5,8,4.9),(4.5,8,4.9)])
+int_lan_inserts = [_insert | move(-37+14*i,14.5,15) for i in range(2)] | mat("PLASTIC") | group("SRC_AST009/ports")
+int_lan_contacts = [box(0.4,8.6,0.3) | rot(-14,0,0) | move(-40.5+1.0*(i%8)+14*(i//8),16.2,17.4) for i in range(16)] | mat("GOLD") | group("SRC_AST009/ports")
+int_lan_link_lights = [box(2.4,0.9,0.9) | move(-41.5+9*(i%2)+14*(i//2),22.0,19.95) for i in range(4)] | mat("LINK") | group("SRC_AST009/ports")
+_dc = box(10,16,11) | bevel(vertical,0.4) | cut(cyl(3.4,12,axis=y) | move(0,3.5,0))
+int_power_jack = _dc | move(30,15,15) | mat("PLASTIC") | group("SRC_AST009/ports")
+int_power_jack_pin = cyl(0.8,9,axis=y) | move(30,17,15) | mat("GOLD") | group("SRC_AST009/ports")
+int_power_jack_tabs = [box(2.6,0.4,3) | move(23.7+12.6*i,10.8,17) for i in range(2)] | mat("SOLDER") | group("SRC_AST009/ports")
+int_lan_magnetics = [box(12,4.6,8) | bevel(all,0.3) | cut(cyl(0.6,0.4,axis=y) | move(-4.8,-2.3,2.6)) | move(-37+14*i,8.5,30) for i in range(2)] | mat("CHIP") | group("SRC_AST009/ports")
+int_lan_magnetics_leads = [box(0.45,0.35,1.4) | move(-41.9+1.4*(i%8)+14*((i//8)%2),10.8,25.3+9.4*(i//16)) for i in range(32)] | mat("SOLDER") | group("SRC_AST009/ports")
+
+# ============ POWER: can capacitors on bases, coils with end terminals, regulators
+_can = cyl(3.1,5.6,axis=y,segs=48) | bevel(all,0.25,segs=2) | cut(box(4.4,0.5,0.35) | move(0,-2.8,0)) | cut(box(0.35,0.5,4.4) | move(0,-2.8,0)) | cut(pipe(3.6,2.85,0.5) | rot(90,0,0) | move(0,1.6,0))
+int_capacitor_cans = [_can | move(20+8*i,7.4,56) for i in range(4)] | mat("ALUMINIUM") | group("SRC_AST009/power")
+int_capacitor_bases = [box(6.8,0.8,6.8) | bevel(vertical,0.8) | move(20+8*i,10.6,56) for i in range(4)] | mat("PLASTIC") | group("SRC_AST009/power")
+_mark = cyl(2.6,0.06,axis=y,segs=48) | cut(box(8,1,8) | move(3,0,0))
+int_capacitor_marks = [_mark | move(20+8*i,4.57,56) for i in range(4)] | mat("PRINT") | group("SRC_AST009/power")
+int_coils = [box(7,3.3,7) | bevel(all,0.5,segs=2) | cut(cyl(0.5,0.3,axis=y) | move(-2.2,-1.65,2.2)) | move(20+10*i,9.35,43) for i in range(3)] | mat("FERRITE") | group("SRC_AST009/power")
+int_coil_terminals = [box(0.6,1.4,4.6) | move(16.2+7.6*(i%2)+10*(i//2),10.3,43) for i in range(6)] | mat("SOLDER") | group("SRC_AST009/power")
+int_regulators = [box(5,0.9,5) | bevel(all,0.12) | cut(cyl(0.4,0.2,axis=y) | move(-1.7,-0.45,1.7)) | move(20+10*i,10.4,33) for i in range(3)] | mat("CHIP") | group("SRC_AST009/power")
+int_regulator_leads = [box(0.45,0.35,0.7) | move(18.2+1.2*(i%4)+10*((i//4)%3),10.8,30.15+5.7*(i//12)) for i in range(24)] | mat("SOLDER") | group("SRC_AST009/power")
+
+# ============ STATUS LIGHT and board screws
+int_led = box(2.2,0.6,1.6) | move(0,10.7,13) | mat("LED") | group("SRC_AST009/light")
+int_light_pipe = cyl(1.05,9.0,axis=y) | move(0,5.7,13) | add(cyl(1.8,1,axis=y) | move(0,5,13)) | mat("LIGHTPIPE") | group("SRC_AST009/light")
+_screw = cyl(2.6,1.2,axis=y) | bevel(all,0.2) | move(0,10.4,0) | add(cyl(1.3,2.5,axis=y) | move(0,11.95,0)) | cut(box(3.4,1,0.7) | move(0,9.9,0)) | cut(box(0.7,1,3.4) | move(0,9.9,0))
+int_board_screws = [_screw | move(-50+100*(i%2),0,28+120*(i//2)) for i in range(4)] | mat("STEEL") | group("SRC_AST009/board")
