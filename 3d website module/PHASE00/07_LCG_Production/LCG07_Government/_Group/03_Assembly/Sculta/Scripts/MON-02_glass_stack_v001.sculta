@@ -1,0 +1,11 @@
+units("mm")
+# MON-02 glass stack v001 (LCG07). Stylised design sizes, not maker's figures; 1 scene unit = 100 mm.
+# X right, Y up, +Z towards the visitor. One pane, used three times; the screen is 90 x 160.
+# The bezel stays still while the panes slide out, so it is its own part.
+
+glass_pane = box(90,160,0.6) | bevel(all,0.12) | mat("GLASS") | group("SRC_MON02/pane")
+glass_rail = box(91.6,161.6,1.0) | cut(box(90.1,160.1,3)) | mat("SILVER") | group("SRC_MON02/pane")
+
+# Bezel: a rounded frame with a step inside for the glass, and a thin lip in front.
+_frame = box(97,167,10) | bevel(vertical,1.8,segs=4) | bevel(all,0.4)
+monitor_bezel = _frame | cut(box(92,162,30)) | move(0,0,-4) | mat("BEZEL") | group("SRC_MON02/monitor")

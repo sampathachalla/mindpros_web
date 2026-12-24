@@ -1,17 +1,16 @@
 // LCG07 · The controller board behind the glass (MON-06), as plain data in the
-// board's own coordinates: 1.8 x 3.2, centred on 0, 0. The marked places are
-// where the processor, the four modules and the four nodes will sit.
+// board's own coordinates: 1.8 x 3.2, centred on 0, 0. The hardware itself is
+// in parts.jsx; check_parts.py (production) uses the same places.
 import { BufferGeometry, Float32BufferAttribute } from 'three'
-import { BOARD } from './motion'
 
 export const PLACES = {
-  processor: { x: 0, y: 0.78, size: 0.42 },
-  modules: [[-0.17, 0.14], [0.17, 0.14], [-0.17, -0.2], [0.17, -0.2]].map(([x, y]) => ({ x, y, size: 0.22 })),
-  nodes: [-0.58, -0.84, -1.1, -1.36].map((y) => ({ x: 0, y, size: 0.12 })),
+  processor: [0, 0.35],
+  modules: [[-0.17, -0.14], [0.17, -0.14], [-0.17, -0.48], [0.17, -0.48]],
+  nodes: [[0, -0.76], [0, -0.97], [0, -1.18], [0, -1.39]],
 }
 
-// The gold route from the upper edge to the processor.
-export const SIGNAL = [[0, 1.6], [0, 1.42], [0.1, 1.32], [0.1, 1.18], [0, 1.08], [0, 0.99]]
+// The gold route from the display connector to the processor.
+export const SIGNAL = [[0, 1.5], [0, 1.3], [0.1, 1.2], [0.1, 0.9], [0, 0.8], [0, 0.57]]
 
 // Quiet traces: along both sides, with one step in towards the middle.
 export const TRACES = [-1, 1].flatMap((side) => Array.from({ length: 9 }, (_, i) => {
@@ -28,23 +27,6 @@ export function seeded(seed) {
     s = (s * 16807) % 2147483647
     return s / 2147483647
   }
-}
-
-// Small parts along the edges only; the middle stays clear.
-export const PARTS = (() => {
-  const random = seeded(7)
-  return Array.from({ length: 150 }, (_, i) => ({
-    x: (i % 2 ? 1 : -1) * (0.8 + random() * 0.07),
-    y: (random() - 0.5) * (BOARD.height - 0.16),
-    w: 0.014 + random() * 0.03,
-    h: 0.012 + random() * 0.026,
-    d: 0.01 + random() * 0.02,
-  }))
-})()
-
-export const outline = ({ x, y, size }) => {
-  const h = size / 2
-  return [[x - h, y - h], [x + h, y - h], [x + h, y + h], [x - h, y + h], [x - h, y - h]]
 }
 
 // Flat strips along lines of points, cut into short pieces, so drawing only

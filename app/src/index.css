@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Pictures, 3D models and data: no class names there, and scanning a model takes minutes. */
+@source not "../public";
 
 @theme {
   --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;

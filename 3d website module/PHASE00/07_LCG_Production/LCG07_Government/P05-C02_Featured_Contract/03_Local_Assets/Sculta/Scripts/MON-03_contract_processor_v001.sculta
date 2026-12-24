@@ -1,0 +1,23 @@
+units("mm")
+# MON-03 contract processor v001 (LCG07, P05-C02). Stylised design sizes; 1 scene unit = 100 mm.
+# X right, Y up, +Z towards the visitor; Z 0 is the board surface.
+# cpu_window is the empty place for the Texas outline (source to be accepted by the owner).
+
+# Socket with a pocket, then the carrier standing in it.
+cpu_socket = box(46,46,1.4) | bevel(vertical,1.6,segs=3) | cut(box(42.3,42.3,2) | move(0,0,0.7)) | move(0,0,0.7) | mat("SOCKET") | group("SRC_MON03/body")
+cpu_substrate = box(42,42,1.6) | bevel(vertical,0.8,segs=2) | cut(cyl(1.1,4), at=[(-21,0,0),(21,0,0)]) | move(0,0,1.2) | mat("SUBSTRATE") | group("SRC_MON03/body")
+
+# Gold contacts (26 above and below, 24 at the sides, clear of the notches) and the corner parts.
+_pad_h = box(0.8,1.7,0.2)
+_pad_v = box(1.7,0.8,0.2)
+cpu_contacts = [_pad_h | move(-16.25+1.3*(i%26),-19.6+39.2*(i//26),2.05) for i in range(52)] + [_pad_v | move(-19.6+39.2*(i//24),-16.25+1.3*(i%24)+2.6*((i%24)//12),2.05) for i in range(48)] | mat("GOLD") | group("SRC_MON03/contacts")
+cpu_corner_parts = [box(1.7,1.0,0.7) | bevel(all,0.1) | move(19.2,19.2,2.33), box(1.7,1.0,0.7) | bevel(all,0.1) | move(19.2,-19.2,2.33), box(1.7,1.0,0.7) | bevel(all,0.1) | move(-19.2,-19.2,2.33)] | mat("CERAMIC") | group("SRC_MON03/body")
+cpu_pin_mark = extrude2d([(-20.2,18.2),(-18.2,20.2),(-20.2,20.2)],1.95,2.12) | mat("GOLD") | group("SRC_MON03/contacts")
+
+# Stepped metal lid with a channel for the gold line and a recessed window.
+_flange = box(36,36,1.0) | bevel(vertical,1.2,segs=3) | move(0,0,2.5)
+_top = box(31,31,1.8) | bevel(vertical,1.4,segs=4) | bevel(all,0.3,segs=2) | move(0,0,3.7)
+_channel = box(28,28,1) | cut(box(26.4,26.4,3)) | move(0,0,4.6)
+cpu_lid = _flange | add(_top) | cut(_channel) | cut(box(23,23,1) | move(0,0,4.7)) | mat("BRUSHED") | group("SRC_MON03/lid")
+cpu_gold_line = box(27.8,27.8,0.4) | cut(box(26.6,26.6,3)) | move(0,0,4.32) | mat("GOLD") | group("SRC_MON03/light")
+cpu_window = box(22.8,22.8,0.2) | move(0,0,4.32) | mat("WINDOW") | group("SRC_MON03/light")

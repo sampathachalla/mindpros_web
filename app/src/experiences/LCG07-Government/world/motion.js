@@ -16,16 +16,17 @@ export const smooth = (from, to, v) => {
   return t * t * (3 - 2 * t)
 }
 
-export const BOARD = { width: 1.8, height: 3.2, y: -0.85, z: -3.6 }
+export const BOARD = { width: 1.8, height: 3.2, y: -1.06, z: -3.6 }
 
 // The three planes come apart along the screen normal, then the front two
-// slide aside. The inner one goes back and keeps the building.
+// slide aside, once they stand in front of the monitor's frame. The inner one
+// goes back through the frame and keeps the building.
 export function planesAt(f) {
   const apart = smooth(22, 62, f)
   const aside = smooth(42, 88, f)
   return {
-    front: { x: -1.25 * aside, z: 0.25 * apart },
-    middle: { x: 1.25 * aside, z: -0.02 * (1 - apart) },
+    front: { x: -1.25 * aside, z: 0.34 * apart },
+    middle: { x: 1.25 * aside, z: mix(-0.02, 0.14, apart) },
     inner: { x: 0, z: mix(-0.04, -3, smooth(22, 110, f)) },
   }
 }
@@ -38,7 +39,8 @@ export function looksAt(f) {
     innerLines: 0.85 * smooth(30, 80, f),
     sparks: Math.min(1, Math.max(0, (f - 22) / 56)), // their life, 0 to 1
     signal: smooth(92, M02, f), // gold light down the board
-    fogFar: mix(4.5, 14, smooth(24, 80, f)), // the board stays hidden until the glass opens
+    // The board stays hidden until the glass opens, and steps back for the text.
+    fogFar: mix(mix(4.5, 14, smooth(24, 80, f)), 4, smooth(100, M02, f)),
   }
 }
 
