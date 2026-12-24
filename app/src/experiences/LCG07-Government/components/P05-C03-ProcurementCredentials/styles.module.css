@@ -1,0 +1,38 @@
+/* P05-C03 · the text under one credential. */
+.title {
+  margin: 0;
+  color: #b6c3d4;
+  font-size: clamp(0.875rem, 1.05vw, 1.125rem);
+  font-weight: 500;
+}
+
+.value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.note {
+  margin: 0.375rem 0 0.625rem;
+  color: #b6c3d4;
+  font-size: clamp(0.8125rem, 0.92vw, 1rem);
+  line-height: 1.4;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgb(182 195 212 / 0.4);
+  border-radius: 1.25rem;
+  color: #d5deea;
+  font-size: 0.8125rem;
+  text-shadow: none;
+}
+
+.verified {
+  border-color: rgb(125 211 252 / 0.5);
+  background: rgb(125 211 252 / 0.14);
+  color: #bae6fd;
+}

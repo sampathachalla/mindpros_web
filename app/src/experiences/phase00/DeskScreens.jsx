@@ -16,7 +16,7 @@ const picture = (file) => <img src={`${import.meta.env.BASE_URL}cinematic/phase0
 // Back to front: the main monitor stands in front of the left one.
 // The main screen is dark until the visitor clicks the main monitor.
 const SCREENS = [
-  { id: 'left', width: 576, height: 1024, content: () => picture('left.webp') },
+  { id: 'left', width: 576, height: 1024, content: () => picture('left-government.webp') },
   { id: 'main', width: 1024, height: 576, content: (mainOn) => <MainDashboard on={mainOn} /> },
 ]
 

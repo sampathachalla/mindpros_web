@@ -1,0 +1,74 @@
+/* LCG07 · the pinned stage. The track scrolls behind it and gives the length. */
+.root {
+  position: relative;
+  background: #020409;
+  color: #f1f5f9;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.track {
+  position: relative;
+  z-index: -1;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.end {
+  height: 100svh;
+}
+
+.poster,
+.world,
+.flash,
+.black,
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster {
+  object-fit: cover;
+}
+
+/* The live world lights up over the desk picture it starts from. */
+.world {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.world[data-ready='true'] {
+  opacity: 1;
+}
+
+.flash,
+.black,
+.scene {
+  pointer-events: none;
+}
+
+.flash {
+  opacity: 0;
+  background: radial-gradient(circle at center, #ffd9a0 0%, #ffb45480 28%, transparent 70%);
+}
+
+.black {
+  opacity: 0;
+  background: #020409;
+}
+
+.still {
+  display: grid;
+  gap: 5rem;
+  padding: 6rem 7%;
+  background: #020409;
+  color: #f1f5f9;
+}
