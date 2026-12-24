@@ -8,14 +8,6 @@
   isolation: isolate;
 }
 
-/* The CSS 3D layer over the canvas that holds the live story. */
-.css3d {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .screen {
   width: 1600px;
   height: 900px;

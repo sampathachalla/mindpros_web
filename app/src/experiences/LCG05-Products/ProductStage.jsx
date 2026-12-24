@@ -34,22 +34,7 @@ export default function ProductStage({ index, active = true, paused = false, red
         gsap.set(g, { autoAlpha: 0 })
       })
     }, svg)
-    // Warm each story's timeline while the browser is idle: the first play
-    // measures every path (draw and morph) and froze the product change for
-    // up to 0.4 s (measured in Chrome). Running it to the end and back once
-    // does that work early; a story already shown is left alone.
-    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200))
-    const cancelIdle = window.cancelIdleCallback ?? clearTimeout
-    let handle = 0
-    const warm = (i) => {
-      if (i >= r.intros.length) return
-      const tl = r.intros[i]
-      if (tl && r.shown !== i && tl.progress() === 0 && !tl.isActive()) tl.progress(1, true).progress(0, true).pause()
-      handle = idle(() => warm(i + 1), { timeout: 2000 })
-    }
-    handle = idle(() => warm(0), { timeout: 2000 })
     return () => {
-      cancelIdle(handle)
       ctx.revert()
       Object.assign(r, { intros: [], idles: [], shown: -1, tl: null })
     }
@@ -108,9 +93,7 @@ export default function ProductStage({ index, active = true, paused = false, red
       if (from < 0 || still) {
         if (from >= 0) tl.set(group(from), { autoAlpha: 0 })
         tl.call(show, [to])
-        // fromTo, not from: the group was just hidden, so from() took
-        // "hidden" as its end value and the first product never appeared.
-        if (from < 0 && !still) tl.fromTo(group(to), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0)
+        if (from < 0 && !still) tl.from(group(to), { autoAlpha: 0, duration: 0.5 }, 0)
       } else if (step === 1 || step === N - 1) {
         const forward = step === 1
         const a = PRODUCTS[from].art

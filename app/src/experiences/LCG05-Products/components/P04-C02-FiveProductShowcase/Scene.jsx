@@ -118,27 +118,18 @@ export default function Scene({ children }) {
         opacity: 1,
         y: 0,
         ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top bottom', end: 'top top', scrub: 0.8, refreshPriority: -1 },
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'top top', scrub: 0.8 },
       })
       gsap.fromTo(cam, { opacity: 1 }, {
         opacity: host ? 0 : 0.12,
         ease: 'none',
         immediateRender: false,
-        // refreshPriority -1: measured after the pin (created later, in
-        // useSceneScroll) has added its 500vh, so "the section's bottom" is the
-        // real one. Without it the fade fired during the products and the 3D
-        // world vanished (measured in Chrome: opacity 0 at product 4).
         scrollTrigger: host
-          ? { trigger: section, start: 'bottom 40%', end: 'bottom top', scrub: 0.8, refreshPriority: -1 }
-          : { trigger: section, start: 'bottom bottom', end: 'bottom 25%', scrub: 0.8, refreshPriority: -1 },
+          ? { trigger: section, start: 'bottom 40%', end: 'bottom top', scrub: 0.8 }
+          : { trigger: section, start: 'bottom bottom', end: 'bottom 25%', scrub: 0.8 },
       })
     }, stage)
-    // Re-measure once the pin exists (it is created in a later effect).
-    const refresh = requestAnimationFrame(() => getGSAP().ScrollTrigger?.refresh())
-    return () => {
-      cancelAnimationFrame(refresh)
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [world, pinned, reducedMotion, live])
 
   // Motion runs only while the stage is on screen.
