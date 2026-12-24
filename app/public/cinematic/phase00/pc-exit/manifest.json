@@ -1,0 +1,80 @@
+{
+ "scene_id": "PC-EXIT",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 155,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.3,
+    0
+   ],
+   [
+    0.36,
+    0.012
+   ],
+   [
+    0.43,
+    0.07
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 480,
+  "height": 720,
+  "count": 155,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.3,
+    0
+   ],
+   [
+    0.36,
+    0.012
+   ],
+   [
+    0.43,
+    0.07
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "poster": "v001/desktop/frames/frame_0000.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "620vh"
+ },
+ "alt": "The camera leaves the computer through its window and crosses the desk to the Codex Micro keypad",
+ "source": "3d website module/PHASE00/scripts/enter_pc.py and crossing_s01.py, quick test pictures"
+}

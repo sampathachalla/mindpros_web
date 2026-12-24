@@ -56,6 +56,7 @@ export default function SceneStage({ scroll, animation }) {
         fit={config.fit}
         focal={config.focal}
         maxCrop={config.maxCrop}
+        arrive={config.arrive}
         onLayout={setLayout}
       />
     </div>

@@ -1,16 +1,17 @@
-// PHASE00 · Entering the PC, stand-in. Between the desk and the Hero the last
-// desk picture blends into the first inside picture, both standing still. The
-// rendered camera move through the glass replaces this.
+// PHASE00 · Entering the PC on phones. The desk pictures are wide and the PC
+// overview is upright there, so the last desk picture blends into the first inside
+// picture, both standing still. On computers the two are the same picture.
 import { useEffect, useRef } from 'react'
 import { frameName } from '../../core/rendering/FrameSequencePlayer'
 import { pickVariant } from '../../core/responsive/DeviceProfile'
 import { fitRect } from '../../core/responsive/ViewportManager'
 import { getScrollState, onProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile, useSceneManifest, useSceneScroll } from '../../hooks/cinematic/useCinematic'
-import { phoneConfig, sceneConfig } from '../LCG01-Identity/components/P01-C01-Hero/scene.config'
+import { forPhone, overviewConfig } from './pcScenes.config'
 import { workstationConfig } from './workstation.config'
 
 const SCENE = 'PC-ENTRANCE'
+const insideConfig = forPhone(overviewConfig)
 const SCROLL = { distance: '40vh', pin: true, scrub: true }
 
 const url = (variant, index) => `${variant.baseUrl}${frameName(variant.pattern, index)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`
@@ -18,10 +19,10 @@ const url = (variant, index) => `${variant.baseUrl}${frameName(variant.pattern, 
 export default function PcEntrance() {
   const profile = useDeviceProfile()
   const { manifest: deskManifest } = useSceneManifest(workstationConfig.sceneId)
-  const { manifest: insideManifest } = useSceneManifest(sceneConfig.sceneId)
+  const { manifest: insideManifest } = useSceneManifest(overviewConfig.sceneId)
   const desk = deskManifest && pickVariant(deskManifest, profile)
   const inside = insideManifest && pickVariant(insideManifest, profile)
-  const ready = !profile.reducedMotion && desk?.type === 'frames' && inside?.type === 'frames'
+  const ready = profile.mobile && !profile.reducedMotion && desk?.type === 'frames' && inside?.type === 'frames'
   const root = useRef(null)
   const stage = useRef(null)
   const deskRef = useRef(null)
@@ -37,7 +38,7 @@ export default function PcEntrance() {
     }
     const size = new ResizeObserver(() => {
       place(deskRef.current, desk, workstationConfig)
-      place(insideRef.current, inside, profile.mobile ? phoneConfig : sceneConfig)
+      place(insideRef.current, inside, insideConfig)
     })
     size.observe(stage.current)
     const blend = (p) => {
@@ -50,7 +51,7 @@ export default function PcEntrance() {
       size.disconnect()
       off()
     }
-  }, [ready, desk, inside, profile.mobile])
+  }, [ready, desk, inside])
 
   if (!ready) return null
   return (

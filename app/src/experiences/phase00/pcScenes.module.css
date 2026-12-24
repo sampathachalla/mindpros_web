@@ -1,0 +1,217 @@
+/* PC overview and the way out (PcOverview.jsx, PcExit.jsx). Text layout shared with the scenes inside. */
+.root {
+  composes: root from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.overlay {
+  composes: overlay from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.shade {
+  composes: shade from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.mask {
+  composes: mask from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.lead {
+  composes: lead from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.actions {
+  composes: actions from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.primary {
+  composes: primary from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.secondary {
+  composes: secondary from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.eyebrow {
+  composes: eyebrow from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+}
+
+.headline {
+  composes: headline from '../LCG01-Identity/components/P02-C02-OperatingPhilosophy/styles.module.css';
+}
+
+.copy {
+  position: absolute;
+  top: 16%;
+  left: 7%;
+  width: 32%;
+  color: #f1f5f9;
+  pointer-events: auto;
+}
+
+/* A long line may break: the column is narrow. */
+.copy .mask,
+.copy .mask > span {
+  white-space: normal;
+}
+
+.toggle {
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(125 211 252 / 0.4);
+  border-radius: 999px;
+  color: #e0f2fe;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: #7dd3fc;
+}
+
+.chapters {
+  max-height: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  opacity: 0;
+  transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+
+.chapters[data-open='true'] {
+  max-height: 26rem;
+  opacity: 1;
+}
+
+.chapter {
+  width: 100%;
+  min-height: 44px;
+  border-left: 2px solid rgb(148 163 184 / 0.25);
+  padding: 0 1.125rem;
+  color: #d5deea;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.chapter:hover,
+.chapter:focus-visible {
+  border-color: #7dd3fc;
+  color: #f1f5f9;
+}
+
+/* A dot on a part, with a ring that opens on hover and its chapter beside it. */
+.marker {
+  position: absolute;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  place-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.marker::before,
+.marker::after {
+  grid-area: 1 / 1;
+  border-radius: 999px;
+  content: '';
+}
+
+.marker::before {
+  width: 12px;
+  height: 12px;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 4px rgb(5 7 11 / 0.45), 0 0 18px 6px rgb(56 189 248 / 0.55);
+}
+
+.marker::after {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgb(186 230 253 / 0.75);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marker:hover::after,
+.marker:focus-visible::after {
+  transform: scale(1.4);
+}
+
+.name {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  padding: 0.4375rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(5 7 11 / 0.8);
+  color: #e0f2fe;
+  font-size: 0.8125rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.marker:focus-visible,
+.toggle:focus-visible,
+.chapter:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.section {
+  position: absolute;
+  top: 46%;
+  left: 7%;
+  margin: 0;
+  color: #7dd3fc;
+  font-size: clamp(0.9375rem, 1.3vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .copy {
+    top: 58%;
+    right: 1.25rem;
+    left: 1.25rem;
+    width: auto;
+  }
+
+  /* The open list needs the height: it takes the place of the lead. */
+  .copy[data-open='true'] {
+    top: min(58%, calc(100% - 22rem));
+  }
+
+  .copy[data-open='true'] .lead {
+    display: none;
+  }
+
+  /* Phones have no room for names beside the dots; the list has them all. */
+  .name {
+    display: none;
+  }
+
+  .toggle {
+    margin-top: 0.75rem;
+  }
+
+  .chapters[data-open='true'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chapter {
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .section {
+    top: 62%;
+    left: 1.25rem;
+  }
+}

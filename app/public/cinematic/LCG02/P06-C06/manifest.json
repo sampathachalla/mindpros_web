@@ -1,0 +1,36 @@
+{
+ "scene_id": "P06-C06",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 240,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0239.webp"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 480,
+  "height": 720,
+  "count": 240,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0239.webp"
+ },
+ "poster": "v001/desktop/frames/frame_0239.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "850vh"
+ },
+ "alt": "The power plug goes into the graphics card, the cables reach the board and the whole computer comes back to life",
+ "source": "LCG02_P06-C06_S01 relationship_s01.py, quick test pictures"
+}

@@ -2,12 +2,12 @@
 // Escape, a click or a scroll moves it out again. Each move is a short
 // Blender-rendered sequence (scripts/fly_to.py) that starts on the opening desk
 // picture, so the objects are clickable only while that picture is showing.
-// The open PC also leads inside it, to the first scene.
+// The open PC also leads inside it, to the overview.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getGSAP, prefersReducedMotion } from '../../core/animation/GSAPController'
 import { loadImage, releaseImage } from '../../core/loading/AssetLoader'
-import { frameName } from '../../core/rendering/FrameSequencePlayer'
+import { frameName, progressAt } from '../../core/rendering/FrameSequencePlayer'
 import { useScene } from '../../core/rendering/SceneContext'
 import { cappedDPR, projectAnchor } from '../../core/responsive/ViewportManager'
 import { getLenis, scrollToY } from '../../core/scrolling/LenisProvider'
@@ -21,14 +21,17 @@ const ZOOM_IN_SECONDS = 1.1
 const ZOOM_OUT_SECONDS = 0.8
 const AT_START = 0.01 // scroll progress that still shows the opening picture
 const MIN_TARGET = 44 // px, smallest comfortable touch target
-// Objects that lead on into a section: the PC opens onto the Hero (up to its
-// finished text); the main monitor, once its dashboard has powered on, opens
+// Objects that lead on into a section: the PC opens onto its overview (up
+// to its finished text); the main monitor, once its dashboard has powered on, opens
 // onto the products (LCG05), by itself after `auto` seconds or on a click.
 const INSIDE = {
-  pc: { scene: 'P01-C01', trigger: 'scene:P01-C01', via: 'scene:PHASE00', rest: 0.88, seconds: 6, label: 'Go inside the PC' },
+  pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 4, label: 'Go inside the PC' },
   // The products opening has no scrubbed build to play through: a direct cut.
   'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
 }
+
+// Objects that stand for a part of the site show its name instead of their own.
+const TITLES = { pc: ['Explore MindPROS', 'Identity & Operations'] }
 
 export default function DeskZoom() {
   const { config, manifest, anchors, stageEl, layout } = useScene()
@@ -121,7 +124,7 @@ export default function DeskZoom() {
     // The close-up is one of the scroll pictures of the desk: go on from there.
     const desk = ScrollTrigger.getById(inside.via)
     const pictures = (mobile && manifest.mobile) || manifest.desktop
-    const reached = Math.min(1, (move.start + move.count - 1 - (pictures.start ?? 0)) / (pictures.count - 1))
+    const reached = progressAt(Math.min(1, (move.start + move.count - 1 - (pictures.start ?? 0)) / (pictures.count - 1)), pictures.pace)
     const at = { y: desk ? desk.start + (desk.end - desk.start) * reached : trigger.start }
     const step = () => scrollToY(at.y, { immediate: true })
     step()
@@ -246,11 +249,14 @@ export default function DeskZoom() {
                 setActive(a.id)
               }}
             >
-              <span className="mp-zoom-label" aria-hidden="true">{active === a.id ? 'Loading…' : a.label}</span>
+              <span className="mp-zoom-label" aria-hidden="true">
+                {active === a.id ? 'Loading…' : TITLES[a.id]?.[0] ?? a.label}
+                {active !== a.id && TITLES[a.id] && <span>{TITLES[a.id][1]}</span>}
+              </span>
             </button>
           )
         })}
-        {!active && <p className="mp-zoom-hint">Select an object to look closer</p>}
+        {!active && <p className="mp-zoom-hint">Scroll to explore <span aria-hidden="true">·</span> Select an object to look closer</p>}
       </div>
       <div className={`absolute inset-0 ${canEnter ? 'cursor-zoom-in' : 'cursor-zoom-out'} ${showing ? '' : 'invisible'}`} onClick={canEnter ? goInside : close}>
         <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />

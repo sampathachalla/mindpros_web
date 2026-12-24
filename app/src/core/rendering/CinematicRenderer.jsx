@@ -41,7 +41,7 @@ export function PendingScene({ sceneId, label, reason }) {
   )
 }
 
-export default function CinematicRenderer({ sceneId, manifest, label, alt, fit = 'smart', focal, maxCrop, mode = 'scroll', progressSceneId, onLayout, onEnded }) {
+export default function CinematicRenderer({ sceneId, manifest, label, alt, fit = 'smart', focal, maxCrop, arrive, mode = 'scroll', progressSceneId, onLayout, onEnded }) {
   const profile = useDeviceProfile()
   const variant = pickVariant(manifest, profile)
   if (!manifest || !variant) return <PendingScene sceneId={sceneId} label={label} />
@@ -58,7 +58,7 @@ export default function CinematicRenderer({ sceneId, manifest, label, alt, fit =
     case 'static':
       return <StaticRenderer {...common} alt={alt} variant={variant} />
     case 'frames':
-      return <FrameSequencePlayer {...common} variant={variant} progressSceneId={progressSceneId} />
+      return <FrameSequencePlayer {...common} arrive={arrive} variant={variant} progressSceneId={progressSceneId} />
     case 'video':
       return <VideoPlayer {...common} variant={variant} mode={mode} progressSceneId={progressSceneId} onEnded={onEnded} />
     default:

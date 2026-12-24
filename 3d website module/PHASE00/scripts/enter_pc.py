@@ -4,8 +4,8 @@ t = 0 is exactly the desk view, t = 1 exactly the first Hero camera (hero_s01.py
 Two passes with the same camera, blended by join_enter_pc.py:
   desk    the desk's own look, glass in place, monitors dark for the live website content
   inside  the Hero's look: window glass off, only needed near the end
-Usage: blender -b <desk.blend> --factory-startup -P enter_pc.py -- desk|inside|check OUT_DIR WIDTH HEIGHT SAMPLES COUNT [0,5,10 or 0-120]
-Pictures are f_0000.png to f_<COUNT - 1>.png; existing ones are kept. check: only distances, no pictures.
+Usage: blender -b <desk.blend> --factory-startup -P enter_pc.py -- desk|inside|check OUT_DIR WIDTH HEIGHT SAMPLES COUNT [0,5,10 or 0-120] [phone]
+Pictures are f_0000.png to f_<COUNT - 1>.png; existing ones are kept. phone: upright framing, as the Hero has it. check: only distances, no pictures.
 """
 import math
 import os
@@ -46,7 +46,7 @@ FLAT = [(k[0], *k[1], *k[2], *k[3], k[4], k[5], k[6], *k[7], k[8]) for k in KEYS
 TIMES = [k[0] for k in FLAT]
 
 
-def set_cam(cam, t):
+def set_cam(cam, t, phone=False):
     v = [H.curve(TIMES, [k[i] for k in FLAT], t) for i in range(1, len(FLAT[0]))]
     pos, aim, up, sharp = (Vector(v[i:i + 3]) for i in (0, 3, 6, 12))
     z = (pos - aim).normalized()
@@ -55,6 +55,8 @@ def set_cam(cam, t):
     cam.matrix_world = Matrix.Translation(pos) @ rot.to_4x4()
     d = cam.data
     d.lens, d.shift_x, d.shift_y = v[9:12]
+    if phone:
+        d.shift_x, d.shift_y = 0, -0.17
     d.dof.use_dof, d.dof.focus_object, d.dof.aperture_fstop = True, None, v[15]
     d.dof.focus_distance = max(0.05, (pos - sharp).dot(z))
     d.clip_start, d.clip_end = 0.002, 20
@@ -110,7 +112,7 @@ def main():
         s.view_settings.look = "AgX - Medium High Contrast"
     quads, t0, done = {}, time.time(), 0
     for f in todo:
-        set_cam(cam, f / (count - 1))
+        set_cam(cam, f / (count - 1), "phone" in a)
         bpy.context.view_layer.update()
         quads[f] = live_screens.corners(s, cam)
         path = os.path.join(out, f"f_{f:04d}.png")
@@ -124,4 +126,5 @@ def main():
     print(f"DONE {mode} {done} pictures in {time.time() - t0:.0f} s")
 
 
-main()
+if __name__ == "__main__":
+    main()

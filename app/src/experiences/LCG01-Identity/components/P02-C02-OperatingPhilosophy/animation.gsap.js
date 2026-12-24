@@ -21,6 +21,7 @@ export function createAnimation({ gsap, scope }) {
     .fromTo(q('[data-intro]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.035 }, 0.065)
     .fromTo(q('[data-block]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.03, stagger: 0.012 }, 0.085)
     .to(q('[data-copy]'), { opacity: 0, pointerEvents: 'none', duration: 0.045, ease: 'none' }, HOLD.to)
+    .fromTo(scope, { '--shade': 1 }, { '--shade': 0, duration: 0.045, ease: 'none', immediateRender: false }, HOLD.to)
     // The empty call keeps the timeline exactly one unit long.
     .set({}, {}, 1)
 }

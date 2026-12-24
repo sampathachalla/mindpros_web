@@ -4,20 +4,35 @@
  "status": "ACTIVE",
  "render_status": "PREVIEW",
  "owner_approved": false,
- "renderer": "live3d",
- "asset_version": "draft_v001",
- "previous_versions": [],
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [
+  "draft_v001"
+ ],
  "desktop": {
-  "type": "static",
-  "width": 1920,
-  "height": 1080,
-  "src": "draft_v001/card.glb"
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 240,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0222.webp"
  },
+ "mobile": {
+  "type": "frames",
+  "width": 480,
+  "height": 720,
+  "count": 240,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0222.webp"
+ },
+ "poster": "v001/desktop/frames/frame_0222.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
   "distance": "850vh"
  },
  "alt": "A graphics card put together from its parts: power stage, processor and memory, data lines, cooler and cover",
- "source": "Live 3D draft: approved HW-003_parts_v001, lightened with Hullyeah; movement in motion.js; not rendered"
+ "source": "LCG02_P06-C05_S01 client_s01.py, quick test pictures"
 }

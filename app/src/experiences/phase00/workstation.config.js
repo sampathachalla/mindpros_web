@@ -16,11 +16,16 @@ export const workstationConfig = {
   fit: 'smart',
   focal: { x: 0.5, y: 0.5 },
   maxCrop: 0.12,
+  // The move into the PC ends with the framing of the scenes inside.
+  arrive: { from: 0.75, fit: 'cover', focal: { x: 0.8, y: 0.5 } },
 }
+
+// Phones show the inside upright; PcEntrance.jsx blends over to it.
+export const workstationPhoneConfig = { ...workstationConfig, arrive: undefined }
 
 // Scroll moves the camera in to the PC, the same pictures as a click on it.
 export const workstationScroll = {
-  distance: '140vh',
+  distance: '300vh',
   pin: true,
   scrub: true,
 }

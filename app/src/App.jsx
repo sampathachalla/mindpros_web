@@ -1,11 +1,14 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import PageHeading from './components/PageHeading'
+import Follow from './core/rendering/Follow'
 import LenisProvider from './core/scrolling/LenisProvider'
 import SiteLayout from './layouts/SiteLayout'
 import { siteRoutes } from './routes/siteRoutes'
 import MasterWorkstation from './experiences/phase00/MasterWorkstation'
 import PcEntrance from './experiences/phase00/PcEntrance'
+import PcExit from './experiences/phase00/PcExit'
+import PcOverview from './experiences/phase00/PcOverview'
 import Hero from './experiences/LCG01-Identity/components/P01-C01-Hero'
 import CompanyIntroduction from './experiences/LCG01-Identity/components/P02-C01-CompanyIntroduction'
 import OperatingPhilosophy from './experiences/LCG01-Identity/components/P02-C02-OperatingPhilosophy'
@@ -13,7 +16,22 @@ import ConnectedDeliverySystem from './experiences/LCG02-Operations/components/P
 import EngagementModel from './experiences/LCG02-Operations/components/P03-C03-EngagementModel'
 import EngagementProcess from './experiences/LCG02-Operations/components/P01-C06-EngagementProcess'
 import ClientDeliveryCapabilities from './experiences/LCG02-Operations/components/P06-C05-ClientDeliveryCapabilities'
+import WorkingRelationship from './experiences/LCG02-Operations/components/P06-C06-WorkingRelationship'
 import LCG05Products from './experiences/LCG05-Products'
+
+// Inside the PC, in page order. Each starts on the last picture of the one before.
+const PC_SCENES = [
+  ['PC-OVERVIEW', PcOverview],
+  ['P01-C01', Hero],
+  ['P02-C01', CompanyIntroduction],
+  ['P02-C02', OperatingPhilosophy],
+  ['P01-C02', ConnectedDeliverySystem],
+  ['P03-C03', EngagementModel],
+  ['P01-C06', EngagementProcess],
+  ['P06-C05', ClientDeliveryCapabilities],
+  ['P06-C06', WorkingRelationship],
+  ['PC-EXIT', PcExit],
+]
 
 // Development previews (/dev/...), left out of production builds.
 const DevRoutes = import.meta.env.DEV ? lazy(() => import('./devtools/DevRoutes')) : null
@@ -28,7 +46,7 @@ export default function App() {
         <Route element={<LenisProvider><SiteLayout /></LenisProvider>}>
           <Route index element={siteRoutes.map(({ section }) => (
             section === 'section-1'
-              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><PcEntrance /><Hero fromDesk /><CompanyIntroduction /><OperatingPhilosophy /><ConnectedDeliverySystem /><EngagementModel /><EngagementProcess /><ClientDeliveryCapabilities /><LCG05Products /></div>
+              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><PcEntrance />{PC_SCENES.map(([id, Scene]) => <Follow key={id} sceneId={id}><Scene /></Follow>)}<LCG05Products /></div>
               : <section key={section} id={section} />
           ))} />
           {siteRoutes.filter(({ path }) => path !== '/').map(({ path, section }) => (

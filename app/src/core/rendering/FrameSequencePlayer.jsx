@@ -18,10 +18,21 @@ export function frameName(pattern, index) {
   return pattern.replace(/\{index(?::(\d+))?\}/, (_, pad) => String(index).padStart(Number(pad ?? 0), '0'))
 }
 
-export function targetFrameFor(progress, totalFrames) {
+// 'pace' (optional, in the manifest) lists [scroll progress, share of the pictures] pairs, so a move can slow down.
+export function targetFrameFor(progress, totalFrames, pace) {
   if (!(totalFrames > 0)) return 0
-  return Math.min(totalFrames - 1, Math.max(0, Math.round(clamp01(progress) * (totalFrames - 1))))
+  return Math.min(totalFrames - 1, Math.max(0, Math.round(along(pace, clamp01(progress)) * (totalFrames - 1))))
 }
+
+function along(pace, x, from = 0, to = 1) {
+  if (!pace) return x
+  const i = Math.max(1, pace.findIndex((p) => x <= p[from]))
+  const [a, b] = [pace[i - 1], pace[i]]
+  return a[to] + (b[to] - a[to]) * ((x - a[from]) / (b[from] - a[from]))
+}
+
+// The scroll progress at which a share of the pictures has played.
+export const progressAt = (share, pace) => along(pace, share, 1, 0)
 
 export default function FrameSequencePlayer({
   sceneId,
@@ -30,6 +41,7 @@ export default function FrameSequencePlayer({
   fit = 'smart',
   focal,
   maxCrop,
+  arrive, // { from, fit, focal }: the framing slides to this one between picture 'from' (0..1) and the last
   maxDPR = 2,
   firstFrame = 0,
   lastFrame,
@@ -58,8 +70,9 @@ export default function FrameSequencePlayer({
     const start = (variant.start ?? 0) + firstFrame
     let dirty = true
     let drawn = -1
-    let target = targetFrameFor(getScrollState(progressSceneId).progress, total)
+    let target = targetFrameFor(getScrollState(progressSceneId).progress, total, variant.pace)
     let rect = null
+    let endRect = null
     let cssSize = { width: 0, height: 0 }
     let posterHidden = false
 
@@ -82,6 +95,7 @@ export default function FrameSequencePlayer({
       canvas.style.width = `${box.width}px`
       canvas.style.height = `${box.height}px`
       rect = fitRect(box.width, box.height, variant.width, variant.height, { fit, focal: { x: fx, y: fy }, maxCrop })
+      endRect = arrive ? fitRect(box.width, box.height, variant.width, variant.height, arrive) : null
       onLayoutRef.current?.(rect, cssSize)
       Object.assign(stats, { canvasWidth: canvas.width, canvasHeight: canvas.height })
       dirty = true
@@ -91,7 +105,7 @@ export default function FrameSequencePlayer({
     resize()
 
     const setTarget = (progress, direction) => {
-      const next = targetFrameFor(progress, total)
+      const next = targetFrameFor(progress, total, variant.pace)
       stats.progress = progress
       if (next !== target) {
         target = next
@@ -111,7 +125,10 @@ export default function FrameSequencePlayer({
       const dpr = canvas.width / Math.max(1, cssSize.width)
       ctx.fillStyle = '#000'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.drawImage(entry.image, rect.x * dpr, rect.y * dpr, rect.width * dpr, rect.height * dpr)
+      const at = arrive ? clamp01((index / (total - 1) - arrive.from) / (1 - arrive.from)) : 0
+      const slide = at * at * (3 - 2 * at)
+      const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => (rect[k] + (slide ? (endRect[k] - rect[k]) * slide : 0)) * dpr)
+      ctx.drawImage(entry.image, x, y, w, h)
       drawn = index
       dirty = index !== target
       recordDraw(sceneId, performance.now() - t0)
@@ -136,7 +153,7 @@ export default function FrameSequencePlayer({
       preloader.dispose()
       cache.dispose()
     }
-  }, [sceneId, progressSceneId, variant, total, firstFrame, fit, fx, fy, maxCrop, maxDPR])
+  }, [sceneId, progressSceneId, variant, total, firstFrame, fit, fx, fy, maxCrop, arrive, maxDPR])
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">

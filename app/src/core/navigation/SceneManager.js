@@ -4,6 +4,9 @@
 import { COMPONENTS, LCGS, PHASE00, PATHWAYS, SEQUENTIAL_TRANSITIONS } from '../../config/registry.generated'
 import { forgetManifest, loadManifest } from '../../services/manifestService'
 
+// Scenes around the desk that are not one of the 42 components.
+const DESK_SCENES = { 'PC-OVERVIEW': 'phase00/pc-overview', 'PC-EXIT': 'phase00/pc-exit' }
+
 const releasers = new Map() // sceneId -> Set<fn>
 let activeScene = null
 let activeGroup = null
@@ -24,6 +27,7 @@ export function getPathway(id) {
 // The public/cinematic folder for any scene id.
 export function publicDirFor(sceneId) {
   if (sceneId === PHASE00.id) return PHASE00.publicDir
+  if (DESK_SCENES[sceneId]) return DESK_SCENES[sceneId]
   const component = getComponent(sceneId)
   if (component) return component.publicDir
   const pathway = getPathway(sceneId)

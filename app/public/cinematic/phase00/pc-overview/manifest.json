@@ -1,0 +1,88 @@
+{
+ "scene_id": "PC-OVERVIEW",
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "owner_approved": false,
+ "renderer": "frames",
+ "asset_version": "v001",
+ "previous_versions": [],
+ "desktop": {
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 25,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
+  "still": "v001/desktop/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.6,
+    0.035
+   ],
+   [
+    0.7,
+    0.14
+   ],
+   [
+    0.82,
+    0.4
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 480,
+  "height": 720,
+  "count": 25,
+  "start": 0,
+  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
+  "still": "v001/mobile/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    0
+   ],
+   [
+    0.6,
+    0.035
+   ],
+   [
+    0.7,
+    0.14
+   ],
+   [
+    0.82,
+    0.4
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "poster": "v001/desktop/frames/frame_0000.webp",
+ "fps": 30,
+ "duration": null,
+ "scroll": {
+  "distance": "240vh"
+ },
+ "alt": "Inside the MindPROS computer: pump, memory, motherboard, cables and graphics card",
+ "source": "3d website module/PHASE00/scripts/enter_pc.py, quick test pictures"
+}

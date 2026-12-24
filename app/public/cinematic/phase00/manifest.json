@@ -22,31 +22,75 @@
   "type": "frames",
   "width": 1920,
   "height": 1080,
-  "count": 30,
-  "start": 1,
-  "pattern": "v011/zoom/pc/frame_{index:04}.webp",
-  "poster": "v011/desktop/frames/frame_0000.webp"
+  "count": 97,
+  "start": 0,
+  "pattern": "v012/desktop/frames/frame_{index:04}.webp",
+  "poster": "v012/desktop/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.78,
+    0.86
+   ],
+   [
+    0.88,
+    0.945
+   ],
+   [
+    0.95,
+    0.985
+   ],
+   [
+    1,
+    1
+   ]
+  ]
  },
  "mobile": {
   "type": "frames",
   "width": 1280,
   "height": 720,
-  "count": 30,
-  "start": 1,
-  "pattern": "v011/zoom-mobile/pc/frame_{index:04}.webp",
-  "poster": "v011/mobile/frames/frame_0000.webp"
+  "count": 97,
+  "start": 0,
+  "pattern": "v012/mobile/frames/frame_{index:04}.webp",
+  "poster": "v012/mobile/frames/frame_0000.webp",
+  "pace": [
+   [
+    0,
+    0
+   ],
+   [
+    0.78,
+    0.86
+   ],
+   [
+    0.88,
+    0.945
+   ],
+   [
+    0.95,
+    0.985
+   ],
+   [
+    1,
+    1
+   ]
+  ]
  },
- "poster": "v011/desktop/frames/frame_0000.webp",
+ "poster": "v012/desktop/frames/frame_0000.webp",
  "thumbnail": "v003/thumbnail.webp",
  "anchors": "anchors.json",
  "fps": 30,
  "duration": null,
  "scroll": {
-  "distance": "140vh"
+  "distance": "300vh"
  },
- "camera": "CAM_FLY_TO",
+ "camera": "CAM_ENTER_PC",
  "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
- "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/fly_to.py, item pc (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
+ "source": "MW_P00_Master_v051.blend, 3d website module/PHASE00/scripts/enter_pc.py and join_enter_pc.py (Cycles 1920x1080; mobile: the same pictures at 1280x720)",
  "zoom": {
   "width": 1280,
   "height": 720,
@@ -58,9 +102,9 @@
    "pc": {
     "width": 1920,
     "height": 1080,
-    "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/pc/frame_{index:04}.webp"
+    "start": 0,
+    "count": 63,
+    "pattern": "v012/desktop/frames/frame_{index:04}.webp"
    },
    "monitor-left": {
     "width": 1920,
@@ -117,6 +161,15 @@
     "start": 1,
     "count": 30,
     "pattern": "v011/zoom/webcam/frame_{index:04}.webp"
+   }
+  },
+  "mobile": {
+   "pc": {
+    "width": 1280,
+    "height": 720,
+    "start": 0,
+    "count": 63,
+    "pattern": "v012/mobile/frames/frame_{index:04}.webp"
    }
   }
  },

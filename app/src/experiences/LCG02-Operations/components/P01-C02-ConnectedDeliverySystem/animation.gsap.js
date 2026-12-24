@@ -35,6 +35,7 @@ export function createAnimation({ gsap, scope }) {
   return timeline
     .fromTo(q('[data-closing]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.03 }, ENDING + 0.01)
     .to(q('[data-fade]'), { opacity: 0, duration: 0.025, ease: 'none' }, HOLD.to)
+    .to(scope, { '--shade': 0, duration: 0.025, ease: 'none' }, HOLD.to)
     // The empty call keeps the timeline exactly one unit long.
     .set({}, {}, 1)
 }
