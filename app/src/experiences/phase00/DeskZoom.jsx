@@ -15,6 +15,7 @@ import { getScrollState, onProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { assetUrl } from '../../services/manifestService'
 import { recordError } from '../../devtools/runtimeStats'
+import { useGovernmentLive } from '../LCG07-Government/group.config'
 import DeskScreens from './DeskScreens'
 
 const ZOOM_IN_SECONDS = 1.1
@@ -28,15 +29,22 @@ const INSIDE = {
   pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 4, label: 'Go inside the PC' },
   // The products opening has no scrubbed build to play through: a direct cut.
   'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
+  // The left monitor, once LCG07 is shown: its first picture is this close-up.
+  'monitor-left': { scene: 'P05-C01', trigger: null, label: 'Go inside the monitor' },
 }
 
 // Objects that stand for a part of the site show its name instead of their own.
-const TITLES = { pc: ['Explore MindPROS', 'Identity & Operations'] }
+const TITLES = {
+  pc: ['Explore MindPROS', 'Identity & Operations'],
+  'monitor-left': ['Government', 'Technology Services'],
+}
 
 export default function DeskZoom() {
   const { config, manifest, anchors, stageEl, layout } = useScene()
   const { mobile } = useDeviceProfile()
   const zoom = manifest?.zoom
+  const governmentLive = useGovernmentLive()
+  const leadsOn = (id) => id !== 'monitor-left' || governmentLive
   const [atStart, setAtStart] = useState(true)
   const [active, setActive] = useState(null)
   // An object's own pictures for this screen where they exist.
@@ -226,7 +234,7 @@ export default function DeskZoom() {
   const targets = anchors.filter((a) => Array.isArray(a.box) && a.box.length === 4)
   const showing = phase === 'moving' || phase === 'open'
   const label = targets.find((a) => a.id === active)?.label
-  const canEnter = Boolean(INSIDE[active]) && phase === 'open'
+  const canEnter = Boolean(INSIDE[active]) && leadsOn(active) && phase === 'open'
 
   return createPortal(
     <>
@@ -250,8 +258,8 @@ export default function DeskZoom() {
               }}
             >
               <span className="mp-zoom-label" aria-hidden="true">
-                {active === a.id ? 'Loading…' : TITLES[a.id]?.[0] ?? a.label}
-                {active !== a.id && TITLES[a.id] && <span>{TITLES[a.id][1]}</span>}
+                {active === a.id ? 'Loading…' : (leadsOn(a.id) && TITLES[a.id]?.[0]) || a.label}
+                {active !== a.id && leadsOn(a.id) && TITLES[a.id] && <span>{TITLES[a.id][1]}</span>}
               </span>
             </button>
           )
