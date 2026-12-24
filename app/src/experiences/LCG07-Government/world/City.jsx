@@ -7,6 +7,7 @@ import { Sparkles } from '@react-three/drei'
 import { clock, CUT, mix, ss, story } from '../story/clock'
 import Details from './Details'
 import { During, LightPart } from './Light'
+import Logo from './Logo'
 import { useSurfaceTextures } from './materials'
 import { Part } from './models'
 
@@ -110,6 +111,7 @@ export default function City() {
       <Sky />
       <Ground />
       <Plot />
+      <Logo />
       <LightPart name="city_streets" update={cityLight(0.6)} />
       <During from={0} to={100}>
         <Sparkles count={260} scale={[104, 20, 104]} position={[0, 11, 0]} size={26} speed={0.25} opacity={0.35} color="#9fd8ff" />
