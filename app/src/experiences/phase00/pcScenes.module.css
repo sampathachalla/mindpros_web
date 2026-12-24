@@ -5,6 +5,7 @@
 
 .overlay {
   composes: overlay from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
+  z-index: 1; /* above the turning fans */
 }
 
 .shade {

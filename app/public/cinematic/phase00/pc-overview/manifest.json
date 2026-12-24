@@ -5,16 +5,18 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v001",
- "previous_versions": [],
+ "asset_version": "v002",
+ "previous_versions": [
+  "v001"
+ ],
  "desktop": {
   "type": "frames",
   "width": 1280,
   "height": 720,
   "count": 25,
   "start": 0,
-  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
-  "still": "v001/desktop/frames/frame_0000.webp",
+  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "still": "v002/desktop/frames/frame_0000.webp",
   "pace": [
    [
     0,
@@ -40,7 +42,18 @@
     1,
     1
    ]
-  ]
+  ],
+  "idle": {
+   "pattern": "idle_v001/desktop/idle_{index:02}.webp",
+   "count": 30,
+   "fps": 24,
+   "box": [
+    0.22109,
+    0.72917,
+    0.78047,
+    1.0
+   ]
+  }
  },
  "mobile": {
   "type": "frames",
@@ -48,8 +61,8 @@
   "height": 720,
   "count": 25,
   "start": 0,
-  "pattern": "v001/mobile/frames/frame_{index:04}.webp",
-  "still": "v001/mobile/frames/frame_0000.webp",
+  "pattern": "v002/mobile/frames/frame_{index:04}.webp",
+  "still": "v002/mobile/frames/frame_0000.webp",
   "pace": [
    [
     0,
@@ -75,9 +88,20 @@
     1,
     1
    ]
-  ]
+  ],
+  "idle": {
+   "pattern": "idle_v001/mobile/idle_{index:02}.webp",
+   "count": 30,
+   "fps": 24,
+   "box": [
+    0.15833,
+    0.47083,
+    0.725,
+    0.63611
+   ]
+  }
  },
- "poster": "v001/desktop/frames/frame_0000.webp",
+ "poster": "v002/desktop/frames/frame_0000.webp",
  "fps": 30,
  "duration": null,
  "scroll": {

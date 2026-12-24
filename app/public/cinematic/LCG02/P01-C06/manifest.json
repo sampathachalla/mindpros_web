@@ -5,8 +5,12 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v003",
- "previous_versions": ["v001", "v002"],
+ "asset_version": "v004",
+ "previous_versions": [
+  "v001",
+  "v002",
+  "v003"
+ ],
  "desktop": {
   "type": "frames",
   "width": 1280,
@@ -22,8 +26,8 @@
   "height": 720,
   "count": 240,
   "start": 0,
-  "pattern": "v003/mobile/frames/frame_{index:04}.webp",
-  "still": "v003/mobile/frames/frame_0222.webp"
+  "pattern": "v004/mobile/frames/frame_{index:04}.webp",
+  "still": "v004/mobile/frames/frame_0222.webp"
  },
  "poster": "v003/desktop/frames/frame_0222.webp",
  "fps": 30,
@@ -33,5 +37,5 @@
  },
  "camera": "CAM_PHILOSOPHY",
  "alt": "The cooling loop put together: pump, radiator with three running fans and two hoses, the coolant glowing blue all the way round",
- "source": "LCG02_P01-C06_S01 process_s01.py, quick test pictures (Cycles 960x540, 48 samples); phone pictures scaled from desktop"
+ "source": "LCG02_P01-C06_S01 process_s01.py, quick test pictures (Cycles 960x540, 48 samples); phone pictures v004: own phone camera, quick test pictures"
 }

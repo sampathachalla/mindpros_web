@@ -47,7 +47,18 @@
     1,
     1
    ]
-  ]
+  ],
+  "idle": {
+   "pattern": "idle_v001/desktop/idle_{index:02}.webp",
+   "count": 10,
+   "fps": 24,
+   "box": [
+    0.75365,
+    0.43333,
+    0.93073,
+    0.78704
+   ]
+  }
  },
  "mobile": {
   "type": "frames",
@@ -78,7 +89,18 @@
     1,
     1
    ]
-  ]
+  ],
+  "idle": {
+   "pattern": "idle_v001/mobile/idle_{index:02}.webp",
+   "count": 10,
+   "fps": 24,
+   "box": [
+    0.75703,
+    0.43194,
+    0.93203,
+    0.78889
+   ]
+  }
  },
  "poster": "v012/desktop/frames/frame_0000.webp",
  "thumbnail": "v003/thumbnail.webp",
