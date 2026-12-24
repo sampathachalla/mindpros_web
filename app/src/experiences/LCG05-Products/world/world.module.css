@@ -12,6 +12,11 @@
   width: 1600px;
   height: 900px;
   pointer-events: none;
+  /* Its own compositor layer, drawn once at its own size: the camera's moving
+     3D transform then only moves the finished pixels instead of redrawing the
+     whole story (with its blurs) at a new scale every frame. */
+  will-change: transform;
+  contain: strict;
 }
 
 .screen > svg {

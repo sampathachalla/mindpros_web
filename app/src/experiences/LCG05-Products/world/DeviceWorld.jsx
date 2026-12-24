@@ -28,9 +28,12 @@ const N = PRODUCTS.length
 const DEVICES = [null, Kiosk, Tablet, Rack, Phone]
 const BG = '#04080f'
 const SHIFT = 0.2 // the subject sits right of centre, clear of the copy
-const FEED_FPS = 20 // copies for the small device screens only
-const TEX_W = 1600
-const TEX_H = 900
+// The copy for the small device screens: drawn small (they are a few
+// centimetres wide), and only while the camera is on the device, so it never
+// competes with the main story or the scroll.
+const FEED_FPS = 20
+const TEX_W = 640
+const TEX_H = 360
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const smooth = (a, b, v) => {
@@ -106,17 +109,20 @@ function useStoryTexture() {
   }, [])
 }
 
-function StoryFeed({ source, feed }) {
-  const state = useRef({ busy: false, wait: 0, img: new Image(), xml: new XMLSerializer() })
+function StoryFeed({ source, feed, view }) {
+  const state = useRef({ busy: false, wait: 0, primed: 0, img: new Image(), xml: new XMLSerializer() })
   useFrame((_, dt) => {
     const f = state.current
     f.wait -= dt
     if (f.busy || f.wait > 0) return
+    // One copy at the start, then only while a device close-up is on screen.
+    if (f.primed > 0 && view.current < 0.02) return
+    f.primed += 1
     const svg = source.current?.querySelector('svg')
     if (!svg) return
     f.wait = 1 / FEED_FPS
     f.busy = true
-    const markup = f.xml.serializeToString(svg).replace('<svg', '<svg width="1600" height="900"')
+    const markup = f.xml.serializeToString(svg).replace('<svg', `<svg width="${TEX_W}" height="${TEX_H}"`)
     const url = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml' }))
     const done = () => {
       URL.revokeObjectURL(url)
@@ -170,7 +176,7 @@ function cameraPose(v) {
 const eye = new Vector3()
 const look = new Vector3()
 
-function CameraRig({ s, pointer, dof }) {
+function CameraRig({ s, pointer, dof, view }) {
   const { camera, size } = useThree()
   const current = useRef({ eye: new Vector3(0, 1.8, 5), look: new Vector3(0, 1.45, 0), ready: false })
 
@@ -185,6 +191,7 @@ function CameraRig({ s, pointer, dof }) {
     const { pose: p, bump } = cameraPose(s.current)
     const r = p.r + 1.2 * bump
     const m = p.m * (1 - bump)
+    view.current = m
     // Smaller parallax in a close-up, where a centimetre shows.
     const px = pointer.current.x * mix(0.04, 0.015, m)
     const py = pointer.current.y * mix(0.08, 0.02, m)
@@ -329,12 +336,13 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
   const feed = useStoryTexture()
   const source = useRef(null)
   const dof = useRef(null)
+  const view = useRef(0) // 0 on the story display, 1 in a device close-up
   return (
     <WorldBoundary onFail={onFail}>
       <div className={styles.world} data-world>
         <Canvas
           frameloop={active ? 'always' : 'never'}
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           gl={{ antialias: false, powerPreference: 'high-performance' }}
           camera={{ fov: 32, near: 0.03, far: 60, position: [0, 1.8, 5] }}
         >
@@ -352,10 +360,10 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
             <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} />
           </LiveScreen>
           <ScreenGlow index={index} />
-          <StoryFeed source={source} feed={feed} />
-          <CameraRig s={s} pointer={pointer} dof={dof} />
+          <StoryFeed source={source} feed={feed} view={view} />
+          <CameraRig s={s} pointer={pointer} dof={dof} view={view} />
           <EffectComposer multisampling={0}>
-            <N8AO halfRes aoRadius={0.4} intensity={2.2} distanceFalloff={0.8} quality="medium" />
+            <N8AO halfRes aoRadius={0.4} intensity={2.2} distanceFalloff={0.8} quality="performance" />
             <DepthOfField ref={dof} target={[0, 1.45, 0]} worldFocusRange={1.2} bokehScale={1.4} />
             <Bloom mipmapBlur luminanceThreshold={0.95} luminanceSmoothing={0.1} intensity={0.35} />
             <ToneMapping mode={ToneMappingMode.NEUTRAL} />
