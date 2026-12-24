@@ -11,8 +11,6 @@
 //   /dev/lcg/05/P04-C03        LCG05 Solution categories
 //   /dev/lcg/05/P04-C02        LCG05 Five Product Showcase (with P04-C04 details)
 //   /dev/lcg/05/P04-C05        LCG05 AI product capabilities
-//   /dev/lcg/07/P05-C01        LCG07 Government introduction (live 3D)
-//   /dev/lcg/07/parts          LCG07 left monitor parts, close up
 //   /dev/review                close-up assets approved by the owner
 import { useEffect } from 'react'
 import AssetReview from './review/AssetReview'
@@ -29,8 +27,6 @@ import ProductsIntroduction from '../experiences/LCG05-Products/components/P04-C
 import FiveProductShowcase from '../experiences/LCG05-Products/components/P04-C02-FiveProductShowcase'
 import SolutionCategories from '../experiences/LCG05-Products/components/P04-C03-SolutionCategories'
 import AIProductCapabilities from '../experiences/LCG05-Products/components/P04-C05-AIProductCapabilities'
-import GovernmentIntroduction from '../experiences/LCG07-Government/components/P05-C01-GovernmentIntroduction'
-import LCG07PartsReview from '../experiences/LCG07-Government/PartsReview'
 import '../styles/cinematic.css'
 
 export default function DevRoutes() {
@@ -52,8 +48,6 @@ export default function DevRoutes() {
         <Route path="lcg/05/P04-C03" element={<SolutionCategories />} />
         <Route path="lcg/05/P04-C02" element={<FiveProductShowcase />} />
         <Route path="lcg/05/P04-C05" element={<AIProductCapabilities />} />
-        <Route path="lcg/07/P05-C01" element={<GovernmentIntroduction />} />
-        <Route path="lcg/07/parts" element={<LCG07PartsReview />} />
         <Route path="review" element={<AssetReview />} />
         <Route path="*" element={<p className="p-8 font-mono text-sm text-slate-400">Unknown dev route.</p>} />
       </Routes>

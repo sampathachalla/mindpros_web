@@ -8,8 +8,6 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import { useScene } from '../../core/rendering/SceneContext'
 import { recordError, sceneStats } from '../../devtools/runtimeStats'
 import { assetUrl } from '../../services/manifestService'
-import GovernmentWallpaper from '../LCG07-Government/GovernmentWallpaper'
-import { useGovernmentLive } from '../LCG07-Government/group.config'
 import MainDashboard from './MainDashboard'
 import { cornersToMatrix3d, placeCorners } from './screenGeometry'
 
@@ -18,7 +16,7 @@ const picture = (file) => <img src={`${import.meta.env.BASE_URL}cinematic/phase0
 // Back to front: the main monitor stands in front of the left one.
 // The main screen is dark until the visitor clicks the main monitor.
 const SCREENS = [
-  { id: 'left', width: 576, height: 1024, content: (mainOn, governmentLive) => (governmentLive ? <GovernmentWallpaper /> : picture('left.webp')) },
+  { id: 'left', width: 576, height: 1024, content: () => picture('left.webp') },
   { id: 'main', width: 1024, height: 576, content: (mainOn) => <MainDashboard on={mainOn} /> },
 ]
 
@@ -38,7 +36,6 @@ export default function DeskScreens({ getZoom }) {
   const [places, setPlaces] = useState(null)
   // Once on, the dashboard stays on for the rest of the visit.
   const [mainOn, setMainOn] = useState(false)
-  const governmentLive = useGovernmentLive()
   const refs = useRef({})
   const src = manifest?.screens?.src
   const rect = layout?.rect
@@ -82,7 +79,7 @@ export default function DeskScreens({ getZoom }) {
   if (!places) return null
   return SCREENS.map(({ id, width, height, content }) => (
     <div key={id} ref={(el) => { refs.current[id] = el }} className="mp-desk-screen" style={{ width, height }} aria-hidden="true">
-      {content(mainOn, governmentLive)}
+      {content(mainOn)}
     </div>
   ))
 }
