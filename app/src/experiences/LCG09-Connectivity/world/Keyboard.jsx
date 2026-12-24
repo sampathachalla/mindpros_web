@@ -2,9 +2,9 @@
 // and lights each key from two numbers in keyPlaces (story/keys.js fills them).
 // In the key meshes uv.x is the key's number and uv.y the height in the cap.
 import { useFrame } from '@react-three/fiber'
-import { clock, goTo, story } from '../story/clock'
+import { clock, play, story } from '../story/clock'
 import { form, openForm } from '../story/form'
-import { deckLift, KEY, placeKeys } from '../story/keys'
+import { deckLift, DIVE, KEY, placeKeys } from '../story/keys'
 import { useModel } from './models'
 
 const COUNT = story.keys.length
@@ -16,7 +16,7 @@ const deck = { value: 0 } // the keys and their plate, lifted over the world ins
 // about to touch the lens is left out.
 const NEAR_KEYS = 'if (cameraPosition.y < .8 + uDeck && distance(vAtW, cameraPosition) < .62) discard;'
 const NEAR_STEMS = 'if (cameraPosition.y < .8 + uDeck && distance(vAtW, cameraPosition) < 1.6) discard;'
-const NEAR_CASE = 'if (cameraPosition.y < .75 + uDeck && distance(vAtW.xz, cameraPosition.xz) < .55 + uDeck && vAtW.y > -.2) discard;'
+const NEAR_CASE = 'if (cameraPosition.y < .75 + uDeck && distance(vAtW.xz, cameraPosition.xz) < .55 + uDeck * 1.7 && vAtW.y > -.2) discard;'
 // Lifted, the plate opens like an iris around us, so the keys are seen from below.
 const NEAR_PLATE = 'if (cameraPosition.y < .75 + uDeck && distance(vAtW.xz, cameraPosition.xz) < .55 + uDeck * 12. && vAtW.y > -.2) discard;'
 const NO_TOWER = 'if (vKey.x < .5) discard;'
@@ -79,8 +79,9 @@ const MESHES = [
   ['c_window', { color: '#000000' }, rooms],
 ]
 
-// The special keys can be clicked: each goes to its own scene, Enter to the form.
-const DOORS = { LCMD: 33, F5: 53.8, F6: 57.8, F7: 61.8, F8: 65.8, UP: 75.4, LEFT: 79.4, RIGHT: 83.4, DOWN: 87.4, ENTER: 0 }
+// The special keys can be clicked: the key presses and takes us inside to its scene
+// [play from, to]. Enter opens the form.
+const DOORS = { LCMD: [32.2, 36.8], ENTER: [], ...Object.fromEntries(Object.values(DIVE).map(({ id, at }) => [id, [at - 0.25, at + 1.9]])) }
 const point = (on) => () => { document.body.style.cursor = on ? 'pointer' : '' }
 
 export default function Keyboard() {
@@ -96,14 +97,15 @@ export default function Keyboard() {
           <meshStandardMaterial {...material} {...shader} />
         </mesh>
       ))}
-      {Object.entries(DOORS).map(([id, at]) => (
+      {Object.entries(DOORS).map(([id, way]) => (
         <mesh
           key={id}
           position={[KEY[id].x, 0.5, KEY[id].z]}
           onClick={(e) => {
             e.stopPropagation()
+            if (deck.value > 0.05) return // inside, the keys are out of reach
             if (id === 'ENTER') openForm()
-            else goTo(at)
+            else play(...way)
           }}
           onPointerOver={point(true)}
           onPointerOut={point(false)}

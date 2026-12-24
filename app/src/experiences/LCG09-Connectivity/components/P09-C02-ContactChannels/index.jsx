@@ -12,7 +12,7 @@ export function Overlay() {
   const still = useContext(StillContext)
   return (
     <>
-      <Cue from={51.7} to={53.1}><h2 className={text.title}>{title}</h2></Cue>
+      <Cue from={51.7} to={52.9}><h2 className={text.title}>{title}</h2></Cue>
       {channels.map(({ title: channel, body, href, from, to }) => (
         <Cue key={channel} from={from} to={to}>
           <h3 className={text.title}>{href ? <a href={href}>{channel}</a> : channel}</h3>

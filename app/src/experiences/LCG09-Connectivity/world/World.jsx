@@ -5,8 +5,8 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import { Bloom, DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
-import { cameraAt, clock, level, mix, pop, ss } from '../story/clock'
-import { KEY } from '../story/keys'
+import { cameraAt, clock, level, pop, story } from '../story/clock'
+import { inside } from '../story/keys'
 import Introduction from '../components/P09-C01-ContactIntroduction/Scene'
 import Presence from '../components/P09-C05-GlobalPresence/Scene'
 import Channels from '../components/P09-C02-ContactChannels/Scene'
@@ -22,12 +22,8 @@ const WIDE = 1.7 // narrower pictures open the view instead of cutting the sides
 function subject(T) {
   if (T > 16 && T < 29) return [-5.25, 3.2, 2.93, 0.9 * pop(T, 16.5, 29)]
   if (T > 33.5 && T < 49) return [-8.85, 1.5, 3.42, 0.3 * pop(T, 33.6, 49)]
-  if (T > 52 && T < 71) return [mix(KEY.F5.x, KEY.F8.x, ss(56, 65, T)) - 0.9, 2.5, -1.2, pop(T, 52.4, 71)]
-  if (T > 74 && T < 90.5) {
-    const i = Math.min(3, Math.max(0, Math.floor((T - 74.2) / 4)))
-    const key = KEY[['UP', 'LEFT', 'RIGHT', 'DOWN'][i]]
-    return [key.x - 0.9, 2.6, key.z + 1.2, 1.3 * pop(T, 74.2, 90.4)]
-  }
+  const dive = story.dives.find(({ at }) => T > at && T < at + 4)
+  if (dive) return [dive.stage[0] - 1.1, 1.5, dive.stage[2] + 1.5, (T < 72 ? 1.6 : 3) * inside(T)]
   if (T > 97 && T < 118) return [0.95, 2.8, 3.13, 1.1 * pop(T, 97, 118)]
   return [0, 3, 0, 0]
 }

@@ -1,20 +1,25 @@
 // LCG09 · how high every key stands and how brightly it is lit at a story time.
-import { clamp, h1, pop, spring, ss, story } from './clock'
+import { clamp, h1, spring, ss, story } from './clock'
 
 const { keys, recall } = story
 export const KEY = Object.fromEntries(keys.map((k) => [k.id, k]))
 export const TOP = 0.69 // where things stand on a key at rest
 const ENTER_PRESS = 113.95
 const CITY = Object.fromEntries(story.city.map((c) => [c.key, c]))
-const ARROWS = { UP: 74.3, LEFT: 78.3, RIGHT: 82.3, DOWN: 86.3 }
 
 const dip = (x) => {
   if (x <= -0.06 || x >= 0.45) return 0
   return x < 0 ? ss(-0.06, 0, x) : 1 - ss(0.1, 0.36, x)
 }
-export const arrowLift = (id, T) => 0.22 * pop(T, ARROWS[id], ARROWS[id] + 4.1, 0.5)
-// How far the keys have lifted off the board while we are in the world inside.
-export const deckLift = (T) => 2.7 * ss(33.5, 35.3, T) * (1 - ss(47.3, 48.9, T))
+// Pressing a special key takes us through it into the keyboard. The keys lift off
+// the board, its scene plays there, the keys come down: [up from, to, down from, to, how high].
+export const DIVE = Object.fromEntries(story.dives.map((d) => [d.id, d]))
+const LIFTS = [[33.5, 35.3, 47.3, 48.9, 2.7], ...story.dives.map(({ at }) => [at + 0.1, at + 1.05, at + 3.4, at + 3.9, 1.9])]
+const most = (T, height) => LIFTS.reduce((v, [a, b, c, d, h]) => Math.max(v, (height ? h : 1) * ss(a, b, T) * (1 - ss(c, d, T))), 0)
+export const inside = (T) => most(T, false) // 0 on top of the keys, 1 in the world inside
+export const deckLift = (T) => most(T, true)
+// The scene of a key has its own time: it waits for the way in and is over before the way out.
+export const sceneTime = (id) => (T) => DIVE[id].at + (T - DIVE[id].at - 0.6) * 1.35
 export const enterOpen = (T) => ss(97, 98.6, T) * (1 - ss(113.2, 113.8, T))
 
 // Enter only goes down when the visitor prepared a draft.
@@ -23,7 +28,6 @@ export function heightOf(k, T, drafted) {
   for (const at of k.press) down = Math.max(down, dip(T - at))
   if (k.zone === 4 && drafted) down = Math.max(down, dip(T - ENTER_PRESS))
   let y = -0.15 * down
-  if (ARROWS[k.id]) y += arrowLift(k.id, T)
   if (k.zone === 4) y += 1.18 * enterOpen(T)
   return y
 }
@@ -46,7 +50,7 @@ function litOf(k, T, form, now) {
   }
   if (CITY[k.id]) lit = Math.max(lit, 0.5 * ss(25.2, 26, T) * (1 - ss(28, 29.5, T)))
   // From below, light leaks around every key.
-  lit = Math.max(lit, (0.3 + 0.25 * h1(k.x * 3.7 + k.z * 9.1)) * ss(33.6, 35, T) * (1 - ss(47.3, 48.6, T)) * (k.zone === 4 ? 0 : 1))
+  lit = Math.max(lit, (0.3 + 0.25 * h1(k.x * 3.7 + k.z * 9.1)) * inside(T) * (k.zone === 4 ? 0 : 1))
   if (k.zone === 4) {
     lit = 0.75 * ss(95.3, 96.6, T)
     if (form.drafted) {

@@ -9,6 +9,8 @@ import story from './story.json'
 
 export { story }
 const VH_PER_SECOND = 26 // scroll length: share of the screen height per story second
+const DIVE_VH = 52 // slower on the way in and out of the keyboard
+const INSIDE_VH = 34
 const HOLD_VH = 150 // the form is open and the story waits
 export const [HOLD, RESUME] = story.hold
 export const FORM_AT = HOLD + 1
@@ -61,15 +63,28 @@ export const level = (name, T) => levels[name](T)[0]
 
 export const SCENES = Object.entries(story.scenes).map(([id, [from, to]]) => ({ id, from, to }))
 
+const pace = (T) => {
+  if (story.dives.some(({ at }) => T >= at - 0.6 && T < at + 1.1)) return DIVE_VH
+  return story.dives.some(({ at }) => T >= at && T < at + 3.4) ? INSIDE_VH : VH_PER_SECOND
+}
+// [story time, scroll length in vh from the start], straight lines in between.
+const MARKS = []
+for (const T of [0, HOLD, RESUME, story.dur, ...story.dives.flatMap(({ at }) => [at - 0.6, at + 1.1, at + 3.4])].sort((a, b) => a - b)) {
+  const [from, length] = MARKS.at(-1) ?? [0, 0]
+  MARKS.push([T, length + (from === HOLD ? HOLD_VH : (T - from) * pace((from + T) / 2))])
+}
+const lookUp = (v, a, b) => {
+  const i = MARKS.findIndex((m, n) => n > 0 && m[a] >= v)
+  const [p, q] = [MARKS.at(i < 0 ? -2 : i - 1), MARKS.at(i)]
+  return mix(p[b], q[b], clamp((v - p[a]) / (q[a] - p[a])))
+}
+
 // Scroll length in vh from the start of the story to time T.
-const lengthTo = (T) => T * VH_PER_SECOND + clamp(T - HOLD, 0, RESUME - HOLD) * (HOLD_VH / (RESUME - HOLD) - VH_PER_SECOND)
+const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
 export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
 
 function timeAt({ from, to }, progress) {
-  const y = lengthTo(from) + progress * sceneLength({ from, to })
-  if (y <= lengthTo(HOLD)) return y / VH_PER_SECOND
-  if (y <= lengthTo(RESUME)) return HOLD + ((y - lengthTo(HOLD)) / HOLD_VH) * (RESUME - HOLD)
-  return RESUME + (y - lengthTo(RESUME)) / VH_PER_SECOND
+  return lookUp(lengthTo(from) + progress * sceneLength({ from, to }), 1, 0)
 }
 
 // The one source of truth. T follows the scroll with a little weight.
@@ -109,8 +124,9 @@ export function onStory(fn) {
   return () => listeners.delete(fn)
 }
 
-// Moves the page to a story time. False when there is no scroll story (still pages).
-export function goTo(T) {
+let stopPlaying = null
+
+function jump(T) {
   const scene = SCENES.find((s) => T <= s.to) ?? SCENES.at(-1)
   const trigger = getGSAP().ScrollTrigger.getById(`scene:${scene.id}`)
   if (!trigger) return false
@@ -118,16 +134,24 @@ export function goTo(T) {
   return true
 }
 
-// Plays the page itself, one story second per second. Any wheel, touch or arrow
+// Moves the page to a story time. False when there is no scroll story (still pages).
+export function goTo(T) {
+  stopPlaying?.()
+  return jump(T)
+}
+
+// Plays the page itself, one story second per second, slower through the keys. Any wheel, touch or arrow
 // key stops it, so the visitor always has the scroll. Returns a stop function.
 const KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End']
 export function play(from, to, onEnd) {
+  stopPlaying?.()
   let T = from
   let unsubscribe = null
   const stop = () => {
     if (!unsubscribe) return
     unsubscribe()
     unsubscribe = null
+    stopPlaying = null
     window.removeEventListener('wheel', stop)
     window.removeEventListener('touchmove', stop)
     window.removeEventListener('keydown', onKey)
@@ -137,12 +161,13 @@ export function play(from, to, onEnd) {
     if (KEYS.includes(e.key)) stop()
   }
   unsubscribe = subscribeFrame((_, ms) => {
-    T = Math.min(to, T + Math.min(100, ms) / 1000)
-    goTo(T)
+    T = Math.min(to, T + (Math.min(100, ms) / 1000) * (VH_PER_SECOND / pace(T)))
+    jump(T)
     if (T >= to) stop()
   })
   window.addEventListener('wheel', stop, { passive: true })
   window.addEventListener('touchmove', stop, { passive: true })
   window.addEventListener('keydown', onKey)
+  stopPlaying = stop
   return stop
 }

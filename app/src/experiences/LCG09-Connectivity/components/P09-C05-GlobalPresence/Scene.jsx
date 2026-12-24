@@ -7,6 +7,7 @@ import { useTexture } from '@react-three/drei'
 import { clamp, clock, ease, h1, mix, pop, spring, ss, story } from '../../story/clock'
 import { offices } from '../../story/offices'
 import { Glows, Trace } from '../../world/light'
+import { BOARD, BoardLight } from '../../world/Inside'
 import { Part } from '../../world/models'
 import { COOL, grow } from '../../world/shapes'
 
@@ -38,7 +39,6 @@ const LINKS = [[0, 1, 40.1, 0.03], [1, 2, 41.4, 0.02], [2, 0, 42.4, 0.014], [0, 
   }))
 
 // The way out: light runs along the circuit board under the keys, towards F5.
-const BOARD = -0.332 // just above the board
 const copper = (i) => {
   const lane = (i - 9) * 0.17 + (h1(i) - 0.5) * 0.06
   const turn = -6.9 + h1(i + 20) * 1.6
@@ -51,27 +51,6 @@ const COPPER = Array.from({ length: 19 }, (_, i) => copper(i))
 const WARM_COPPER = COPPER.filter((_, i) => i % 3 !== 1)
 const COOL_COPPER = COPPER.filter((_, i) => i % 3 === 1)
 const copperLight = (T) => [ss(47.8, 49.9, T), 0.8 * (1 - ss(51.2, 51.9, T))]
-
-// The board under the globe: lines leave a ring of light in all directions.
-const [CX, , CZ] = CENTRE
-const RINGS = [0.36, 0.52].map((r) => Array.from({ length: 65 }, (_, i) => [CX + Math.cos((i / 64) * Math.PI * 2) * r, BOARD, CZ + Math.sin((i / 64) * Math.PI * 2) * r]))
-const RAYS = Array.from({ length: 44 }, (_, i) => {
-  const a = Math.round((i / 44) * 8) * (Math.PI / 4) // boards only know eight directions
-  const start = (i / 44) * Math.PI * 2
-  const [x, z] = [CX + Math.cos(start) * 0.52, CZ + Math.sin(start) * 0.52]
-  const one = 0.35 + h1(i + 80) * 1.1
-  const b = a + (h1(i + 90) > 0.5 ? 1 : -1) * (Math.PI / 4)
-  const two = one + 0.4 + h1(i + 100) * 1.4
-  const p = [x + Math.cos(a) * one, z + Math.sin(a) * one]
-  const q = [p[0] + Math.cos(b) * (two - one), p[1] + Math.sin(b) * (two - one)]
-  const far = 1.5 + h1(i + 110) * 5
-  return [[x, BOARD, z], [p[0], BOARD, p[1]], [q[0], BOARD, q[1]], [q[0] + Math.cos(a) * far, BOARD, q[1] + Math.sin(a) * far]]
-    .map(([px, y, pz]) => [clamp(px, -11, 11), y, clamp(pz, -2.9, 3.05)])
-})
-const WARM_RAYS = RAYS.filter((_, i) => i % 3 === 0)
-const COOL_RAYS = RAYS.filter((_, i) => i % 3 !== 0)
-const rayLight = (T) => [ss(33.2, 35, T), 0.7 * (1 - ss(47.6, 48.8, T))]
-const ringLight = (T) => [ss(33.2, 33.9, T), 1 - ss(47.6, 48.6, T)]
 
 function officeLight(T, put) {
   if (settled(T) === 0) return
@@ -160,9 +139,8 @@ export default function Presence() {
         <Trace key={start} lines={lines} width={0.0038} base={0.9} update={(T) => [ss(start, start + 0.8, T), 1.5 * settled(T)]} />
       ))}
       <Glows count={offices.length} update={officeLight} />
-      <Trace lines={RINGS} width={0.012} tint={COOL} base={0.9} update={ringLight} />
-      <Trace lines={WARM_RAYS} width={0.009} update={rayLight} />
-      <Trace lines={COOL_RAYS} width={0.009} tint={COOL} update={rayLight} />
+      <BoardLight x={CENTRE[0]} z={CENTRE[2]} radius={0.52} from={33.2} to={47.6} />
+
       <Trace lines={WARM_COPPER} width={0.008} update={copperLight} />
       <Trace lines={COOL_COPPER} width={0.008} tint={COOL} update={copperLight} />
       <Labels />

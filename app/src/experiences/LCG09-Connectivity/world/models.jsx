@@ -4,7 +4,7 @@ import { useGLTF } from '@react-three/drei'
 
 const BASE = `${import.meta.env.BASE_URL}cinematic/LCG09/_group/v001/`
 const DRACO = `${import.meta.env.BASE_URL}draco/`
-const FILES = { keyboard: `${BASE}keyboard.glb`, parts: `${BASE}parts.glb` }
+const FILES = { keyboard: `${BASE}keyboard.glb`, parts: `${import.meta.env.BASE_URL}cinematic/LCG09/_group/v002/parts.glb` }
 
 // eslint-disable-next-line react/only-export-components
 export const useModel = (name) => useGLTF(FILES[name], DRACO, false)
@@ -25,7 +25,7 @@ const SURFACES = {
   dark: { color: '#12161e', roughness: 0.35 },
   glass: { color: '#9fc4e6', roughness: 0.08, transparent: true, opacity: 0.14, depthWrite: false, side: 2 },
 }
-// The small pictures above F5 to F8 are made of light. Helpers are cooler than
+// The pictures inside F5 to F8 are made of light. Helpers are cooler than
 // the one who leads.
 const LOOKS = {
   light: {
