@@ -127,7 +127,7 @@ function Credential({ index, object }) {
     path.current = lit
   })
   const parts = object === 'people'
-    ? FIGURES.map(([x, y, z, s]) => <Part key={x} name="k_person" surface="steel" position={[x, y, z]} scale={s} />)
+    ? FIGURES.map(([x, y, z, s], i) => <Part key={x} name={['k_person', 'k_person_c', 'k_person_b'][i]} surface="suit" position={[x, y, z]} scale={s} />)
     : (
       <>
         <Part name={`k_${object}_body`} surface="steel" />

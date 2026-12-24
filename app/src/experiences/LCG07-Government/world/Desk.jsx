@@ -6,24 +6,26 @@ import { useFrame } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import { clock, CUT, ss } from '../story/clock'
 import { DESK_Y } from './director'
-import { Surface } from './materials'
 import { useModel } from './models'
 
 const YAW = 0.32 // the vertical monitor is turned towards the chair
 const SLATS = 90
 const DASHBOARD = `${import.meta.env.BASE_URL}cinematic/phase00/screens/main.webp`
 
-const surfaceFor = (name) => {
-  if (/Frame_Silver|Ring_Diffuser|Webcam_Ring|Edge_Light/.test(name)) return 'steel'
-  if (/Glass|Coating|glass|Face|Aperture|Sensor/.test(name)) return 'glass'
-  return /Bezel|Black|Rubber|Connector/.test(name) ? 'slab' : 'graphite'
-}
+// The approved desk's materials come with the models. Two did not survive the
+// export: clear glass, and the dark violet coating on the lens.
+const clear = <meshPhysicalMaterial color="#ffffff" roughness={0.04} metalness={0} transparent opacity={0.03} depthWrite={false} />
+const coating = <meshPhysicalMaterial color="#06050c" roughness={0.22} metalness={0} specularIntensity={0.35} specularColor="#8a7cff" />
 
 function Model({ name, skip }) {
   const { nodes } = useModel(name)
   const meshes = useMemo(() => Object.values(nodes).filter((n) => n.isMesh && !skip.test(n.name)), [nodes, skip])
   return meshes.map((n) => (
-    <mesh key={n.uuid} geometry={n.geometry}><Surface name={surfaceFor(n.name)} /></mesh>
+    /Glass/.test(n.material.name)
+      ? <mesh key={n.uuid} geometry={n.geometry}>{clear}</mesh>
+      : /Coating/.test(n.material.name)
+        ? <mesh key={n.uuid} geometry={n.geometry}>{coating}</mesh>
+        : <mesh key={n.uuid} geometry={n.geometry} material={n.material} />
   ))
 }
 
@@ -69,7 +71,7 @@ function Room() {
       <group ref={place} visible={false} />
       <instancedMesh ref={slats} args={[undefined, undefined, SLATS]} frustumCulled={false}>
         <boxGeometry args={[0.022, 1.9, 0.02]} />
-        <meshStandardMaterial color="#14171c" roughness={0.6} metalness={0.2} />
+        <meshStandardMaterial color="#1b1c1f" roughness={0.6} metalness={0.2} />
       </instancedMesh>
       <mesh position={[0, 0.35, -0.285]}>
         <planeGeometry args={[4, 2]} />
@@ -105,8 +107,8 @@ export default function Desk({ ref, picture }) {
       </mesh>
       <MainMonitor />
       <Room />
-      <pointLight color="#8ec5ff" intensity={3} distance={3} position={[-0.5, 0.7, 0.9]} />
-      <pointLight color="#dfe9ff" intensity={2.2} distance={3} position={[0.9, 0.8, 1]} />
+      <pointLight color="#dbe9ff" intensity={1.6} distance={3} position={[-0.5, 0.7, 0.9]} />
+      <pointLight color="#fff4e6" intensity={1.8} distance={3} position={[0.9, 0.8, 1]} />
     </group>
   )
 }

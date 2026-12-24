@@ -1,7 +1,7 @@
 // LCG07 · materials. Hardware surfaces in the site's look (graphite, black
 // glass, brushed silver) and the light materials: sky blue for the world, gold
 // only for the client requirement moving to completion.
-import { shaderMaterial } from '@react-three/drei'
+import { shaderMaterial, useTexture } from '@react-three/drei'
 import { extend } from '@react-three/fiber'
 import { story } from '../story/clock'
 
@@ -11,7 +11,7 @@ const DOUBLE = 2 // three's DoubleSide
 // Every light line, window and gold path. Mesh data from build_world.py: uv =
 // along and across, uv1.x = length, colour = brightness, delay, flow seed.
 const SignalMaterial = shaderMaterial(
-  { uTime: 0, uReveal: 9, uHead: 2, uGain: 1, uGold: 0, uWave: 0, uFlow: 1, uFlat: 0, uFog: 0.009, uPlot: [story.plot[0], story.plot[1]] },
+  { uTime: 0, uReveal: 9, uHead: 2, uGain: 1, uGold: 0, uWave: 0, uFlow: 1, uFlat: 0, uFog: 0.0062, uRooms: null, uRoom: 0, uPlot: [story.plot[0], story.plot[1]] },
   `attribute vec2 uv1; attribute vec4 color;
   varying vec2 vUv; varying vec3 vData, vWorld; varying float vLen;
   void main() {
@@ -19,7 +19,7 @@ const SignalMaterial = shaderMaterial(
     vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz;
     gl_Position = projectionMatrix * viewMatrix * w;
   }`,
-  `uniform float uTime, uReveal, uHead, uGain, uGold, uWave, uFlow, uFlat, uFog; uniform vec2 uPlot;
+  `uniform float uTime, uReveal, uHead, uGain, uGold, uWave, uFlow, uFlat, uFog, uRoom; uniform vec2 uPlot; uniform sampler2D uRooms;
   varying vec2 vUv; varying vec3 vData, vWorld; varying float vLen;
   const vec3 COOL = vec3(.20, .62, 1.); const vec3 GOLD = vec3(1., .50, .13);
   void main() {
@@ -33,7 +33,17 @@ const SignalMaterial = shaderMaterial(
     float wave = (1. - smoothstep(uWave - 14., uWave, d)) * lit;
     float ring = exp(-pow(d - uWave, 2.) * .02) * lit;
     vec3 c = mix(COOL, vec3(.56, .79, 1.), uFlat);
-    c = mix(c, GOLD, max(uGold, wave * mix(.9, .25, uFlat)));
+    if (uRoom > .5) {
+      // One of eight offices behind the pane; it shifts with the view like a real room.
+      vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
+      vec3 v = normalize(vWorld - cameraPosition);
+      vec3 side = normalize(cross(vec3(0., 1., 0.), n));
+      vec2 shift = clamp(vec2(dot(v, side), v.y) / max(.25, abs(dot(v, n))), -1.2, 1.2) * .08;
+      vec2 at = clamp(.5 + (vUv - .5) * .8 + shift, .01, .99);
+      float room = floor(fract(vData.z * 7.31) * 8.);
+      c = texture2D(uRooms, (vec2(mod(room, 4.), 1. - floor(room / 4.)) + at) / vec2(4., 2.)).rgb * vec3(.86, .96, 1.08) * 1.9;
+    }
+    c = mix(c, mix(GOLD, c * vec3(1.35, .95, .55), uRoom), max(uGold, wave * mix(.9, .45, uFlat)));
     float far = distance(vWorld, cameraPosition) * uFog;
     gl_FragColor = vec4(c * vData.x * uGain * edge * trail * (.45 + 1.7 * pulse + .5 * wave + .8 * ring) * exp(-far * far), 1.);
   }`,
@@ -81,17 +91,47 @@ export function Signal(props) {
   return <signalMaterial transparent depthWrite={false} blending={ADDITIVE} side={DOUBLE} {...props} />
 }
 
-const SURFACES = {
-  glass: <meshPhysicalMaterial color="#17304c" roughness={0.2} metalness={0.55} clearcoat={0.6} clearcoatRoughness={0.12} />,
-  graphite: <meshStandardMaterial color="#4b5868" roughness={0.42} metalness={0.85} />,
-  silver: <meshStandardMaterial color="#aeb7c4" roughness={0.3} metalness={1} />,
-  steel: <meshStandardMaterial color="#68717e" roughness={0.32} metalness={1} />,
-  slab: <meshStandardMaterial color="#18222f" roughness={0.32} metalness={0.6} />,
-  sheet: <meshPhysicalMaterial color="#0a1424" roughness={0.35} metalness={0.4} clearcoat={0.4} />,
-  rim: <meshBasicMaterial color={[0.16, 0.5, 0.8]} />,
-  gold: <meshBasicMaterial color={[1.5, 0.78, 0.2]} />,
+// Seamless textures drawn by build_detail.py.
+const TEX = `${import.meta.env.BASE_URL}cinematic/LCG07/_group/v002/tex/`
+export const TEXTURES = Object.fromEntries(
+  ['metal_rough', 'metal_normal', 'stone_rough', 'stone_normal', 'rooms', 'ground', 'ground_pool', 'ground_rough', 'sky'].map((name) => [name, `${TEX}${name}.webp`]),
+)
+export const NO_SHADOW = new Set(['rim', 'gold', 'lamp', 'tail', undefined])
+
+const COLOUR = new Set(['ground', 'sky'])
+function setUp(textures) {
+  // drei hands over a plain list, in the order of TEXTURES
+  for (const [i, texture] of Object.values(textures).entries()) {
+    const name = Object.keys(TEXTURES)[i]
+    texture.wrapS = 1000 // three's RepeatWrapping
+    texture.wrapT = 1000
+    texture.anisotropy = 8
+    texture.colorSpace = COLOUR.has(name) ? 'srgb' : ''
+    texture.needsUpdate = true
+  }
 }
+export const useSurfaceTextures = () => useTexture(TEXTURES, setUp)
 
 export function Surface({ name }) {
-  return SURFACES[name]
+  const t = useSurfaceTextures()
+  const metal = { roughnessMap: t.metal_rough, normalMap: t.metal_normal }
+  const stone = { roughnessMap: t.stone_rough, normalMap: t.stone_normal }
+  switch (name) {
+    case 'glass': return <meshPhysicalMaterial color="#1b3047" roughness={0.12} metalness={0.7} clearcoat={0.7} clearcoatRoughness={0.05} normalMap={t.metal_normal} normalScale={0.12} />
+    case 'graphite': return <meshStandardMaterial color="#48525f" roughness={0.62} metalness={0.8} {...metal} normalScale={0.5} />
+    case 'silver': return <meshStandardMaterial color="#b4bcc8" roughness={0.5} metalness={0.85} {...metal} normalScale={0.6} />
+    case 'steel': return <meshStandardMaterial color="#7b8592" roughness={0.5} metalness={0.95} {...metal} normalScale={0.5} />
+    case 'slab': return <meshStandardMaterial color="#1b232d" roughness={0.75} metalness={0.15} {...stone} />
+    case 'stone': return <meshStandardMaterial color="#5c646e" roughness={0.95} metalness={0} {...stone} />
+    case 'frame': return <meshStandardMaterial color="#39434f" roughness={0.45} metalness={0.8} />
+    case 'suit': return <meshStandardMaterial color="#5f6b7a" roughness={0.46} metalness={0.85} {...metal} normalScale={0.35} />
+    case 'sheet': return <meshPhysicalMaterial color="#0a1424" roughness={0.35} metalness={0.4} clearcoat={0.4} />
+    case 'paint': return <meshPhysicalMaterial roughness={0.35} metalness={0.5} clearcoat={1} clearcoatRoughness={0.06} />
+    case 'bark': return <meshStandardMaterial color="#2a221c" roughness={0.95} />
+    case 'leaf': return <meshStandardMaterial color="#2f4a38" roughness={0.8} side={DOUBLE} />
+    case 'lamp': return <meshBasicMaterial color={[2.6, 2.9, 3.2]} />
+    case 'tail': return <meshBasicMaterial color={[1.6, 0.06, 0.04]} />
+    case 'gold': return <meshBasicMaterial color={[1.5, 0.78, 0.2]} />
+    default: return <meshBasicMaterial color={[0.1, 0.34, 0.56]} />
+  }
 }

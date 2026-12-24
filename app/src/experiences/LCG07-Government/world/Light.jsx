@@ -2,12 +2,13 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { along, clock, CUT, mix, ss, story } from '../story/clock'
-import { Signal } from './materials'
+import { Signal, useSurfaceTextures } from './materials'
 import { Part } from './models'
 
 // A light part of world.glb. update(material, t, T) sets its uniforms from the clocks.
 export function LightPart({ name, update, position, scale, ...uniforms }) {
   const material = useRef(null)
+  const { rooms } = useSurfaceTextures()
   useFrame((state) => {
     const m = material.current
     if (!m) return
@@ -16,7 +17,7 @@ export function LightPart({ name, update, position, scale, ...uniforms }) {
   })
   return (
     <Part name={name} position={position} scale={scale} renderOrder={3} frustumCulled={false}>
-      <Signal ref={material} {...uniforms} />
+      <Signal ref={material} uRooms={rooms} {...uniforms} />
     </Part>
   )
 }

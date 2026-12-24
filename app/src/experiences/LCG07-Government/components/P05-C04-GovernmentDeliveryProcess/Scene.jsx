@@ -4,6 +4,8 @@ import { useFrame } from '@react-three/fiber'
 import { clamp, clock, CUT, mix, ss, story } from '../../story/clock'
 import { During, LightPart } from '../../world/Light'
 import { Part } from '../../world/models'
+import { KINDS } from '../../world/Details'
+import details from '../../story/details.json'
 
 const [PX, PZ] = story.plot
 
@@ -21,6 +23,8 @@ function OperationsTable() {
     </During>
   )
 }
+
+const POSES = ['k_person', 'k_person_b', 'k_person_c']
 
 function Team() {
   const people = useRef([])
@@ -40,7 +44,10 @@ function Team() {
     })
   })
   return story.team.map((spot, i) => (
-    <group key={spot.join()} ref={(el) => { people.current[i] = el }}><Part name="k_person" surface="steel" /></group>
+    <group key={spot.join()} ref={(el) => { people.current[i] = el }} rotation-y={Math.sin(i * 2.3) * 1.1 - 0.3}>
+      <Part name={POSES[i % 3]} surface="suit" />
+      {i % 3 === 1 && <Part name="k_tablet" surface="glass" />}
+    </group>
   ))
 }
 
@@ -57,11 +64,16 @@ function Buildings() {
     })
   })
   // Lit in gold and white: this is the requirement, delivered.
-  const windows = (m, t) => { m.uGain = 1.9 * ss(38.4, 39.8, t) }
+  const windows = (m, t) => { m.uGain = 1.6 * ss(38.4, 39.8, t) }
   return story.project.map(([x, z], i) => (
     <group key={`${x},${z}`} ref={(el) => { groups.current[i] = el }} position={[x, 0, z]}>
       <Part name={`project_${i}`} surface="glass" />
-      <LightPart name={`project_${i}_windows`} uFlat={1} uFlow={0} uGold={0.62} update={windows} />
+      <Part name={`project_${i}_frames`} surface="frame" />
+      <Part name="k_block" surface="graphite" position={[0, details.slabs[i][2] + 0.06, 0]} scale={[details.slabs[i][0] + 0.14, 0.18, details.slabs[i][1] + 0.14]} />
+      {details.roofs.filter(([building]) => building === i).flatMap(([, kind, rx, rz, h]) => KINDS[kind].map(([name, surface]) => (
+        <Part key={`${name}${rx}${rz}`} name={name} surface={surface} position={[rx, h + 0.14, rz]} />
+      )))}
+      <LightPart name={`project_${i}_windows`} uFlat={1} uRoom={1} uFlow={0} uGold={0.7} update={windows} />
     </group>
   ))
 }

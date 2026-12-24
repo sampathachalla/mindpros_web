@@ -1,11 +1,13 @@
 // LCG07 · the government district: a machined miniature on polished black. The
 // same city is the picture on the vertical monitor, the Introduction and,
 // standing on the operations table, the Delivery scene.
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Grid, Sparkles } from '@react-three/drei'
+import { Sparkles } from '@react-three/drei'
 import { clock, CUT, mix, ss, story } from '../story/clock'
+import Details from './Details'
 import { During, LightPart } from './Light'
+import { useSurfaceTextures } from './materials'
 import { Part } from './models'
 
 const [plotX, plotZ, plotHalf] = story.plot
@@ -19,56 +21,72 @@ const cityLight = (gain) => (m, t) => {
   m.uGain = gain * litAt(t)
 }
 
-function Buildings() {
+// mirror: the copy under the wet streets, without the fine parts.
+function Buildings({ mirror = false }) {
+  const cast = mirror ? { castShadow: false, receiveShadow: false } : {}
   return (
     <>
-      <Part name="city_glass" surface="glass" />
-      <Part name="city_graphite" surface="graphite" />
-      <Part name="city_silver" surface="silver" />
-      <Part name="city_slab" surface="slab" />
+      <Part name="city_glass" surface="glass" {...cast} />
+      <Part name="city_graphite" surface="graphite" {...cast} />
+      <Part name="city_silver" surface="silver" {...cast} />
+      {!mirror && <Part name="city_slab" surface="stone" />}
+      {!mirror && <Part name="city_frames" surface="frame" />}
       <Part name="city_rim" surface="rim" />
-      <LightPart name="city_windows" uFlat={1} uFlow={0} update={cityLight(1.5)} />
+      <LightPart name="city_windows" uFlat={1} uRoom={1} uFlow={0} update={cityLight(2.1)} />
     </>
   )
 }
 
+const RADIUS = 62.8 // the drawn ground, as in build_detail.py
+
+// Wet asphalt, pavements and crossings, with pools of light under the lamps,
+// and dark water around the district.
 function Ground() {
-  const disc = useRef(null)
-  useFrame(() => {
-    const { t } = clock
-    // On the table the floor ends at its rim; it grows again as the table leaves.
-    const r = delivery(t) ? mix(63.2, 400, ss(41.2, 43, t)) : 400
-    disc.current?.scale.set(r, r, 1)
+  const water = useRef(null)
+  const t = useSurfaceTextures()
+  const [asphalt, waves] = useMemo(() => [40, 260].map((n) => {
+    const texture = t.stone_normal.clone()
+    texture.repeat.set(n, n)
+    return texture
+  }), [t.stone_normal])
+  useFrame((state) => {
+    waves.offset.y = (state.clock.elapsedTime * 0.03) % 1
+    // On the table the ground ends at its rim; the water comes back as the table leaves.
+    if (water.current) water.current.opacity = delivery(clock.t) ? ss(41.4, 43.2, clock.t) : 1
   })
   return (
     <>
-      <mesh ref={disc} rotation-x={-Math.PI / 2} renderOrder={1}>
-        <circleGeometry args={[1, 128]} />
-        <meshStandardMaterial color="#04070c" roughness={0.38} metalness={0.7} transparent opacity={0.87} />
+      <mesh rotation-x={-Math.PI / 2} position-y={0.012} renderOrder={1} receiveShadow>
+        <circleGeometry args={[RADIUS, 128]} />
+        <meshStandardMaterial map={t.ground} lightMap={t.ground_pool} lightMapIntensity={6} roughnessMap={t.ground_rough} metalness={0} normalMap={asphalt} normalScale={0.25} transparent opacity={0.86} />
       </mesh>
-      <Grid
-        args={[88, 88]}
-        position={[0, 0.02, 0]}
-        cellSize={1}
-        cellThickness={0.5}
-        cellColor="#0b1622"
-        sectionSize={8}
-        sectionThickness={0.7}
-        sectionColor="#10283c"
-        fadeDistance={150}
-        fadeStrength={1.5}
-      />
+      <mesh rotation-x={-Math.PI / 2} position-y={-0.01} renderOrder={1}>
+        <ringGeometry args={[RADIUS - 0.1, 420, 128]} />
+        <meshStandardMaterial ref={water} color="#050c16" roughness={0.16} metalness={0.35} normalMap={waves} normalScale={0.5} transparent />
+      </mesh>
     </>
   )
 }
 
-// The empty plot: a dark well with a thin gold edge, always in sight.
+// Dusk over the district: city glow, thin cloud and far towers.
+function Sky() {
+  const t = useSurfaceTextures()
+  return (
+    <mesh rotation-y={-Math.PI / 2} renderOrder={-1}>
+      <sphereGeometry args={[480, 48, 24]} />
+      <meshBasicMaterial map={t.sky} side={1} fog={false} depthWrite={false} />
+    </mesh>
+  )
+}
+
+// The empty plot: levelled ground with a thin gold edge, always in sight.
 function Plot() {
+  const t = useSurfaceTextures()
   return (
     <>
-      <mesh rotation-x={-Math.PI / 2} position={[plotX, 0.04, plotZ]} renderOrder={2}>
+      <mesh rotation-x={-Math.PI / 2} position={[plotX, 0.04, plotZ]} renderOrder={2} receiveShadow>
         <planeGeometry args={[plotHalf * 2 - 0.4, plotHalf * 2 - 0.4]} />
-        <meshBasicMaterial color="#010203" />
+        <meshStandardMaterial color="#3a4048" roughness={0.95} roughnessMap={t.stone_rough} normalMap={t.stone_normal} />
       </mesh>
       <LightPart
         name="plot_edge"
@@ -87,10 +105,12 @@ export default function City() {
   return (
     <group ref={group}>
       <Buildings />
-      <group scale={[1, -1, 1]}><Buildings /></group>
+      <group scale={[1, -1, 1]}><Buildings mirror /></group>
+      <Details />
+      <Sky />
       <Ground />
       <Plot />
-      <LightPart name="city_streets" update={cityLight(0.85)} />
+      <LightPart name="city_streets" update={cityLight(0.6)} />
       <During from={0} to={100}>
         <Sparkles count={260} scale={[104, 20, 104]} position={[0, 11, 0]} size={26} speed={0.25} opacity={0.35} color="#9fd8ff" />
       </During>
