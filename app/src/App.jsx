@@ -18,6 +18,7 @@ import EngagementProcess from './experiences/LCG02-Operations/components/P01-C06
 import ClientDeliveryCapabilities from './experiences/LCG02-Operations/components/P06-C05-ClientDeliveryCapabilities'
 import WorkingRelationship from './experiences/LCG02-Operations/components/P06-C06-WorkingRelationship'
 import LCG05Products from './experiences/LCG05-Products'
+import LCG09Connectivity from './experiences/LCG09-Connectivity'
 
 // Inside the PC, in page order. Each starts on the last picture of the one before.
 const PC_SCENES = [
@@ -47,7 +48,9 @@ export default function App() {
           <Route index element={siteRoutes.map(({ section }) => (
             section === 'section-1'
               ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><PcEntrance />{PC_SCENES.map(([id, Scene]) => <Follow key={id} sceneId={id}><Scene /></Follow>)}<LCG05Products /></div>
-              : <section key={section} id={section} />
+              : section === 'section-9'
+                ? <div key={section} id={section} className="-mx-6 -mb-12 lg:-mx-12 2xl:-mx-20"><LCG09Connectivity /></div>
+                : <section key={section} id={section} />
           ))} />
           {siteRoutes.filter(({ path }) => path !== '/').map(({ path, section }) => (
             <Route key={path} path={path} element={<Navigate to={{ pathname: '/', hash: `#${section}` }} replace />} />

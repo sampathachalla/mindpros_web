@@ -1,0 +1,134 @@
+// LCG09 · one pinned stage for the group: the live world, the text of every
+// scene over it, and the controls. Each scene brings { id, name, Overlay }; its 3D
+// part is in its Scene.jsx and loads with the world. The empty track below the
+// stage gives every scene its scroll length. Reduced motion or no WebGL: the
+// same text and the form in normal page flow, without the world.
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { getGSAP } from '../../core/animation/GSAPController'
+import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
+import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
+import { onStory, runClock, sceneLength, SCENES, ss } from './story/clock'
+import Controls from './ui/Controls'
+import { StillContext } from './ui/still'
+import styles from './stage.module.css'
+
+const World = lazy(() => import('./world/World'))
+
+class WorldBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { failed: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  componentDidCatch(error) {
+    console.error('LCG09 world:', error)
+    this.props.onFail()
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+const hasWebGL = () => {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'))
+  } catch {
+    return false
+  }
+}
+
+function Track({ id }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const { ScrollTrigger } = getGSAP()
+    const trigger = ScrollTrigger.create({
+      id: `scene:${id}`,
+      trigger: ref.current,
+      start: 'top top',
+      end: 'bottom top',
+      invalidateOnRefresh: true,
+      onUpdate: (self) => setProgress(id, self.progress, self.direction),
+      onRefresh: (self) => setProgress(id, self.progress, self.direction),
+      onToggle: (self) => setActive(id, self.isActive),
+    })
+    ScrollTrigger.sort()
+    ScrollTrigger.refresh()
+    return () => {
+      trigger.kill()
+      setProgress(id, 0, 1)
+    }
+  }, [id])
+  return <div ref={ref} id={id} data-scene-id={id} style={{ height: `${sceneLength(SCENES.find((s) => s.id === id))}vh` }} />
+}
+
+export default function ConnectivityStage({ scenes }) {
+  const { reducedMotion, mobile } = useDeviceProfile()
+  const [failed, setFailed] = useState(() => !hasWebGL())
+  const [near, setNear] = useState(false) // close enough to load the world
+  const [seen, setSeen] = useState(false) // on screen: draw it
+  const [ready, setReady] = useState(false)
+  const root = useRef(null)
+  const black = useRef(null)
+  const still = reducedMotion || failed
+
+  useEffect(() => {
+    if (still) return undefined
+    const load = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '200% 0px' })
+    const show = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '5% 0px' })
+    load.observe(root.current)
+    show.observe(root.current)
+    return () => {
+      load.disconnect()
+      show.disconnect()
+    }
+  }, [still])
+
+  useEffect(() => (still || !seen ? undefined : runClock()), [still, seen])
+
+  // The first picture comes out of the dark.
+  useEffect(() => {
+    if (still) return undefined
+    return onStory((T) => { black.current.style.opacity = 1 - ss(0, 0.8, T) })
+  }, [still])
+
+  const onReady = useCallback(() => setReady(true), [])
+  const onFail = useCallback(() => setFailed(true), [])
+
+  if (still) {
+    return (
+      <StillContext value>
+        <div className={styles.still}>
+          {scenes.map(({ id, name, Overlay }) => <section key={id} id={id} aria-label={name}><Overlay /></section>)}
+        </div>
+      </StillContext>
+    )
+  }
+
+  return (
+    <div ref={root} className={styles.root}>
+      <div className={styles.stage}>
+        <div className={styles.world} data-ready={ready} aria-hidden="true">
+          {(near || seen) && (
+            <WorldBoundary onFail={onFail}>
+              <Suspense fallback={null}>
+                <World active={seen || !ready} light={mobile} onReady={onReady} />
+              </Suspense>
+            </WorldBoundary>
+          )}
+        </div>
+        <div ref={black} className={styles.black} />
+        {scenes.map(({ id, name, Overlay }) => <section key={id} className={styles.scene} aria-label={name}><Overlay /></section>)}
+        <Controls />
+      </div>
+      <div className={styles.track}>
+        {scenes.map(({ id }) => <Track key={id} id={id} />)}
+        <div className={styles.end} />
+      </div>
+    </div>
+  )
+}

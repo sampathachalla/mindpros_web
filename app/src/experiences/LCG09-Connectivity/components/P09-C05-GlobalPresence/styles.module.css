@@ -1,0 +1,53 @@
+/* P09-C05 · office labels with a thin line to their tower. */
+.label,
+.line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 0 0;
+}
+
+.label {
+  text-shadow: 0 0 12px #010203, 0 0 4px #010203;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.line {
+  width: 1px;
+  height: 1.5px;
+  background: #ffc890;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 1.5vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.address {
+  color: #d3dcea;
+  font-size: clamp(0.75rem, 0.8vw, 0.9375rem);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.address span {
+  display: block;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .label .address {
+    display: none;
+  }
+}
