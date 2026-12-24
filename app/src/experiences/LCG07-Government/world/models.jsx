@@ -1,9 +1,9 @@
-// LCG07 · the models built with Sculta and Blender (build_world.py, build_desk.py).
+// LCG07 · the models built with Sculta and Blender (build_buildings.py, build_desk.py).
 import { useGLTF, useTexture } from '@react-three/drei'
 import { NO_SHADOW, Surface, TEXTURES } from './materials'
 
 const BASE = `${import.meta.env.BASE_URL}cinematic/LCG07/_group/`
-const FILES = { world: 'v002/world.glb', monitor: 'v001/monitor.glb', desk: 'v001/desk.glb', boards: 'v001/boards.glb', logo: 'v002/logo.glb' }
+const FILES = { world: 'v003/world.glb', monitor: 'v001/monitor.glb', desk: 'v001/desk.glb', boards: 'v001/boards.glb', logo: 'v002/logo.glb' }
 const DRACO = `${import.meta.env.BASE_URL}draco/`
 
 // eslint-disable-next-line react/only-export-components

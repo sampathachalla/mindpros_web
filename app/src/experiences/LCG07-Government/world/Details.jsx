@@ -1,6 +1,6 @@
 // LCG07 · what makes the district a real place: rooftop equipment, street lamps,
 // trees and moving cars. Shapes from Sculta and Blender (make_details.py,
-// build_detail.py); details.json says where each one stands.
+// build_detail.py, build_buildings.py); details.json says where each one stands.
 import { useLayoutEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import details from '../story/details.json'
@@ -14,6 +14,10 @@ export const KINDS = {
   vent: [['d_vent_steel', 'steel']],
   tank: [['d_tank_steel', 'steel'], ['d_tank_graphite', 'graphite']],
   mast: [['d_mast_steel', 'steel']],
+  house: [['d_house_stone', 'stone'], ['d_house_graphite', 'graphite']],
+  cooler: [['d_cooler_steel', 'steel'], ['d_cooler_graphite', 'graphite']],
+  skylight: [['d_skylight_steel', 'steel'], ['d_skylight_glass', 'glass']],
+  entrance: [['d_entrance_steel', 'steel'], ['d_entrance_stone', 'stone'], ['d_entrance_light', 'lamp']],
   lamp: [['d_lamp_graphite', 'graphite'], ['d_lamp_light', 'lamp']],
   planter: [['d_planter_stone', 'stone']],
   tree: [['d_tree_trunk', 'bark'], ['d_tree_leaves', 'leaf']],

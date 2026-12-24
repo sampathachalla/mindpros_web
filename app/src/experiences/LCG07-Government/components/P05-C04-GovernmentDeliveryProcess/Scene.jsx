@@ -30,6 +30,7 @@ function Team() {
   const people = useRef([])
   useFrame(() => {
     const all = clamp((clock.t - 33.8) / 2.2)
+    const size = mix(1.15, 0.34, ss(36.3, 37.8, clock.t)) // true to scale once the buildings stand
     story.team.forEach(([x, z], i) => {
       const person = people.current[i]
       if (!person) return
@@ -40,7 +41,7 @@ function Team() {
         0.15 + Math.sin(k * Math.PI) * 2.4,
         mix(PZ + 11 + (i % 3) * 1.2, PZ + z, k),
       )
-      person.scale.setScalar(1.15 * Math.min(1, k * 4) + 0.001)
+      person.scale.setScalar(size * Math.min(1, k * 4) + 0.001)
     })
   })
   return story.team.map((spot, i) => (
@@ -67,13 +68,11 @@ function Buildings() {
   const windows = (m, t) => { m.uGain = 1.6 * ss(38.4, 39.8, t) }
   return story.project.map(([x, z], i) => (
     <group key={`${x},${z}`} ref={(el) => { groups.current[i] = el }} position={[x, 0, z]}>
-      <Part name={`project_${i}`} surface="glass" />
-      <Part name={`project_${i}_frames`} surface="frame" />
-      <Part name="k_block" surface="graphite" position={[0, details.slabs[i][2] + 0.06, 0]} scale={[details.slabs[i][0] + 0.14, 0.18, details.slabs[i][1] + 0.14]} />
-      {details.roofs.filter(([building]) => building === i).flatMap(([, kind, rx, rz, h]) => KINDS[kind].map(([name, surface]) => (
-        <Part key={`${name}${rx}${rz}`} name={name} surface={surface} position={[rx, h + 0.14, rz]} />
-      )))}
-      <LightPart name={`project_${i}_windows`} uFlat={1} uRoom={1} uFlow={0} uGold={0.7} update={windows} />
+      {details.project[i].parts.map(([name, surface]) => <Part key={name} name={name} surface={surface} />)}
+      {Object.entries(details.project[i].roof).flatMap(([kind, spots]) => spots.flatMap(([rx, h, rz, turn, size]) => KINDS[kind].map(([name, surface]) => (
+        <Part key={`${name}${rx},${rz}`} name={name} surface={surface} position={[rx, h, rz]} rotation-y={turn} scale={size} />
+      ))))}
+      <LightPart name={`project_${i}_windows`} uFlat={1} uRoom={1} uFlow={0} uGold={0.35} update={windows} />
     </group>
   ))
 }

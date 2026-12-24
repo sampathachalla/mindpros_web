@@ -1,10 +1,11 @@
-// LCG07 · the government district: a machined miniature on polished black. The
-// same city is the picture on the vertical monitor, the Introduction and,
+// LCG07 · the government district: glass, stone, concrete and brick
+// buildings round a civic hall (build_buildings.py). The same city is the picture on the vertical monitor, the Introduction and,
 // standing on the operations table, the Delivery scene.
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
 import { clock, CUT, mix, ss, story } from '../story/clock'
+import details from '../story/details.json'
 import Details from './Details'
 import { During, LightPart } from './Light'
 import Logo from './Logo'
@@ -23,17 +24,18 @@ const cityLight = (gain) => (m, t) => {
 }
 
 // mirror: the copy under the wet streets, without the fine parts.
+const PLAIN = new Set(['trim', 'roof', 'shop'])
 function Buildings({ mirror = false }) {
   const cast = mirror ? { castShadow: false, receiveShadow: false } : {}
   return (
     <>
-      <Part name="city_glass" surface="glass" {...cast} />
-      <Part name="city_graphite" surface="graphite" {...cast} />
-      <Part name="city_silver" surface="silver" {...cast} />
-      {!mirror && <Part name="city_slab" surface="stone" />}
-      {!mirror && <Part name="city_frames" surface="frame" />}
-      <Part name="city_rim" surface="rim" />
-      <LightPart name="city_windows" uFlat={1} uRoom={1} uFlow={0} update={cityLight(2.1)} />
+      {details.city.filter(([, surface]) => !mirror || !PLAIN.has(surface)).map(([name, surface]) => (
+        <Part key={name} name={name} surface={surface} {...cast} />
+      ))}
+      <Part name="hall_silver" surface="silver" {...cast} />
+      <Part name="hall_graphite" surface="graphite" {...cast} />
+      <Part name="hall_rim" surface="rim" />
+      <LightPart name="city_windows" uFlat={1} uRoom={1} uFlow={0} update={cityLight(2.7)} />
     </>
   )
 }
