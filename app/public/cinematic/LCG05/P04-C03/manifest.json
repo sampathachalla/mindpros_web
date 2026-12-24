@@ -1,0 +1,10 @@
+{
+  "scene_id": "P04-C03",
+  "component_id": "P04-C03",
+  "lcg_id": "LCG05",
+  "scene": "LCG05_P04-C03_S01",
+  "status": "PENDING",
+  "renderer": "live-svg",
+  "asset_version": null,
+  "note": "Solution categories; live SVG and GSAP, no rendered media. Stays PENDING (hidden from visitors) until the owner approves the copy and the scene."
+}

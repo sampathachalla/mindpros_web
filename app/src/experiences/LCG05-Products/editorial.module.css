@@ -1,0 +1,114 @@
+/* LCG05 · the shared editorial language of the text sections (P04-C01,
+   P04-C03, P04-C05): one dark ground, large left-aligned type, hairline rules,
+   numbers in tabular figures. No glass, no glows, no gradient text. */
+.section {
+  position: relative;
+  padding: clamp(5rem, 14vh, 10rem) clamp(20px, 6vw, 96px);
+  background: #060d1c;
+  color: #e9eef8;
+  overflow: clip;
+}
+
+/* Running head: section number, label and a note, on a hairline. */
+.runhead {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(233 238 248 / 0.16);
+  color: #8d9bb6;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.runhead > :first-child {
+  color: #e9eef8;
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7.2vw, 7.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.displaySmall {
+  composes: display;
+  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+  line-height: 1;
+}
+
+/* One masked headline line (parallax.js lifts the inner span into view). */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.muted {
+  color: #6f7f9c;
+}
+
+.lede {
+  max-width: 46ch;
+  margin: 0;
+  color: #b9c4d8;
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.6;
+}
+
+/* Text link with an arrow and an underline that draws on hover. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: #e9eef8;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: background-size 0.4s ease;
+}
+
+.link:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+.link:focus-visible {
+  outline: 2px solid #7fb6ff;
+  outline-offset: 4px;
+}
+
+.draft {
+  margin: 0 0 1.25rem;
+  color: #c89b4a;
+  font-size: 0.75rem;
+}
+
+.number {
+  color: #8d9bb6;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

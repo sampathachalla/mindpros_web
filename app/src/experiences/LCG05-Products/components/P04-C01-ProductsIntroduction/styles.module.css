@@ -1,0 +1,143 @@
+/* P04-C01 · Products Introduction. Editorial opening on the shared LCG05 type
+   (editorial.module.css): copy on the left two thirds, the five-column product
+   index on a hairline below. Narrow screens stack the index. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #060d1c;
+}
+
+.stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(3rem, 10vh, 7rem);
+}
+
+/* Fine column lines, far behind everything (data-speed in Scene.jsx). */
+.columns {
+  position: absolute;
+  inset: -10% clamp(20px, 6vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  pointer-events: none;
+}
+
+.columns > span {
+  border-left: 1px solid rgb(233 238 248 / 0.035);
+}
+
+.columns > span:last-child {
+  border-right: 1px solid rgb(233 238 248 / 0.035);
+}
+
+.copy {
+  position: relative;
+}
+
+.draft {
+  margin-top: 1rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 46ch) auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+/* The product index. */
+.index {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgb(233 238 248 / 0.16);
+}
+
+.entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 0.5rem 0;
+  border: 0;
+  background: none;
+  color: #e9eef8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The hairline above each entry fills with the product's colour. */
+.entry::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--mini);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.entry:hover::before,
+.entry:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.entry:focus-visible {
+  outline: none;
+}
+
+.code {
+  color: #8d9bb6;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.entry:hover .name,
+.entry:focus-visible .name {
+  transform: translateX(4px);
+}
+
+.tagline {
+  color: #8d9bb6;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .index {
+    grid-template-columns: 1fr;
+  }
+
+  .entry {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgb(233 238 248 / 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry::before,
+  .name {
+    transition: none;
+  }
+}

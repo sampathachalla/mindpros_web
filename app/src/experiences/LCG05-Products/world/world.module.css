@@ -1,0 +1,21 @@
+/* LCG05 · 3D product world (P04-C02). The canvas fills the stage behind the
+   copy. The live 2D story sits on the active display's glass (a CSS 3D
+   transform), and the small device screens copy from it. */
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.screen {
+  width: 1600px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.screen > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

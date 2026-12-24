@@ -1,0 +1,94 @@
+/* P04-C05 · AI Product Capabilities. Editorial copy on the left, the network
+   drawing on the right, then the four capabilities in a numbered row of
+   hairline columns. Narrow screens stack everything. */
+.root {
+  position: relative;
+  width: 100%;
+  background: #060d1c;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.copy {
+  position: relative;
+}
+
+.draft {
+  margin-top: 1rem;
+}
+
+.lede {
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 1.5rem;
+}
+
+.networkWrap {
+  position: relative;
+}
+
+.network {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: clamp(4rem, 12vh, 8rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(233 238 248 / 0.16);
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem clamp(1rem, 2vw, 2rem) 0 0;
+}
+
+.cap + .cap {
+  padding-left: clamp(1rem, 2vw, 2rem);
+  border-left: 1px solid rgb(233 238 248 / 0.1);
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cap > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .caps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cap + .cap {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .caps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scene_id": "P04-C04",
+  "component_id": "P04-C04",
+  "lcg_id": "LCG05",
+  "scene": "LCG05_P04-C04_S01",
+  "status": "PENDING",
+  "renderer": "live-svg",
+  "host_component": "P04-C02",
+  "asset_version": null,
+  "note": "Explore details panel inside the P04-C02 stage; live text and GSAP, no rendered media. Stays PENDING (hidden from visitors) until the owner approves the copy and the scene."
+}

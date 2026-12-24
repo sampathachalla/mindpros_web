@@ -1,0 +1,10 @@
+{
+  "scene_id": "P04-C05",
+  "component_id": "P04-C05",
+  "lcg_id": "LCG05",
+  "scene": "LCG05_P04-C05_S01",
+  "status": "PENDING",
+  "renderer": "live-svg",
+  "asset_version": null,
+  "note": "AI product capabilities; live SVG and GSAP, no rendered media. The P11 branch is a hook only until LCG04 exists. Stays PENDING (hidden from visitors) until the owner approves the copy and the scene."
+}

@@ -16,7 +16,7 @@ Production guide • adapted to the project rules (2026-12-23)
 | Scenes S00–S07 | Registered components, scenes and transitions (table below). "S01–S07" is kept out because in the project those names are transition types in `TransitionManager`. | Registries; scene IDs `LCG05_P04-C0x_S01` |
 | Four content sections (P04-C02 and P04-C04 merged) | Five registered components kept. P04-C02 is the carousel; P04-C04 is its "Explore details" mode, as its own component sharing the same stage and product record. | `component_registry.json` (42 components, independently editable) |
 | Flow clips shipped as 720p/1080p masters | Flow clips are **360p motion references only** and never ship. The shipped motion is built as SVG and GSAP from the accepted Nano Banana art (see Owner decision 1). | `Reference_Generation.md`: "Videos never ship", 360p, cheapest model, shortest duration, one variation |
-| HyperFrames compositions | Not used: HyperFrames is not installed. The same job (timed, seekable, deterministic compositions) is done by GSAP timelines in each component's `animation.gsap.js`. | Use the minimum toolset; reuse `app/src/core/` |
+| HyperFrames compositions | Used, on owner decision (2026-12-23): one composition per product animation, run with `npx hyperframes` (no app dependency). The website runs the same SVG and GSAP timeline through each component's `animation.gsap.js`. | Owner decision; reuse `app/src/core/` |
 | FFmpeg and ffprobe for inspection, trims, posters, encoding | FFmpeg is not installed. Frame sheets of returned Flow clips are made with the existing local method; posters come from SVG or Blender stills. Install FFmpeg only if the owner agrees. | `CLAUDE.md`: FFmpeg is not installed |
 | Run tests; test viewports, screenshots and devices | Tests are written (`Scene.test.jsx`) but run only when the owner asks, through `pros-test-web` or `pros-test-components`. Browser and viewport checks only on request. Lint and production build may run. | Testing rules in the global instructions |
 | Mark media accepted or production-ready | Only the owner approves. Status goes to `REVIEW_PENDING`, never `APPROVED`, without explicit approval. | Phase and approvals |
@@ -43,10 +43,28 @@ AN01–AN05 (product animations) and TR01–TR06 (product morphs) stay as intern
 
 ### Owner decisions
 
-1. **Shipped product motion.** The project rule says Flow videos are motion references and never ship. Recommended: keep the rule. Flow at 360p shows the motion; the delivered animation is rebuilt as SVG and GSAP, which is sharper, reversible and seekable. The alternative is an LCG05-only exception allowing Flow masters (720p or 1080p, eight seconds each) to ship, which uses more Flow credits and needs FFmpeg. **Until the owner decides, the rule stands.**
+**Decided by the owner on 2026-12-23:**
+- **Phase:** set to `PHASE_01_LCG05_PRODUCTS` on owner instruction. LCG05 is `IN_PROGRESS`; scenes `LCG05_P04-C01_S01`, `LCG05_P04-C03_S01`, `LCG05_P04-C02_S01`, `LCG05_P04-C04_S01` and `LCG05_P04-C05_S01` are registered.
+- **Decision 1 (product motion):** SVG and GSAP, as recommended, **together with HyperFrames** for the animated feel. Each product animation is written once as a HyperFrames composition (HTML, SVG and a GSAP timeline, seekable and deterministic), kept in `P04-C02_Five_Product_Showcase/06_Animation/HyperFrames/`. The website runs the same SVG and timeline live; HyperFrames is used to preview the compositions and render the montage and review MP4s. Flow clips stay 360p motion references and never ship. HyperFrames rendering needs FFmpeg, which is not installed yet; preview works without it.
+- **Decision 4 (branch):** LCG05 code goes on `phase00`.
+- **References (decision 2 and the Nano Banana and Flow steps):** LCG05 uses **no Nano Banana stills and no Flow videos**, because outside generations break continuity. All artwork and motion are drawn in-house as SVG and GSAP, previewed with HyperFrames. The AN02 prompt records already written are withdrawn. The reference-generation steps in this guide (S04 "Reference workflow", the REF and FLOW filenames) no longer apply to LCG05.
+- **Animation stories (owner brief, 2026-12-23): `LCG05_Product_Stories_2026-12-23.md`** in this folder, kept word for word, is the authority for AN01–AN05 and the transitions between them. It replaces the earlier directions (detailed real-world scenes, the studio stage and the per-product rooms). In short: premium enterprise 2D motion graphics on midnight navy with each product's accent light; generic conceptual objects only (no people, product screenshots, embedded text, narration or invented interfaces); 8 s per product, then ambient motion while the copy is read.
+
+  | Product | Primary visual object | Dominant motion | Morph out (to the next product) |
+  |---|---|---|---|
+  | AN01 Partner Dashboard | operations console | coordination and balancing | task card → visitor invitation |
+  | AN02 visitorPROS | smartphone and reception kiosk | registration and confirmation | QR scanning line → ECG waveform |
+  | AN03 eHealthPROS | protected patient record | integration and protection | ECG waveform → trend line |
+  | AN04 eDataPROS | data processing environment | collection and transformation | bar chart → progress report |
+  | AN05 eSchoolPROS | academic information system | organization and communication | academic calendar → operational schedule |
+- **Decision 6 (FFmpeg):** installed (FFmpeg 9.1, winget `Gyan.FFmpeg`) on the owner's instruction to install what is needed.
+
+Decisions 3 and 5 below are still open.
+
+1. **Shipped product motion.** *(Decided: see above.)* The project rule says Flow videos are motion references and never ship. Recommended: keep the rule. Flow at 360p shows the motion; the delivered animation is rebuilt as SVG and GSAP, which is sharper, reversible and seekable. The alternative is an LCG05-only exception allowing Flow masters (720p or 1080p, eight seconds each) to ship, which uses more Flow credits and needs FFmpeg. **Until the owner decides, the rule stands.**
 2. **Whether Nano Banana stills may ship** as the artwork layer (contain-fitted on midnight blue), or are only references for redrawn SVG art. Recommended: references only, the same rule as decision 1.
 3. **Product copy.** The copy below is owner-supplied and used word for word. It still needs owner approval before it appears to visitors (`Content.jsx` stays empty until then). The S03 line "Keep the original solution themes, but connect them to scoped delivery…" reads like an instruction and needs an editorial decision.
-4. **Branch.** The `phase00` branch holds Phase 00 only. LCG05 code needs a branch the owner names (for example from `main`, which has the shared engines).
+4. **Branch.** *(Decided: `phase00`.)*
 5. **Request walkthrough destination.** No inquiry or contact flow exists yet; an integration hook is exposed and reported, and no submission is faked.
 6. **Installing FFmpeg**, if the owner wants encoding and exact frame extraction locally.
 
@@ -88,6 +106,7 @@ Use the existing component-level layout (`React_Component_Architecture.md`). Pri
 | Nano Banana (owner-run) | Original 2D start and end artwork as references. Use the accepted AN02 art as a style reference across products. |
 | Google Flow (owner-run) | 360p motion references between the supplied frames. Never shipped. |
 | SVG and GSAP | Rebuild each product animation from the accepted references as deterministic, seekable timelines; ambient reading motion; the six morphs; SOL01–03 and AI01–05. |
+| HyperFrames | Author and preview each product animation as a composition; render the montage and review MP4s once FFmpeg is installed. |
 | React and Tailwind | Readable live copy, controls, expanded content, focus and navigation state. |
 | Blender (bpy, headless or Blender MCP) | Camera entry, exit and DGX travel from separate transition scenes that link the approved master; monitor corner tracking exported as `anchors.json`. |
 | FFmpeg | Not installed. Only if the owner agrees to install it. |

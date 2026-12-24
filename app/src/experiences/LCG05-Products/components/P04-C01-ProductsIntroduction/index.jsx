@@ -1,0 +1,26 @@
+// P04-C01 · Products Introduction (LCG05). Component entry point.
+import { SceneProvider } from '../../../../core/rendering/SceneContext'
+import Interactions from './Interactions'
+import Overlay from './Overlay'
+import Scene from './Scene'
+import { sceneConfig } from './scene.config'
+import styles from './styles.module.css'
+
+export default function ProductsIntroduction() {
+  return (
+    <SceneProvider config={sceneConfig}>
+      <section
+        id={sceneConfig.anchorId}
+        className={styles.root}
+        data-component-id={sceneConfig.componentId}
+        data-lcg-id={sceneConfig.lcgId}
+        aria-label={sceneConfig.name}
+      >
+        <Scene>
+          <Overlay />
+          <Interactions />
+        </Scene>
+      </section>
+    </SceneProvider>
+  )
+}

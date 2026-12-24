@@ -1,0 +1,118 @@
+/* P04-C04 · Detailed Product Showcase. Explore details panel, hosted in the
+   P04-C02 stage: it takes the text column (the art shrinks and shifts right)
+   and scrolls on its own. Narrow or short screens put it in the page flow. */
+.panel {
+  position: absolute;
+  top: clamp(56px, 9vh, 96px);
+  bottom: clamp(72px, 12vh, 120px);
+  left: clamp(16px, 5vw, 80px);
+  width: min(44%, 640px);
+  padding: 0 clamp(0.75rem, 1.5vw, 1.25rem) 1rem;
+  border-left: 2px solid var(--accent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2c3b5e transparent;
+  color: #e8eefc;
+  pointer-events: auto;
+}
+
+.close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  margin: 0 0 1rem auto;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #3a4c74;
+  border-radius: 999px;
+  background: #071329;
+  color: #c9d6f2;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.draft {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px dashed #f5b84b;
+  border-radius: 4px;
+  color: #f5b84b;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.code {
+  margin: 0;
+  color: var(--accent-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+
+.name {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(3.2vw, 6vh), 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.name:focus {
+  outline: none;
+}
+
+.tagline {
+  margin: 0.6rem 0 0;
+  color: var(--accent-light);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+}
+
+.text {
+  margin: 1rem 0 0;
+  max-width: 62ch;
+  color: #c9d6f2;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+.about {
+  margin: 1.75rem 0 0;
+  color: #8ea3c8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.actions {
+  margin-top: 1.75rem;
+}
+
+.primary {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #071329;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.close:focus-visible,
+.primary:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* Same breakpoints as the P04-C02 stacked layout. */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px), (max-height: 559px) {
+  .panel {
+    position: static;
+    width: auto;
+    margin: 1.5rem clamp(16px, 5vw, 40px) 0;
+    overflow: visible;
+  }
+}
