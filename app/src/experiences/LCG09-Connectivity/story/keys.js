@@ -13,6 +13,8 @@ const dip = (x) => {
   return x < 0 ? ss(-0.06, 0, x) : 1 - ss(0.1, 0.36, x)
 }
 export const arrowLift = (id, T) => 0.22 * pop(T, ARROWS[id], ARROWS[id] + 4.1, 0.5)
+// How far the keys have lifted off the board while we are in the world inside.
+export const deckLift = (T) => 2.7 * ss(33.5, 35.3, T) * (1 - ss(47.3, 48.9, T))
 export const enterOpen = (T) => ss(97, 98.6, T) * (1 - ss(113.2, 113.8, T))
 
 // Enter only goes down when the visitor prepared a draft.
@@ -43,6 +45,8 @@ function litOf(k, T, form, now) {
     if (x > -0.03) lit = Math.max(lit, Math.min(1, (x + 0.03) / 0.06) * (0.12 + 1.1 * Math.exp(-Math.max(0, x) / 0.6)))
   }
   if (CITY[k.id]) lit = Math.max(lit, 0.5 * ss(25.2, 26, T) * (1 - ss(28, 29.5, T)))
+  // From below, light leaks around every key.
+  lit = Math.max(lit, (0.3 + 0.25 * h1(k.x * 3.7 + k.z * 9.1)) * ss(33.6, 35, T) * (1 - ss(47.3, 48.6, T)) * (k.zone === 4 ? 0 : 1))
   if (k.zone === 4) {
     lit = 0.75 * ss(95.3, 96.6, T)
     if (form.drafted) {

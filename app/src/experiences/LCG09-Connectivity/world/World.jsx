@@ -21,7 +21,7 @@ const WIDE = 1.7 // narrower pictures open the view instead of cutting the sides
 // A soft light over the subject of the scene: [x, y, z, strength].
 function subject(T) {
   if (T > 16 && T < 29) return [-5.25, 3.2, 2.93, 0.9 * pop(T, 16.5, 29)]
-  if (T > 39 && T < 49) return [-8.85, 1.5, 3.42, 0.26]
+  if (T > 33.5 && T < 49) return [-8.85, 1.5, 3.42, 0.3 * pop(T, 33.6, 49)]
   if (T > 52 && T < 71) return [mix(KEY.F5.x, KEY.F8.x, ss(56, 65, T)) - 0.9, 2.5, -1.2, pop(T, 52.4, 71)]
   if (T > 74 && T < 90.5) {
     const i = Math.min(3, Math.max(0, Math.floor((T - 74.2) / 4)))

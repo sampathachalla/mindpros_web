@@ -1,5 +1,6 @@
-// P09-C05 · the words find a world: a small globe of light rises over the globe
-// label, turns until North America faces us, and the five offices rise.
+// P09-C05 · the words find a world, inside the keyboard: the camera drops through
+// the globe key, the keys lift overhead, and a globe of light floats over the
+// circuit board. It turns until North America faces us and the five offices rise.
 import { useLayoutEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
@@ -15,7 +16,10 @@ useTexture.preload(Object.values(MAPS))
 
 const { at: CENTRE, r: R, lon: FACING } = story.globe
 const TALL = (R / 0.3) * 1.55 // the guide's globe has radius 0.3
-const LEAVE = 48.6 // the camera dives under the key
+const ARRIVE = 34.2 // the globe rises from the board
+const LEAVE = 48.3 // the keys come down again and we run on along the board
+
+const settled = (T) => 1 - ss(47.2, 47.6, T) // offices and arcs go before the globe shrinks
 
 const lerp3 = (a, b, k) => a.map((v, j) => mix(v, b[j], k))
 const onGlobe = (direction, r) => {
@@ -48,8 +52,29 @@ const WARM_COPPER = COPPER.filter((_, i) => i % 3 !== 1)
 const COOL_COPPER = COPPER.filter((_, i) => i % 3 === 1)
 const copperLight = (T) => [ss(47.8, 49.9, T), 0.8 * (1 - ss(51.2, 51.9, T))]
 
+// The board under the globe: lines leave a ring of light in all directions.
+const [CX, , CZ] = CENTRE
+const RINGS = [0.36, 0.52].map((r) => Array.from({ length: 65 }, (_, i) => [CX + Math.cos((i / 64) * Math.PI * 2) * r, BOARD, CZ + Math.sin((i / 64) * Math.PI * 2) * r]))
+const RAYS = Array.from({ length: 44 }, (_, i) => {
+  const a = Math.round((i / 44) * 8) * (Math.PI / 4) // boards only know eight directions
+  const start = (i / 44) * Math.PI * 2
+  const [x, z] = [CX + Math.cos(start) * 0.52, CZ + Math.sin(start) * 0.52]
+  const one = 0.35 + h1(i + 80) * 1.1
+  const b = a + (h1(i + 90) > 0.5 ? 1 : -1) * (Math.PI / 4)
+  const two = one + 0.4 + h1(i + 100) * 1.4
+  const p = [x + Math.cos(a) * one, z + Math.sin(a) * one]
+  const q = [p[0] + Math.cos(b) * (two - one), p[1] + Math.sin(b) * (two - one)]
+  const far = 1.5 + h1(i + 110) * 5
+  return [[x, BOARD, z], [p[0], BOARD, p[1]], [q[0], BOARD, q[1]], [q[0] + Math.cos(a) * far, BOARD, q[1] + Math.sin(a) * far]]
+    .map(([px, y, pz]) => [clamp(px, -11, 11), y, clamp(pz, -2.9, 3.05)])
+})
+const WARM_RAYS = RAYS.filter((_, i) => i % 3 === 0)
+const COOL_RAYS = RAYS.filter((_, i) => i % 3 !== 0)
+const rayLight = (T) => [ss(33.2, 35, T), 0.7 * (1 - ss(47.6, 48.8, T))]
+const ringLight = (T) => [ss(33.2, 33.9, T), 1 - ss(47.6, 48.6, T)]
+
 function officeLight(T, put) {
-  if (T > LEAVE) return
+  if (settled(T) === 0) return
   offices.forEach(({ t }, i) => put(i, onGlobe(outward[i], R + 0.004), 0.075, ss(t - 0.1, t + 0.2, T) * (0.05 + 0.7 * Math.exp(-Math.max(0, T - t) * 2.5))))
 }
 
@@ -59,8 +84,9 @@ function Globe() {
   const maps = useTexture(MAPS)
   useFrame(() => {
     const { T } = clock
-    grow(dome.current, pop(T, 32.45, LEAVE, 0.6))
-    turn.current.rotation.y = -FACING * RAD - (1 - ease((T - 30) / 8.6)) * 4.4
+    grow(dome.current, pop(T, ARRIVE, LEAVE, 0.7))
+    dome.current.position.y = mix(BOARD, CENTRE[1], ss(ARRIVE, ARRIVE + 1.3, T))
+    turn.current.rotation.y = -FACING * RAD - (1 - ease((T - ARRIVE) / 4.9)) * 4.4
   })
   return (
     <group ref={dome} position={CENTRE}>
@@ -88,7 +114,7 @@ function Office({ index }) {
     place.current.lookAt(...onGlobe(outward[index], R * 3))
   }, [index])
   useFrame(() => {
-    grow(tower.current, clock.T < LEAVE ? h * TALL * spring((clock.T - t) / 0.9) : 0)
+    grow(tower.current, h * TALL * spring((clock.T - t) / 0.9) * settled(clock.T))
   })
   return (
     <group ref={place} position={feet[index]}>
@@ -131,9 +157,12 @@ export default function Presence() {
       <Globe />
       {offices.map(({ name }, i) => <Office key={name} index={i} />)}
       {LINKS.map(({ start, lines }) => (
-        <Trace key={start} lines={lines} width={0.0038} base={0.9} update={(T) => [ss(start, start + 0.8, T), T < LEAVE ? 1.5 : 0]} />
+        <Trace key={start} lines={lines} width={0.0038} base={0.9} update={(T) => [ss(start, start + 0.8, T), 1.5 * settled(T)]} />
       ))}
       <Glows count={offices.length} update={officeLight} />
+      <Trace lines={RINGS} width={0.012} tint={COOL} base={0.9} update={ringLight} />
+      <Trace lines={WARM_RAYS} width={0.009} update={rayLight} />
+      <Trace lines={COOL_RAYS} width={0.009} tint={COOL} update={rayLight} />
       <Trace lines={WARM_COPPER} width={0.008} update={copperLight} />
       <Trace lines={COOL_COPPER} width={0.008} tint={COOL} update={copperLight} />
       <Labels />

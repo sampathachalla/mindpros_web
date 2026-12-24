@@ -4,18 +4,21 @@
 import { useFrame } from '@react-three/fiber'
 import { clock, goTo, story } from '../story/clock'
 import { form, openForm } from '../story/form'
-import { KEY, placeKeys } from '../story/keys'
+import { deckLift, KEY, placeKeys } from '../story/keys'
 import { useModel } from './models'
 
 const COUNT = story.keys.length
 const keyPlaces = { value: new Float32Array(COUNT * 2) }
 const towerHeights = { value: new Float32Array(COUNT) }
+const deck = { value: 0 } // the keys and their plate, lifted over the world inside
 
 // The camera flies low between the keys and once through the case: whatever is
 // about to touch the lens is left out.
-const NEAR_KEYS = 'if (cameraPosition.y < .8 && distance(vAtW, cameraPosition) < .62) discard;'
-const NEAR_STEMS = 'if (cameraPosition.y < .8 && distance(vAtW, cameraPosition) < 1.6) discard;'
-const NEAR_CASE = 'if (cameraPosition.y < .75 && distance(vAtW.xz, cameraPosition.xz) < .55 && vAtW.y > -.2) discard;'
+const NEAR_KEYS = 'if (cameraPosition.y < .8 + uDeck && distance(vAtW, cameraPosition) < .62) discard;'
+const NEAR_STEMS = 'if (cameraPosition.y < .8 + uDeck && distance(vAtW, cameraPosition) < 1.6) discard;'
+const NEAR_CASE = 'if (cameraPosition.y < .75 + uDeck && distance(vAtW.xz, cameraPosition.xz) < .55 + uDeck && vAtW.y > -.2) discard;'
+// Lifted, the plate opens like an iris around us, so the keys are seen from below.
+const NEAR_PLATE = 'if (cameraPosition.y < .75 + uDeck && distance(vAtW.xz, cameraPosition.xz) < .55 + uDeck * 12. && vAtW.y > -.2) discard;'
 const NO_TOWER = 'if (vKey.x < .5) discard;'
 
 const change = (name, move, fragment, discard) => ({
@@ -23,9 +26,10 @@ const change = (name, move, fragment, discard) => ({
   onBeforeCompile: (shader) => {
     shader.uniforms.uKey = keyPlaces
     shader.uniforms.uTower = towerHeights
+    shader.uniforms.uDeck = deck
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
-uniform vec2 uKey[${COUNT}]; uniform float uTower[${COUNT}]; varying vec3 vAtW; varying vec2 vKey;`)
+uniform vec2 uKey[${COUNT}]; uniform float uTower[${COUNT}]; uniform float uDeck; varying vec3 vAtW; varying vec2 vKey;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 vKey = vec2(0.);
 ${move}`)
@@ -33,7 +37,7 @@ ${move}`)
 vAtW = (modelMatrix * vec4(transformed, 1.)).xyz;`)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
-varying vec3 vAtW; varying vec2 vKey; const vec3 AMBER = vec3(1., .52, .17);`)
+uniform float uDeck; varying vec3 vAtW; varying vec2 vKey; const vec3 AMBER = vec3(1., .52, .17);`)
       .replace('void main() {', `void main() {
 ${discard}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -41,7 +45,7 @@ ${fragment}`)
   },
 })
 
-const ON_KEY = 'int kI = int(floor(uv.x)); transformed.y += uKey[kI].x; vKey = vec2(uKey[kI].y, uv.y);'
+const ON_KEY = 'int kI = int(floor(uv.x)); transformed.y += uKey[kI].x + uDeck; vKey = vec2(uKey[kI].y, uv.y);'
 const ON_TOWER = 'int kI = int(floor(uv.x)); transformed.y += uTower[kI]; vKey = vec2(uTower[kI] > .01 ? 1. : 0., uv.x);'
 // Light comes out from under the cap and climbs its sides; the print itself glows.
 const cap = change('cap', ON_KEY, 'totalEmissiveRadiance += AMBER * vKey.x * (.85 * exp(-max(vKey.y, 0.) * 5.) + .025);', NEAR_KEYS)
@@ -51,15 +55,16 @@ const stem = change('stem', ON_KEY, '', NEAR_STEMS)
 const tower = change('tower', ON_TOWER, '', NO_TOWER)
 const rooms = change('rooms', ON_TOWER, 'totalEmissiveRadiance += mix(AMBER, vec3(.5, .68, 1.), step(.7, fract(floor(vKey.y) * .37))) * 1.5;', NO_TOWER)
 const board = change('board', '', '', NEAR_CASE)
+const plate = change('plate', 'transformed.y += uDeck;', '', NEAR_PLATE)
 
 // [mesh, material values, shader change]. Colours are those of the approved desk keyboard.
 const MESHES = [
   ['b_keyboard_case_metal', { color: '#3a3a3c', roughness: 0.4, metalness: 0.9 }, board],
-  ['b_keyboard_knob', { color: '#3c3d3f', roughness: 0.35, metalness: 0.9 }, board],
-  ['b_keyboard_plate', { color: '#404247', roughness: 0.4, metalness: 0.8 }, board],
-  ['b_switch_housing_black', { color: '#080809', roughness: 0.5 }, board],
-  ['b_stabilizer_wire', { color: '#b3b3b8', roughness: 0.25, metalness: 1 }, board],
-  ['b_black_hardware', { color: '#050506', roughness: 0.4, metalness: 0.6 }, board],
+  ['b_keyboard_knob', { color: '#3c3d3f', roughness: 0.35, metalness: 0.9 }, plate],
+  ['b_keyboard_plate', { color: '#404247', roughness: 0.4, metalness: 0.8 }, plate],
+  ['b_switch_housing_black', { color: '#080809', roughness: 0.5 }, plate],
+  ['b_stabilizer_wire', { color: '#b3b3b8', roughness: 0.25, metalness: 1 }, plate],
+  ['b_black_hardware', { color: '#050506', roughness: 0.4, metalness: 0.6 }, plate],
   ['b_pcb_black', { color: '#07090c', roughness: 0.6 }],
   ['b_chip_black', { color: '#050506', roughness: 0.4 }],
   ['b_rubber_pad', { color: '#030303', roughness: 0.9 }],
@@ -80,7 +85,10 @@ const point = (on) => () => { document.body.style.cursor = on ? 'pointer' : '' }
 
 export default function Keyboard() {
   const { nodes } = useModel('keyboard')
-  useFrame(() => placeKeys(clock.T, form, performance.now() / 1000, keyPlaces.value, towerHeights.value), -2)
+  useFrame(() => {
+    placeKeys(clock.T, form, performance.now() / 1000, keyPlaces.value, towerHeights.value)
+    deck.value = deckLift(clock.T)
+  }, -2)
   return (
     <>
       {MESHES.map(([name, material, shader]) => (
