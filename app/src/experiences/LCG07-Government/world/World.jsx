@@ -2,7 +2,7 @@
 // Order in every frame: the camera and the parts take their places from the
 // clocks, the city is drawn once for the vertical monitor's screen, then the
 // visitor's own view is drawn. Loaded lazily by GovernmentStage.
-import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
+import { Suspense, useLayoutEffect, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, PerspectiveCamera, useFBO } from '@react-three/drei'
 import { Bloom, DepthOfField, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
@@ -60,6 +60,7 @@ function Director({ dof, onReady }) {
   const field = useRef(null)
   const wall = useRef(null)
   const shown = useRef('')
+  const drawn = useRef(0)
   const picture = useFBO(720, 1280, { samples: 4, generateMipmaps: true, minFilter: MIPMAPS })
 
   useLayoutEffect(() => {
@@ -67,10 +68,6 @@ function Director({ dof, onReady }) {
     wall.current.updateMatrixWorld()
     field.current.quaternion.copy(wall.current.quaternion)
   }, [])
-
-  useEffect(() => {
-    onReady?.()
-  }, [onReady])
 
   useFrame(({ camera }) => {
     const v = viewAt(clock.T, clock.t, size.width / size.height)
@@ -103,6 +100,9 @@ function Director({ dof, onReady }) {
     desk.current.visible = view === 'desk'
     field.current.visible = view === 'pixels'
     world.current.visible = view !== 'desk'
+    // Ready once pictures have really been drawn, not only loaded.
+    drawn.current += 1
+    if (drawn.current === 4) onReady()
   }, 0.5)
 
   return (
@@ -125,7 +125,7 @@ function Director({ dof, onReady }) {
 // Studio softboxes for the reflections in metal and glass (no download).
 function Studio() {
   return (
-    <Environment resolution={256} frames={1} environmentIntensity={0.55}>
+    <Environment resolution={256} frames={1} environmentIntensity={1.15}>
       <Lightformer form="rect" intensity={1.6} color="#cfe4ff" position={[0, 6, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[9, 3, 1]} />
       <Lightformer form="rect" intensity={3} color="#8fc6ff" position={[-6, 2.5, 1]} rotation={[0, Math.PI / 2, 0]} scale={[1, 5, 1]} />
       <Lightformer form="rect" intensity={1.6} color="#e8f1ff" position={[6, 3, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[0.6, 5, 1]} />
@@ -146,8 +146,8 @@ export default function World({ active, light, onReady }) {
       <color attach="background" args={[BG]} />
       <fogExp2 attach="fog" args={[BG, 0.0085]} />
       <Studio />
-      <hemisphereLight args={['#8fb4e6', '#04060a', 0.35]} />
-      <directionalLight color="#a9ccff" intensity={1.5} position={[-50, 75, 60]} />
+      <hemisphereLight args={['#8fb4e6', '#0a1420', 1.3]} />
+      <directionalLight color="#a9ccff" intensity={3} position={[-50, 75, 60]} />
       <Suspense fallback={null}>
         <Director dof={dof} onReady={onReady} />
       </Suspense>

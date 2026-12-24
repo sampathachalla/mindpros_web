@@ -46,7 +46,7 @@ function MainMonitor() {
   return (
     <>
       <Model name="desk" skip={NOT_LIVE} />
-      <mesh geometry={nodes.main_screen.geometry}><meshBasicMaterial map={dashboard} color="#a8b4c4" fog={false} /></mesh>
+      <mesh geometry={nodes.main_screen.geometry}><meshBasicMaterial map={dashboard} color={[1.5, 1.5, 1.5]} fog={false} /></mesh>
       <mesh geometry={nodes.cam_indicator.geometry}><meshBasicMaterial ref={light} fog={false} /></mesh>
     </>
   )
@@ -105,8 +105,8 @@ export default function Desk({ ref, picture }) {
       </mesh>
       <MainMonitor />
       <Room />
-      <pointLight color="#8ec5ff" intensity={0.5} distance={3} position={[-0.5, 0.7, 0.9]} />
-      <pointLight color="#dfe9ff" intensity={0.35} distance={3} position={[0.9, 0.8, 1]} />
+      <pointLight color="#8ec5ff" intensity={3} distance={3} position={[-0.5, 0.7, 0.9]} />
+      <pointLight color="#dfe9ff" intensity={2.2} distance={3} position={[0.9, 0.8, 1]} />
     </group>
   )
 }

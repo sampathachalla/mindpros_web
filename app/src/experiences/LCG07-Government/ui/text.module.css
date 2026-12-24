@@ -34,6 +34,8 @@
   width: min(20vw, 22rem);
   text-align: center;
   transform: translate(-50%, var(--rise, 0));
+  padding: 0.75rem 0.5rem;
+  background: radial-gradient(closest-side, rgb(2 4 9 / 0.92) 55%, transparent);
   text-shadow: 0 0 14px #020409, 0 0 5px #020409;
 }
 

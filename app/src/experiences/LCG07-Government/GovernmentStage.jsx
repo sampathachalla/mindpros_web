@@ -8,6 +8,7 @@ import { getGSAP } from '../../core/animation/GSAPController'
 import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { onStory, runClock, SCENES, VH_PER_SECOND } from './story/clock'
+import { asked, worldReady } from './story/ready'
 import Controls from './ui/Controls'
 import { StillContext } from './ui/still'
 import { blackAt, flashAt } from './world/director'
@@ -92,6 +93,12 @@ export default function GovernmentStage({ scenes }) {
     }
   }, [still])
 
+  // The desk asks for the world as soon as its monitor is clicked.
+  useEffect(() => {
+    if (still) worldReady() // nothing to wait for
+    else asked.then(() => setNear(true))
+  }, [still])
+
   useEffect(() => (still || !seen ? undefined : runClock()), [still, seen])
 
   useEffect(() => {
@@ -102,7 +109,10 @@ export default function GovernmentStage({ scenes }) {
     })
   }, [still])
 
-  const onReady = useCallback(() => setReady(true), [])
+  const onReady = useCallback(() => {
+    setReady(true)
+    worldReady()
+  }, [])
   const onFail = useCallback(() => setFailed(true), [])
 
   if (still) {
@@ -123,7 +133,7 @@ export default function GovernmentStage({ scenes }) {
           {(near || seen) && (
             <WorldBoundary onFail={onFail}>
               <Suspense fallback={null}>
-                <World active={seen} light={mobile} onReady={onReady} />
+                <World active={seen || !ready} light={mobile} onReady={onReady} />
               </Suspense>
             </WorldBoundary>
           )}

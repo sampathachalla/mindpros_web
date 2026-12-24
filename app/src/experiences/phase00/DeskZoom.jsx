@@ -19,18 +19,19 @@ import DeskScreens from './DeskScreens'
 
 const ZOOM_IN_SECONDS = 1.1
 const ZOOM_OUT_SECONDS = 0.8
+const PREPARE_SECONDS = 20 // longest wait for a section that prepares itself
 const AT_START = 0.01 // scroll progress that still shows the opening picture
 const MIN_TARGET = 44 // px, smallest comfortable touch target
 // Objects that lead on into a section: the PC opens onto its overview (up
 // to its finished text); the main monitor, once its dashboard has powered on, opens
 // onto the products (LCG05), by itself after `auto` seconds or on a click.
 // The left monitor leads into its own picture, the government city (LCG07);
-// `prepare` starts loading that world during the zoom.
+// `prepare` starts loading that world during the zoom, and the way in waits for it.
 const INSIDE = {
   pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 4, label: 'Go inside the PC' },
   // The products opening has no scrubbed build to play through: a direct cut.
   'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
-  'monitor-left': { scene: 'LCG07', trigger: 'scene:TR_LCG06_to_LCG07', via: 'none', rest: 1.4, seconds: 10.6, label: 'Enter Government', auto: 1, prepare: () => import('../LCG07-Government/world/World') },
+  'monitor-left': { scene: 'LCG07', trigger: 'scene:TR_LCG06_to_LCG07', via: 'none', rest: 1.4, seconds: 10.6, label: 'Enter Government', auto: 1, prepare: () => import('../LCG07-Government/story/ready').then((m) => m.askForWorld()) },
 }
 
 // Objects that stand for a part of the site show its name instead of their own.
@@ -152,8 +153,11 @@ export default function DeskZoom() {
   useEffect(() => {
     const auto = INSIDE[active]?.auto
     if (phase !== 'open' || !auto) return undefined
-    const timer = setTimeout(() => goInsideRef.current(), auto * 1000)
-    return () => clearTimeout(timer)
+    let left = false
+    const after = (seconds) => new Promise((resolve) => { setTimeout(resolve, seconds * 1000) })
+    const prepared = Promise.race([INSIDE[active].prepare?.(), after(PREPARE_SECONDS)]).catch(() => {})
+    Promise.all([after(auto), prepared]).then(() => { if (!left) goInsideRef.current() })
+    return () => { left = true }
   }, [active, phase])
 
   // Load the move, hold the page still and play it.

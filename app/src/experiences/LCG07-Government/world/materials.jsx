@@ -47,7 +47,7 @@ const PixelMaterial = shaderMaterial(
   void main() {
     vec2 at = instanceMatrix[3].xy / uPitch + .5;
     vec3 t = textureLod(uMap, .5 + floor(at) * uCell, 1.4).rgb;
-    vC = t / (1. + t * .25) * .8 * (.75 + .25 * floor(fract(at.x) * 3.)) + vec3(.003, .007, .014);
+    vC = t / max(1., max(t.r, max(t.g, t.b))) * .3 * (.75 + .25 * floor(fract(at.x) * 3.)) + vec3(.003, .007, .014);
     vN = normal; vZ = position.z;
     gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.);
   }`,
@@ -82,11 +82,11 @@ export function Signal(props) {
 }
 
 const SURFACES = {
-  glass: <meshPhysicalMaterial color="#04070c" roughness={0.16} metalness={0.3} clearcoat={0.6} clearcoatRoughness={0.12} />,
-  graphite: <meshStandardMaterial color="#2a3038" roughness={0.42} metalness={0.85} />,
+  glass: <meshPhysicalMaterial color="#17304c" roughness={0.2} metalness={0.55} clearcoat={0.6} clearcoatRoughness={0.12} />,
+  graphite: <meshStandardMaterial color="#4b5868" roughness={0.42} metalness={0.85} />,
   silver: <meshStandardMaterial color="#aeb7c4" roughness={0.3} metalness={1} />,
   steel: <meshStandardMaterial color="#68717e" roughness={0.32} metalness={1} />,
-  slab: <meshStandardMaterial color="#0c1016" roughness={0.32} metalness={0.6} />,
+  slab: <meshStandardMaterial color="#18222f" roughness={0.32} metalness={0.6} />,
   sheet: <meshPhysicalMaterial color="#0a1424" roughness={0.35} metalness={0.4} clearcoat={0.4} />,
   rim: <meshBasicMaterial color={[0.16, 0.5, 0.8]} />,
   gold: <meshBasicMaterial color={[1.5, 0.78, 0.2]} />,
