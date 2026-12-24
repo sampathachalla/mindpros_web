@@ -8,13 +8,15 @@
 // into a close-up of the device, then swings across to the next station. The
 // mouse adds a little camera parallax. Loaded lazily; any WebGL error falls
 // back to the flat 2D stage.
-import { Component, Suspense, useEffect, useMemo, useRef } from 'react'
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Environment, Html, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
-import { Bloom, DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, Preload } from '@react-three/drei'
+import { Bloom, DepthOfField, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
-import { CanvasTexture, Color, SRGBColorSpace, Vector3 } from 'three'
+import { createPortal } from 'react-dom'
+import { CanvasTexture, Color, SRGBColorSpace, Scene, Vector3 } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
+import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRenderer.js'
 import { onProgress } from '../../../core/scrolling/ScrollManager'
 import { MIDNIGHT } from '../art/common'
 import ProductStage from '../ProductStage'
@@ -252,20 +254,48 @@ function ScreenGlow({ index }) {
 }
 
 // The live story itself (the real SVG, animated by GSAP at the screen's own
-// refresh rate) laid exactly over the active display's glass with a CSS 3D
-// transform: smooth and crisp, with no copying into a texture. 1 px of the
-// 1600 px story = distanceFactor / 400 m, so distanceFactor = w / 4 makes it
-// exactly the screen's width. It is also the source the small device
-// screens copy from, and what screen readers read.
-function LiveScreen({ index, sourceRef, children }) {
-  const { pos, w, yaw } = STATIONS[index].display
-  return (
-    <group position={pos} rotation={[0, yaw, 0]}>
-      <Html transform distanceFactor={w / 4} position={[0, 0, 0.017]} zIndexRange={[1, 0]} pointerEvents="none">
-        <div ref={sourceRef} className={styles.screen}>{children}</div>
-      </Html>
-    </group>
-  )
+// refresh rate) laid exactly over the active display's glass by three's
+// CSS3DRenderer: smooth and crisp, with no copying into a texture. The story
+// element is made by DeviceWorld and filled through a normal React portal
+// (drei's <Html> made a second React root, which React 19's StrictMode
+// unmounted on mount, so the screen stayed empty in development).
+// 1 CSS px = 1 world unit, so the 1600 px story is scaled to the screen's width.
+function LiveScreen({ index, element, overlay }) {
+  const { camera, size } = useThree()
+  const css = useMemo(() => {
+    const renderer = new CSS3DRenderer()
+    renderer.domElement.style.pointerEvents = 'none'
+    const scene = new Scene()
+    const object = new CSS3DObject(element)
+    element.style.pointerEvents = 'none'
+    scene.add(object)
+    return { renderer, scene, object }
+  }, [element])
+
+  useEffect(() => {
+    const host = overlay.current
+    host.appendChild(css.renderer.domElement)
+    return () => {
+      css.scene.remove(css.object)
+      css.renderer.domElement.remove()
+    }
+  }, [css, overlay])
+
+  useEffect(() => {
+    css.renderer.setSize(size.width, size.height)
+  }, [css, size.width, size.height])
+
+  useEffect(() => {
+    const { pos, w, yaw } = STATIONS[index].display
+    const o = css.object
+    o.position.set(pos[0] + Math.sin(yaw) * 0.017, pos[1], pos[2] + Math.cos(yaw) * 0.017)
+    o.rotation.set(0, yaw, 0)
+    o.scale.setScalar(w / 1600)
+  }, [css, index])
+
+  // After the camera rig (mounted earlier) has moved the camera this frame.
+  useFrame(() => css.renderer.render(css.scene, camera))
+  return null
 }
 
 function Station({ i, on, texture }) {
@@ -334,15 +364,29 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
   const s = useStoryPosition(sceneId, index)
   const pointer = usePointer()
   const feed = useStoryTexture()
-  const source = useRef(null)
+  // The live story's element: placed in 3D by LiveScreen, filled by React
+  // below, and the source the device screens copy from.
+  const [element] = useState(() => {
+    const el = document.createElement('div')
+    el.className = styles.screen
+    return el
+  })
+  const source = useMemo(() => ({ current: element }), [element])
+  const overlay = useRef(null)
   const dof = useRef(null)
   const view = useRef(0) // 0 on the story display, 1 in a device close-up
   return (
     <WorldBoundary onFail={onFail}>
       <div className={styles.world} data-world>
+        {createPortal(
+          <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} />,
+          element,
+        )}
         <Canvas
           frameloop={active ? 'always' : 'never'}
-          dpr={[1, 1.25]}
+          // 1×: the story text is a crisp DOM layer, so the 3D only carries
+          // soft lighting and blur; 1.25× cost ~20 fps on the laptop GPU.
+          dpr={1}
           gl={{ antialias: false, powerPreference: 'high-performance' }}
           camera={{ fov: 32, near: 0.03, far: 60, position: [0, 1.8, 5] }}
         >
@@ -355,15 +399,19 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
             {PRODUCTS.map((p, i) => (
               <Station key={p.id} i={i} on={i === index} texture={feed.texture} />
             ))}
+            {/* Prepare every station's shaders and textures up front: without
+                it the first arrival at each station froze the page for
+                0.2–0.3 s (measured in Chrome) while they compiled. */}
+            <Preload all />
           </Suspense>
-          <LiveScreen index={index} sourceRef={source}>
-            <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} />
-          </LiveScreen>
           <ScreenGlow index={index} />
           <StoryFeed source={source} feed={feed} view={view} />
           <CameraRig s={s} pointer={pointer} dof={dof} view={view} />
+          <LiveScreen index={index} element={element} overlay={overlay} />
           <EffectComposer multisampling={0}>
-            <N8AO halfRes aoRadius={0.4} intensity={2.2} distanceFalloff={0.8} quality="performance" />
+            {/* No N8AO: with the depth of field it doubled the GPU's work and the
+                frame rate fell to ~90 with frames over 34 ms (measured in Chrome);
+                without it 116 fps. The contact shadows ground the devices. */}
             <DepthOfField ref={dof} target={[0, 1.45, 0]} worldFocusRange={1.2} bokehScale={1.4} />
             <Bloom mipmapBlur luminanceThreshold={0.95} luminanceSmoothing={0.1} intensity={0.35} />
             <ToneMapping mode={ToneMappingMode.NEUTRAL} />
@@ -371,6 +419,7 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
             <SMAA />
           </EffectComposer>
         </Canvas>
+        <div ref={overlay} className={styles.css3d} />
       </div>
     </WorldBoundary>
   )
