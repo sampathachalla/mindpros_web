@@ -1,274 +1,355 @@
 # LCG09: The Communication Keyboard
 
-MindPROS / LCG09 Connectivity / production guide, adapted on 2026-12-24 for Blender, the Rust tools and React.
+MindPROS / LCG09 Connectivity / production guide, rewritten on 2026-12-25 from the owner's scene guide V1.
 
-Someone has a need they can't quite put into words. One small warm light, the Signal, carries it across a dark keyboard until it becomes a message. Five areas of the keyboard are the five contact components. The story stops at the Enter key, because only the visitor may press it.
+One keyboard gives visitors five ways into MindPROS. The first keystrokes introduce the company. After that the visitor follows the scroll or picks any lit section of the keyboard.
 
-**Source.** The owner's `LCG09_Build_Guide_and_Source.pdf` and its eight attached files are kept unchanged in `LCG09_source_2026-12-24/`. Story, copy, timing, colours and camera moves come from there; `CINEMATIC-SCRIPT.txt` has the full shot list. Only the way it is built has changed. Where this file and `F:\mindpros\CLAUDE.md` disagree, `CLAUDE.md` wins.
+**Source.** `LCG09_source_2026-12-25/MindPROS_LCG09_Scene_Guide.pdf` (7 pages). Scenes, timing, keys and copy come from there. Where this file and `F:\mindpros\CLAUDE.md` disagree, `CLAUDE.md` wins.
 
-**Status (2026-12-24).** Phase set to LCG09 by the owner. First complete draft built on branch `lcg09` (not committed, not reviewed by the owner): keyboard with its five symbol labels, all parts, both maps, the live React world with every scene, the form and both endings. Checked with offline Jolteon stills (`_Group/08_Previews/LCG09_story_v001_jolteon.png`), lint and a production build. **Not checked in a browser.** Scenes are registered; no checkpoint is saved or approved yet. Section 10 lists what the owner still has to decide.
-## 1. How it is built now
+**Replaces** the Signal story of 2026-12-24, kept in `LCG09_Signal_superseded_2026-12-25.md`. No longer used: the amber Signal, the city, the figures, the arrow-key scenes, the F5 to F8 and ⌘ labels, the globe, and the live 3D world in React.
 
-| The guide | Here |
+**Owner's instructions, 2026-12-25:** follow this guide, use the Rust tools and Blender, build the animation in Blender, reach the quality of LCG0102.
+
+**Status (2026-12-25).** All scenes S00 to S06 are rendered and on the local homepage (`phase00`, `/contact`). First version, not approved. The owner authorised the rendering on 2026-12-25. Quality: Cycles, 1280 × 720, 40 samples, 15 pictures per second, 66 s. Scripts, frames and `render.log`: `07_LCG_Production/LCG09_Connectivity/_Group/03_Assembly/Film`; check sheets in `_Group/08_Previews`. The old live 3D version is removed. **Different from this brief:** the folding arms and the paper folder are made with Blender hinges, not BoneDry; the Service field stays hidden (owner, 2026-12-25). Form drafts go to info@mind-pros.com (owner, 2026-12-25). **Not run:** browser tests, phone and keyboard-only checks.
+
+## 1. How it is made
+
+**LCG09 is a film rendered in Blender, played by scroll, with live web text on top.** This is how LCG01 to LCG04 work.
+
+| Job | Tool |
 |---|---|
-| `main.js` draws everything live with hand-written three.js and shaders | **Sculta** (Rust) makes the hard shapes; **Blender** makes the layout, materials, light and folding movements, and exports GLB files |
-| A simple compact keyboard, 75 % size, all graphite | The real desk keyboard: Keychron Q6 Max (AST-006 / PER-001), full size, 108 keys, from the approved desk |
-| `scroll.html` with scroll and scene buttons | React components, GSAP ScrollTrigger, Lenis and the shared engines in `app/src/core/` |
-| Text drawn on a canvas (`TX`) | Live HTML: headings, links, labels |
-| The form is a picture with sample data | A real React form over the 3D view |
-| World map drawn in the browser (`d3-geo`, `topojson-client`, two atlas packages) | The map is drawn once, offline, into a texture for Blender. The app gets no new packages |
-| `film.py`, `render_all.sh`, `sound.py` | Not used. Kept as reference |
+| Hard parts: switches, map pins, mechanisms, symbols | **Sculta** (Rust) |
+| Mesh repair or lighter meshes, only when needed | **Hullyeah** (Rust) |
+| Two-arm envelope folder (S03) and paper folder (S05) | **BoneDry** (Rust), motion only |
+| Quick look at a part, no render | **Jolteon** (Rust, CPU) |
+| Rebuilding only what changed | **Goal Planner** (Rust) |
+| Assembly, materials, light, cameras, all movement, particles, pictures | **Blender** (`bpy` scripts) |
+| Headlines, labels, links, buttons, the form | **React HTML** |
+| Scroll | GSAP ScrollTrigger, Lenis and the shared engines in `app/src/core/` |
 
-**Rules for the code**
-- LCG09 code never imports `three` and never copies code from `main.js`. `main.js` is a reference for numbers.
-- The world plays live in React through `@react-three/fiber`, `@react-three/drei` and `@react-three/postprocessing`, which the app already has. This follows the owner's LCG07 decision of 2026-12-24. No Blender render, not even a draft, until the owner says so.
-- It sits on the home page in the Contact section (`section-9`, `/contact`). The Hero's "Discuss a project" button already goes there.
-- No Nano Banana or Flow references are needed. The guide's stills (PDF pages 6 to 17) are the visual reference.
+- No live 3D in LCG09. Its code uses no `three`, `@react-three/*` or new packages.
+- No text is baked into the pictures. Print on the keys and parts is fine.
+- No Nano Banana or Flow reference is needed. The PDF holds the content references.
+- The approved desk master is linked, never edited or saved over.
 
 ## 2. Rules that must not break
 
-- **Only the visitor presses Enter.** Until then it is not pressed and not lit, also when the Signal passes near it. Its outline lights for the first time at 95.3 s.
-- **The symbols are printed labels** (owner, 2026-12-24). Globe, phone, mail, government and talent are printed on normal keys of the real keyboard, like every other label. The globe takes the place of the left ⌘ (Windows) label; the others take F5 to F8. They light up and press with their key. The keyboard stays in the picture.
-- **One warm light leads.** The Signal is amber. Everything else is cool and dim until it is touched, and stays softly lit afterwards.
-- **Everything is mechanical.** Things rise, unfold or lock in place. Nothing simply fades in.
-- **The picture depends only on the time and the form's state.** Same time and same state, same picture. No simulation, no unseeded random. Scrolling back looks exactly like scrolling forward.
-- **Never say "sent".** The site prepares an email draft; the visitor sends it.
-- **Text exactly as in section 8.** Never invent copy, addresses or services. The guide's sample visitor (Alex Morgan and the rest) never ships.
-- One continuous camera move, no cuts.
-- The approved desk master is linked, never edited.
+1. **One home view, K-CAM-00.** Same position, lens, focus and framing between all scenes. The last picture of every return is the same picture, pixel for pixel: render it once and reuse it.
+2. **Every scene works alone,** in any order, with no earlier scene seen.
+3. **Holds wait for the visitor.** The five offices, the four contacts, the four guidance items and the form never leave by themselves.
+4. **Scrolling back** plays the same pictures in reverse.
+5. **Everything is mechanical.** Things press, rise, slide, turn, fold or lock. Hard parts never fade in.
+6. **Particles are blue-white and brief.** They come from a key, become a letter or land on a key, then dim. Finished text is still and sharp.
+7. **Never say "sent".** The site prepares an email draft and the visitor sends it.
+8. **Copy exactly as in section 7.** Never invent copy, addresses or services.
+9. **Every picture can be rendered alone.** Movement depends only on the frame number and a fixed seed, with no live simulation. This lets a render stop and resume.
 
-## 3. Scenes
+## 3. Scene map
 
-One clock: story time, 0 to 128 s. The component order C01, C05, C02, C03, C04 is intended and matches the registry.
+66 seconds of motion, 30 pictures per second. Reading and typing time is extra.
 
-| Guide scene | Project ID | Keys | Time (s) |
-|---|---|---|---|
-| 00 The dark keyboard | `TR_LCG08_to_LCG09` | whole keyboard | 0 to 10 |
-| 01 The need finds words | `LCG09_P09-C01_S01` Contact Introduction | letters | 10 to 30 |
-| 02 The words find a world | `LCG09_P09-C05_S01` Global Presence | globe key | 30 to 50 |
-| 03 The world opens a door | `LCG09_P09-C02_S01` Contact Channels | F5 to F8 | 50 to 72 |
-| 04 The need finds direction | `LCG09_P09-C03_S01` Inquiry Guidance | arrow keys | 72 to 94 |
-| 05 The visitor takes over | `LCG09_P09-C04_S01` Contact Form | Enter | 94 to 116 |
-| Final: the keyboard wakes | `LCG09_P09-C04_S02` | whole keyboard | 116 to 128 |
+| Guide | Project ID | Keys | Seconds | Pictures |
+|---|---|---|---|---|
+| S00 Arrival | `TR_LCG08_to_LCG09` | whole keyboard | 3 | 90 |
+| S01 Contact introduction | `LCG09_P09-C01_S01` | letters | 8 | 240 |
+| S02 Global presence | `LCG09_P09-C05_S01` | spacebar | 14 | 420 |
+| S03 Contact channels | `LCG09_P09-C02_S01` | F1 to F4 | 14 | 420 |
+| S04 Inquiry guidance | `LCG09_P09-C03_S01` | number pad 1, 2, 3, 4, + | 14 | 420 |
+| S05 Contact form | `LCG09_P09-C04_S01` | main Enter | 8 | 240 |
+| S06 Return to workstation | `LCG09_P09-C04_S02` (registered for the old ending, reused) | whole keyboard | 5 | 150 |
+| **Total** | | | **66** | **1980** |
 
-- The final scene belongs to P09-C04 because its ending depends on that form. LCG09 is the last group, so no transition is registered after it.
-- Each scene's `exit_state.json` is the next scene's `entry_state.json`.
+**Extra short clips** for direct clicks, about 1 second each: from K-CAM-00 straight to F2, F3, F4, 2, 3, 4 and +. F1 and 1 use the start of their scene. Each clip ends on the exact picture of that item's hold in the main film, so scrolling continues from there. Leaving plays the clip backwards.
 
-### What happens
+## 4. The keyboard
 
-1. **Dark keyboard.** Extreme close-up in the dark. At 1.5 s the M key presses itself and the Signal lights under it. It runs beneath the keys past all five areas (2.6 to 8.9 s). Wide shot: Enter is the one special key still dark.
-2. **Words.** Keys press in an uneven rhythm and spell WE NEED HELP (10.5 to 13.9 s). Each releases a glowing letter; the letters gather and turn around the Signal. One figure rises on the H key (18.2 s), then six more on nearby keys, linked by light. Seen from above they become a network (22.3 to 25 s). Keys climb on lit towers and form a city (25.1 to 28 s). The letters stream to the globe key.
-3. **World.** The globe is the label on the left ⌘ key (the guide had a small Earth in a metal collar). The Signal lands, the globe key presses (32.5 s). **The scene plays inside the keyboard** (owner, 2026-12-24): the camera drops through the globe key, the keys lift overhead like a ceiling (33.5 to 35.3 s), and the globe rises from the lit circuit board (34.2 s). It turns until North America faces us. Five offices rise: Baltimore HQ first and tallest (39.4 s), Baton Rouge (40.8), Columbia (42.1), Toronto (43.4), Quebec City (44.7). Seven arcs of light connect them. The offices and the globe go (47.2 to 48.3 s), the keys come down, and the camera runs on along the board (to 50 s).
-4. **Door.** Four keys press in turn and their labels light. The moving objects below come from the guide; decision 4 settles how they appear with printed labels. *Phone* (52.3 s): warm rings go out; after a pause cool rings come back. *Mail* (56.3 s): the flap opens, a letter slides up and back, the flap seals. *Government* (60.3 s): the building lifts apart and locks together, and a document enters through three closing rings. *Talent* (64.3 s): four people rise around the first, linked by light. All four in view, then light runs to the arrows.
-5. **Direction.** *Up* (74.2 s): a landscape unfolds and a lit path grows to a flag. *Left* (78.2 s): the key opens like a toolbox; the right person and tools come forward. *Right* (82.2 s): calendar, clock, location marker, office and home. *Down* (86.2 s): a clear enclosure closes around a server, with lock, documents and boundary lines; it should feel like protection, not a cage. All four press together (90.45 s) and four streams form one document, which slides to Enter.
-6. **Visitor.** Enter's outline lights (95.3 s). The key separates into cap, frame, light plate, base and springs (97 to 98.6 s). A document rises and opens into the form (98.9 to 101.8 s). The camera stops completely and the story waits.
-7. **Keyboard wakes.** The camera rises. The five areas light in story order, one per second from 119.2 s, and one line of light joins them.
+The approved Keychron Q6 Max (PER-001 / AST-006), 446 × 138 mm, from `MW_P00_Master_v051.blend`. A working copy with separately moving keys exists: `_Group/03_Assembly/LCG09_keyboard_v002.blend`. For this guide make **v003** from the master with `build_keyboard.py`; never overwrite v002.
 
-**If the build must be cut down,** protect these first: the first key press in the dark, one person becoming a city, pressing the globe, four arrows pressing as one, the visitor pressing Enter.
+Key centres measured in that file, in millimetres from the keyboard's origin (x right, y away from the typist):
 
-## 4. Measurements
+| Key | Object | x, y | Cap size | Label now | Label needed |
+|---|---|---|---|---|---|
+| Spacebar | `AST_006_Keycap_SPACE` | -83.3, -52.3 | 117.9 × 18.6 | none | globe |
+| F1 | `…_F1` | -181.0, 47.4 | 17.9 × 18.6 | F1 | phone, with small F1 |
+| F2 | `…_F2` | -161.9, 47.4 | same | F2 | mail, with small F2 |
+| F3 | `…_F3` | -142.9, 47.4 | same | F3 | government, with small F3 |
+| F4 | `…_F4` | -123.8, 47.4 | same | F4 | talent, with small F4 |
+| 1, 2, 3 | `…_NUM1`, `NUM2`, `NUM3` | 147.6, 166.7, 185.7, all at -33.3 | same | number | unchanged |
+| 4 | `…_NUM4` | 147.6, -14.3 | same | number | unchanged |
+| + | `…_NUMPLUS` | 204.8, -4.8 | 17.9 × 37.5 | + | unchanged |
+| Main Enter | `…_ENTER` | 50.0, -14.3 | 41.7 × 18.5 | a wide label with no arrow | add a ↵ arrow |
 
-### From the guide's keyboard to ours
+- 4 sits above 1, not beside 3. The + key is two rows tall. Plan the S04 camera for this.
+- The symbols are cut slightly into the cap and light shines through them. They stay part of the real key, as the owner asked on 2026-12-24. ⌘ and F5 to F8 get their normal labels back.
+- F1 to F4 and the number pad are white, Enter is teal. In the dark studio, white caps read as dim grey-blue until lit.
+- Key travel is 3.5 mm at most. Cap, label and stem move together.
 
-`make_story.py` does this conversion and writes `story.json`: camera, Signal route, key presses, light levels. **Use its numbers; do not convert by hand.**
+### What is missing for close-ups
 
-- World unit: 1 = one key pitch = 19.05 mm. x right, y up, z towards the typist.
-- The key rows rise 5 degrees (0.0875 mm per mm). The world takes that slope out: x = X / 19.05, y = (Z - 0.0875 × Y - 22.45) / 19.05, z = -Y / 19.05, from the keyboard's own millimetres.
-- Every key top is then at about y = 0.70, the plate at 0, the top of the circuit board at -0.34. The camera passes between them at about -0.24.
+The desk model was made to be seen from a chair. Inside, these parts are only simple blocks:
 
-The full-size board has its areas in slightly different places, so each area has its own shift (key units, added to the guide's position):
-
-| Area | Guide key → our key | dx | dz |
-|---|---|---|---|
-| Letters and Enter | same keys | -3.25 | 0.726 |
-| Globe | `@` → `K_LCMD` (left ⌘) | -2.0 | 0.722 |
-| Phone, mail, government, talent | `*0` to `*3` → `K_F5` to `K_F8` | -3.875, -4.125, -4.375, -4.625 | 0.792 |
-| Arrows | same arrows | -1.0 | 0.726 |
-
-- Wide shots (8.9 to 9.9 s and from 118.8 s) are 1.5 times further away instead of shifted, because our keyboard is wider (446 mm).
-- None of these keys is one of the 43 keys reserved for the LCG06 clients, except the letters, which keep their normal legends here.
-- Key positions come from the real keyboard file. Never place a key by eye.
-
-### Camera
-
-The camera is the `camera` list in `story.json`: time, position, target, aperture, vertical field of view. Between keys use the guide's own smoothing, `pch()` (cubic, no overshoot). Narrow screens open the view instead of cutting the sides.
-### Light and colour
-
-- Signal and lit keys: amber, linear RGB 1.0, 0.52, 0.17. Reply and globe light: blue, linear RGB 0.32, 0.55, 1.0. Amber is the guide's proposal, not a brand colour.
-- Room light, Signal strength and Signal size over time: `AMB`, `SI`, `SS` in `main.js` (lines 2216 to 2292).
-- Our keycaps are white, navy and teal, not graphite. In a dark, cool room they should read as dim grey-blue until the Signal reaches them. Judge this first, in build step 2.
-- Legends must be able to glow amber. Ours are printed ink, so LCG09 uses its own copy of the legend material; the shared material stays untouched.
-
-### Same random numbers as the guide
-
-Port `h1(n) = fract(sin(n × 127.1 + 11.7) × 43758.5453)` to Python and JavaScript. Check: h1(0) = 0.7068252, h1(1) = 0.6855896, h1(2) = 0.5511562, h1(3) = 0.0823170. If they differ, the network and the city will differ too. Compute these once in Python and store the results in `story.json`.
-
-## 5. Which tool makes what
-
-Make each shape once and place copies as linked instances. Reuse before building.
-
-| Part | Made with | Moves by |
+| Part | In the model today | Needed |
 |---|---|---|
-| Keyboard: case, plate, switches, stems, circuit board, keycaps | AST-006 from the approved master, linked | key travel 3.5 mm at most |
-| Five symbol labels | **Done.** Sculta inlays (`make_symbols.py`, KEY-01 v002), laid into the key tops in Blender (`build_keyboard.py`) | press with their key, light up |
-| Globe for the office scene | Blender sphere with the map texture, after decision 4 | turn |
-| Five offices | Sculta small towers, Blender lit windows | rise |
-| Phone handset | Sculta | with its key |
-| Envelope, letter, document (one set for scenes 03, 04, 05 and the end) | Sculta thin plates with a hinged flap | flap, slide |
-| Government building: steps, columns, roof, dome | Sculta. Invented building. Look first at the LCG07 civic hall | lifts apart, locks |
-| Human figure (one model for scenes 01, 03, 04 and 05) | Reuse the LCG07 turned figure if its shape suits; otherwise Sculta | rise, turn |
-| City towers under the keys | Sculta block, Blender window material (reuse from LCG07) | rise |
-| Landscape, path, flag | Blender | unfold |
-| Toolbox key, tools, gears | Sculta | lid, slide |
-| Calendar, clock, marker, office, home | Sculta | unfold, drop |
-| Enclosure, server, lock | Sculta; Blender glass | close, lock |
-| Enter layers: cap, frame, light plate, base, springs | Sculta for frame and plate, our own keycap, Blender springs | separate |
-| Form symbols: waveform, service symbol | Sculta | light up |
-| Glowing letters and the four words | Blender text turned into mesh | fly, gather |
-| Links, arcs, rings, trail | Blender curves | draw-on |
-| Signal | small light plus glow in React | position along the route |
+| Switch | plain 14 × 14 × 2.5 mm block | housing with clear top, stem with rails, spring, two copper contact leaves, pins |
+| Stabilizer (space, Enter, +) | simple shape | wire, clips, housings, a little grease shine |
+| Circuit board | flat plate | layered edge, tracks, solder joints, small parts, print. Reuse the LCG02 board parts (HW-010 to HW-013) |
+| Plate and case, inside | flat | bevels, cut-outs, screws, foam layer, fine machining marks |
+| Keycap, underside | not checked | walls, ribs, stem socket, slight plastic translucency |
 
-**Rust tools.** Sculta for the hard shapes (`--scene`, millimetres, strict mode). Hullyeah only if a mesh needs repair or is too heavy for the browser. Jolteon (CPU) for a quick look at a part. Goal Planner only to rebuild what changed. BoneDry is not needed: every movement is a simple press, hinge or slide.
+Build these once, as **PER-001 close-up parts**. Use them only for the keys the camera comes near: Space, F1 to F4, 1 to 4, +, Enter and the first letter key.
 
-**Blender** assembles the parts on the real keyboard, sets materials and light, animates the folding parts, and exports GLB with `05_Blender/02_Scripts/Assets/export_web_glb.py`. Set 30 fps first. Check early that this script exports animation clips; if not, extend it.
+### The chambers
 
-**React** moves everything that is a plain position, turn or brightness (keys, Signal, camera, figures) from `story.json`, and scrubs the folding clips to the same time.
+The real gap under a key is only a few millimetres. S02, S04 and S05 therefore play in **separate sets** built at the same scale and joined to the keyboard at a dark moment: the camera passes the stabilizer or spring, the housing fills the picture, and the set starts on a matching picture. It must look like one move. The set keeps the same walls, copper, light direction and underside of the key overhead, so the visitor still feels inside the keyboard.
 
-**Government look.** No seals, agency logos or look-alikes of real buildings.
+## 5. Quality: the LCG0102 level
 
-## 6. Where files go
+Same standard as the approved LCG01 and LCG02 pictures. Reuse `LCG01_Identity/_Group/03_Assembly/Scripts/core_set.py` (studio, light cards, camera orbit, Cycles settings) before writing anything new.
+
+| Item | Setting |
+|---|---|
+| Final pictures | Cycles OptiX, 1920 × 1080, 128 samples, denoised, 30 fps |
+| Phone pictures | own camera, subject in the upper part; rendered 720 × 1080, 480 × 720 on the site |
+| Colour | AgX, "Medium High Contrast" |
+| Studio | nearly black; two or three narrow soft strips draw the metal edges; cool from behind and right, neutral from the left |
+| Surroundings | 7 to 25 % of the subject's light |
+| Lens | 60 to 90 mm for close-ups; about 50 mm for K-CAM-00 |
+| Focus | shallow, the described part always sharp |
+| Movement | one move at a time, slow start and stop, no bounce, spin or shake |
+| Surfaces | slightly uneven gloss, very fine scratches, small bevels, real thickness, never dirty |
+| Text area | dark and calm behind the text, 4.5:1 contrast |
+
+**A shot is good enough when**
+- it stands beside an approved LCG0102 picture without looking plainer;
+- edges, gaps, layers and contact shadows are visible at full size;
+- no part passes through another: check start, middle and end with `overlap_check.py`;
+- no flicker, no crawling noise, no jump at a join.
+
+## 6. Scenes
+
+Times are seconds inside each scene. **Hold** means the story waits for the visitor.
+
+### S00 Arrival · `TR_LCG08_to_LCG09` · 3 s
+
+| Time | Picture |
+|---|---|
+| 0–2 | From the webcam or the Phase 00 desk, glide down to the keyboard. The monitors soften, the aluminium frame comes into focus |
+| 2–3 | Settle at K-CAM-00. A text cursor blinks before the first key drops |
+
+**K-CAM-00:** raised three-quarter view, the whole keyboard at about 78 % of the picture width, room above for the headline. Starting value for the test: 50 mm lens, about 0.8 m away. Solve the exact position by script from the keyboard's corners, then lock it in `story.json`.
+
+LCG08 has no brief yet, so the default start is the Phase 00 desk (`CAM_MASTER`).
+
+### S01 Energy becomes language · P09-C01 · 8 s · camera stays at K-CAM-00
+
+| Time | Picture |
+|---|---|
+| 0–1 | The first letter, C, is pressed. A fine blue-white burst escapes the seam between stem and housing; the first particles draw the letter beside the cursor |
+| 1–2 | Faster keystrokes. Small streams arc from the matching keys and form CONTACT MINDPROS |
+| 2–4 | "Start with the need," in white, then "not the solution." in blue. Several letters form at once. Each key springs back before it is struck again |
+| 4–7 | The paragraph appears in short word groups. Particles dim as it fills |
+| 7–8 | The cursor blinks twice. Four streams land on the spacebar, F1 to F4, the number pad and Enter. **Hold**, with the four names beside their keys |
+
+- **Build:** key presses and particles in Blender. Letter shapes for the particles come from the site font (Inter), placed by `anchors.json`. The sharp web letter appears as its particles arrive.
+- **Click:** "Find the right contact" opens S03. Scrolling goes to S02. The letter area replays the introduction.
+
+### S02 A map beneath the spacebar · P09-C05 · 14 s
+
+| Time | Picture |
+|---|---|
+| 0–2 | Camera goes down to the spacebar. The bar sinks evenly. Follow its light through the gap beside the stabilizer wire |
+| 2–4 | Past the housing and spring. The copper contacts meet; a thin pulse runs along the circuit board into the open space under the bar |
+| 4–6 | Metal pins rise in waves and form the continents above sunken oceans. "Our Global Presence" over the wide map, then move toward eastern North America |
+| 6–11 | One click per second: Baltimore HQ, Baton Rouge, Columbia, Toronto, Quebec City rise. Particles spell each label. Short lines separate near offices |
+| 11 | **Hold** on the five offices |
+| 11–14 | Widen to the world, climb past the spring, clear the rising spacebar, settle at K-CAM-00 |
+
+- **Build:** one pin from Sculta, thousands of copies placed by Geometry Nodes. Land or sea comes from the map files already in `_Group/03_Assembly/Maps/`. Pins are finer around eastern North America. Baltimore has a taller pin and an HQ label.
+- **Click:** a marker shows its address. Return to the five-office view before leaving.
+
+### S03 Four ways to connect · P09-C02 · 14 s · the camera stays above the keyboard
+
+Each function key builds one small object on its own surface. Earlier objects stay in place.
+
+| Time | Key | Picture |
+|---|---|---|
+| 0–2 | all | Frame the four keys. Their symbols light under "The right conversation starts here." |
+| 2–4 | F1 Phone | Two diaphragms exchange a visible wave. The returning wave settles into a receiver |
+| 4–6 | F2 Email | A thin sheet rises from the key. Two arms fold it into an envelope |
+| 6–8 | F3 Government | Metal columns rise. A contract slides between them and stops at the entrance |
+| 8–10 | F4 Talent | A résumé slides into an archive with its profile tab visible |
+| 10–12 | all | Pull back just enough to show all four. **Hold** |
+| 12–14 | all | The objects sink into the caps, the symbols stay lit, return to K-CAM-00 |
+
+- **Build:** every object fits a 17.9 × 18.6 mm key top and rises through a neat opening in the cap. Check beside the old parts `KEY-02_parts_v002` (receiver, envelope, letter, columns, roof, sheet) before making new ones; they were made for a simpler look and will need more detail. The folding arms are the BoneDry job; the paper follows with Blender hinges.
+- **Government object:** invented, with no seals, logos or real buildings.
+- **Click:** each key opens its own item. The contact link is a separate button, so playing the animation never starts a call or an email.
+
+### S04 Four details make an inquiry · P09-C03 · 14 s
+
+| Time | Key | Picture |
+|---|---|---|
+| 0–2 | 1 2 3 4 + | Approach, the five keys light, go down between them. "Give the team enough to act." |
+| 2–4 | 1 Outcome | A marker moves along a track to a fixed destination. The first plate is stamped |
+| 4–6 | 2 Capability | A tool carousel turns until one tool fits the open socket |
+| 6–8 | 3 Timing | A calendar wheel, a location dial and an engagement selector line up |
+| 8–10 | 4 Constraints | Adjustable stops narrow the working area. The carriage adapts to the limits |
+| 10–12 | + | Four rails guide the plates into one document. Follow it upward. **Hold** with all four items beside "Draft an inquiry" |
+| 12–14 | | The document lowers, back to K-CAM-00. If the visitor chose the draft, go on from there to Enter |
+
+- **Build:** four mechanisms and one shared plate design in Sculta. Each finished plate stays visible until + brings them together. The existing tools, gears and calendar parts may serve as a start.
+- **Click:** 1 to 4 open their item, + shows the whole list. The form can be opened without the four steps.
+
+### S05 Prepare an email inquiry · P09-C04 · 8 s
+
+| Time | Picture |
+|---|---|
+| 0–2 | Particles run along the Enter arrow. The key sinks. Slip beside the stabilizer and through the spring |
+| 2–4 | A document platform rises. **The camera locks before the form appears.** Text left, form right |
+| 4–5 | **Hold** while the visitor types; the press answers each field |
+| 5–6 | On "Prepare email inquiry" the parts line up and the sheet folds into an envelope. The email draft opens. The envelope stays until the visitor leaves |
+| 6–8 | "Back to keyboard": rise through the spring as Enter releases. Back at K-CAM-00 with the answers kept |
+
+**The answers to the fields** are small separate clips, because visitors fill the form in any order. The camera is locked, so each mechanism has its own area of the picture that no other one touches. Each area is one cropped clip over the same background picture:
+
+| Field | Clip |
+|---|---|
+| Full name | a name plate slides in |
+| Email address | an email strip lines up |
+| Phone number (optional) | rollers turn |
+| Service (optional) | the service dial turns |
+| Message | the document moves forward |
+
+No light or shadow may cross from one area into another. Before the fold, the five parts go back to one fixed position, so a single folding clip fits every combination. These clips are extra to the picture count in section 3.
+
+- **Rules:** full name, email and message are required. Scroll movement pauses while editing. If no mail app opens, the answers stay in the form. Visitors who skip the form leave the same way.
+- **Answers are never stored or sent anywhere by the site.**
+
+### S06 Return to the workstation · 5 s
+
+| Time | Picture |
+|---|---|
+| 0–1 | **Hold** at K-CAM-00 with all four destinations and the replay. The exit starts only when the visitor scrolls on or picks "Return to workstation" |
+| 1–2 | One quiet wave across the letters, like the first keystroke. The four sections go back to desk light |
+| 2–5 | Pull back to the seated Phase 00 view (`CAM_MASTER`). Monitors, webcam and PC come into focus. The desk controls return when the camera stops |
+
+The last picture must match the Phase 00 desk picture already on the site.
+
+## 7. On-screen text
+
+From the guide's content pictures. Use word for word.
+
+| Scene | Text |
+|---|---|
+| S01 | CONTACT MINDPROS |
+| | Start with the need, / not the solution. *(second line blue)* |
+| | Share the constraint, requirement, or outcome. MindPROS can respond with the right next step — whether that is one specialist, a delivery team, an AI use case, or an infrastructure program. |
+| | Button: Find the right contact ↓ |
+| | Key names: Global presence · Contact channels · Inquiry guidance · Contact form |
+| S02 | OUR LOCATIONS / Our Global Presence |
+| | Baltimore HQ: 21 Governors Ct, Suite 180 |
+| | Baton Rouge: 301 N Main St |
+| | Columbia, SC: 1501 Main St, Suite 501 |
+| | Toronto: Canada Office |
+| | Quebec City: Canada Office |
+| S03 | GET IN TOUCH / The right conversation starts here. / Choose the contact route that best matches your need. |
+| | PHONE / +1 (410) 775-5999 / Speak with the MindPROS team |
+| | EMAIL / info@mind-pros.com / General inquiries and project discussions |
+| | GOVERNMENT / Contract inquiry / Email the team about public-sector requirements |
+| | TALENT / hr@mind-pros.com / Career and talent network inquiries |
+| S04 | A USEFUL FIRST MESSAGE / Give the team enough to act. / A short, specific note gets to the right person faster. Include: |
+| | 01 The business or mission outcome |
+| | 02 The capability or role you may need |
+| | 03 Timing, location, and engagement model |
+| | 04 Constraints such as security, procurement, or technology |
+| | READY WHEN YOU ARE / Tell us what you're working toward. / Use a guided email draft to share the essentials. You can edit everything before sending. / Button: Draft an inquiry → |
+| S05 | SEND AN INQUIRY / Tell us about your requirements. |
+| | Share a few details and we'll help route your inquiry to the right team. You can also call +1 (410) 775-5999 or email info@mind-pros.com. |
+| | Submitting this form opens your email app with the details filled in. Review the draft and press Send to deliver your message. |
+| | Fields: * Full name (Your full name) · * Email address (you@company.com) · Phone number (Optional) · Service required (Select a service (optional)) · * Message (Describe your needs, timeline, and any important constraints) |
+| | Button: Prepare email inquiry → / Your message is not sent automatically. |
+| Controls | Back to keyboard · Return to workstation |
+
+- **Full addresses:** the site footer already lists all five. Clicking a marker shows that full address from the same shared source, so map and footer never differ.
+- **Links:** `tel:+14107755999`, `mailto:info@mind-pros.com`, `mailto:hr@mind-pros.com`. Contract inquiry also opens `mailto:info@mind-pros.com` (owner, 2026-12-25).
+
+## 8. Parts to build
+
+Search the libraries first; make each shape once and place linked copies. New Sculta sets go in `_Group/03_Assembly/Sculta/{Scripts,Exports}` in millimetres, one named part per material, all watertight.
+
+| Set | Contents | Tool | Moves by |
+|---|---|---|---|
+| KEY-01 v003 | globe, phone, mail, government, talent and Enter arrow symbols | Sculta (`make_symbols.py`) | with the key |
+| KEY-03 | detailed switch, stabilizer, spring, contact leaves | Sculta; spring in Blender | press |
+| KEY-04 | map pin, office pins, HQ pin, map frame | Sculta | Geometry Nodes rise |
+| KEY-05 | diaphragms, receiver, folding arms, columns, contract, archive, résumé | Sculta; paper in Blender | rise, slide; arms from BoneDry |
+| KEY-06 | track and marker, tool carousel, three dials, stops and carriage, stamped plate, rails | Sculta | slide, turn |
+| KEY-07 | document platform, name plate, email strip, phone rollers, service dial, folder | Sculta; paper in Blender | slide, turn; folder from BoneDry |
+| Chambers | space, number pad and Enter sets | Blender, from KEY-03 and the board parts | none |
+| Particles | bursts, streams, letters | Blender Geometry Nodes, fixed seed | frame number |
+
+## 9. Files
 
 | What | Where |
 |---|---|
-| Shared keyboard scene, cameras, light, shared parts | `07_LCG_Production/LCG09_Connectivity/_Group/` (`03_Assembly`, `04_Cameras`, `05_Lighting`, `07_Continuity`) |
-| Story data: camera, Signal route, presses, captions, light levels | `_Group/03_Assembly/story.json`, the single source for Blender and React |
-| Parts of one scene | `<component>/03_Local_Assets/Sculta/{Scripts,Exports}` |
-| Scene files and scripts | `<component>/07_Blender/` |
-| Way in | `08_Transitions/01_Sequential/LCG08_to_LCG09` |
-| React | `app/src/experiences/LCG09-Connectivity/` with `components/P09-C0x-Name/` and `transitions/`, laid out like LCG07 (`story/`, `world/`, `ui/`), on branch `lcg09` |
-| Files for the site | `app/public/cinematic/LCG09/` |
+| Keyboard, chambers, light, shared scripts | `07_LCG_Production/LCG09_Connectivity/_Group/03_Assembly/` |
+| Film scripts and finished pictures | `_Group/03_Assembly/Film/{Scripts,Stills,Frames}`, laid out like the LCG03 film |
+| Times, cameras, presses, holds | `_Group/03_Assembly/Film/story.json`: one source for Blender and React |
+| Screen positions of keys, offices and letters | `anchors.json`, written by Blender. Never place a label or click area by eye |
+| Scene checkpoints | each component's own folder |
+| React | `app/src/experiences/LCG09-Connectivity/`, branch `lcg09` |
+| Pictures for the site | `app/public/cinematic/LCG09/<component>/<version>/`, WebP |
 
-Work on `lcg09` in its own worktree, as LCG07 does, so other sessions are not disturbed.
+Reuse from the LCG03 film: `kit.py` (materials, light, camera helpers), `render_all.ps1` (can stop and resume) and `pack.py` (WebP). In React, `Film.jsx` and its story clock are the pattern.
 
-## 7. React
+## 10. React
 
-- **Scroll.** Start with LCG07's length, about 26 % of the screen height per story second. Time 104 to 113 s is only the guide's typing demo and is left out. In its place the time stands still at 104 s for an extra stretch of scroll, about 150 %. This is a pause in the story, not a locked page.
-- **Clicking an area** moves the Signal there in about 1 second, then plays that scene from its first shot. Each of the four channel keys can be used on its own, in any order. Every scene must make sense alone.
-- **Links.** Phone: `tel:+14107755999`. Mail: `mailto:info@mind-pros.com`. Talent: `mailto:hr@mind-pros.com`. Government: no link until the address is supplied. "Draft an inquiry →" is a real button that goes to the form.
-- **Form.** Real HTML over the 3D view: full name, email, phone number, service, message. The camera is still and nothing moves unless the visitor acts. Small answers at the edge of the picture, never in front of the form:
+- Scroll chooses the picture. Holds are extra scroll distance on one picture, never a locked page.
+- Load only the pictures of the current and next scene.
+- Clickable key areas come from `anchors.json` and show only when the camera rests. The same choices exist as normal buttons for keyboard and screen readers, with visible focus.
+- On wide screens the text scales with the picture so particles and letters meet. On phones the text sits below the picture and the particles fade before reaching it.
+- Reduced motion: one still per hold, with all text and the form.
+- Phones: no sideways scrolling at 390 px, touch areas at least 44 px, form as a normal full-width block.
 
-  | Field | Answer |
-  |---|---|
-  | Full name | the figure lights |
-  | Email | the envelope lights |
-  | Phone number | the waveform lights |
-  | Service | a service symbol lights |
-  | Message | letter keys pulse softly |
+**The form, contact links and copy already in React can be kept** and updated to section 7. The live 3D files (`world/` and each `Scene.jsx`) are removed only when the film replaces them.
 
-- **Submit.** Check the fields, play 113 to 116 s (layers close, Enter goes down, a wave of light crosses the board, an envelope folds shut on the key), and open an email draft filled with the answers. If no mail app opens, the answers stay in the form. Enter inside the message box makes a new line; it never submits.
-- **Two endings.** The page remembers only one fact, `drafted` yes or no. Answers are never stored or sent anywhere.
-  - *Draft prepared:* all five areas light. "Your message is ready to send."
-  - *Scrolled past:* the form closes without a press, four areas light, Enter pulses gently and links back to the form. "Your move." The guide never built this ending.
-- **Captions.** Data in each component's `content.js`: text, start, end. White on a darkened lower-left corner, Inter font. Office labels follow the offices with a thin line.
-- **Skip to form** link from the first moment.
-- **Keyboard and screen readers.** Every area, link and field can be reached; focus stays visible; all text exists without the 3D view.
-- **Reduced motion or no WebGL.** One still per scene with its full text, in normal page flow, and the form.
-- **Phones.** Lower resolution, simpler glow and blur, wider view, form as a normal full-width block. No sideways scrolling at 390 px.
-- **Loading.** Load the 3D view only when the section is near, and stop drawing when it is out of view. LCG07 also runs a live world, so never run both at once.
+## 11. Build order
 
-## 8. On-screen text
+Rendering needs the owner's go-ahead (section 12, decision 1).
 
-Use word for word. Times are story seconds.
+1. **Parts:** KEY-01 v003 and KEY-03, keyboard v003, K-CAM-00 solved. Check with Jolteon.
+2. **Look test, five stills:** K-CAM-00, under the spacebar, F1 to F4 with objects, one number mechanism, the Enter press. Put each beside an approved LCG0102 picture. **The owner approves the look before any sequence.**
+3. **S01 with S00:** settles particles, letters and text together.
+4. **S02,** then **S03,** then **S04,** then **S05** with its field clips, then **S06** and the direct-click clips.
+5. For each scene: parts, movement check in Blender, draft pictures on the React page, owner review, checkpoint.
+6. **Whole flow** reviewed by the owner on the site.
+7. **Final pictures** at the settings of section 5, in batches that can resume, overnight.
 
-| Time | Scene | Text |
-|---|---|---|
-| 6.9 to 9.7 | Way in | Every connection starts with a key. *(new line, needs approval)* |
-| 10.6 to 12.9 | P09-C01 | Start with the need |
-| 13.2 to 15.9 | P09-C01 | Not the solution |
-| 16.0 to 18.0 | P09-C01, 3D letters | SPECIALIST |
-| 17.0 to 19.1 | P09-C01 | One specialist |
-| 19.1 to 21.9 | P09-C01, 3D letters | DELIVERY TEAM |
-| 19.4 to 21.9 | P09-C01 | A delivery team |
-| 22.2 to 24.9 | P09-C01, 3D letters | AI USE CASE |
-| 22.5 to 24.9 | P09-C01 | An AI use case |
-| 25.4 to 28.2 | P09-C01, 3D letters | INFRASTRUCTURE |
-| 25.8 to 28.3 | P09-C01 | An infrastructure program |
-| 30.8 to 35 | P09-C05 | Our Global Presence |
-| 39.5 to 47.6 | P09-C05, label | Baltimore HQ |
-| 40.9 to 47.6 | P09-C05, label | Baton Rouge |
-| 42.2 to 47.6 | P09-C05, label | Columbia, SC |
-| 43.5 to 47.6 | P09-C05, label | Toronto |
-| 44.8 to 47.6 | P09-C05, label | Quebec City |
-| 51.7 to 53.1 | P09-C02 | The right conversation starts here |
-| 53.3 to 56 | P09-C02, phone | +1 (410) 775-5999 / Speak with the MindPROS team. |
-| 56.9 to 60 | P09-C02, mail | info@mind-pros.com / General inquiries and project discussions. |
-| 60.9 to 64 | P09-C02, government | Contract inquiry / Email the team about public-sector requirements. |
-| 64.9 to 68 | P09-C02, talent | hr@mind-pros.com / Career and talent network inquiries. |
-| 68.4 to 70.8 | P09-C02 | The right conversation starts here |
-| 72.1 to 74.2 | P09-C03 | Give the team enough to act |
-| 74.9 to 78.1 | P09-C03, up | What are you trying to achieve? / Business or mission outcome |
-| 78.9 to 82.1 | P09-C03, left | What expertise do you require? / Capability or role |
-| 82.9 to 86.1 | P09-C03, right | When, where and how should the work happen? / Timing, location and engagement |
-| 86.9 to 90.1 | P09-C03, down | What limitations must be considered? / Constraints |
-| 91 to 93 | P09-C03, document | Tell us what you’re working toward. / Use a guided email draft to share the essentials. You can edit everything before sending. / Button: Draft an inquiry → |
-| 95.2 to 98.8 | P09-C04 | Tell us about your requirements |
-| from 99, until submitted or passed | P09-C04, form | Tell us about your requirements / Full name / Email / Phone number / Service / Message / Button: Prepare inquiry *(placeholder label)* |
-| 124.2 to 128 | End, draft prepared | Your message is ready to send. *(new line, needs approval)* |
-| 124.2 to 128 | End, scrolled past | Your move. *(new line, needs approval)* |
+**Draft pictures:** 1280 × 720, 40 samples, every second picture (990 instead of 1980). The LCG03 film took about 1.5 seconds per picture at this setting. LCG09 may be slower, so time one picture of each scene first and tell the owner the total before starting.
 
-**Office addresses.** The guide says they were not supplied, but the site footer (`SiteFooter.jsx`) already shows all five. Use those, from one shared place, so footer and globe can never differ:
-
-- Baltimore HQ: 21 Governors Ct, Suite 180, Baltimore, MD 21244 USA
-- Baton Rouge: 301 N Main St, Suite 2200, Baton Rouge, LA 70825 USA
-- Columbia, SC: 1501 Main St, Suite 501, Columbia, SC 29201 USA
-- Toronto: 100 King Street West, Suite 6600, Toronto, Canada
-- Quebec City: 1020 Bouvier Street, Suite 400, Quebec City, Canada
-
-New lines awaiting approval show on the development server only.
-
-## 9. Build steps
-
-Building starts when the owner sets the phase for LCG09. Each step ends with a draft on the React page.
-
-1. **Story data.** Script that reads the numbers from `main.js`, applies section 4 and writes `story.json`. Check: the four random numbers match, and every camera target lands on its key.
-2. **Keyboard in the dark.** Export the real keyboard for the browser with separately moving keys. Signal, key presses, glowing legends, the full camera move. **Show the owner this step first:** it settles whether the white keycaps work.
-3. **Symbol keys.** Labels are done. Still to do: pressing and lighting them in React.
-4. **P09-C01.** Letters, words, figures, network, city.
-5. **P09-C05.** Map, offices, arcs, labels, dive into the case.
-6. **P09-C02.** The four channel actions and links.
-7. **P09-C03.** The four arrow scenes and the document.
-8. **P09-C04.** Enter layers, real form, submit, both endings.
-9. **Whole flow.** Way in from LCG08, direct clicks, skip link, phones, reduced motion. The owner approves the flow.
-10. **Final pictures** only if the owner asks for them (`Rendering_Strategy.md`).
-
-**Check at every step**
-- Look at stills at each moment the change touches, beside the guide's stills.
-- Play the scene backwards: identical pictures.
-- Enter stays dark and unpressed before 95.3 s.
-- No camera goes through a surface, except the dive into the case.
+**Checks for every scene**
+- First and last pictures match the neighbouring scene. Every return equals K-CAM-00: compare keyboard edges, labels and click areas.
+- Direct entry to every item works from the overview, in any order.
+- Backwards scrolling shows the same pictures.
+- Copy matches section 7.
 - Browser checks and tests only when the owner asks. Otherwise report "not run".
-- Save the checkpoint (CP01 to CP08) for each component.
 
-## 10. Owner decisions
+## 12. Owner decisions
 
-**Needed before building**
-1. **Phase.** *(Decided 2026-12-24: LCG09.)*
-2. **Keyboard as the LCG09 device.** The registry says "to be decided". The same keyboard is also the LCG06 Clients device, so decide which one a click on the desk keyboard opens. This guide assumes LCG06 on the desk click and LCG09 through the Contact section.
-3. **Keyboard look.** This guide assumes the approved white, navy and teal keyboard in a dark room. The other choice is a graphite version of the same keyboard for LCG09 only, closer to the guide's stills but different from the desk.
-4. **What the labels do when pressed.** **Decided (owner, 2026-12-24): when a key is pressed or clicked, the camera goes inside through it and its scene plays inside the keyboard, on the circuit board under a ceiling of keys.** This holds for the globe, phone, mail, government, talent and all four arrows. The earlier choices, kept for the record: The guide opens the envelope, lifts the building apart and raises five offices on a globe. With printed labels, this guide assumes: the label stays on the key, and a small picture made of light appears just above it only while its scene plays. The other choice is to light the label only, with no picture above it; the five offices would then be shown as text.
-   **Desk:** the approved desk still shows F5 to F8 and ⌘. This guide assumes the symbol labels exist only inside LCG09.
+**Needed first**
+
+1. **Start rendering.** Done: the owner authorised it on 2026-12-25.
+2. **F1 to F4: on top or inside?** *(Decided by the owner, 2026-12-25: stay above the keys.)* This replaces the 2026-12-24 request to go inside.
 
 **Needed before the page goes public**
 
-5. **Three new lines:** "Every connection starts with a key.", "Your message is ready to send.", "Your move."
-6. **Supporting paragraph for scene 01.** The guide says the live site has one. It is not in this repository.
-7. **List of services** for the form. Until then the field is left out of the public site.
-8. **Address for government inquiries**, and the address the form's draft goes to. This guide assumes info@mind-pros.com for the form.
-9. **Label of the submit button.** "Prepare inquiry" is a placeholder.
-10. **MindPros or MindPROS.** The supplied text uses both. This guide uses MindPROS, as in the text on screen.
+3. **Address for "Contract inquiry".** *(Decided by the owner, 2026-12-25: info@mind-pros.com. Talent stays hr@mind-pros.com.)*
+4. **List of services** for the form. Until then the field stays out of the public site.
+5. **Address the form's draft goes to.** Assumed: info@mind-pros.com, the general inquiries address.
 
 **Can wait**
 
-11. **Arrow scenes.** They rise out of the keys. Keep them, or make them flat key faces like the four channel keys?
-12. **Sound.** The script describes key clicks and one musical note per scene, muted by default. Left out unless the owner wants it.
-13. **LCG08.** It has no brief yet, so the first picture of the way in is still open. Until then LCG09 starts from black.
+6. **The same keyboard is the LCG06 Clients device.** Which one does a click on the desk keyboard open? Assumed: LCG06 on the desk, LCG09 through the Contact section and after the webcam. The registry still says "to be decided" for LCG09.
+7. **Start from the webcam.** Depends on the LCG08 brief.
+
+**Settled by the new guide:** the introduction paragraph, the submit label ("Prepare email inquiry"), number pad instead of arrows, no sound mentioned, and the three unapproved lines of the old version are gone.
