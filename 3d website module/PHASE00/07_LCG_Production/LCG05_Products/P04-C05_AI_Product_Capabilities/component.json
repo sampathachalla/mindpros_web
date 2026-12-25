@@ -11,7 +11,9 @@
  "destinations": [
   "P11"
  ],
- "scenes": [],
+ "scenes": [
+  "LCG05_P04-C05_S01"
+ ],
  "approved_version": null,
  "current_checkpoint": null,
  "master_workstation_version": null,

@@ -1,0 +1,109 @@
+{
+ "asset": "HW-008 tubes",
+ "version": "v005",
+ "tubes": [
+  "HW-008T__tube_inlet",
+  "HW-008T__tube_outlet"
+ ],
+ "hose_r_mm": 5.6,
+ "states": {
+  "lift_0mm": {
+   "tube_hits": {
+    "HW-008T__tube_inlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ],
+    "HW-008T__tube_outlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ]
+   },
+   "tube_to_tube": 0,
+   "control_length_mm": {
+    "HW-008T__tube_inlet": 276.6,
+    "HW-008T__tube_outlet": 229.6
+   }
+  },
+  "lift_18mm": {
+   "tube_hits": {
+    "HW-008T__tube_inlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ],
+    "HW-008T__tube_outlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ]
+   },
+   "tube_to_tube": 0,
+   "control_length_mm": {
+    "HW-008T__tube_inlet": 280.7,
+    "HW-008T__tube_outlet": 233.9
+   }
+  },
+  "lift_36mm": {
+   "tube_hits": {
+    "HW-008T__tube_inlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ],
+    "HW-008T__tube_outlet": [
+     "PREVIEW_AST_001_cooler_fittings"
+    ]
+   },
+   "tube_to_tube": 0,
+   "control_length_mm": {
+    "HW-008T__tube_inlet": 287.2,
+    "HW-008T__tube_outlet": 240.8
+   }
+  }
+ },
+ "anchors": [
+  {
+   "name": "TUBE_PUMP_IN",
+   "position_mm": [
+    12.9,
+    78.0,
+    318.0
+   ],
+   "use": "inlet hose at the pump (moves with the lift)"
+  },
+  {
+   "name": "TUBE_PUMP_OUT",
+   "position_mm": [
+    12.9,
+    112.0,
+    318.0
+   ],
+   "use": "outlet hose at the pump (moves with the lift)"
+  }
+ ],
+ "parameters": {
+  "lift_axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "lift_full_mm": 36.0,
+  "hook_strength": [
+   1.0,
+   1.0,
+   0.85,
+   0.5,
+   0.2
+  ],
+  "collar_r": 6.8,
+  "collar_z": [
+   319.5,
+   327.5
+  ]
+ },
+ "preview_context": [
+  "PREVIEW_AST_002_fan_roof_rotor_0",
+  "PREVIEW_AST_002_fan_roof_rotor_1",
+  "PREVIEW_AST_002_fan_roof_rotor_2",
+  "PREVIEW_AST_002_mb_pcb",
+  "PREVIEW_AST_002_radiator_core",
+  "PREVIEW_AST_002_radiator_tank",
+  "PREVIEW_AST_002_ram_panels",
+  "PREVIEW_AST_002_ram_pcb",
+  "PREVIEW_AST_002_roof_fan_insets",
+  "PREVIEW_AST_002_roof_fan_sides"
+ ],
+ "preview_pump_parts": 18
+}

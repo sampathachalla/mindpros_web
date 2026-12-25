@@ -1,0 +1,35 @@
+units("mm")
+# LCG05 P04-C02 · eHealthPROS clinical computer cart (workstation on wheels), v001 (draft).
+# Five-leg base on castors, oval column, white work surface with a front handle, a lockable
+# medication drawer (slides out), barcode scanner in its holster, 21.5" medical panel on a pole.
+# Origin: floor, at the column. Z up, front = -Y (glTF: front = +Z).
+
+# --- base ----------------------------------------------------------------
+cart_legs = [box(300, 56, 36) | bevel(top_rim, 8, segs=2) | align_z0(64) | move(150, 0, 0) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_MedGrey")
+cart_hub = cyl(80, 60, segs=40) | align_z0(56) | mat("MP_MedGrey")
+cart_caster_forks = [box(40, 46, 34) | bevel(vertical, 6, segs=2) | align_z0(46) | move(285, 0, 0) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_SpaceGrey")
+cart_wheels = [cyl(31, 24, segs=28, axis=y) | move(290, 0, 31) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_Rubber")
+
+# --- column --------------------------------------------------------------
+cart_column = cyl(46, 640, segs=40) | scale(1.35, 1, 1) | align_z0(116) | mat("MP_MedWhite")
+cart_column_inner = cyl(38, 90, segs=40) | scale(1.35, 1, 1) | align_z0(750) | mat("MP_Alu")
+
+# --- work surface, handle, drawer ----------------------------------------
+cart_housing = box(440, 380, 100) | bevel(vertical, 40, segs=5) | align_z0(830) | cut(box(400, 380, 78), at=(0, -40, 880)) | mat("MP_MedGrey")
+cart_drawer = box(392, 340, 70) | align_z0(843) | move(0, -14, 0) | cut(box(360, 300, 60), at=(0, -10, 913)) | add(box(400, 8, 74) | bevel(all, 3, segs=2) | align_z0(841) | move(0, -188, 0)) | cut(box(120, 20, 10), at=(0, -192, 895)) | mat("MP_MedWhite")
+cart_drawer_led = box(14, 1, 4) | move(170, -192.5, 900) | mat("MP_LED_Status")
+cart_surface = box(560, 430, 30) | bevel(vertical, 70, segs=6) | bevel(top_rim, 8, segs=2) | align_z0(930) | mat("MP_MedWhite")
+cart_handle = tube([(-230, -190, 945), (-230, -238, 945), (-218, -252, 945), (218, -252, 945), (230, -238, 945), (230, -190, 945)], r=12) | mat("MP_Alu")
+
+# Barcode scanner holster on the right side, scanner resting in it.
+cart_holster = box(64, 74, 96) | bevel(vertical, 10, segs=3) | align_z0(850) | cut(box(48, 58, 90), at=(0, 0, 906)) | move(312, -60, 0) | mat("MP_MedGrey")
+cart_scanner = [box(40, 46, 120) | bevel(all, 10, segs=3) | rot(12, 0, 0) | move(312, -60, 930), box(70, 84, 46) | bevel(all, 12, segs=3) | rot(-20, 0, 0) | move(312, -76, 1000)] | mat("MP_SpaceGrey")
+cart_scanner_window = box(56, 3, 24) | rot(-20, 0, 0) | move(312, -118, 1002) | mat("MP_LED_Scan")
+
+# --- monitor pole and medical panel ---------------------------------------
+cart_pole = cyl(24, 290, segs=32) | align_z0(960) | move(0, 125, 0) | mat("MP_Alu")
+cart_tilt_head = box(110, 40, 110) | bevel(all, 8, segs=2) | move(0, 115, 1300) | mat("MP_MedGrey")
+# Panel built flat at the origin (front face at y = -27.5), tilted 10 deg back, centred at z 1300.
+cart_panel = box(540, 55, 340) | bevel(all, 14, segs=3) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_MedWhite")
+cart_glass = box(512, 3, 300) | bevel(vertical, 2, segs=1) | move(0, -29, 8) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_BlackGlass")
+cart_panel_led = box(10, 1, 3) | move(230, -28, -158) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_LED_Status")

@@ -1,0 +1,100 @@
+{
+ "touching_parts": {
+  "socket_body / contacts": 8377,
+  "socket_body / retention": 20,
+  "socket_body / lever": 7,
+  "retention / load_plate": 600,
+  "retention / lever": 28
+ },
+ "asset": "HW-014",
+ "version": "v002",
+ "size_mm": [
+  70.03,
+  93.68,
+  63.66
+ ],
+ "min": [
+  -33.0,
+  -36.0,
+  0.0
+ ],
+ "max": [
+  37.03,
+  57.68,
+  63.66
+ ],
+ "parts": [
+  "HW-014__contacts",
+  "HW-014__lever",
+  "HW-014__load_plate",
+  "HW-014__retention",
+  "HW-014__socket_body"
+ ],
+ "empty_parts": [],
+ "triangles": 46656,
+ "anchors": [
+  {
+   "name": "CPU_SEAT",
+   "position_mm": [
+    0,
+    0,
+    2.6
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "underside of the processor, 40 x 40 mm (HW-001)"
+  },
+  {
+   "name": "CPU_PLATE_HINGE",
+   "position_mm": [
+    0,
+    31.0,
+    3.0
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "load plate turns about X: +112 deg closes it"
+  },
+  {
+   "name": "CPU_LEVER_HINGE",
+   "position_mm": [
+    0,
+    26.0,
+    3.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "lever turns about X: +100 deg closes it"
+  }
+ ],
+ "dimensions": {
+  "standard": "contacts, keys and opening follow the processor of this project (HW-001 v004: 40 x 40 mm, 0.9 mm pitch)",
+  "estimates": [
+   "spring shape",
+   "frame",
+   "load plate",
+   "lever",
+   "screws"
+  ]
+ },
+ "materials": [
+  "HW_Ceramic",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Plastic",
+  "HW_Solder",
+  "HW_Steel",
+  "HW_Steel_Dark",
+  "HW_Tin"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "task": "LCG01 P01-C01 Hero: scene animation, then website with text, then owner review",
+ "status": "IN_PROGRESS",
+ "started": "2026-12-23",
+ "notes": "Runs in parallel with the LCG05 task in current_task.json (another chat). Owner approved the studio look on 2026-12-23 and asked for one component at a time: animation, website, review, push to phase00, next component.",
+ "lcg_id": "LCG01",
+ "component_id": "P01-C01",
+ "scene_id": "LCG01_P01-C01_S01",
+ "brief_path": "00_Project_Management/01_Documentation/Source_Documents/LCG0102.md",
+ "master": "06_Master_Workstation/02_Assembly/MW_P00_Master_v051.blend"
+}

@@ -1,0 +1,159 @@
+{
+ "asset": "HW-003 GPU internals",
+ "version": "v003",
+ "bounds_mm": [
+  [
+   -65.0,
+   -79.5,
+   75.8
+  ],
+  [
+   -29.9,
+   214.5,
+   187.4
+  ]
+ ],
+ "fins": 155,
+ "smd": 520,
+ "touching_parts": {
+  "board / gpu_substrate": 8,
+  "board / gpu_stiffener": 32,
+  "board / memory": 72,
+  "board / chokes": 116,
+  "board / mosfets": 117,
+  "board / caps_body": 768,
+  "board / smd": 2077,
+  "board / smd_ends": 2076,
+  "board / power_riser": 8,
+  "gpu_substrate / gpu_die": 8,
+  "gpu_substrate / gpu_caps": 144,
+  "gpu_stiffener / traces": 33,
+  "memory / traces": 28,
+  "memory / thermal_pads": 64,
+  "chokes / thermal_pads": 112,
+  "mosfets / thermal_pads": 4,
+  "caps_body / caps_top": 1326,
+  "caps_body / traces": 21,
+  "smd / smd_ends": 678,
+  "smd / traces": 549,
+  "smd / silkscreen": 13,
+  "smd_ends / traces": 357,
+  "thermal_pads / baseplate": 80,
+  "baseplate / heatpipes": 14,
+  "coldplate / heatpipes": 176,
+  "heatpipes / fins": 8588,
+  "power_riser / power_socket": 8,
+  "power_socket / power_socket_holes": 48,
+  "power_socket_holes / power_socket_pins": 48
+ },
+ "shell_hits": {
+  "PREVIEW_AST_002_gpu_shroud": [
+   "power_socket"
+  ]
+ },
+ "anchors": [
+  {
+   "name": "GPU_R1",
+   "position_mm": [
+    -80.0,
+    167.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "power stage"
+  },
+  {
+   "name": "GPU_R2",
+   "position_mm": [
+    -80.0,
+    69.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "GPU and memory"
+  },
+  {
+   "name": "GPU_R3",
+   "position_mm": [
+    -80.0,
+    -28.5,
+    126.4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "data traces"
+  },
+  {
+   "name": "GPU_POWER_SOCKET",
+   "position_mm": [
+    -57.0,
+    20.0,
+    187.4
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "16-pin opening: the HW-015 plug goes in along -z"
+  }
+ ],
+ "parameters": {
+  "pcb_x": -31.5,
+  "pcb_t": 1.6,
+  "pcb_y": [
+   -79.5,
+   214.5
+  ],
+  "pcb_z": [
+   75.8,
+   177.0
+  ],
+  "die_c": [
+   69.5,
+   126.4
+  ],
+  "fans_y": [
+   167.5,
+   69.5,
+   -28.5
+  ],
+  "fin_x": [
+   -64.0,
+   -37.4
+  ],
+  "fin_z": [
+   77.5,
+   173.6
+  ],
+  "fin_pitch": 1.8,
+  "fin_t": 0.35,
+  "base_x": [
+   -36.9,
+   -34.9
+  ],
+  "riser_z": [
+   175.0,
+   176.6
+  ],
+  "cut_depth_x": -31.62,
+  "cut_slide": 110.0,
+  "glow": [
+   0.02,
+   0.42,
+   1.0
+  ]
+ },
+ "triangles": 45934
+}

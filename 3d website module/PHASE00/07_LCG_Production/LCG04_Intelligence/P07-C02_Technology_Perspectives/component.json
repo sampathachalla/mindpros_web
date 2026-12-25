@@ -2,7 +2,7 @@
  "component_id": "P07-C02",
  "name": "Technology Perspectives",
  "lcg_id": "LCG04",
- "status": "PLANNED",
+ "status": "APPROVED",
  "device_id": "DEV-002",
  "shared_assets": [
   "DEV-002"
@@ -14,7 +14,12 @@
   "P03",
   "P05"
  ],
- "scenes": [],
+ "scenes": [
+  "LCG04_P07-C02_S01",
+  "LCG04_P07-C02_S02",
+  "LCG04_P07-C02_S03",
+  "LCG04_P07-C02_S04"
+ ],
  "approved_version": null,
  "current_checkpoint": null,
  "master_workstation_version": null,

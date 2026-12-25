@@ -1,0 +1,66 @@
+units("m")
+# LCG07 WLD-03 rooftop and street parts. Written by make_details.py; do not edit by hand.
+d_unit_steel = [box(1.1,0.62,0.4)|bevel(all,0.02)|move(0,0,0.26),
+  box(0.34,0.3,0.22)|bevel(all,0.02)|move(0.72,0,0.21),
+  box(0.08,0.08,0.07)|bevel(all,0.01)|move(-0.42,-0.22,0.035),
+  box(0.08,0.08,0.07)|bevel(all,0.01)|move(-0.42,0.22,0.035),
+  box(0.08,0.08,0.07)|bevel(all,0.01)|move(0.42,-0.22,0.035),
+  box(0.08,0.08,0.07)|bevel(all,0.01)|move(0.42,0.22,0.035),
+  (cyl(.23,.07,segs=36)|cut(cyl(.2,.2,segs=36)))|move(-0.27,0,.49),
+  (cyl(.23,.07,segs=36)|cut(cyl(.2,.2,segs=36)))|move(0.27,0,.49)] | mat("STEEL") | group("LCG07/details")
+d_unit_graphite = [box(0.07,0.02,0.28)|move(-0.42,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(-0.3,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(-0.18,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(-0.06,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(0.06,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(0.18,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(0.3,-0.315,0.26),
+  box(0.07,0.02,0.28)|move(0.42,-0.315,0.26),
+  box(.38,.05,.015)|rot(0,0,0)|move(-0.27,0,.475),
+  box(.38,.05,.015)|rot(0,0,60)|move(-0.27,0,.475),
+  box(.38,.05,.015)|rot(0,0,120)|move(-0.27,0,.475),
+  box(.38,.05,.015)|rot(0,0,0)|move(0.27,0,.475),
+  box(.38,.05,.015)|rot(0,0,60)|move(0.27,0,.475),
+  box(.38,.05,.015)|rot(0,0,120)|move(0.27,0,.475),
+  cyl(0.045,0.05,segs=16)|move(-0.27,0,0.485),
+  cyl(0.045,0.05,segs=16)|move(0.27,0,0.485)] | mat("GRAPHITE") | group("LCG07/details")
+d_vent_steel = [cyl(0.09,0.34,segs=24)|move(0,0,0.17),
+  cyl(0.15,0.05,segs=24)|move(0,0,0.385),
+  cyl(0.06,0.24,segs=20)|move(0.3,0.08,0.12),
+  cyl(0.1,0.04,segs=20)|move(0.3,0.08,0.27),
+  box(0.62,0.36,0.04)|bevel(all,0.01)|move(0.14,0.04,0.02)] | mat("STEEL") | group("LCG07/details")
+d_tank_steel = [cyl(0.36,0.56,segs=40)|move(0,0,0.48),
+  cone(.38,.06,.16,segs=40)|move(0,0,.84),
+  cyl(0.372,0.02,segs=40)|move(0,0,0.31),
+  cyl(0.372,0.02,segs=40)|move(0,0,0.48),
+  cyl(0.372,0.02,segs=40)|move(0,0,0.65)] | mat("STEEL") | group("LCG07/details")
+d_tank_graphite = [box(0.05,0.05,0.22)|move(-0.22,-0.22,0.11),
+  box(0.05,0.05,0.22)|move(-0.22,0.22,0.11),
+  box(0.05,0.05,0.22)|move(0.22,-0.22,0.11),
+  box(0.05,0.05,0.22)|move(0.22,0.22,0.11)] | mat("GRAPHITE") | group("LCG07/details")
+d_mast_steel = [cyl(0.1,0.06,segs=20)|move(0,0,0.03),
+  cyl(0.035,1.1,segs=14)|move(0,0,0.55),
+  cyl(0.018,0.9,segs=10)|move(0,0,1.55),
+  box(0.5,0.025,0.025)|move(0,0,0.812),
+  box(0.34,0.025,0.025)|move(0,0,1.062),
+  box(0.06,0.04,0.3)|bevel(all,0.01)|move(-0.22,0,0.81),
+  box(0.06,0.04,0.3)|bevel(all,0.01)|move(0.22,0,0.81)] | mat("STEEL") | group("LCG07/details")
+d_lamp_graphite = [cyl(0.05,0.08,segs=18)|move(0,0,0.04),
+  cone(.028,.016,1.2,segs=14)|move(0,0,.62),
+  box(0.3,0.022,0.022)|move(0.13,0,1.211),
+  box(0.16,0.06,0.025)|bevel(all,0.005)|move(0.25,0,1.188)] | mat("GRAPHITE") | group("LCG07/details")
+d_lamp_light = [box(0.13,0.045,0.008)|move(0.25,0,1.172)] | mat("LAMP") | group("LCG07/details")
+d_car_paint = [extrude2d([(-.4,.07),(.4,.07),(.41,.13),(.385,.165),(.2,.185),(-.34,.19),(-.405,.165),(-.41,.1)],-.165,.165)|rot(90,0,90)|bevel(all,.012),
+  extrude2d([(-.2,.262),(.03,.262),(.045,.272),(-.19,.275)],-.118,.118)|rot(90,0,90)] | mat("PAINT") | group("LCG07/details")
+d_car_glass = [extrude2d([(-.32,.185),(.18,.185),(.045,.265),(-.2,.268)],-.135,.135)|rot(90,0,90)] | mat("GLASS") | group("LCG07/details")
+d_car_dark = [cyl(0.065,0.05,segs=28,axis=x)|move(-0.15,-0.25,0.065),
+  cyl(0.065,0.05,segs=28,axis=x)|move(-0.15,0.25,0.065),
+  cyl(0.065,0.05,segs=28,axis=x)|move(0.15,-0.25,0.065),
+  cyl(0.065,0.05,segs=28,axis=x)|move(0.15,0.25,0.065),
+  box(0.3,0.74,0.03)|move(0,0,0.06)] | mat("RUBBER") | group("LCG07/details")
+d_car_front = [box(0.07,0.02,0.022)|move(-0.115,0.4,0.136),
+  box(0.07,0.02,0.022)|move(0.115,0.4,0.136)] | mat("LAMP") | group("LCG07/details")
+d_car_rear = [box(0.08,0.016,0.018)|move(-0.115,-0.408,0.144),
+  box(0.08,0.016,0.018)|move(0.115,-0.408,0.144)] | mat("TAIL") | group("LCG07/details")
+d_planter_stone = [box(0.5,0.5,0.1)|bevel(all,0.02)|move(0,0,0.05),
+  (box(0.5,0.5,0.03)|cut(box(0.4,0.4,1))|move(0,0,0.115))] | mat("STONE") | group("LCG07/details")

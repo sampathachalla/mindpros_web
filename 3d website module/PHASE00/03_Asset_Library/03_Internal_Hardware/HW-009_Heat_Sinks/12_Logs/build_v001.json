@@ -1,0 +1,107 @@
+{
+ "touching_parts": {
+  "vrm_left / heat_pipe": 96,
+  "vrm_top / heat_pipe": 71
+ },
+ "asset": "HW-009",
+ "version": "v001",
+ "size_mm": [
+  213.0,
+  292.5,
+  16.55
+ ],
+ "min": [
+  -121.0,
+  -142.5,
+  2.0
+ ],
+ "max": [
+  92.0,
+  150.0,
+  18.55
+ ],
+ "parts": [
+  "HW-009__chipset_cover",
+  "HW-009__heat_pipe",
+  "HW-009__m2_cover_mid",
+  "HW-009__m2_cover_top",
+  "HW-009__vrm_left",
+  "HW-009__vrm_top"
+ ],
+ "empty_parts": [],
+ "triangles": 16900,
+ "anchors": [
+  {
+   "name": "HS_VRM_LEFT",
+   "position_mm": [
+    -97,
+    70,
+    18
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_VRM_TOP",
+   "position_mm": [
+    -16,
+    135,
+    18.5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_CHIPSET",
+   "position_mm": [
+    57,
+    -110,
+    9
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  },
+  {
+   "name": "HS_PIPE",
+   "position_mm": [
+    -69,
+    112,
+    12
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "surface middle"
+  }
+ ],
+ "dimensions": {
+  "standard": "none",
+  "estimates": [
+   "all sizes; outlines and heights are those of the approved PC board"
+  ]
+ },
+ "materials": [
+  "HW_Copper",
+  "HW_Heatsink",
+  "HW_Heatsink_Cut",
+  "HW_Hole",
+  "HW_Mark",
+  "HW_Slash",
+  "HW_Thermal",
+  "HW_Tin"
+ ]
+}

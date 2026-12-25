@@ -1,0 +1,42 @@
+units("mm")
+# LCG05 P04-C02 · AN04 eDataPROS story scene, v001 (draft, live 3D).
+# "From Data to Intelligence": a database, a storage unit, a spreadsheet panel
+# and an enterprise server release data particles; a processing core rises and
+# draws them in; they come out as sorted blocks that grow into bar charts while
+# a trend line and a gauge fill on the wall; a hidden pattern lights up.
+# The particles, trend line, gauge and pattern line are made in build_story_glb.py.
+# Origin: table top centre. Z up, front = -Y (glTF: front = +Z).
+
+story_table = box(3600, 2400, 40) | align_z0(-40) | move(0, 200, 0) | cut(box(260, 260, 60), at=(0, 60, -20)) | mat("MP_Desk")
+
+# --- database (back left) ------------------------------------------------------------
+db_root = cyl(120, 14, segs=48) | align_z0(0) | move(-600, 280, 0) | mat("MP_Alu")
+db_discs = [cyl(110, 50, segs=48) | bevel(top_rim, 6, segs=2) | align_z0(20 + 62 * i) | move(-600, 280, 0) for i in range(3)] | mat("MP_SpaceGrey")
+db_rings = [cyl(112, 6, segs=48) | align_z0(70 + 62 * i) | move(-600, 280, 0) for i in range(3)] | mat("MP_Glow_A")
+
+# --- storage unit (back right) ----------------------------------------------------------
+nas_root = box(260, 220, 200) | bevel(vertical, 16, segs=3) | bevel(top_rim, 6, segs=2) | align_z0(0) | move(600, 280, 0) | mat("MP_SpaceGrey")
+nas_bays = [box(52, 4, 150) | move(510 + 60 * i, 168, 105) for i in range(4)] | mat("MP_BlackGlass")
+nas_leds = [box(30, 2, 4) | move(510 + 60 * i, 165.5, 160) for i in range(4)] | mat("MP_Glow_B")
+
+# --- spreadsheet panel (front left) -------------------------------------------------------
+sheet_root = box(300, 200, 12) | bevel(vertical, 10, segs=3) | align_z0(0) | move(-600, -220, 0) | mat("MP_Alu")
+sheet_panel = box(300, 20, 200) | bevel(all, 8, segs=2) | rot(-20, 0, 0) | move(-600, -200, 106) | mat("MP_SpaceGrey")
+sheet_cells = [box(40, 2, 24) | move(-110 + 44 * (i % 6), -11, 60 - 30 * (i // 6)) | rot(-20, 0, 0) | move(-600, -200, 106) for i in range(24)] | mat("MP_Glow_C")
+
+# --- enterprise server (front right) -------------------------------------------------------
+ent_root = box(160, 280, 320) | bevel(vertical, 12, segs=3) | bevel(top_rim, 4, segs=2) | align_z0(0) | move(620, -200, 0) | mat("MP_SpaceGrey")
+ent_front = box(140, 2, 290) | move(620, -341, 165) | mat("MP_BlackGlass")
+ent_leds = [box(60, 2, 4) | move(620, -343, 60 + 40 * i) for i in range(6)] | mat("MP_Glow_D")
+
+# --- processing core (rises from the slot) ---------------------------------------------------
+core_base = box(220, 220, 200) | bevel(vertical, 20, segs=4) | bevel(top_rim, 6, segs=2) | align_z0(-20) | move(0, 60, 0) | mat("MP_Alu")
+core_housing = cyl(90, 150, segs=48) | align_z0(180) | move(0, 60, 0) | mat("MP_Glass")
+core_glow = box(80, 80, 80) | bevel(all, 10, segs=3) | move(0, 60, 255) | mat("MP_Accent")
+core_cap = cyl(96, 14, segs=48) | bevel(top_rim, 4, segs=2) | align_z0(330) | move(0, 60, 0) | mat("MP_SpaceGrey")
+
+# --- trend wall (back centre) ---------------------------------------------------------------
+trend_base = box(760, 80, 30) | bevel(vertical, 16, segs=3) | align_z0(0) | move(0, 540, 0) | mat("MP_Alu")
+trend_panel = box(720, 24, 260) | bevel(all, 8, segs=3) | align_z0(30) | move(0, 540, 0) | mat("MP_SpaceGrey")
+trend_glass = box(696, 2, 236) | move(0, 527, 160) | mat("MP_BlackGlass")
+trend_axes = [box(520, 2, 2) | move(-60, 525.5, 70), box(2, 2, 180) | move(-320, 525.5, 160)] | mat("MP_Track")

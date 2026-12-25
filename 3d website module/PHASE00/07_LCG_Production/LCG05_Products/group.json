@@ -1,7 +1,7 @@
 {
  "lcg_id": "LCG05",
  "name": "Products",
- "status": "PLANNED",
+ "status": "IN_PROGRESS",
  "components": [
   "P04-C01",
   "P04-C03",

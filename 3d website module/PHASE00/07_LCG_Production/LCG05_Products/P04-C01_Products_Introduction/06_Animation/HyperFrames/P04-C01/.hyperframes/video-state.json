@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "historyId": "1fcea4e6-9163-493a-9e01-f0820a767d1b",
+  "currentRevision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+  "pendingChanges": false,
+  "files": {
+    "assets/DrawSVGPlugin.min.js": {
+      "hash": "e950c5fb54281dcc8b17212b6e5d2b1dc225c1f7e214192a804ca83a8a8ef2e6",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\e9\\e950c5fb54281dcc8b17212b6e5d2b1dc225c1f7e214192a804ca83a8a8ef2e6"
+    },
+    "assets/MorphSVGPlugin.min.js": {
+      "hash": "94274c58a52c17643cedcd08144e3d8dc5b05dde975c39abf7069f9ee5884fe3",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\94\\94274c58a52c17643cedcd08144e3d8dc5b05dde975c39abf7069f9ee5884fe3"
+    },
+    "assets/MotionPathPlugin.min.js": {
+      "hash": "695284c76e8a558f37ffd45a98ea790ccc6769d636e53a86406e457b248108d4",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\69\\695284c76e8a558f37ffd45a98ea790ccc6769d636e53a86406e457b248108d4"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\3d\\3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "8b96c56f9db18c228c0f54012b6fd162a7037ee56d823c66072cad1c8a93b256",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\8b\\8b96c56f9db18c228c0f54012b6fd162a7037ee56d823c66072cad1c8a93b256"
+    },
+    "index.html": {
+      "hash": "d882edc1258b720c7ff388033c513aeb8baa028059e25193213afc33b4724c57",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\d8\\d882edc1258b720c7ff388033c513aeb8baa028059e25193213afc33b4724c57"
+    },
+    "meta.json": {
+      "hash": "e47bb4f8b8d98f9636e3d2e8a7ca13afc6122050457afc0e2ad73d3d8f0e3fc5",
+      "content": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\e4\\e47bb4f8b8d98f9636e3d2e8a7ca13afc6122050457afc0e2ad73d3d8f0e3fc5"
+    }
+  },
+  "revisions": {
+    "d7c7fa31-bd81-4272-bc7d-99197816de35": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798058569763,
+      "endedAt": 1798058569806,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\af\\af554fb36f78de9f0b28cee227c81cd5cc977b60297e8b8c946f0a4c6c987fd7",
+          "after": "C:\\Users\\sampa\\.cache\\hyperframes\\history\\1fcea4e6-9163-493a-9e01-f0820a767d1b\\blobs\\d8\\d882edc1258b720c7ff388033c513aeb8baa028059e25193213afc33b4724c57"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+      "id": "b067c589-15f3-424a-9a71-df913a6e2600"
+    },
+    "revisions": {
+      "d7c7fa31-bd81-4272-bc7d-99197816de35": [
+        {
+          "id": "b067c589-15f3-424a-9a71-df913a6e2600",
+          "scope": "project",
+          "report": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\checks\\b067c589-15f3-424a-9a71-df913a6e2600.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798058587757,
+          "contentHash": "3d625c29eebc3b7cce2325568db43cf3ec7016bfb6aea4cf63c9c7e4de9ce450",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "0524ebda-d4d9-4cd9-a9f3-d9474988e8d0",
+        "scope": "project",
+        "report": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\checks\\0524ebda-d4d9-4cd9-a9f3-d9474988e8d0.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798058402615,
+        "contentHash": "0155f3047163e103c86a6696dfdd0a3f7bdb5059c6468f37f512641a6b70cfcb",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "4e4c1d9a-da98-4a7f-97f6-cc56f24b4b63",
+        "scope": "project",
+        "report": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\checks\\4e4c1d9a-da98-4a7f-97f6-cc56f24b4b63.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798058488171,
+        "contentHash": "0155f3047163e103c86a6696dfdd0a3f7bdb5059c6468f37f512641a6b70cfcb",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+      "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-6"
+    },
+    "revisions": {
+      "d7c7fa31-bd81-4272-bc7d-99197816de35": [
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-0",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-00-at-0.4s.png",
+          "time": 0.4,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605103,
+          "contentHash": "8e60e22d3e92b1ee99df43fe7ecef435a715972dbb16cd97db32a9a5130b1c7d",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-1",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-01-at-1.2s.png",
+          "time": 1.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605104,
+          "contentHash": "462271ef78908cedffe0020fad939020466fb95c4a12b6f87f7c6f71797a48eb",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-2",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-02-at-2s.png",
+          "time": 2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605105,
+          "contentHash": "ed73b4e688460d163dda13d14826073c24294a9965400ea2bf3d10451442f2a4",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-3",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-03-at-2.6s.png",
+          "time": 2.6,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605106,
+          "contentHash": "420cd711b69b61e14b69acdf4291bbbcfb660512ab59b9ba85cfe35f8559ccf3",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-4",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-04-at-3.2s.png",
+          "time": 3.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605107,
+          "contentHash": "2f60558239304437fee1f7d9423742e3f21c0d9c3bcc9e6b5e92cd8cd49202c4",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-5",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-05-at-8.5s.png",
+          "time": 8.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605107,
+          "contentHash": "04c4d8ef76b1561f089e668cee93841bcd9c349258a14608f1b89aa7d5f74fb5",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0da90f3f-7df4-4c43-aa51-d10c4f923100-6",
+          "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\ade76f1b-418d-4d7b-b5ed-746b97a8f382\\frame-06-at-8.75s.png",
+          "time": 8.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798058605108,
+          "contentHash": "8ee88ea8ccdb44e3fa407d0273982a8f7c962a70d5de59dd87142b46482b4b01",
+          "revision": "d7c7fa31-bd81-4272-bc7d-99197816de35",
+          "inputFingerprint": "6531feab797eb28fc6774393f6a63e3b54a503b16994a0ac3b8abb830b59f853",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-0",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-00-at-0.2s.png",
+        "time": 0.2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412630,
+        "contentHash": "ee09f43c314c487d18a6b52f0f030d15f888440d87a55af45d88718feb50edd0",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-1",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-01-at-0.8s.png",
+        "time": 0.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412630,
+        "contentHash": "d37dbede6d4990c90f308d1b65c7a956e5e2b65c67840f72237667f1be64e6ef",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-2",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-02-at-1.4s.png",
+        "time": 1.4,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412630,
+        "contentHash": "99c68c4213ff1afb53b6b8ea9f78e757007d7782ba9e61fc2ca6ca1935d2910a",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-3",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-03-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412630,
+        "contentHash": "e47f9b294a8347e56401ae79db45a0f81460171f70a5914661c54c5b6fee3a02",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-4",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-04-at-2.6s.png",
+        "time": 2.6,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412630,
+        "contentHash": "a1a239f538565b56bf9fe8fe171652ea791de5ee7be669ebf2c113dc6cbd032f",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-5",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-05-at-3.2s.png",
+        "time": 3.2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412631,
+        "contentHash": "c2b465fd66d96b464e96b9d63c6c70107f2d867b3449b1bcbda1acfb3d5a785b",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-6",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-06-at-5s.png",
+        "time": 5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412631,
+        "contentHash": "bcd7083bed3d81cfe2982bcf23ec5d0637715254ba8652a3d339f0ab70aac91d",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-7",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-07-at-8.5s.png",
+        "time": 8.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412631,
+        "contentHash": "fb21e85598ef9377b70089a898c909cdf0d04d671bc08461b8d8cd702e5f48eb",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "c3357b04-e7e2-42c7-ac4c-fff42af3d2e6-8",
+        "image": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\.hyperframes\\artifacts\\snapshots\\3b086b36-b597-41c5-ac31-8289f7d7da72\\frame-08-at-8.75s.png",
+        "time": 8.75,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798058412631,
+        "contentHash": "4eb3bae8e4c69b73a19401354373569745cd5fac2e7a2f11099071ee44307683",
+        "revision": null,
+        "inputFingerprint": "229713e47f46ea401e9f11c1ccea0f892009f2212b028555bed4a2eb458b2110",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

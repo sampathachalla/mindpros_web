@@ -109,3 +109,82 @@
 - 2026-12-23T10:29:07 CAB-001: APPROVED -> APPROVED (Owner approved the PC with the detailed inside, CAB-001_inside_v002, on 2026-12-23) [owner approved]
 - 2026-12-23T10:29:25 checkpoint CAB-001 A08_Final_Asset_Approved/v003 files=27 approved=True
 - 2026-12-23T10:40:56 checkpoint MASTER_WORKSTATION MW10_Final_Approval/v003 files=131 approved=True
+- 2026-12-23T12:19:29 phase: PHASE_00_MASTER_WORKSTATION -> PHASE_01_LCG05_PRODUCTS (owner instructed)
+- 2026-12-23T12:19:57 create_scene LCG05_P04-C01_S01 Products_Introduction
+- 2026-12-23T12:19:57 create_scene LCG05_P04-C03_S01 Solution_Categories
+- 2026-12-23T12:19:57 create_scene LCG05_P04-C02_S01 Transforming_Carousel
+- 2026-12-23T12:19:57 create_scene LCG05_P04-C04_S01 Explore_Details
+- 2026-12-23T12:19:57 create_scene LCG05_P04-C05_S01 AI_Capabilities
+- 2026-12-23T12:19:57 LCG05: PLANNED -> IN_PROGRESS (Phase PHASE_01_LCG05_PRODUCTS set on owner instruction 2026-12-23; 5 component scenes registered)
+- 2026-12-23T12:25:05 phase: PHASE_01_LCG05_PRODUCTS -> PHASE_01_LCG01_IDENTITY (owner instructed)
+- 2026-12-23T12:25:43 phase: PHASE_01_LCG01_IDENTITY -> PHASE_01_LCG05_PRODUCTS (owner instructed)
+- 2026-12-23 note: the 12:25:05 phase change to LCG01 was made in the LCG01 chat without seeing that the owner had set LCG05 in another chat; the owner's value was restored. LCG01 P01-C01 runs in parallel on the owner's instruction, tracked in 04_Project_State/current_task_LCG01.json.
+- 2026-12-23T12:25:43 create_scene LCG01_P01-C01_S01 Hero
+- 2026-12-23T12:55:19 checkpoint LCG05_P04-C02_S01 WIP/v001 files=7 approved=False
+- 2026-12-23T13:14:11 checkpoint LCG01_P01-C01_S01 CP06_Animation_Approved/v001 files=10 approved=True
+- 2026-12-23T13:14:11 P01-C01: PLANNED -> IN_PROGRESS (Hero flow approved by the owner on 2026-12-23 with draft pictures (CP06); full quality comes with the final LCG0102 render)
+- 2026-12-23T13:14:32 create_scene LCG01_P02-C01_S01 Company_Introduction
+- 2026-12-23T13:59:10 checkpoint LCG01_P02-C01_S01 CP06_Animation_Approved/v001 files=8 approved=True
+- 2026-12-23T13:59:10 P02-C01: PLANNED -> IN_PROGRESS (Flow approved by the owner on 2026-12-23 with draft pictures (CP06); full quality comes with the final LCG0102 render)
+- 2026-12-23T14:00:00 create_scene LCG01_P02-C02_S01 Operating_Philosophy
+- 2026-12-23T15:25:02 create_scene LCG02_P01-C02_S01 Connected_Delivery_System
+- 2026-12-23T16:58:24 create_scene LCG02_P03-C03_S01 Engagement_Model
+- 2026-12-24T12:42:25 phase: PHASE_01_LCG05_PRODUCTS -> PHASE_01_LCG07_GOVERNMENT (owner instructed)
+- 2026-12-24T16:13:05 phase: PHASE_01_LCG07_GOVERNMENT -> PHASE_01_LCG09_CONNECTIVITY (owner instructed)
+- 2026-12-24T17:08:23 create_scene LCG09_P09-C01_S01 Need_Finds_Words
+- 2026-12-24T17:08:23 create_scene LCG09_P09-C05_S01 World
+- 2026-12-24T17:08:23 create_scene LCG09_P09-C02_S01 Four_Channels
+- 2026-12-24T17:08:23 create_scene LCG09_P09-C03_S01 Four_Arrows
+- 2026-12-24T17:08:24 create_scene LCG09_P09-C04_S01 Visitor_Takes_Over
+- 2026-12-24T17:08:24 create_scene LCG09_P09-C04_S02 Keyboard_Wakes
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C01_S01 Capabilities_Introduction
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S01 IT_Staff_Augmentation
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S02 Product_Development
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S03 AI_Bots_And_Systems
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S04 Project_Program_Management
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S05 Data_Center_Management
+- 2026-12-24T21:24:56 create_scene LCG03_P03-C02_S06 Government_Contract_Management
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C01_S01 Staffing_Introduction
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C02_S01 Specialized_Consultants
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C02_S02 Project_Delivery_Pods
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C02_S03 Scaled_Workforce_Support
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C03_S01 Clarify_The_Role
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C03_S02 Evaluate_The_Match
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C03_S03 Share_Focused_Candidates
+- 2026-12-24T21:24:57 create_scene LCG03_P10-C03_S04 Stay_Accountable
+- 2026-12-24T21:24:57 create_scene LCG04_P07-C01_S01 Insights_Introduction
+- 2026-12-24T21:24:58 create_scene LCG04_P07-C02_S01 Start_AI_With_A_Workflow
+- 2026-12-24T21:24:58 create_scene LCG04_P07-C02_S02 Staffing_Delivery_Clarity
+- 2026-12-24T21:24:58 create_scene LCG04_P07-C02_S03 Data_Center_Documentation
+- 2026-12-24T21:24:58 create_scene LCG04_P07-C02_S04 Government_Before_Award
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C01_S01 AI_Services_Introduction
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C02_S01 Enterprise_Assistants
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C02_S02 Service_Automation
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C02_S03 Document_Intelligence
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C03_S01 Define_The_Decision
+- 2026-12-24T21:24:58 create_scene LCG04_P11-C03_S02 Test_With_Real_Work
+- 2026-12-24T21:24:59 create_scene LCG04_P11-C03_S03 Connect_The_Workflow
+- 2026-12-24T21:24:59 create_scene LCG04_P11-C03_S04 Measure_And_Improve
+- 2026-12-24T21:25:13 P03-C01: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P03-C02: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P10-C01: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P10-C02: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P10-C03: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P07-C01: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:13 P07-C02: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:14 P11-C01: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:14 P11-C02: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:25:14 P11-C03: PLANNED -> IN_PROGRESS (LCG0304: live 3D draft built in React on branch lcg0304, 2026-12-24; owner review next)
+- 2026-12-24T21:52:02 phase: PHASE_01_LCG09_CONNECTIVITY -> PHASE_01_LCG0304_CAPABILITIES_INTELLIGENCE (owner instructed)
+- 2026-12-25T03:47:18 P03-C01: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:18 P03-C02: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:18 P10-C01: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:18 P10-C02: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:18 P10-C03: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 P07-C01: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 P07-C02: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 P11-C01: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 P11-C02: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 P11-C03: IN_PROGRESS -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 LCG03: PLANNED -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]
+- 2026-12-25T03:47:19 LCG04: PLANNED -> APPROVED (Owner approved the rendered draft film (film_v001, 1280x720, commit 552872eb) on 2026-12-25. Final Cycles render still waits for approval of the complete project; browser, phone and speed not checked; screen data is example data.) [owner approved]

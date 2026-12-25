@@ -1,0 +1,25 @@
+units("mm")
+# LCG05 P04-C02 · commercial operations display (~90", 16:9) on a dual-pole mobile floor stand, v001.
+# Origin: centre of the panel (React places it at the display position). Z up, front = -Y.
+# The panel front (black glass) sits at y = -15 so the live story layer lines up with it.
+W = 2000
+CY = 1550
+H = W * 9 / 16
+F = -CY
+
+disp_bezel = box(W + 28, 30, H + 28) | bevel(all, 4, segs=2) | mat("MP_BlackGlass")
+disp_rear = box(W - 80, 45, H - 80) | bevel(all, 18, segs=3) | move(0, 37, 0) | mat("MP_SpaceGrey")
+disp_status = box(8, 1, 2) | move(W / 2 - 40, -15.5, -H / 2 - 7) | mat("MP_LED_Status")
+disp_vesa = box(640, 12, 420) | move(0, 66, 0) | mat("MP_Powder")
+
+_pole_h = CY + H / 2 - 160
+disp_poles = [box(70, 45, _pole_h) | bevel(vertical, 8, segs=3) | align_z0(F + 70) | move(s * 360, 95, 0) for s in [-1, 1]] | mat("MP_Alu")
+disp_cross = [box(860, 28, 60) | move(0, 80, z) for z in [H / 2 - 260, -H / 2 + 260]] | mat("MP_Powder")
+disp_cablecover = box(40, 26, _pole_h - 200) | align_z0(F + 160) | move(360, 130, 0) | mat("MP_Powder")
+disp_feet = [box(80, 760, 45) | bevel(top_rim, 6, segs=2) | align_z0(F + 40) | move(s * 360, 95, 0) for s in [-1, 1]] | mat("MP_SpaceGrey")
+disp_basebar = box(660, 70, 45) | align_z0(F + 60) | move(0, 95, 0) | mat("MP_SpaceGrey")
+disp_wheels = [cyl(32, 26, axis=x) | move((i % 2 * 2 - 1) * 360, 95 + (i // 2 * 2 - 1) * 330, F + 32) for i in range(4)] | mat("MP_Rubber")
+disp_shelf = box(520, 300, 14) | bevel(vertical, 10, segs=2) | align_z0(F + 820) | move(0, 220, 0) | mat("MP_Powder")
+disp_mediabox = box(210, 160, 45) | bevel(all, 4, segs=2) | align_z0(F + 834) | move(-80, 230, 0) | mat("MP_SpaceGrey")
+disp_mediabox_led = box(6, 1, 3) | move(-160, 149.5, F + 860) | mat("MP_LED_Status")
+

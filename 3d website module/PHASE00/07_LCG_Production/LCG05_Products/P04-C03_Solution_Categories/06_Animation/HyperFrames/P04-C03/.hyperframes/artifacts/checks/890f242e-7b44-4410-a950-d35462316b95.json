@@ -1,0 +1,458 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: border-color 0.4s ease, background 0.4s ease` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".card",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform 0.3s ease` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".sign::before,\n.sign::after",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div data-start=\"0\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "gsap_infinite_repeat",
+        "severity": "warning",
+        "message": "GSAP tween uses `repeat: -1` (infinite), but the composition declares a finite 10s window. HyperFrames clips deterministic seeking and export to that explicit duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the explicit finite composition `data-duration`. Use a finite repeat count only when the loop itself must end before the composition does."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 368 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: inter tight. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C03_Solution_Categories\\06_Animation\\HyperFrames\\P04-C03\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "div.cards > article:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(8)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 394.56,
+          "top": 514.81,
+          "right": 399.44,
+          "bottom": 519.69,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "containerSelector": "div.cards > article:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 397,
+          "top": 517.25,
+          "right": 731,
+          "bottom": 726,
+          "width": 334,
+          "height": 208.75
+        },
+        "overflow": {
+          "left": 2.44,
+          "top": 2.44
+        },
+        "dataAttributes": {
+          "data-hf-svg-reference-aliases": "[{\"name\":\"filter\",\"localName\":\"filter\",\"namespaceURI\":null,\"before\":\"url(#s0-glow)\",\"after\":\"url(#s0-glow)\"}]"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 394.56,
+          "y": 514.81,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "firstSeen": 0.556,
+        "lastSeen": 5,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          0.556,
+          1.667,
+          2.778,
+          3.889,
+          5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "div.cards > article:nth-of-type(2) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(8)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790.56,
+          "top": 514.81,
+          "right": 795.44,
+          "bottom": 519.69,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "containerSelector": "div.cards > article:nth-of-type(2) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 793,
+          "top": 517.25,
+          "right": 1127,
+          "bottom": 726,
+          "width": 334,
+          "height": 208.75
+        },
+        "overflow": {
+          "left": 2.44,
+          "top": 2.44
+        },
+        "dataAttributes": {
+          "data-hf-svg-reference-aliases": "[{\"name\":\"filter\",\"localName\":\"filter\",\"namespaceURI\":null,\"before\":\"url(#s1-glow)\",\"after\":\"url(#s1-glow)\"}]"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 790.56,
+          "y": 514.81,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 3.889,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          2.778,
+          3.889
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "div.figure > svg:nth-of-type(1) > g:nth-of-type(10)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1186.56,
+          "top": 514.81,
+          "right": 1191.44,
+          "bottom": 519.69,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "containerSelector": "div.cards > article:nth-of-type(3) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1189,
+          "top": 517.25,
+          "right": 1523,
+          "bottom": 726,
+          "width": 334,
+          "height": 208.75
+        },
+        "overflow": {
+          "left": 2.44,
+          "top": 2.44
+        },
+        "dataAttributes": {
+          "data-hf-svg-reference-aliases": "[{\"name\":\"filter\",\"localName\":\"filter\",\"namespaceURI\":null,\"before\":\"url(#s2-glow)\",\"after\":\"url(#s2-glow)\"}]"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1186.56,
+          "y": 514.81,
+          "width": 4.87,
+          "height": 4.87
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 3.889,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          2.778,
+          3.889
+        ]
+      }
+    ],
+    "duration": 10,
+    "samples": [
+      0.556,
+      1.667,
+      2.778,
+      3.889,
+      5,
+      6.111,
+      7.222,
+      8.333,
+      9.444,
+      9.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.556,
+      2.778,
+      5,
+      7.222,
+      9.444
+    ],
+    "checked": 28,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"HOW WE SHAPE SOLUTIONS\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "HOW WE SHAPE SOLUTIONS",
+        "selector": "p.eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 380,
+          "y": 293.35,
+          "width": 211.06,
+          "height": 15
+        },
+        "time": 0.25,
+        "times": [
+          0.25,
+          0.375,
+          0.5,
+          0.75,
+          1
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 9.75,
+        "elements": [
+          {
+            "selector": "p.eyebrow",
+            "text": "HOW WE SHAPE SOLUTIONS",
+            "fontPx": 12,
+            "time": 0.25,
+            "seconds": 9.75
+          },
+          {
+            "selector": "p.lead",
+            "text": "Keep the original solution themes, but connect them to scoped delivery rather than assuming every capability is available out of the box.",
+            "fontPx": 17,
+            "time": 0.375,
+            "seconds": 9.625
+          },
+          {
+            "selector": "div.cards > article:nth-of-type(1) > h3:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "AI-enabled workflows",
+            "fontPx": 21,
+            "time": 0.5,
+            "seconds": 9.5
+          },
+          {
+            "selector": "div.cards > article:nth-of-type(2) > h3:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Government digital services",
+            "fontPx": 21,
+            "time": 0.75,
+            "seconds": 9.25
+          },
+          {
+            "selector": "div.cards > article:nth-of-type(3) > h3:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Enterprise applications",
+            "fontPx": 21,
+            "time": 1,
+            "seconds": 9
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 80
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

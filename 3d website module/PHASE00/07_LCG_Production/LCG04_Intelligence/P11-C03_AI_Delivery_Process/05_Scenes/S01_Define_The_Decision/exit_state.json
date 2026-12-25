@@ -1,0 +1,19 @@
+{
+ "id": "LCG04_P11-C03_S01",
+ "state": "exit",
+ "defined": false,
+ "camera_position": null,
+ "camera_rotation": null,
+ "focal_length_mm": null,
+ "focus_distance_m": null,
+ "aperture_fstop": null,
+ "lighting_state": null,
+ "material_state": null,
+ "device_activation_state": null,
+ "signal_state": null,
+ "simulation_state": null,
+ "animation_timing": null,
+ "object_transforms": null,
+ "environment_version": null,
+ "asset_versions": null
+}

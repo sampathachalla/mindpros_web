@@ -1,0 +1,119 @@
+{
+ "touching_parts": {
+  "plug_24pin / cable_24pin": 336,
+  "cable_24pin / cable_24pin_combs": 8,
+  "plug_cpu_1 / cable_cpu_1": 112,
+  "plug_cpu_2 / cable_cpu_2": 112,
+  "plug_gpu / cable_gpu": 182,
+  "cable_gpu / cable_gpu_combs": 220
+ },
+ "asset": "HW-015_in_pc",
+ "version": "v001",
+ "size_mm": [
+  113.54,
+  253.61,
+  218.8
+ ],
+ "min": [
+  -65.95,
+  -69.56,
+  169.28
+ ],
+ "max": [
+  47.59,
+  184.05,
+  388.08
+ ],
+ "parts": [
+  "HW-015_in_pc__cable_24pin",
+  "HW-015_in_pc__cable_24pin_combs",
+  "HW-015_in_pc__cable_cpu_1",
+  "HW-015_in_pc__cable_cpu_1_combs",
+  "HW-015_in_pc__cable_cpu_2",
+  "HW-015_in_pc__cable_cpu_2_combs",
+  "HW-015_in_pc__cable_gpu",
+  "HW-015_in_pc__cable_gpu_combs",
+  "HW-015_in_pc__plug_24pin",
+  "HW-015_in_pc__plug_cpu_1",
+  "HW-015_in_pc__plug_cpu_2",
+  "HW-015_in_pc__plug_gpu"
+ ],
+ "empty_parts": [],
+ "triangles": 204488,
+ "anchors": [
+  {
+   "name": "CABLE_ATX24_PLUG",
+   "position_mm": [
+    18,
+    -33.4,
+    263.5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "24-pin plug on the board"
+  },
+  {
+   "name": "CABLE_CPU_PLUG",
+   "position_mm": [
+    18,
+    165.3,
+    358.1
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "processor power plugs"
+  },
+  {
+   "name": "CABLE_GPU_PLUG",
+   "position_mm": [
+    -57,
+    20,
+    192
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "graphics card plug, seated (P06-C06-S01)"
+  },
+  {
+   "name": "CABLE_ENTRY",
+   "position_mm": [
+    40,
+    -61,
+    220
+   ],
+   "forward": [
+    -1,
+    0,
+    0
+   ],
+   "use": "cable entry in the board tray, start of the supply path (P06-C06-S03)"
+  }
+ ],
+ "dimensions": {
+  "standard": "plug pitch 4.2 mm; graphics card plug 3.0 x 3.2 mm as the socket of HW-003",
+  "estimates": [
+   "route: that of the approved PC",
+   "plugs, combs, sleeves"
+  ],
+  "length_mm": {
+   "24pin": 98.9,
+   "cpu_1": 72.3,
+   "cpu_2": 72.3,
+   "gpu": 147.6
+  }
+ },
+ "materials": [
+  "HW_Braid",
+  "HW_Plastic",
+  "HW_Plastic_Grey"
+ ]
+}

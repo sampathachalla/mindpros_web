@@ -1,0 +1,250 @@
+{
+ "touching_parts": {
+  "board / pads": 2683,
+  "board / traces": 17279,
+  "board / vias": 36999,
+  "board / socket_body": 28,
+  "board / retention": 216,
+  "board / pcie": 150,
+  "board / power_24pin": 10,
+  "board / power_cpu": 20,
+  "board / choke": 294,
+  "board / power_stages": 556,
+  "board / capacitors": 345,
+  "board / battery": 215,
+  "board / pin_headers": 168,
+  "board / chips": 7815,
+  "pads / traces": 8,
+  "pads / vias": 48,
+  "traces / vias": 76195,
+  "traces / socket_body": 1048,
+  "traces / retention": 1044,
+  "traces / memory_slots": 2469,
+  "traces / pcie": 1249,
+  "traces / power_24pin": 202,
+  "traces / power_cpu": 294,
+  "traces / choke": 583,
+  "traces / power_stages": 108,
+  "traces / capacitors": 1753,
+  "traces / battery": 405,
+  "traces / pin_headers": 353,
+  "traces / chips": 3127,
+  "traces / small_parts": 12975,
+  "vias / silkscreen": 2272,
+  "vias / socket_body": 1389,
+  "vias / retention": 1218,
+  "vias / memory_slots": 2334,
+  "vias / pcie": 1518,
+  "vias / power_24pin": 346,
+  "vias / power_cpu": 196,
+  "vias / choke": 194,
+  "vias / power_stages": 51,
+  "vias / capacitors": 30,
+  "vias / battery": 316,
+  "vias / pin_headers": 208,
+  "vias / chips": 301,
+  "vias / small_parts": 2268,
+  "silkscreen / power_stages": 920,
+  "silkscreen / pin_headers": 66,
+  "silkscreen / chips": 26,
+  "silkscreen / small_parts": 710,
+  "vrm_left / heat_pipe": 96,
+  "vrm_left / rear_ports": 127,
+  "vrm_top / heat_pipe": 71,
+  "socket_body / contacts": 9153,
+  "socket_body / retention": 20,
+  "socket_body / lever": 13,
+  "retention / load_plate": 268,
+  "retention / lever": 67,
+  "memory_slots / small_parts": 170,
+  "power_24pin / pin_headers": 61
+ },
+ "asset": "HW-002",
+ "version": "v001",
+ "size_mm": [
+  248.91,
+  305.02,
+  20.2
+ ],
+ "min": [
+  -126.9,
+  -152.51,
+  -1.65
+ ],
+ "max": [
+  122.01,
+  152.51,
+  18.55
+ ],
+ "parts": [
+  "HW-002__battery",
+  "HW-002__board",
+  "HW-002__capacitors",
+  "HW-002__chips",
+  "HW-002__chipset_cover",
+  "HW-002__choke",
+  "HW-002__contacts",
+  "HW-002__edge_ports",
+  "HW-002__heat_pipe",
+  "HW-002__lever",
+  "HW-002__load_plate",
+  "HW-002__m2_cover_mid",
+  "HW-002__m2_cover_top",
+  "HW-002__memory_slots",
+  "HW-002__pads",
+  "HW-002__pcie",
+  "HW-002__pin_headers",
+  "HW-002__power_24pin",
+  "HW-002__power_cpu",
+  "HW-002__power_stages",
+  "HW-002__rear_ports",
+  "HW-002__retention",
+  "HW-002__silkscreen",
+  "HW-002__small_parts",
+  "HW-002__socket_body",
+  "HW-002__traces",
+  "HW-002__vias",
+  "HW-002__vrm_left",
+  "HW-002__vrm_top"
+ ],
+ "empty_parts": [],
+ "triangles": 1490330,
+ "anchors": [
+  {
+   "name": "MB_CPU",
+   "position_mm": [
+    -13.0,
+    64.5,
+    5
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_MEMORY",
+   "position_mm": [
+    58.7,
+    59,
+    11
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_PCIE_1",
+   "position_mm": [
+    -15,
+    -26.8,
+    11
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_CHIPSET",
+   "position_mm": [
+    57,
+    -110,
+    9
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_ATX24",
+   "position_mm": [
+    115.4,
+    52,
+    11
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_CPU_POWER",
+   "position_mm": [
+    -83,
+    146.6,
+    11
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "centre of the part"
+  },
+  {
+   "name": "MB_REAR_PORTS",
+   "position_mm": [
+    -126.5,
+    62,
+    8
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "centre of the part"
+  }
+ ],
+ "dimensions": {
+  "standard": "ATX board 305 x 244 mm; slot lengths 89 and 39 mm; plug pitch 4.2 mm; pin pitch 2.54 mm",
+  "estimates": [
+   "layout and heatsinks (as in the approved PC)",
+   "chips",
+   "ports",
+   "small parts"
+  ],
+  "small_groups": 620
+ },
+ "materials": [
+  "HW_Can",
+  "HW_Can_Print",
+  "HW_Ceramic",
+  "HW_Choke",
+  "HW_Copper",
+  "HW_Core",
+  "HW_Die",
+  "HW_Gold",
+  "HW_Heatsink",
+  "HW_Heatsink_Cut",
+  "HW_Hole",
+  "HW_IC",
+  "HW_IC_Print",
+  "HW_Mark",
+  "HW_Mask",
+  "HW_Plastic",
+  "HW_Plastic_Grey",
+  "HW_Resistor",
+  "HW_Silk",
+  "HW_Slash",
+  "HW_Solder",
+  "HW_Steel",
+  "HW_Steel_Dark",
+  "HW_Thermal",
+  "HW_Tin",
+  "HW_Trace"
+ ]
+}

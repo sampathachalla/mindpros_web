@@ -1,0 +1,138 @@
+{
+ "touching_parts": {
+  "coldplate / body": 360,
+  "body / light_side": 1220,
+  "body / light_ring": 400,
+  "body / bezel": 488,
+  "body / bracket": 772,
+  "body / fittings": 472,
+  "bracket / screws": 495
+ },
+ "asset": "HW-008_pump",
+ "version": "v001",
+ "size_mm": [
+  94.2,
+  94.2,
+  46.0
+ ],
+ "min": [
+  -47.1,
+  -47.1,
+  -4.0
+ ],
+ "max": [
+  47.1,
+  47.1,
+  42.0
+ ],
+ "parts": [
+  "HW-008_pump__bezel",
+  "HW-008_pump__body",
+  "HW-008_pump__bracket",
+  "HW-008_pump__coldplate",
+  "HW-008_pump__display",
+  "HW-008_pump__display_glass",
+  "HW-008_pump__fittings",
+  "HW-008_pump__light_ring",
+  "HW-008_pump__light_side",
+  "HW-008_pump__screws"
+ ],
+ "empty_parts": [],
+ "triangles": 77876,
+ "anchors": [
+  {
+   "name": "PUMP_PLATE",
+   "position_mm": [
+    0,
+    0,
+    5.5
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "copper plate, looks up at it from the processor"
+  },
+  {
+   "name": "PUMP_DISPLAY",
+   "position_mm": [
+    0,
+    0,
+    39
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "display middle"
+  },
+  {
+   "name": "PUMP_EDGE",
+   "position_mm": [
+    40.7,
+    0,
+    32.2
+   ],
+   "forward": [
+    -1,
+    0,
+    0
+   ],
+   "use": "lit edge"
+  },
+  {
+   "name": "PUMP_FITTING_IN",
+   "position_mm": [
+    17,
+    46.5,
+    23.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "inlet hose (HW-008T tube at tower y 78)"
+  },
+  {
+   "name": "PUMP_FITTING_OUT",
+   "position_mm": [
+    -17,
+    46.5,
+    23.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "outlet hose (tower y 112)"
+  }
+ ],
+ "dimensions": {
+  "standard": "none",
+  "estimates": [
+   "all sizes: those of the approved pump (radius 41 mm, measured in the PC reference)",
+   "studs, springs, power socket and ribs are added detail"
+  ]
+ },
+ "materials": [
+  "HW_Bezel_Plate",
+  "HW_Cold_Plate",
+  "HW_Display_Line",
+  "HW_Display_White",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Plastic",
+  "HW_Pump_Dark",
+  "HW_Pump_Glass",
+  "HW_Pump_Gloss",
+  "HW_Pump_Light",
+  "HW_Pump_Metal",
+  "HW_Pump_Metal_Dark",
+  "HW_Steel"
+ ]
+}

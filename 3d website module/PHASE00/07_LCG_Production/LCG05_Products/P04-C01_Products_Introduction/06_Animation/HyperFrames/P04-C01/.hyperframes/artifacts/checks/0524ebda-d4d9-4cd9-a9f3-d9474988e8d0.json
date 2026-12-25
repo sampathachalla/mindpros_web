@@ -1,0 +1,336 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: filter 0.3s ease` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".tile svg",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: color 0.3s ease` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".tile span",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background 0.3s ease` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cta",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div data-start=\"0\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "gsap_infinite_repeat",
+        "severity": "warning",
+        "message": "GSAP tween uses `repeat: -1` (infinite), but the composition declares a finite 9s window. HyperFrames clips deterministic seeking and export to that explicit duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the explicit finite composition `data-duration`. Use a finite repeat count only when the loop itself must end before the composition does."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"__unresolved__\" uses motion that snaps to integer device pixels: letterSpacing. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "__unresolved__",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "do not animate letterSpacing (they reflow text and snap glyph positions): for letterSpacing, split the text into per-character elements and animate each glyph's x (the spread), since uniform scale is NOT equivalent, or hold the final value statically. Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: inter tight. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <section>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "F:\\mindpros\\07_LCG_Production\\LCG05_Products\\P04-C01_Products_Introduction\\06_Animation\\HyperFrames\\P04-C01\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 9,
+    "samples": [
+      0.5,
+      1.5,
+      2.5,
+      3.5,
+      4.5,
+      5.5,
+      6.5,
+      7.5,
+      8.5,
+      8.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.5,
+      2.5,
+      4.5,
+      6.5,
+      8.5
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 8 text elements stay under it for 0.5 s or more, the smallest \"eSchoolPROS\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "eSchoolPROS",
+        "selector": "nav.tiles > button:nth-of-type(5) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 924.15,
+          "y": 997.86,
+          "width": 71.7,
+          "height": 12.88
+        },
+        "time": 1.625,
+        "times": [
+          1.25,
+          1.25,
+          1.375,
+          1.375,
+          1.5,
+          1.625,
+          2.375,
+          2.625
+        ],
+        "fontPx": 10.3,
+        "floorPx": 28,
+        "seconds": 7.375,
+        "elements": [
+          {
+            "selector": "nav.tiles > button:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "eSchoolPROS",
+            "fontPx": 10.3,
+            "time": 1.625,
+            "seconds": 7.375
+          },
+          {
+            "selector": "nav.tiles > button:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "eDataPROS",
+            "fontPx": 11.03,
+            "time": 1.5,
+            "seconds": 7.5
+          },
+          {
+            "selector": "nav.tiles > button:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "eHealthPROS",
+            "fontPx": 11.13,
+            "time": 1.375,
+            "seconds": 7.625
+          },
+          {
+            "selector": "nav.tiles > button:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "visitorPROS",
+            "fontPx": 11.23,
+            "time": 1.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "p.eyebrow",
+            "text": "MINDPROS PRODUCTS & ACCELERATORS",
+            "fontPx": 12,
+            "time": 1.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "nav.tiles > button:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Partner Dashboard",
+            "fontPx": 12,
+            "time": 1.375,
+            "seconds": 7.625
+          },
+          {
+            "selector": "button.cta",
+            "text": "Explore the accelerators",
+            "fontPx": 15,
+            "time": 2.625,
+            "seconds": 6.375
+          },
+          {
+            "selector": "p.body",
+            "text": "MindPROS presents these offerings as configurable accelerators, not one-size-fits-all software. Modules, integrations, security controls, deployment, and implementation scope are validated during discovery.",
+            "fontPx": 17,
+            "time": 2.375,
+            "seconds": 6.625
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 72
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

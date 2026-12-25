@@ -1,0 +1,68 @@
+units("mm")
+# LCG05 P04-C02 · AN03 eHealthPROS story scene, v001 (draft, live 3D).
+# "Connected Healthcare Information": an ECG line draws on a monitor wall;
+# medical records, lab results (test tubes), a prescription and a diagnostics
+# screen appear; their data cards fly into one patient record that rises from
+# the table; a glass shield closes around it while workflow lamps activate;
+# two report panels open out with their analytics.
+# Moving pieces are separate parts at their FINAL positions (see build_story_glb.py).
+# Origin: table top centre. Z up, front = -Y (glTF: front = +Z).
+
+story_table = box(3600, 2400, 40) | align_z0(-40) | move(0, 200, 0) | cut(box(340, 80, 60), at=(0, -20, -20)) | mat("MP_Desk")
+
+# --- ECG monitor wall (back) -------------------------------------------------------
+ecg_base = box(980, 90, 40) | bevel(vertical, 20, segs=4) | align_z0(0) | move(0, 440, 0) | mat("MP_Alu")
+ecg_panel = box(940, 30, 300) | bevel(all, 10, segs=3) | align_z0(40) | move(0, 440, 0) | mat("MP_SpaceGrey")
+ecg_glass = box(910, 2, 270) | move(0, 424, 190) | mat("MP_BlackGlass")
+ecg_grid = [box(2, 1, 250) | move(-400 + 100 * i, 422.5, 190) for i in range(9)] | mat("MP_Glow_A")
+
+# --- medical records (front left) ---------------------------------------------------
+it0_root = box(210, 160, 6) | bevel(vertical, 6, segs=2) | align_z0(0) | move(-580, -220, 0) | mat("MP_White")
+it0_sheets = [box(200, 150, 4) | bevel(vertical, 5, segs=2) | align_z0(6 + 4 * (i - 1)) | move(-580 + 6 * i, -220 + 5 * i, 0) for i in [1, 2]] | mat("MP_White")
+it0_lines = [box(130, 8, 1) | align_z0(14) | move(-578, -170 - 22 * i, 0) for i in range(4)] | mat("MP_Ink")
+it0_tab = box(60, 20, 2) | align_z0(14) | move(-520, -150, 0) | mat("MP_Accent")
+
+# --- lab results: test-tube rack (back left) -------------------------------------------
+it1_root = box(240, 80, 50) | bevel(vertical, 10, segs=3) | bevel(top_rim, 3, segs=2) | align_z0(0) | move(-580, 200, 0) | cut(cyl(16, 30, segs=24), at=[(-580 + 44 * (i - 2), 200, 50) for i in range(5)]) | mat("MP_Alu")
+it1_tubes = [cyl(15, 170, segs=24) | align_z0(25) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Glass")
+it1_liquid = [cyl(12, 60 + 18 * i, segs=20) | align_z0(28) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Liquid")
+it1_caps = [cyl(16, 14, segs=24) | align_z0(195) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Accent")
+
+# --- prescription: blister pack and bottle (front right) ---------------------------------
+it2_root = box(200, 130, 8) | bevel(vertical, 8, segs=2) | align_z0(0) | move(620, -230, 0) | mat("MP_Alu")
+it2_pills = [cyl(13, 8, segs=20) | bevel(top_rim, 5, segs=3) | align_z0(8) | move(560 + 40 * (i % 4), -260 + 50 * (i // 4), 0) for i in range(8)] | mat("MP_White")
+it2_bottle = cyl(55, 150, segs=40) | align_z0(0) | move(650, -105, 0) | mat("MP_White")
+it2_label = cyl(56, 60, segs=40) | align_z0(40) | move(650, -105, 0) | mat("MP_Accent")
+it2_cap = cyl(58, 30, segs=40) | bevel(top_rim, 6, segs=2) | align_z0(150) | move(650, -105, 0) | mat("MP_SpaceGrey")
+
+# --- diagnostics screen on a stand (back right) -----------------------------------------
+it3_root = box(240, 170, 14) | bevel(vertical, 20, segs=4) | align_z0(0) | move(580, 200, 0) | mat("MP_Alu")
+it3_neck = box(50, 30, 90) | align_z0(14) | move(580, 230, 0) | mat("MP_SpaceGrey")
+it3_body = box(300, 16, 200) | bevel(all, 10, segs=3) | rot(-12, 0, 0) | move(580, 215, 200) | mat("MP_SpaceGrey")
+it3_glass = box(284, 2, 184) | move(0, -8.5, 0) | rot(-12, 0, 0) | move(580, 215, 200) | mat("MP_BlackGlass")
+it3_scan = [box(18, 1, 30 + 22 * (i % 4)) | move(-100 + 30 * i, -10, -40 + (30 + 22 * (i % 4)) / 2) | rot(-12, 0, 0) | move(580, 215, 200) for i in range(8)] | mat("MP_Glow_D")
+
+# --- patient record (rises from the slot) -------------------------------------------------
+pr_body = box(300, 30, 400) | bevel(all, 10, segs=3) | align_z0(-20) | move(0, -20, 0) | mat("MP_SpaceGrey")
+pr_glass = box(276, 2, 376) | move(0, -36, 180) | mat("MP_BlackGlass")
+pr_head = [box(60, 3, 60) | move(-90, -38, 330), box(130, 3, 12) | move(30, -38, 345), box(90, 3, 8) | move(10, -38, 322)] | mat("MP_Accent")
+pr_slots = [box(240, 2, 40) | move(0, -37.5, 255 - 60 * i) for i in range(4)] | mat("MP_Track")
+pr_lamp_dim = [cyl(10, 4, segs=20, axis=y) | move(-90 + 60 * i, -37, 30) for i in range(4)] | mat("MP_Track")
+pr_lamp_0 = cyl(10, 6, segs=20, axis=y) | move(-90, -39, 30) | mat("MP_Accent")
+pr_lamp_1 = cyl(10, 6, segs=20, axis=y) | move(-30, -39, 30) | mat("MP_Accent")
+pr_lamp_2 = cyl(10, 6, segs=20, axis=y) | move(30, -39, 30) | mat("MP_Accent")
+pr_lamp_3 = cyl(10, 6, segs=20, axis=y) | move(90, -39, 30) | mat("MP_Accent")
+card_0 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 255) | mat("MP_Accent")
+card_1 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 195) | mat("MP_Accent")
+card_2 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 135) | mat("MP_Accent")
+card_3 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 75) | mat("MP_Accent")
+
+# --- report panels (open out at the end) ---------------------------------------------------
+rep_0_root = [box(160, 120, 10) | bevel(vertical, 10, segs=2) | align_z0(0) | move(-400, -200, 0), box(30, 20, 150) | align_z0(10) | move(-400, -190, 0)] | mat("MP_Alu")
+rep_0_panel = box(260, 16, 180) | bevel(all, 8, segs=2) | move(-400, -200, 250) | mat("MP_SpaceGrey")
+rep_0_glass = box(244, 2, 164) | move(-400, -209, 250) | mat("MP_BlackGlass")
+rep_0_bars = [box(26, 3, 20 + 22 * (i % 3) + 15 * i) | align_z0(180) | move(-480 + 40 * i, -211, 0) for i in range(5)] | mat("MP_Accent")
+rep_1_root = [box(160, 120, 10) | bevel(vertical, 10, segs=2) | align_z0(0) | move(400, -200, 0), box(30, 20, 150) | align_z0(10) | move(400, -190, 0)] | mat("MP_Alu")
+rep_1_panel = box(260, 16, 180) | bevel(all, 8, segs=2) | move(400, -200, 250) | mat("MP_SpaceGrey")
+rep_1_glass = box(244, 2, 164) | move(400, -209, 250) | mat("MP_BlackGlass")
+rep_1_bars = [box(26, 3, 90 - 12 * i + 18 * (i % 2)) | align_z0(180) | move(320 + 40 * i, -211, 0) for i in range(5)] | mat("MP_Accent")

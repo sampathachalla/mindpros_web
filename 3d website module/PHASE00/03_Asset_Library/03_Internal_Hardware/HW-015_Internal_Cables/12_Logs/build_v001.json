@@ -1,0 +1,100 @@
+{
+ "touching_parts": {
+  "cable_24pin / cable_24pin_plug": 384,
+  "cable_24pin / cable_24pin_combs": 1735,
+  "cable_cpu_8pin / cable_cpu_8pin_plug": 128,
+  "cable_cpu_8pin / cable_cpu_8pin_combs": 669,
+  "cable_gpu_16pin / cable_gpu_16pin_plug": 192,
+  "cable_gpu_16pin / cable_gpu_16pin_combs": 1303
+ },
+ "asset": "HW-015",
+ "version": "v001",
+ "size_mm": [
+  191.48,
+  145.25,
+  11.5
+ ],
+ "min": [
+  -80.81,
+  -69.16,
+  -0.2
+ ],
+ "max": [
+  110.67,
+  76.09,
+  11.3
+ ],
+ "parts": [
+  "HW-015__cable_24pin",
+  "HW-015__cable_24pin_combs",
+  "HW-015__cable_24pin_plug",
+  "HW-015__cable_cpu_8pin",
+  "HW-015__cable_cpu_8pin_combs",
+  "HW-015__cable_cpu_8pin_plug",
+  "HW-015__cable_gpu_16pin",
+  "HW-015__cable_gpu_16pin_combs",
+  "HW-015__cable_gpu_16pin_plug"
+ ],
+ "empty_parts": [],
+ "triangles": 303000,
+ "anchors": [
+  {
+   "name": "CABLE_ATX24_PLUG",
+   "position_mm": [
+    -62,
+    -30,
+    5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "24-pin plug"
+  },
+  {
+   "name": "CABLE_CPU_PLUG",
+   "position_mm": [
+    -66,
+    26,
+    5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "8-pin processor plug"
+  },
+  {
+   "name": "CABLE_GPU_PLUG",
+   "position_mm": [
+    -6,
+    -56,
+    4
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "16-pin graphics card plug"
+  }
+ ],
+ "dimensions": {
+  "standard": "power plugs at 4.2 mm pitch (24 and 8 pins), 16-pin plug at 3.0 mm pitch",
+  "estimates": [
+   "plug bodies",
+   "sleeve thickness",
+   "length (short display pieces)",
+   "combs"
+  ]
+ },
+ "materials": [
+  "HW_Braid",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_Plastic",
+  "HW_Plastic_Grey"
+ ]
+}

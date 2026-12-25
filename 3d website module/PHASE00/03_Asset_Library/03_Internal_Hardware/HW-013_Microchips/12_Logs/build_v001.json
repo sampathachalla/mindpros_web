@@ -1,0 +1,65 @@
+{
+ "touching_parts": {},
+ "asset": "HW-013",
+ "version": "v001",
+ "size_mm": [
+  47.0,
+  37.0,
+  2.01
+ ],
+ "min": [
+  -21.0,
+  -18.0,
+  0.0
+ ],
+ "max": [
+  26.0,
+  19.0,
+  2.01
+ ],
+ "parts": [
+  "HW-013__bios_so8",
+  "HW-013__chipset",
+  "HW-013__memory_bga",
+  "HW-013__power_controller",
+  "HW-013__qfp_controller",
+  "HW-013__regulator_sot"
+ ],
+ "empty_parts": [],
+ "triangles": 57536,
+ "anchors": [
+  {
+   "name": "CHIP_MAIN",
+   "position_mm": [
+    14,
+    7,
+    2.0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "bare die of the chipset"
+  }
+ ],
+ "dimensions": {
+  "standard": "leg pitches 0.5, 0.95 and 1.27 mm, ball pitch 0.8 mm; SO8 3.9x4.9 mm, QFP 14x14 mm",
+  "estimates": [
+   "chipset layout",
+   "body heights",
+   "print"
+  ]
+ },
+ "materials": [
+  "HW_Ceramic",
+  "HW_Die",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC",
+  "HW_IC_Print",
+  "HW_Mask",
+  "HW_Solder",
+  "HW_Tin"
+ ]
+}

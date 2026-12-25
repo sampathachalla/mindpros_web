@@ -1,0 +1,23 @@
+{
+ "closed": {
+  "board:power_cpu / cables:plug_cpu_2": 96,
+  "board:power_cpu / cables:plug_cpu_1": 96,
+  "board:power_24pin / cables:plug_24pin": 288,
+  "board:memory_slots / memory_A2:pcb": 664,
+  "board:memory_slots / memory_B2:pcb.001": 528,
+  "board:contacts / processor:substrate": 8306,
+  "pump:fittings / tubes:tube_outlet": 124,
+  "pump:fittings / tubes:tube_inlet": 124,
+  "pump:fittings / tubes:pump_collars": 356
+ },
+ "pump_up_18": {
+  "pump:fittings / tubes:tube_outlet": 124,
+  "pump:fittings / tubes:tube_inlet": 124,
+  "pump:fittings / tubes:pump_collars": 356
+ },
+ "pump_up_36": {
+  "pump:fittings / tubes:tube_outlet": 124,
+  "pump:fittings / tubes:tube_inlet": 124,
+  "pump:fittings / tubes:pump_collars": 356
+ }
+}

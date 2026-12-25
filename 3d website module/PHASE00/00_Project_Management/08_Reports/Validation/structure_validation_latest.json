@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T10:41:04",
+ "generated": "2026-12-25T03:48:28",
  "passed": 26,
  "failed": 0,
  "checks": [
@@ -18,7 +18,7 @@
   {
    "check": "all JSON metadata parses",
    "ok": true,
-   "detail": "2699 files",
+   "detail": "3049 files",
    "items": []
   },
   {
@@ -120,13 +120,13 @@
   {
    "check": "project state readable",
    "ok": true,
-   "detail": "phase='PHASE_00_MASTER_WORKSTATION' (set only on owner instruction)",
+   "detail": "phase='PHASE_01_LCG0304_CAPABILITIES_INTELLIGENCE' (set only on owner instruction)",
    "items": []
   },
   {
    "check": "no invalid .blend files",
    "ok": true,
-   "detail": "418 .blend file(s)",
+   "detail": "461 .blend file(s)",
    "items": []
   },
   {
