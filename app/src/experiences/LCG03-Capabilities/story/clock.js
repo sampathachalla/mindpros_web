@@ -1,5 +1,5 @@
 // LCG03 + LCG04 · Inside the Codex Micro and the DGX Spark. One clock for both
-// groups, 0 to 268 story seconds (LCG04 starts at 136). Scrolling sets it and
+// groups, 0 to 312 story seconds (LCG04 starts at 180). Scrolling sets it and
 // everything on screen is worked out from it, so scrolling back shows the same
 // pictures. Numbers: story.json, written by make_story.py.
 import { subscribeFrame } from '../../../core/animation/AnimationManager'

@@ -1,6 +1,6 @@
-// P10-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P10-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '05A', from: 101.4, to: 104.2,
+  heading: { shot: '05A', from: 0.4, to: 3.2,
     label: 'A DISCIPLINED PROCESS',
     title: 'Less resume traffic. *Better delivery fit.*',
     body: 'Four clear steps help your team make informed decisions while keeping the actual assignment in focus.',

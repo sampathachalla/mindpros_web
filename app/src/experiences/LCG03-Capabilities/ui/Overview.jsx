@@ -15,15 +15,17 @@ const register = (shot) => (el) => {
 export default function Overview() {
   const groups = useRef([])
   useEffect(() => onStory((T) => {
-    CHOICES.forEach(({ from, to }, i) => {
-      const opacity = ss(from, from + 0.4, T) * (1 - ss(to - 0.3, to, T))
+    CHOICES.forEach(({ when, items }, i) => {
+      const now = when.find(({ from, to }) => T > from && T < to)
+      const opacity = now ? ss(now.from, now.from + 0.4, T) * (1 - ss(now.to - 0.3, now.to, T)) : 0
       const { style } = groups.current[i]
+      if (now) items.forEach(({ shot }, n) => { const el = buttons.get(shot); if (el) el.dataset.next = n === now.next })
       style.opacity = opacity
       style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
     })
   }), [])
-  return CHOICES.map(({ from, items }, i) => (
-    <div key={from} ref={(el) => { groups.current[i] = el }} className={styles.choices} data-close={items.length === KEYS.length}>
+  return CHOICES.map(({ items }, i) => (
+    <div key={items[0].shot} ref={(el) => { groups.current[i] = el }} className={styles.choices} data-close={items.length === KEYS.length}>
       {items.map(({ shot, name }, n) => (
         <button key={shot} ref={register(shot)} type="button" onClick={() => visit(`CHOICE_${shot}`)}>
           <span className={styles.dot} aria-hidden="true">{n + 1}</span>

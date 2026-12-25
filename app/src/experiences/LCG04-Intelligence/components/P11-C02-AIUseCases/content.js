@@ -1,6 +1,6 @@
-// P11-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P11-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '09A', from: 199.4, to: 202.2,
+  heading: { shot: '09A', from: 0.4, to: 3.2,
     label: 'FOCUSED USE CASES',
     title: 'Start where better information *changes an action.*',
     body: 'The strongest first use case has a known audience, a bounded information set, a repeated task, and a result the organization can measure.',

@@ -1,4 +1,4 @@
-// P03-C01 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P03-C01 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
   heading: { shot: '01', from: 0.9, to: 9.2,
     label: 'MINDPROS CAPABILITIES',

@@ -1,6 +1,6 @@
-// P10-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P10-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '04A', from: 71.4, to: 74.2,
+  heading: { shot: '04A', from: 0.4, to: 3.2,
     label: 'STAFFING WITH CONTEXT',
     title: 'Build around the outcome *and the team.*',
     body: 'A useful match accounts for technical depth, communication, operating environment, decision rights, and the results expected in the first 30 to 90 days.',

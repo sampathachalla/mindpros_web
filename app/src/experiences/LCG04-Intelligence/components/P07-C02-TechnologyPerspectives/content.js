@@ -1,6 +1,6 @@
-// P07-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P07-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '07A', from: 150.4, to: 153.2,
+  heading: { shot: '07A', from: 0.4, to: 3.2,
     label: 'FOUR PRACTICAL PERSPECTIVES',
     title: 'Clarity before *complexity.*',
     body: 'Focused principles for making technology programs more useful, accountable, and resilient.',

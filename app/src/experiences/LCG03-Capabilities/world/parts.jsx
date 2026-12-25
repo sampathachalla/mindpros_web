@@ -52,8 +52,9 @@ const FULL = { lead: 2.2, tail: 3 }
 // Everything of one shot, at its place in the world. Only there while the camera can see it.
 export function Shot({ id, lead = FULL.lead, tail = FULL.tail, children }) {
   const group = useRef(null)
-  const { from, to, at } = story.shots[id]
-  const value = useMemo(() => ({ from, on: () => clock.T >= from - lead && clock.T <= to + tail }), [from, to, lead, tail])
+  const { from, to, at, enter = 0 } = story.shots[id]
+  // The clock of a shot starts when the camera has come in.
+  const value = useMemo(() => ({ from: from + enter, on: () => clock.T >= from - lead && clock.T <= to + tail }), [from, to, enter, lead, tail])
   useFrame(() => { group.current.visible = value.on() })
   return <ShotContext value={value}><group ref={group} position={at}>{children}</group></ShotContext>
 }

@@ -1,6 +1,6 @@
-// P11-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P11-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '10A', from: 229.4, to: 232.2,
+  heading: { shot: '10A', from: 0.4, to: 3.2,
     label: 'CONTROL BY DESIGN',
     title: 'Useful, observable, *and governed.*',
     body: 'AI delivery includes source boundaries, access controls, evaluation criteria, logging, user feedback, and human review at the points where judgment or authority matters.',

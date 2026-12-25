@@ -12,14 +12,14 @@ const HEADING = 3.3 // seconds the heading of a component takes in its first sho
 export default function Story({ content: { heading, cards = [] } }) {
   return (
     <>
-      <Cue id={`text-${heading.shot}-heading`} from={heading.from} to={heading.to}>
+      <Cue id={`text-${heading.shot}-heading`} from={story.shots[heading.shot].from + heading.from} to={story.shots[heading.shot].from + heading.to}>
         <p className={text.label}>{heading.label}</p>
         <h2 className={text.title}><Rich>{heading.title}</Rich></h2>
         <p className={text.body}>{heading.body}</p>
         {heading.link && <button type="button" className={text.action} onClick={() => goShot(heading.link.shot)}>{heading.link.text} <span aria-hidden="true">↓</span></button>}
       </Cue>
       {cards.map(({ shot, label, title, body, points, link }, i) => (
-        <Cue key={shot} id={`text-${shot}`} from={story.shots[shot].from + (i === 0 ? HEADING : 0.55)} to={story.shots[shot].to - 0.3}>
+        <Cue key={shot} id={`text-${shot}`} from={story.shots[shot].from + (i === 0 ? HEADING : (story.shots[shot].enter ?? 0) + 0.55)} to={story.shots[shot].to - (story.shots[shot].exit ? 1 : 0.3)}>
           <p className={text.label}>{label}</p>
           <h3 className={text.name}>{title}</h3>
           <p className={text.body}>{body}</p>

@@ -5,8 +5,8 @@ import { getGSAP, prefersReducedMotion } from '../../../core/animation/GSAPContr
 import { peekOrigin, popOrigin, pushOrigin } from '../../../core/navigation/NavigationHistory'
 import { scrollToY } from '../../../core/scrolling/LenisProvider'
 import { getScrollState } from '../../../core/scrolling/ScrollManager'
-import { clock, goTo, SCENES, story } from '../story/clock'
-import { CHOICES } from '../story/keys'
+import { clock, goTo, play, SCENES, story } from '../story/clock'
+import { CHOICES, HOLD, HOPS, KEYS } from '../story/keys'
 
 const { shots } = story
 const at = (shot, seconds) => shots[shot].from + seconds
@@ -25,7 +25,18 @@ for (const { items } of CHOICES) for (const { shot } of items) WAYS[`CHOICE_${sh
 
 // Story time at which the text of a shot can be read. First shots open with their component heading.
 const HEADED = new Set(['02A', '04A', '05A', '07A', '09A', '10A'])
-const reads = (shot, choice) => at(shot, choice && HEADED.has(shot) ? 4 : 1.3)
+const reads = (shot, choice) => at(shot, (shots[shot].enter ?? 0) + (choice && HEADED.has(shot) ? 4 : 1.3))
+
+// The six keys: the camera flies in from the overview, and out to it again.
+const keyOf = (way) => KEYS.findIndex(({ shot }) => way === `CHOICE_${shot}`)
+function flyIn(i) {
+  const over = i ? HOPS[i - 1].from + HOLD : 8.8
+  if (goTo(over)) play(over, reads(KEYS[i].shot, true))
+}
+function flyOut(i) {
+  const leave = shots[KEYS[i].shot].to - shots[KEYS[i].shot].exit
+  if (goTo(leave)) play(leave, HOPS[i].from + 2.2)
+}
 
 let cover = null
 // The picture dims, the page moves, the new place lights up.
@@ -59,6 +70,10 @@ export function visit(way, scrollY = window.scrollY) {
   const from = SCENES.find(({ to }) => clock.T < to) ?? SCENES.at(-1)
   const outside = way === 'TR_P04-C05_to_P11'
   pushOrigin({ sceneId: outside ? 'P04-C05' : from.id, componentId: outside ? 'P04-C05' : from.id, groupId: outside ? 'LCG05' : from.from < shots.IN.from ? 'LCG03' : 'LCG04', pathwayId: way, scrollY })
+  if (keyOf(way) >= 0) {
+    flyIn(keyOf(way))
+    return
+  }
   dimmed(() => {
     if (shot) {
       open(shot, way.startsWith('CHOICE_'))
@@ -83,7 +98,9 @@ export function currentVisit(onStage) {
 
 export function goBack() {
   const origin = popOrigin()
-  if (origin) dimmed(() => scrollToY(origin.scrollY, { immediate: true }))
+  if (!origin) return
+  if (keyOf(origin.pathwayId) >= 0) flyOut(keyOf(origin.pathwayId))
+  else dimmed(() => scrollToY(origin.scrollY, { immediate: true }))
 }
 
 // Forgets a visit the visitor has scrolled out of.

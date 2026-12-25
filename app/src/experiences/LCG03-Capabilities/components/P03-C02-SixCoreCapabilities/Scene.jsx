@@ -5,15 +5,6 @@ import { Line, Pulse, Trace } from '../../world/light'
 import { Beam, KeyCap, PI, press } from '../../world/machines'
 import { Lamp, Lit, Part, Rig, Shot, Spring } from '../../world/parts'
 
-// The lit track that leads from one key to the next.
-const NEXT = [[3.5, 0.05, 0], [5.4, 0.05, 0], [6.2, 0.05, 0.8], [7.8, 0.05, 0.8], [8.6, 0.05, 0], [10.5, 0.05, 0]]
-const Onward = ({ from }) => (
-  <>
-    <Line line={NEXT} from={from} to={from + 1.2} width={0.05} />
-    <Pulse line={NEXT} from={from} to={from + 1.2} />
-  </>
-)
-
 // 02A · three leaves, only one fits the contact. Each press is real: the stem pushes a
 // rod, the rod lowers the leaf, and the wrong notch stops on the ridge of the seat.
 const LEAVES = [['a', -1.5, 0.44], ['b', 0, 0.58], ['c', 1.5, 0.45]] // place on the slide, way down until it stops
@@ -48,7 +39,6 @@ function MissingContact() {
       <Line line={CONTACT} from={7.1} to={8.4} />
       <Lamp position={[3.5, 0, -0.35]} on={(t) => ss(8.2, 8.4, t)} />
       <Lamp color="amber" position={[-3.5, 0, -0.35]} on={(t) => ss(1.5, 1.7, t) * (1 - ss(7.1, 7.3, t))} />
-      <Onward from={8.7} />
     </Shot>
   )
 }
@@ -65,33 +55,33 @@ const pen = (t) => {
   const k = clamp((t - 0.4) / 1.5) * PI * 2
   return [Math.cos(k * 3) * (0.45 + 0.6 * ss(0, PI, k)), Math.sin(k * 3) * (0.45 + 0.4 * ss(0, PI, k))]
 }
-const stem2 = (t) => 1.42 + key(t, [2.7, 1.9], [3.2, 0]) - press(t, 3.5, 0.07, 0.25, 0.3, 0.25) - press(t, 5.0, 0.47, 0.4, 0.25, 0.4) - press(t, 6.75, 0.4, 0.3, 0.12, 0.3)
+const stem2 = (t) => 1.42 + key(t, [2.1, 6], [3.2, 0]) - press(t, 3.5, 0.07, 0.25, 0.3, 0.25) - press(t, 5.0, 0.47, 0.4, 0.25, 0.4) - press(t, 6.75, 0.4, 0.3, 0.12, 0.3)
 const guide = (t) => key(t, [4.15, 0.1], [4.75, 0]) // how far the sleeve sits to the side
 
 function DrawingToKey() {
-  const down = (from, high, rest) => (g, t) => { g.position.y = key(t, [from, high], [from + 0.55, rest]) + hit(t, from + 0.55, 0.015) }
+  // The parts wait above the picture until the blueprint is etched.
+  const down = (from, high, rest, early = 0) => (g, t) => { g.position.y = key(t, [from - early, high], [from + 0.55, rest]) + hit(t, from + 0.55, 0.015) }
   return (
     <Shot id="02B">
       <Part name="board_b" />
       <Part name="plan" />
       <Trace lines={DRAWING} width={0.045} update={(t) => [clamp((t - 0.4) / 1.5), 1 - 0.6 * ss(2, 3, t)]} />
-      <Rig pose={(g, t) => { const [x, z] = pen(t); g.position.set(x, 0.12 + key(t, [0, 0.6], [0.4, 0], [1.9, 0], [2.5, 2.6]), z); g.rotation.set(-0.25, 0, -0.35); g.visible = t < 2.6 }}><Part name="stylus" /><Beam line={TIP} width={0.05} glow={2} on={(t) => 1.6 * ss(0.35, 0.45, t) * (1 - ss(1.85, 1.95, t))} /></Rig>
-      <Rig pose={down(1.9, 1.1, 0.1)}><Part name="sw_base" /></Rig>
-      <Rig pose={(g, t) => { down(2.2, 1.9, 0.18)(g, t); g.position.x = guide(t) }}><Part name="sleeve" /></Rig>
+      <Rig pose={(g, t) => { const [x, z] = pen(t); g.position.set(x + key(t, [1.85, 0], [2.4, 3.2]), 0.12 + key(t, [0, 0.6], [0.4, 0], [1.8, 0], [2.2, 0.8]), z); g.rotation.set(-0.25, 0, -0.35); g.visible = t < 2.6 }}><Part name="stylus" /><Beam line={TIP} width={0.05} glow={2} on={(t) => 1.6 * ss(0.35, 0.45, t) * (1 - ss(1.85, 1.95, t))} /></Rig>
+      <Rig pose={down(1.9, 6, 0.1, 0.3)}><Part name="sw_base" /></Rig>
+      <Rig pose={(g, t) => { down(2.2, 6, 0.18, 0.4)(g, t); g.position.x = guide(t) }}><Part name="sleeve" /></Rig>
       {[0, PI].map((turn, i) => (
         <group key={turn} rotation={[0, turn, 0]}>
           <Rig pose={(g, t) => { const near = key(t, [3.7, 1.9], [4.1, 0.28], [4.8, 0.28], [5.0, 1.9]); g.position.set(near + (i ? -1 : 1) * guide(t), 0.72, 0); g.visible = t > 3.4 && t < 5.1 }}><Part name="jaw" /></Rig>
         </group>
       ))}
       <Rig pose={(g, t) => { g.position.x = guide(t) }}>
-        <Spring wide={1.25} ends={(t) => { const lift = key(t, [2.4, 1.3], [2.95, 0]); return [0.27 + lift, Math.min(stem2(t) - 0.03, 1.4 + lift)] }} />
+        <Spring wide={1.25} ends={(t) => { const lift = key(t, [1.9, 6], [2.95, 0]); return [0.27 + lift, Math.min(Math.max(stem2(t) - 0.03, 0.8 + lift), 1.4 + lift)] }} />
       </Rig>
       <Rig pose={(g, t) => { g.position.y = stem2(t); g.rotation.z = 0.045 * press(t, 3.6, 1, 0.15, 0.35, 0.2) }}><Part name="stem" /></Rig>
-      <Rig pose={down(5.95, 3.0, 0.1)}><Part name="sw_top" /></Rig>
+      <Rig pose={down(5.95, 3.9, 0.1)}><Part name="sw_top" /></Rig>
       <KeyCap sign="laptop" height={(t) => stem2(t) + 0.8 + key(t, [6.05, 2.6], [6.6, 0])} />
       <Lamp position={[2.4, 0, 0.2]} color="amber" on={(t) => ss(3.7, 3.8, t) * (1 - ss(5.3, 5.4, t))} />
       <Lamp position={[2.4, 0, -0.3]} on={(t) => ss(5.4, 5.5, t)} />
-      <Onward from={7.0} />
     </Shot>
   )
 }
@@ -123,7 +113,6 @@ function Unfamiliar() {
       <Lamp color="amber" position={[3.5 * Math.cos(A) + 0.3, 0.3, 3.5 * Math.sin(A) - 0.1]} scale={1.6} on={(t) => ss(4.95, 5.1, t) * (0.8 + 0.2 * Math.sin(t * 5))} />
       {[0.6, -0.6].map((z) => <Lamp key={z} position={[3.3, 0.02, z]} on={(t) => ROUTINE.reduce((sum, at) => sum + ss(at + 1.5, at + 1.6, t) * (1 - ss(at + 2, at + 2.4, t)), 0)} />)}
       <Line line={[down(0.6), down(2.6)].map(([x, , z]) => [x, 0.16, z])} from={3.9} to={4.8} tint="amber" />
-      <Onward from={7.0} />
     </Shot>
   )
 }
@@ -168,7 +157,6 @@ function LateHandoff() {
       <KeyCap sign="links" x={3.0} z={-2.4} height={(t) => 2.35 - pressed(t)} />
       <group position={[3.0, 0, -2.4]}><Rig pose={(g, t) => { g.position.y = 1.51 - pressed(t) }}><Part name="stem" /></Rig><Part name="sw_base" /><Part name="sw_top" /></group>
       <Lamp position={[2.3, 0.75, 1.22]} on={(t) => ss(6.2, 6.3, t)} />
-      <Onward from={7.0} />
     </Shot>
   )
 }
@@ -203,7 +191,6 @@ function SecondFeed() {
         <Lamp position={[0.5, 0.54, -0.3]} on={(t) => ss(DROP + 0.5, DROP + 0.6, t)} />
       </group>
       <KeyCap wide sign="servers" z={-0.4} height={() => 3.1} />
-      <Onward from={6.8} />
     </Shot>
   )
 }

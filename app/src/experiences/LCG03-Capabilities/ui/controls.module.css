@@ -141,7 +141,7 @@
   white-space: nowrap;
 }
 
-/* The six keys stand close together: a name shows for the key in use. */
+/* The six keys stand close together: a name shows for the key in use, and for the one the camera goes into. */
 .choices[data-close='true'] .choice {
   position: absolute;
   top: 44px;
@@ -156,8 +156,14 @@
 }
 
 .choices[data-close='true'] button:hover .choice,
-.choices[data-close='true'] button:focus-visible .choice {
+.choices[data-close='true'] button:focus-visible .choice,
+.choices[data-close='true']:not(:has(button:hover, button:focus-visible)) button[data-next='true'] .choice {
   opacity: 1;
+}
+
+.choices button[data-next='true'] .dot {
+  background: #9ccbff;
+  color: #06101d;
 }
 
 .choices button:focus-visible {

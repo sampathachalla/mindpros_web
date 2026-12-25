@@ -1,6 +1,6 @@
-// P03-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+// P03-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
 export const content = {
-  heading: { shot: '02A', from: 10.4, to: 13.2,
+  heading: { shot: '02A', from: 0.4, to: 3.2,
     label: 'WHAT WE DELIVER',
     title: 'Six capabilities. *One accountable approach.*',
     body: 'Start with the expertise you need today, then connect delivery, governance, and operational support as your requirements evolve.',
