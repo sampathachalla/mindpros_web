@@ -5,7 +5,7 @@ import { onStory, ss } from '../story/clock'
 import { StillContext } from './still'
 import styles from './text.module.css'
 
-export default function Cue({ id, from, to, children }) {
+export default function Cue({ id, from, to, picture, children }) {
   const still = useContext(StillContext)
   const text = useRef(null)
   const shade = useRef(null)
@@ -21,7 +21,14 @@ export default function Cue({ id, from, to, children }) {
     })
   }, [still, from, to])
 
-  if (still) return <div id={id} className={styles.flow}>{children}</div>
+  if (still) {
+    return (
+      <div id={id} className={styles.flow}>
+        {picture && <img className={styles.picture} src={picture} width="1280" height="720" alt="" loading="lazy" />}
+        {children}
+      </div>
+    )
+  }
   return (
     <>
       <div ref={shade} className={styles.shade} />

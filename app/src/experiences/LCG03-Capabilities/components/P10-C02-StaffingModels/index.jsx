@@ -1,4 +1,4 @@
-// P10-C02 · Staffing models: the text over the scene. Its 3D part is in Scene.jsx.
+// P10-C02 · Staffing models: the text over the scene. Its pictures are in the film.
 import Story from '../../ui/Story'
 import { content } from './content'
 

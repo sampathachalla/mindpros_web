@@ -1,4 +1,4 @@
-// P03-C02 · Six core capabilities: the text over the scene. Its 3D part is in Scene.jsx.
+// P03-C02 · Six core capabilities: the text over the scene. Its pictures are in the film.
 import Story from '../../ui/Story'
 import { content } from './content'
 

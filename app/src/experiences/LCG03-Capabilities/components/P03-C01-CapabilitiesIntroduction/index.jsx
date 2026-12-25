@@ -1,4 +1,4 @@
-// P03-C01 · Capabilities introduction: the text over the scene. Its 3D part is the desk itself: world/Desk.jsx.
+// P03-C01 · Capabilities introduction: the text over the scene. Its pictures are in the film.
 import Story from '../../ui/Story'
 import { content } from './content'
 

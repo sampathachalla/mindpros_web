@@ -1,13 +1,13 @@
 // LCG03 + LCG04 · one pinned stage for both groups, because they share the
-// workshop: the live world, the text of every component over it, and the
-// controls. Each component brings { id, name, Overlay }; its 3D part is in its
-// Scene.jsx and loads with the world. The empty track below the stage gives
-// every component its scroll length. Reduced motion or no WebGL: the same text
-// in normal page flow, without the world.
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+// clock: the rendered film, the text of every component over it, and the
+// controls. Each component brings { id, name, Overlay }. The empty track below
+// the stage gives every component its scroll length. Reduced motion: the same
+// text in normal page flow, each with one picture of its shot.
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
 import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
+import Film from './Film'
 import { onStory, runClock, sceneLength, SCENES, ss, story, veilAt } from './story/clock'
 import Back from './ui/Back'
 import Controls from './ui/Controls'
@@ -16,36 +16,7 @@ import { StillContext } from './ui/still'
 import { visit } from './ui/travel'
 import styles from './stage.module.css'
 
-const World = lazy(() => import('./world/World'))
 const POSTER = `${import.meta.env.BASE_URL}cinematic/phase00/pc-exit/v001/`
-
-class WorldBoundary extends Component {
-  constructor(props) {
-    super(props)
-    this.state = { failed: false }
-  }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  componentDidCatch(error) {
-    console.error('LCG03 world:', error)
-    this.props.onFail()
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children
-  }
-}
-
-const hasWebGL = () => {
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'))
-  } catch {
-    return false
-  }
-}
 
 function Track({ id }) {
   const ref = useRef(null)
@@ -74,14 +45,13 @@ function Track({ id }) {
 // groups: [{ id, anchor, name, land, scenes }]. `anchor` is the id the site menu goes to, `land` its story time in the group.
 export default function InteriorStage({ groups, next }) {
   const { reducedMotion, mobile } = useDeviceProfile()
-  const [failed, setFailed] = useState(() => !hasWebGL())
-  const [near, setNear] = useState(false) // close enough to load the world; far away it is released
-  const [seen, setSeen] = useState(false) // on screen: draw it
+  const [near, setNear] = useState(false) // close enough to load pictures; far away they are released
+  const [seen, setSeen] = useState(false) // on screen: run the clock
   const [ready, setReady] = useState(false)
   const root = useRef(null)
   const poster = useRef(null)
   const black = useRef(null)
-  const still = reducedMotion || failed
+  const still = reducedMotion
   const scenes = groups.flatMap((group) => group.scenes)
 
   useEffect(() => {
@@ -105,7 +75,7 @@ export default function InteriorStage({ groups, next }) {
 
   useEffect(() => (still || !seen ? undefined : runClock()), [still, seen])
 
-  // The first picture is the last one of PC-EXIT; it stays until the world is drawn.
+  // The first picture is the last one of PC-EXIT; it stays until the film is drawn.
   useEffect(() => {
     if (still) return undefined
     return onStory((T) => {
@@ -122,7 +92,6 @@ export default function InteriorStage({ groups, next }) {
   }, [])
 
   const onReady = useCallback(() => setReady(true), [])
-  const onFail = useCallback(() => setFailed(true), [])
   const onSkip = () => document.querySelector(next)?.scrollIntoView({ behavior: 'instant' })
 
   if (still) {
@@ -141,13 +110,7 @@ export default function InteriorStage({ groups, next }) {
     <div ref={root} className={styles.root}>
       <div className={styles.stage}>
         <div className={styles.world} data-ready={ready} aria-hidden="true">
-          {(near || seen) && (
-            <WorldBoundary onFail={onFail}>
-              <Suspense fallback={null}>
-                <World active={seen || !ready} light={mobile} onReady={onReady} />
-              </Suspense>
-            </WorldBoundary>
-          )}
+          {(near || seen) && <Film phone={mobile} onReady={onReady} />}
         </div>
         <div ref={black} className={styles.black} />
         <img ref={poster} className={styles.poster} data-phone={mobile} src={`${POSTER}${mobile ? 'mobile' : 'desktop'}/frames/frame_0154.webp`} alt="" loading="lazy" />
