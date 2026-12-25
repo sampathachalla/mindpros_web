@@ -83,6 +83,12 @@ def talent():
     return [solid(ellipse(1.6, 1.6, 0, 2.2, 56)), solid([(3.2, -3.7)] + body + [(-3.2, -3.7)])]
 
 
+def enter():
+    """Return arrow, for the main Enter key (v003)."""
+    w = .42
+    return [solid(bar(-2.6, -w, 3.4, w)), solid(bar(3.4 - 2 * w, -w + .1, 3.4, 2.6)), solid([(-4.2, 0), (-1.9, 1.75), (-1.9, -1.75)])]
+
+
 if __name__ == "__main__":
     src, glb = HOME / "Scripts" / f"KEY-01_symbols_{V}.sculta", HOME / "Exports" / f"KEY-01_symbols_{V}.glb"
     if glb.exists():
@@ -90,7 +96,7 @@ if __name__ == "__main__":
     for p in (src, glb):
         p.parent.mkdir(parents=True, exist_ok=True)
     text = f'units("mm")\n# LCG09 KEY-01 {V}: printed key symbols, one part per key. Top face z = 0. Written by make_symbols.py\n'
-    for f in (globe, phone, mail, government, talent):
+    for f in (globe, phone, mail, government, talent) + ((enter,) if V >= "v003" else ()):
         text += f'{f.__name__} = union([{", ".join(f())}]) | mat("KEY_SYMBOL") | group("LCG09/keys")\n'
     src.write_text(text, encoding="utf-8")
     r = subprocess.run([SCULTA, "eval", "--scene", "--unit", "mm", "-o", str(glb), str(src)], capture_output=True, text=True)

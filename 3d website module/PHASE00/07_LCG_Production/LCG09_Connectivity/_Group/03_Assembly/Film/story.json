@@ -1,0 +1,5 @@
+{"fps": 15, "dur": 66,
+ "scenes": {"TR_LCG08_to_LCG09": [0, 3], "P09-C01": [3, 11], "P09-C05": [11, 25], "P09-C02": [25, 39], "P09-C03": [39, 53], "P09-C04": [53, 66]},
+ "shots": [{"world": "kb", "from": 2, "to": 12.6}, {"world": "under", "from": 12.6, "to": 15}, {"world": "map", "from": 15, "to": 23}, {"world": "under", "from": 23, "to": 23.6}, {"world": "kb", "from": 23.6, "to": 40.5},
+  {"world": "pad", "from": 40.5, "to": 52}, {"world": "kb", "from": 52, "to": 54.5}, {"world": "under", "from": 54.5, "to": 55}, {"world": "press", "from": 55, "to": 59.7}, {"world": "under", "from": 59.7, "to": 60.1}, {"world": "kb", "from": 60.1, "to": 64}],
+ "joins": [12.6, 15, 23, 23.6, 40.5, 52, 54.5, 55, 59.7, 60.1]}

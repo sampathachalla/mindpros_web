@@ -6,7 +6,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parents[1]
 MASTER = r"F:\mindpros\06_Master_Workstation\02_Assembly\MW_P00_Master_v051.blend"
@@ -14,6 +14,10 @@ arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 V, SYM = (arg + ["v001", "v001"][len(arg):])[:2]
 OUT = HERE / f"LCG09_keyboard_{V}.blend"
 KEYS = {"globe": "LCMD", "phone": "F5", "mail": "F6", "government": "F7", "talent": "F8"}
+FIT = {}                                     # symbol: (scale, x, y in mm on the key)
+if V >= "v003":                              # scene guide of 2026-12-25: spacebar, F1 to F4, and an arrow on Enter
+    KEYS = {"globe": "SPACE", "phone": "F1", "mail": "F2", "government": "F3", "talent": "F4", "enter": "ENTER"}
+    FIT = {**{k: (.74, 0, -2.3) for k in ("phone", "mail", "government", "talent")}, "enter": (1, 0, 0)}
 MM, PROUD, STEP = 0.001, 0.02, 0.90          # metres per mm; mm above the cap surface; longest edge, mm
 if OUT.exists():
     sys.exit(f"{OUT.name} exists: use a new version")
@@ -67,10 +71,13 @@ for o in new:
 assert set(parts) == set(KEYS), sorted(parts)
 
 for name, kid in KEYS.items():
-    cap, old, me = O["AST_006_Keycap_" + kid], O["AST_006_Legend_" + kid], parts[name]
+    cap, old, me = O["AST_006_Keycap_" + kid], O.get("AST_006_Legend_" + kid), parts[name]
+    k, dx, dy = FIT.get(name, (1, 0, 0))
+    me.transform(Matrix.Translation((dx * MM, dy * MM, 0)) @ Matrix.Diagonal((k, k, 1, 1)))
     size = [max(v.co[i] for v in me.vertices) - min(v.co[i] for v in me.vertices) for i in range(3)]
-    assert 5 * MM < size[0] < 9 * MM and size[2] < MM, (name, size)     # metres, thin side up
-    O.remove(old)
+    assert 4 * MM < size[0] < 9 * MM and size[2] < MM, (name, size)     # metres, thin side up
+    if old:
+        O.remove(old)
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
