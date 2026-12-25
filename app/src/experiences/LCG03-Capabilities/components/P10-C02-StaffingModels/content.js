@@ -1,0 +1,25 @@
+// P10-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+export const content = {
+  heading: { shot: '04A', from: 71.4, to: 74.2,
+    label: 'STAFFING WITH CONTEXT',
+    title: 'Build around the outcome *and the team.*',
+    body: 'A useful match accounts for technical depth, communication, operating environment, decision rights, and the results expected in the first 30 to 90 days.',
+  },
+  cards: [
+    { shot: '04A', label: '01 / INDIVIDUAL',
+      title: 'Specialized consultants',
+      body: 'Add focused expertise for application, cloud, data, cybersecurity, infrastructure, QA, business analysis, or project leadership needs.',
+      points: ['Role-specific technical expertise', 'Alignment with your tools and team', 'Focused onboarding and contribution'],
+    },
+    { shot: '04B', label: '02 / TEAM',
+      title: 'Project delivery pods',
+      body: 'Assemble complementary specialists around a defined backlog, milestone, modernization effort, or service transition.',
+      points: ['Complementary engineering and delivery skills', 'Clear backlog and ownership', 'Coordination across workstreams'],
+    },
+    { shot: '04C', label: '03 / PROGRAM',
+      title: 'Scaled workforce support',
+      body: 'Coordinate multiple roles with consistent qualification, onboarding, reporting, and performance management.',
+      points: ['Consistent qualification practices', 'Coordinated onboarding and reporting', 'Ongoing feedback and performance support'],
+    },
+  ],
+}
