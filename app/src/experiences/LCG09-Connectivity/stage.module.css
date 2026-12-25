@@ -1,4 +1,4 @@
-/* LCG09 · the pinned stage. The track scrolls behind it and gives the length. */
+/* LCG09 Â· the pinned stage. The track scrolls behind it and gives the length. */
 .root {
   position: relative;
   background: #010203;
@@ -35,7 +35,7 @@
 
 .world {
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.5s ease;
 }
 
 .world[data-ready='true'] {
@@ -57,4 +57,11 @@
   padding: 6rem 6%;
   background: #010203;
   color: #f4f7fb;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
 }

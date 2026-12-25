@@ -1,0 +1,93 @@
+/* LCG09 · buttons on the keys of the picture. */
+.key,
+.zone {
+  position: absolute;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.zone {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.key:hover,
+.key:focus-visible,
+.zone:focus-visible {
+  border-color: rgb(127 193 255 / 0.9);
+  box-shadow: 0 0 1.25rem rgb(74 157 255 / 0.55), inset 0 0 0.75rem rgb(74 157 255 / 0.35);
+}
+
+.key:focus-visible,
+.zone:focus-visible {
+  outline: 2px solid #cfe6ff;
+  outline-offset: 3px;
+}
+
+.name {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 1;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.25rem;
+  background: #0b1626;
+  color: #f4f7fb;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.key:hover .name,
+.key:focus-visible .name {
+  opacity: 1;
+}
+
+.tags {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tags span {
+  position: absolute;
+  color: #cfe6ff;
+  font-size: clamp(0.75rem, 1.05cqw, 1.125rem);
+  font-weight: 500;
+  text-shadow: 0 0 0.75rem #010203, 0 0 0.25rem #010203;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 0.75rem));
+}
+
+.tags [data-section='SPACE'] {
+  transform: translate(-50%, 0.5rem);
+}
+
+/* A key shows its own name while it is pointed at. */
+.key:hover ~ .tags,
+.key:focus-visible ~ .tags {
+  visibility: hidden;
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .tags [data-section='F1'] {
+    transform: translate(-60%, -230%);
+  }
+
+  .tags [data-section='NUM1'] {
+    transform: translate(-60%, -230%);
+  }
+
+  .tags [data-section='ENTER'] {
+    transform: translate(-40%, 230%);
+  }
+}

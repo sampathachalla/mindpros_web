@@ -1,25 +1,43 @@
-// P09-C02 · Contact Channels: phone, mail, government and talent as real links.
+// P09-C02 · Contact Channels: phone, email, government and talent as real
+// links. One at a time while its key plays, then all four together.
 import { useContext } from 'react'
 import Cue from '../../ui/Cue'
 import { StillContext } from '../../ui/still'
 import text from '../../ui/text.module.css'
-import { channels, title } from './content'
+import { body, channels, eyebrow, title } from './content'
+import styles from './styles.module.css'
 
 export const id = 'P09-C02'
 export const name = title
+export const picture = 36.5
 
 export function Overlay() {
   const still = useContext(StillContext)
   return (
     <>
-      <Cue from={51.7} to={52.9}><h2 className={text.title}>{title}</h2></Cue>
-      {channels.map(({ title: channel, body, href, from, to }) => (
-        <Cue key={channel} from={from} to={to}>
-          <h3 className={text.title}>{href ? <a href={href}>{channel}</a> : channel}</h3>
-          <p className={text.body}>{body}</p>
+      <Cue from={25.5} to={27.2}>
+        <p className={text.eyebrow}>{eyebrow}</p>
+        <h2 className={text.title}>{title}</h2>
+        <p className={text.body}>{body}</p>
+      </Cue>
+      {!still && channels.map(({ kind, title: channel, body: line, href, at }) => (
+        <Cue key={kind} from={at + 0.35} to={at + 2.15}>
+          <p className={text.eyebrow}>{kind}</p>
+          <h3 className={text.title}><a className={text.link} href={href}>{channel}</a></h3>
+          <p className={text.body}>{line}</p>
         </Cue>
       ))}
-      {!still && <Cue from={68.4} to={70.8}><p className={text.title}>{title}</p></Cue>}
+      <Cue from={35.3} to={37.4}>
+        <ul className={styles.list}>
+          {channels.map(({ kind, title: channel, body: line, href }) => (
+            <li key={kind}>
+              <p className={`${text.eyebrow} ${styles.kind}`}>{kind}</p>
+              <a className={`${text.link} ${styles.channel}`} href={href}>{channel}</a>
+              <p className={styles.line}>{line}</p>
+            </li>
+          ))}
+        </ul>
+      </Cue>
     </>
   )
 }

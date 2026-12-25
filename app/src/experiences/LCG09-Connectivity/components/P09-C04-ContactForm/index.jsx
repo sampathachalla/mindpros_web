@@ -1,56 +1,48 @@
-// P09-C04 · Contact Form: a real form over the opened Enter key. Submitting
-// presses Enter in the world and opens an email draft; nothing is sent or stored
-// here. Two endings: draft prepared, or scrolled past.
+// P09-C04 · Contact Form: a real form beside the message press. A filled field
+// moves its mechanism in the picture. Submitting folds the letter and opens an
+// email draft; nothing is sent or stored here, and the answers stay in the form.
 import { useContext, useEffect, useRef } from 'react'
-import { ease, goTo, mix, onStory, play, RESUME, ss } from '../../story/clock'
-import { form, openForm, setDrafted, useDrafted } from '../../story/form'
+import { FORM_AT, onStory, play, ss } from '../../story/clock'
+import { form, setDrafted, useDrafted } from '../../story/form'
 import Cue from '../../ui/Cue'
 import { StillContext } from '../../ui/still'
 import text from '../../ui/text.module.css'
-import { draft } from '../P09-C03-InquiryGuidance/content'
-import { draftLink, endings, fields, submit, title } from './content'
+import { draftLink, eyebrow, fields, how, INQUIRY_EMAIL, intro, note, phone, review, submit, title } from './content'
 import styles from './styles.module.css'
 
 export const id = 'P09-C04'
 export const name = title
+export const picture = FORM_AT
 
-const PRESS = 1000 // ms from the click to Enter going down in the world
+const FOLD = 1700 // ms from the click to the sealed envelope
 
-function Field({ field: { id: fieldId, label, long, options, ...props } }) {
-  const onChange = (e) => {
-    form.filled[props.name] = e.target.value.trim() !== ''
-    if (!long) return
-    form.typed += 1
-    form.typedAt = performance.now() / 1000
-  }
+function Field({ field: { id: fieldId, label, long, options, none, ...props } }) {
+  const onChange = (e) => { form.filled[props.name] = e.target.value.trim() !== '' }
   const Input = options ? 'select' : long ? 'textarea' : 'input'
   return (
     <div className={long ? styles.wide : undefined}>
-      <label htmlFor={fieldId}>{label}</label>
+      <label htmlFor={fieldId}>{props.required && <span aria-hidden="true">* </span>}{label}</label>
       <Input id={fieldId} {...props} {...(long && { rows: 4, 'data-lenis-prevent': true })} onChange={onChange}>
-        {options && ['', ...options].map((option) => <option key={option}>{option}</option>)}
+        {options && [<option key="" value="">{none}</option>, ...options.map((option) => <option key={option}>{option}</option>)]}
       </Input>
     </div>
   )
 }
 
-function Form() {
+export function Overlay() {
   const still = useContext(StillContext)
+  const drafted = useDrafted()
   const sheet = useRef(null)
   const wait = useRef(0)
 
   useEffect(() => {
     if (still) return undefined
     return onStory((T) => {
-      // It rises out of Enter, opens to face the visitor, and folds back down into it.
-      const rise = ss(98.9, 100.2, T)
-      const open = ss(100, 101.8, T)
-      const close = ss(113, 113.8, T)
-      const opacity = ss(98.8, 99.2, T) * (1 - ss(113.5, 113.8, T))
-      const el = sheet.current
-      el.style.opacity = opacity
-      el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
-      el.style.transform = `translate(-50%, -50%) translateY(${mix(mix(34, 18, rise), 0, open) + 30 * close}vh) perspective(1400px) rotateX(${mix(78, 0, ease(open))}deg) scale(${mix(0.45, 1, open) * (1 - 0.85 * close)})`
+      const opacity = ss(55.6, 56.4, T) * (1 - ss(57.1, 57.4, T))
+      const { style } = sheet.current
+      style.opacity = opacity
+      style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
+      style.transform = `translateY(${(1 - ss(55.6, 56.6, T)) * 24}px)`
     })
   }, [still])
   useEffect(() => () => clearTimeout(wait.current), [])
@@ -63,42 +55,36 @@ function Form() {
       window.location.href = link
       return
     }
-    goTo(RESUME)
-    play(RESUME, 116)
+    play(FORM_AT, 58.95)
     clearTimeout(wait.current)
-    wait.current = setTimeout(() => { window.location.href = link }, PRESS)
+    wait.current = setTimeout(() => { window.location.href = link }, FOLD)
   }
 
   return (
-    <form ref={sheet} className={still ? styles.flow : styles.form} data-floating={still ? undefined : true} onSubmit={onSubmit} aria-labelledby="lcg09-form-title">
-      <h2 id="lcg09-form-title" className={styles.title}>{title}</h2>
-      <div className={styles.fields}>{fields.map((field) => <Field key={field.id} field={field} />)}</div>
-      <button type="submit" className={text.action}>{submit}</button>
-    </form>
-  )
-}
-
-function Ending() {
-  const drafted = useDrafted()
-  const still = useContext(StillContext)
-  const line = import.meta.env.DEV && (drafted ? endings.drafted : endings.passed)
-  if (still && !drafted) return null
-  if (drafted) return line && <Cue from={still ? 0 : 124.2}><p className={text.title} role="status">{line}</p></Cue>
-  return (
-    <Cue from={124.2}>
-      {line && <p className={text.title}>{line}</p>}
-      <button type="button" className={text.action} onClick={openForm}>{draft.action}</button>
-    </Cue>
-  )
-}
-
-export function Overlay() {
-  const still = useContext(StillContext)
-  return (
     <>
-      {!still && <Cue from={95.2} to={98.8}><p className={text.title}>{title}</p></Cue>}
-      <Form />
-      <Ending />
+      <div ref={sheet} className={still ? styles.flow : styles.sheet} data-floating={still ? undefined : true}>
+        <div>
+          <p className={text.eyebrow}>{eyebrow}</p>
+          <h2 id="lcg09-form-title" className={text.title}>{title}</h2>
+          <p className={text.body}>
+            {intro[0]}<a className={text.link} href={phone.href}>{phone.text}</a>
+            {intro[1]}<a className={text.link} href={`mailto:${INQUIRY_EMAIL}`}>{INQUIRY_EMAIL}</a>{intro[2]}
+          </p>
+        </div>
+        <form className={styles.form} onSubmit={onSubmit} aria-labelledby="lcg09-form-title">
+          <div className={styles.fields}>{fields.map((field) => <Field key={field.id} field={field} />)}</div>
+          <p className={styles.small}>{how}</p>
+          <button type="submit" className={`${text.action} ${styles.submit}`}>{submit}</button>
+          <p className={styles.small}>{note}</p>
+          {still && drafted && <p className={text.body} role="status">{review}</p>}
+        </form>
+      </div>
+      {!still && drafted && (
+        <Cue from={57.9} to={59.3} top>
+          <p className={text.title} role="status">{review}</p>
+          <p className={text.body}>{note}</p>
+        </Cue>
+      )}
     </>
   )
 }

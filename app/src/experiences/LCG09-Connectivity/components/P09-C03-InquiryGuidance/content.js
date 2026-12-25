@@ -1,12 +1,15 @@
-// P09-C03 · on-screen text, word for word from LCG09.md section 8.
-export const title = 'Give the team enough to act'
-export const questions = [
-  { title: 'What are you trying to achieve?', body: 'Business or mission outcome', from: 75.2, to: 77.7 },
-  { title: 'What expertise do you require?', body: 'Capability or role', from: 79.2, to: 81.7 },
-  { title: 'When, where and how should the work happen?', body: 'Timing, location and engagement', from: 83.2, to: 85.7 },
-  { title: 'What limitations must be considered?', body: 'Constraints', from: 87.2, to: 89.7 },
+// P09-C03 · on-screen text, word for word from LCG09.md section 7.
+export const eyebrow = 'A USEFUL FIRST MESSAGE'
+export const title = 'Give the team enough to act.'
+export const body = 'A short, specific note gets to the right person faster. Include:'
+export const details = [ // at: the mechanism stamps its plate
+  { text: 'The business or mission outcome', at: 42.28 },
+  { text: 'The capability or role you may need', at: 44.28 },
+  { text: 'Timing, location, and engagement model', at: 46.28 },
+  { text: 'Constraints such as security, procurement, or technology', at: 48.28 },
 ]
 export const draft = {
+  eyebrow: 'READY WHEN YOU ARE',
   title: 'Tell us what you’re working toward.',
   body: 'Use a guided email draft to share the essentials. You can edit everything before sending.',
   action: 'Draft an inquiry →',

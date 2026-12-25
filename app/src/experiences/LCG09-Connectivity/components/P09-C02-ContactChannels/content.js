@@ -1,9 +1,10 @@
-// P09-C02 · on-screen text, word for word from LCG09.md section 8.
-export const title = 'The right conversation starts here'
-export const channels = [
-  { title: '+1 (410) 775-5999', body: 'Speak with the MindPROS team.', href: 'tel:+14107755999', from: 53.3, to: 55.8 },
-  { title: 'info@mind-pros.com', body: 'General inquiries and project discussions.', href: 'mailto:info@mind-pros.com', from: 57.3, to: 59.8 },
-  // No link until the owner supplies the address for government inquiries.
-  { title: 'Contract inquiry', body: 'Email the team about public-sector requirements.', from: 61.3, to: 63.8 },
-  { title: 'hr@mind-pros.com', body: 'Career and talent network inquiries.', href: 'mailto:hr@mind-pros.com', from: 65.3, to: 67.8 },
+// P09-C02 · on-screen text, word for word from LCG09.md section 7.
+export const eyebrow = 'GET IN TOUCH'
+export const title = 'The right conversation starts here.'
+export const body = 'Choose the contact route that best matches your need.'
+export const channels = [ // at: the key is struck
+  { kind: 'PHONE', title: '+1 (410) 775-5999', body: 'Speak with the MindPROS team', href: 'tel:+14107755999', at: 27 },
+  { kind: 'EMAIL', title: 'info@mind-pros.com', body: 'General inquiries and project discussions', href: 'mailto:info@mind-pros.com', at: 29 },
+  { kind: 'GOVERNMENT', title: 'Contract inquiry', body: 'Email the team about public-sector requirements', href: 'mailto:info@mind-pros.com', at: 31 },
+  { kind: 'TALENT', title: 'hr@mind-pros.com', body: 'Career and talent network inquiries', href: 'mailto:hr@mind-pros.com', at: 33 },
 ]

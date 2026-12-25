@@ -1,0 +1,35 @@
+/* P09-C01 · single letters on the picture. The font is the one letters.json was measured with. */
+.letter {
+  position: absolute;
+  color: #f4f7fb;
+  font-family: 'Segoe UI', var(--font-display), sans-serif;
+  line-height: 1;
+  text-shadow: 0 0 0.4em rgb(127 193 255 / 0.35);
+  white-space: pre;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.letter[data-line='0'] {
+  color: #7fc1ff;
+  font-weight: 600;
+}
+
+.letter[data-line='1'],
+.letter[data-line='2'] {
+  font-weight: 600;
+}
+
+.letter[data-line='2'] {
+  color: #5aaeff;
+}
+
+.button {
+  position: absolute;
+  top: 45.5%;
+  left: 50%;
+  margin: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}

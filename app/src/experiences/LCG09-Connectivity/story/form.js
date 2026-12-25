@@ -1,9 +1,9 @@
-// LCG09 · what the world may know about the form: whether a draft was prepared,
-// which fields are filled, and that someone is typing. Never the answers.
+// LCG09 · what the film may know about the form: whether a draft was prepared
+// and which fields are filled. Never the answers.
 import { useSyncExternalStore } from 'react'
 import { FORM_AT, goTo } from './clock'
 
-export const form = { drafted: false, filled: {}, typed: 0, typedAt: -1e9 }
+export const form = { drafted: false, filled: {} }
 export const FIRST_FIELD = 'lcg09-name'
 
 const listeners = new Set()
