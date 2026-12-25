@@ -1,11 +1,13 @@
 // LCG05 · the real-time 3D product world behind the carousel (P04-C02). Five
 // showroom stations stand 8 m apart on a dark polished floor, lit by studio
 // softboxes. Each has a large display and the product's device at true size.
-// The approved 2D story (ProductStage) plays live on the active display's
-// glass (LiveScreen), and is copied 20 times a second onto the small device
-// screens.
-// Scroll: the camera arrives wide on a station (display and device), pushes
-// into a close-up of the device, then swings across to the next station. The
+// Each product's story is a real 3D scene (stories3d.jsx) drawn into its
+// display's glass and onto the device's own screen. The 2D story
+// (ProductStage) remains for any product without one (LiveScreen, StoryFeed).
+// Scroll: the camera arrives wide on a station, moves into the display until
+// its story fills the whole view, and the scroll then plays the story (back
+// and forth with it); it pulls out to a close-up of the device, then swings
+// across to the next station. The
 // mouse adds a little camera parallax. Loaded lazily; any WebGL error falls
 // back to the flat 2D stage.
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
@@ -24,6 +26,7 @@ import { PRODUCTS } from '../products'
 import { getProductState } from '../productState'
 import { ClassroomDesk, Display, Kiosk, MedicalCart, Rack } from './devices'
 import { STATIONS } from './layout'
+import { STORY3D } from './stories3d'
 import styles from './world.module.css'
 
 const N = PRODUCTS.length
@@ -141,38 +144,58 @@ function StoryFeed({ source, feed, view }) {
   return null
 }
 
-// Each product owns the stretch s ∈ [k − 0.5, k + 0.5]; its story starts at
-// the beginning of that stretch (that is when the index changes). The camera
-// spends the first fifth travelling from the previous station, then holds on
-// the story display with a slow push-in, and in the last part moves to the
-// device itself.
+// Each product owns the stretch s ∈ [k − 0.5, k + 0.5] (the index changes at
+// its start). The camera spends the first fifth travelling from the previous
+// station, then (q = 0 → 1 across the rest):
+//   0 – 0.18     moves straight at the display until its glass fills the view;
+//   0.18 – 0.72  holds there, full screen, while the scroll plays the story;
+//   0.72 – 0.95  pulls back out to the device itself.
 const TRAVEL = 0.2
+const DIVE = [0, 0.18]
+const STORY = [0.1, 0.72] // the story runs 0 → 1 across this part of the scroll
+const OUT = [0.72, 0.95]
+const TAN = Math.tan((32 / 2) * (Math.PI / 180)) // half of the 32° vertical fov
 const blendPose = (a, b, t) => ({
   x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), z: mix(a.z, b.z, t),
-  r: mix(a.r, b.r, t), h: mix(a.h, b.h, t), az: mix(a.az, b.az, t), m: mix(a.m, b.m, t),
+  r: mix(a.r, b.r, t), h: mix(a.h, b.h, t), az: mix(a.az, b.az, t), m: mix(a.m, b.m, t), f: mix(a.f, b.f, t),
 })
 
-function holdPose(k, d) {
+// The distance at which the 16:9 glass covers the whole view (slightly over).
+const fullDistance = (w, aspect) => 0.97 * Math.min(w / (2 * TAN * aspect), (w * 9) / 16 / (2 * TAN))
+
+const holdStart = (k) => (k === 0 ? -0.5 : -0.5 + TRAVEL)
+const holdQ = (k, d) => clamp01((d - holdStart(k)) / (0.5 - holdStart(k)))
+
+function holdPose(k, d, aspect) {
   const { story, macro, display } = STATIONS[k]
-  const start = k === 0 ? -0.5 : -0.5 + TRAVEL
-  const q = clamp01((d - start) / (0.5 - start)) // 0 → 1 across the hold
-  const push = smooth(0, 0.6, q)
-  const a = {
+  const q = holdQ(k, d)
+  const wide = {
     x: story.look[0], y: story.look[1], z: story.look[2],
-    r: mix(story.far, story.near, push), h: story.h,
-    az: display.yaw + mix(-0.07, 0.07, push), m: 0,
+    r: story.far, h: story.h, az: display.yaw - 0.07, m: 0, f: 0,
   }
-  const b = { x: macro.look[0], y: macro.look[1], z: macro.look[2], r: macro.r, h: macro.h, az: 0.18, m: 1 }
-  return blendPose(a, b, smooth(0.6, 0.9, q))
+  const full = {
+    x: display.pos[0], y: display.pos[1], z: display.pos[2],
+    r: fullDistance(display.w, aspect), h: 0, az: display.yaw, m: 0, f: 1,
+  }
+  const device = { x: macro.look[0], y: macro.look[1], z: macro.look[2], r: macro.r, h: macro.h, az: 0.18, m: 1, f: 0 }
+  if (q < OUT[0]) return blendPose(wide, full, smooth(DIVE[0], DIVE[1], q))
+  return blendPose(full, device, smooth(OUT[0], OUT[1], q))
 }
 
-function cameraPose(v) {
+function cameraPose(v, aspect) {
   const k = Math.min(N - 1, Math.max(0, Math.floor(v + 0.5)))
   const d = v - k
-  const hold = holdPose(k, d)
+  const hold = holdPose(k, d, aspect)
   if (k === 0 || d >= -0.5 + TRAVEL) return { pose: hold, bump: 0 }
   const t = smooth(-0.5, -0.5 + TRAVEL, d)
-  return { pose: blendPose(holdPose(k - 1, 0.5), holdPose(k, -0.5 + TRAVEL), t), bump: Math.sin(Math.PI * t) }
+  return { pose: blendPose(holdPose(k - 1, 0.5, aspect), holdPose(k, -0.5 + TRAVEL, aspect), t), bump: Math.sin(Math.PI * t) }
+}
+
+// Where the active product's story is, from the scroll: { k, p }.
+function storyProgress(v) {
+  const k = Math.min(N - 1, Math.max(0, Math.floor(v + 0.5)))
+  const q = holdQ(k, v - k)
+  return { k, p: clamp01((q - STORY[0]) / (STORY[1] - STORY[0])) }
 }
 
 const eye = new Vector3()
@@ -180,29 +203,34 @@ const look = new Vector3()
 
 function CameraRig({ s, pointer, dof, view }) {
   const { camera, size } = useThree()
-  const current = useRef({ eye: new Vector3(0, 1.8, 5), look: new Vector3(0, 1.45, 0), ready: false })
+  const current = useRef({ eye: new Vector3(0, 1.8, 5), look: new Vector3(0, 1.45, 0), ready: false, f: 0 })
 
   useEffect(() => {
     camera.near = 0.03
     camera.far = 60
-    camera.setViewOffset(size.width, size.height, -size.width * SHIFT, 0, size.width, size.height)
     camera.updateProjectionMatrix()
-  }, [camera, size.width, size.height])
+  }, [camera])
 
   useFrame((_, dt) => {
-    const { pose: p, bump } = cameraPose(s.current)
+    const { pose: p, bump } = cameraPose(s.current, size.width / size.height)
     const r = p.r + 1.2 * bump
     const m = p.m * (1 - bump)
     view.current = m
-    // Smaller parallax in a close-up, where a centimetre shows.
-    const px = pointer.current.x * mix(0.04, 0.015, m)
-    const py = pointer.current.y * mix(0.08, 0.02, m)
+    const c = current.current
+    const k = c.ready ? 1 - Math.exp(-dt * 5) : 1
+    // The subject sits right of the copy, except full screen, where the glass
+    // is centred so it covers the whole view.
+    c.f += (p.f - c.f) * k
+    camera.setViewOffset(size.width, size.height, -size.width * SHIFT * (1 - c.f), 0, size.width, size.height)
+    // Smaller parallax in a close-up, where a centimetre shows; none full
+    // screen, where it would show the screen's edge.
+    const still = 1 - p.f
+    const px = pointer.current.x * mix(0.04, 0.015, m) * still
+    const py = pointer.current.y * mix(0.08, 0.02, m) * still
     const az = p.az + px
     look.set(p.x, p.y, p.z)
     const h = p.h + 0.3 * bump - py
     eye.set(look.x + Math.sin(az) * r, look.y + h, look.z + Math.cos(az) * r)
-    const c = current.current
-    const k = c.ready ? 1 - Math.exp(-dt * 5) : 1
     c.ready = true
     c.eye.lerp(eye, k)
     c.look.lerp(look, k)
@@ -291,25 +319,33 @@ function LiveScreen({ index, element, overlay }) {
     o.position.set(pos[0] + Math.sin(yaw) * 0.017, pos[1], pos[2] + Math.cos(yaw) * 0.017)
     o.rotation.set(0, yaw, 0)
     o.scale.setScalar(w / 1600)
-  }, [css, index])
+    // A product with a 3D story shows it in the display itself, not this layer.
+    element.style.visibility = STORY3D[index] ? 'hidden' : ''
+  }, [css, index, element])
 
   // After the camera rig (mounted earlier) has moved the camera this frame.
   useFrame(() => css.renderer.render(css.scene, camera))
   return null
 }
 
-function Station({ i, on, texture }) {
+function Station({ i, on, texture, scrub }) {
   const { display, device } = STATIONS[i]
   const Device = DEVICES[i]
   const { color } = PRODUCTS[i].art
+  // The device's own screen shows the same 3D story as the display.
+  const [story3dTexture, setStory3dTexture] = useState(null)
+  const story3d = useMemo(
+    () => (STORY3D[i] ? { i, story: STORY3D[i], scrub, onTexture: setStory3dTexture } : null),
+    [i, scrub],
+  )
   return (
     <group>
       <group position={display.pos} rotation={[0, display.yaw, 0]}>
-        <Display w={display.w} centerY={display.pos[1]} texture={texture} on={on} />
+        <Display w={display.w} texture={texture} on={on} story3d={story3d} />
       </group>
       {Device && (
         <group position={device}>
-          <Device color={color} texture={texture} on={on} />
+          <Device color={color} texture={story3dTexture ?? texture} on={on} />
         </group>
       )}
       <ContactShadows
@@ -375,11 +411,13 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
   const overlay = useRef(null)
   const dof = useRef(null)
   const view = useRef(0) // 0 on the story display, 1 in a device close-up
+  // The story follows the scroll, in step with the camera's full-screen hold.
+  const scrub = useMemo(() => () => storyProgress(s.current), [s])
   return (
     <WorldBoundary onFail={onFail}>
       <div className={styles.world} data-world>
         {createPortal(
-          <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} />,
+          <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} scrub={scrub} />,
           element,
         )}
         <Canvas
@@ -397,7 +435,7 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
           <Suspense fallback={null}>
             <Floor />
             {PRODUCTS.map((p, i) => (
-              <Station key={p.id} i={i} on={i === index} texture={feed.texture} />
+              <Station key={p.id} i={i} on={i === index} texture={feed.texture} scrub={scrub} />
             ))}
             {/* Prepare every station's shaders and textures up front: without
                 it the first arrival at each station froze the page for
@@ -405,7 +443,8 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
             <Preload all />
           </Suspense>
           <ScreenGlow index={index} />
-          <StoryFeed source={source} feed={feed} view={view} />
+          {/* Copies the 2D story to device screens; not needed once every station has a 3D story. */}
+          {PRODUCTS.some((_, i) => !STORY3D[i]) && <StoryFeed source={source} feed={feed} view={view} />}
           <CameraRig s={s} pointer={pointer} dof={dof} view={view} />
           <LiveScreen index={index} element={element} overlay={overlay} />
           <EffectComposer multisampling={0}>
