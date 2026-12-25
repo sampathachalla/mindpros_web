@@ -1,11 +1,11 @@
 // LCG03 + LCG04 · the rendered film behind the text: 24 pictures per story
 // second, from Blender (production: LCG03 _Group/03_Assembly/Film). The clock
 // says which one; two neighbours are blended so slow scrolling stays smooth.
-// Every second picture loads first, so fast scrolling keeps up; phones load only those.
+// FilmLoader has the next ones ready before they are needed; phones use every second one.
 import { useEffect, useRef } from 'react'
 import { subscribeFrame } from '../../core/animation/AnimationManager'
+import FilmLoader from '../../core/loading/FilmLoader'
 import FrameCache from '../../core/loading/FrameCache'
-import FramePreloader from '../../core/loading/PreloadManager'
 import { frameCacheBudgetBytes } from '../../core/responsive/DeviceProfile'
 import { cappedDPR, fitRect } from '../../core/responsive/ViewportManager'
 import { clock, story } from './story/clock'
@@ -35,25 +35,18 @@ export default function Film({ phone, onReady }) {
     let dirty = true
     let shown = false
     let at = -1
-    let way = 1
     let rect = null
     let dpr = 1
-    const preloader = new FramePreloader({
+    let speed = 0 // pictures per second
+    const loader = new FilmLoader({
       urlFor: frameUrl,
       cache,
       total: TOTAL,
-      ahead: Math.min(48, Math.floor(room * (phone ? 1.2 : 0.6))),
-      behind: Math.min(16, Math.floor(room * (phone ? 0.4 : 0.2))),
-      concurrency: 6,
+      finest: phone ? 2 : 1,
+      reach: phone ? 240 : 480,
       onLoaded: () => { dirty = true },
       onError: (i, error) => console.error(`LCG03 film, picture ${i}:`, error.message),
     })
-    const around = preloader.windowFor.bind(preloader)
-    preloader.windowFor = (target, direction) => {
-      const order = around(target, direction)
-      const even = order.filter((i) => i % 2 === 0)
-      return phone ? even : [...even, ...order.filter((i) => i % 2)]
-    }
 
     const resize = () => {
       const box = canvas.parentElement.getBoundingClientRect()
@@ -82,12 +75,14 @@ export default function Film({ phone, onReady }) {
       ctx.fillRect(0, y * dpr, canvas.width, height * dpr)
     }
 
-    const off = subscribeFrame(() => {
+    const off = subscribeFrame((_, ms) => {
       const exact = Math.min(TOTAL - 1, clock.T * fps)
       const base = Math.floor(exact)
-      if (exact !== at) {
-        if (at >= 0) way = exact > at ? 1 : -1
-        if (at < 0 || base !== Math.floor(at)) preloader.request(base, way)
+      const moved = exact - at
+      const jumped = at < 0 || Math.abs(moved) > 90
+      speed = jumped ? 0 : speed + ((moved * 1000) / Math.max(1, ms) - speed) * Math.min(1, ms / 80)
+      if (jumped || base !== Math.floor(at) || loader.stepFor(speed) !== loader.step) loader.aim(exact, speed)
+      if (moved) {
         at = exact
         dirty = true
         placeChoices(exact, rect)
@@ -95,15 +90,22 @@ export default function Film({ phone, onReady }) {
       if (!dirty) return
       dirty = false
       // A picture of another shot would tell the wrong story: stay dark until the right one is here.
-      const pick = (...list) => list.find((i) => cache.has(i) && sameShot(i, base)) ?? -1
-      const before = pick(base, base - 1)
-      const after = pick(base + 1, base + 2)
-      const near = before >= 0 ? before : after >= 0 ? after : pick(cache.nearest(base))
+      const find = (from, way) => {
+        for (let i = from; Math.abs(i - from) < 16; i += way) if (cache.has(i)) return sameShot(i, base) ? i : -1
+        return -1
+      }
+      const before = find(base, -1)
+      const after = find(base + 1, 1)
+      const blend = before >= 0 && after >= 0 && after - before <= 2
+      const last = cache.nearest(base)
+      let near = before
+      if (before < 0 || (after >= 0 && !blend && after - exact < exact - before)) near = after
+      if (near < 0 && last >= 0 && sameShot(last, base)) near = last
       ctx.fillStyle = '#020304'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (near < 0) return
       paint(cache.get(near), 1)
-      if (before >= 0 && after >= 0 && exact > before) paint(cache.get(after), (exact - before) / (after - before))
+      if (blend && exact > before) paint(cache.get(after), (exact - before) / (after - before))
       if (phone) {
         fade(rect.y - 1, rect.height * 0.12, 1, 0)
         fade(rect.y + rect.height * 0.8, rect.height * 0.2 + 1, 0, 1)
@@ -117,7 +119,7 @@ export default function Film({ phone, onReady }) {
     return () => {
       off()
       observer.disconnect()
-      preloader.dispose()
+      loader.dispose()
       cache.dispose()
     }
   }, [phone, onReady])
