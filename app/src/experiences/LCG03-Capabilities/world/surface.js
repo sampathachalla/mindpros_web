@@ -1,6 +1,7 @@
-// LCG03 + LCG04 · makes the Blender materials look touched: fine grain, brushed
+// LCG03 + LCG04 Â· makes the Blender materials look touched: fine grain, brushed
 // lines on metal, uneven gloss and a little dust, all worked out from the
 // position on the part, so no pictures have to be loaded.
+const GLASS = new Set(['clear', 'wafer', 'film'])
 const BRUSHED = new Set(['steel', 'copper', 'brass', 'gold', 'shell'])
 // surface -> [uneven gloss, bumps, bumps per unit, dust]
 const FEEL = {
@@ -21,9 +22,12 @@ float g_n(vec3 p) {
 }
 `
 
+export const isGlass = (surface) => GLASS.has(surface)
 export function finish(material, surface) {
   const feel = FEEL[surface]
-  if (surface === 'clear') Object.assign(material, { depthWrite: false, envMapIntensity: 1.6 })
+  if (GLASS.has(surface)) Object.assign(material, { depthWrite: false, envMapIntensity: 1.6 })
+  // a thin oxide film, as on a real wafer
+  if (surface === 'silicon' || surface === 'wafer') Object.assign(material, { iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 260, iridescenceThicknessMaximum: 420 })
   if (surface === 'frost') material.depthWrite = true
   if (!feel) return material
   const brushed = BRUSHED.has(surface) ? 1 : 0

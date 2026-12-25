@@ -14,8 +14,12 @@ const FLASHES = Array.from({ length: 46 }, (_, i) => {
 const GROUPS = [0, 1, 2, 3, 4].map((n) => FLASHES.filter((_, i) => i % 5 === n))
 const DRESS = [
   ['can', -0.9, -5.5], ['can', -0.4, -5.5], ['can', 0.1, -5.5], ['can', 0.6, -5.5], ['coil', -2.0, 7.0], ['coil', -1.4, 7.0], ['coil', 1.4, 7.0], ['coil', 2.0, 7.0],
-  ['chip', 0, 0], ['chip', 10.6, 0], ['chip', -10.6, 0], ['can', 10.8, 3.2], ['can', 10.8, 3.8], ['can', -10.8, 3.2], ['coil', -10.8, -4], ['coil', 10.8, -4], ['coil', 10.8, -4.7], ['can', -10.8, 4.0],
+  ['chip', 10.6, 0], ['chip', -10.6, 0], ['can', 10.8, 3.2], ['can', 10.8, 3.8], ['can', -10.8, 3.2], ['coil', -10.8, -4], ['coil', 10.8, -4], ['coil', 10.8, -4.7], ['can', -10.8, 4.0],
 ]
+
+// The neural core in the middle takes its input through glass fibres.
+const BEND = [[0, 0.12, 0], [0.35, 0.42, 0], [0.8, 0.6, 0], [1.3, 0.65, 0], [1.8, 0.57, 0], [2.25, 0.38, 0], [2.6, 0.12, 0]]
+const FIBERS = [0, 2, 4].map((i) => BEND.map(([x, y], k) => [x, y, -(i - 2.5) * (0.1 + 0.09 * Math.sin((k / 6) * Math.PI))]).reverse())
 
 export default function Scene() {
   return (
@@ -26,6 +30,16 @@ export default function Scene() {
       {[-3.4, 3.4].map((x) => <Part key={x} name="fins" position={[x, 0, 8.0]} scale={[0.95, 0.8, 0.6]} />)}
       {[-5.5, 5.5].map((x) => <Part key={x} name="fins" position={[x, 0, -8.6]} scale={[1.6, 1, 0.8]} />)}
       {DRESS.map(([name, x, z]) => <Part key={`${name}${x}${z}`} name={name} position={[x, 0, z]} />)}
+      <Part name="neural" scale={0.8} />
+      <Trace lines={[[[-0.8, 0.09, 0.8], [0.8, 0.09, 0.8], [0.8, 0.09, -0.8], [-0.8, 0.09, -0.8], [-0.8, 0.09, 0.8]]]} width={0.08} update={(t) => [1, 0.2 + 1.0 * ss(5.2, 6.4, t)]} />
+      {[0, Math.PI].map((turn) => (
+        <group key={turn} rotation={[0, turn, 0]}>
+          <group position={[1.05, 0, 0]}>
+            <Part name="fiber" />
+            <Trace lines={FIBERS} width={0.05} update={(t) => { const k = (t * 0.5) % 1.3; return [Math.min(1, k), 1.3 * ss(5, 6.2, t) + 0.3, k - 0.3] }} />
+          </group>
+        </group>
+      ))}
       {GROUPS.map((lines, n) => (
         <Trace
           key={lines[0][0][0]}

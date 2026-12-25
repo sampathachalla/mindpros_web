@@ -1,9 +1,10 @@
 // LCG03 + LCG04 · the rooms around the mechanisms: the glowing case wall of the
-// Codex Micro and the workshop hall that lies between the two devices.
+// Codex Micro and the circuit world that lies between the two devices.
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { clock, setAt } from '../story/clock'
-import { driven, Gear } from './machines'
+import { Trace } from './light'
+import { Actuator } from './machines'
 import { Lit, Part } from './parts'
 
 // Everything of one place, drawn only while the camera is in it.
@@ -36,9 +37,13 @@ export function Case() {
   )
 }
 
-const main = () => 0.7 * clock.T
-const second = () => driven(main(), 'gear_l', 'gear_m')
-const third = () => driven(second(), 'gear_m', 'gear_s')
+// The connection bridge from the Codex Micro side to the DGX Spark side (world x, height, depth).
+const SPAN = [-0.16, 0.16].map((z) => Array.from({ length: 33 }, (_, i) => {
+  const k = i / 32
+  const b = [(1 - k) ** 3, 3 * k * (1 - k) ** 2, 3 * k * k * (1 - k), k ** 3]
+  return [-4.6 * b[0] - 3.4 * b[1] + 3.4 * b[2] + 4.6 * b[3], 0.6 * (b[0] + b[3]) + 5.35 * (b[1] + b[2]), z]
+}))
+const DRIVES = [[-1.2, 1.15], [1.05, 0.78], [2.35, 0.46]]
 export function Hall() {
   return (
     <>
@@ -49,9 +54,11 @@ export function Hall() {
       {/* the junction between the two sides: this drive never stops */}
       <group position={[0, 0.2, -4.4]}>
         <Part name="panel" />
-        <Gear name="gear_l" turn={main} position={[-1.2, 1.8, 0.25]} />
-        <Gear name="gear_m" turn={second} position={[0.88, 1.8, 0.25]} />
-        <Gear name="gear_s" turn={third} position={[2.16, 1.8, 0.25]} />
+        {DRIVES.map(([x, size], i) => <Actuator key={x} phase={(t) => (1.4 + i * 0.5) * t} position={[x, 1.8, 0.08]} scale={size} />)}
+      </group>
+      <group position={[0, 0, -5.6]} scale={[1, 1.3, 1]}>
+        <Part name="link" />
+        {[0, 0.5].map((shift) => <Trace key={shift} lines={SPAN} width={0.12} update={(t) => { const k = (t * 0.3 + shift) % 1; return [k * 1.25, 1.3, k * 1.25 - 0.25] }} />)}
       </group>
     </>
   )

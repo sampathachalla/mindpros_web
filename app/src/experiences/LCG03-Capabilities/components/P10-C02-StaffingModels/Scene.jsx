@@ -1,12 +1,11 @@
-// P10-C02 · one specialist, a pod, and a whole floor. The machines around them never stop.
-import { hit, key, spin, ss } from '../../story/clock'
+// P10-C02 · one specialist, a pod, and a whole floor. The actuators around them never stop.
+import { hit, key, ss } from '../../story/clock'
 import { Line, Pulse } from '../../world/light'
-import { Arch, Bench, driven, Gear, Hoist, Module, PI, Socket, TOP } from '../../world/machines'
+import { Actuator, Arch, Arm, Module, PI, Platform, Socket, TOP } from '../../world/machines'
 import { Lamp, Lit, Part, Rig, Shot } from '../../world/parts'
 
 // 04A · three candidates hang ready, the middle one has the right key.
-const busy = (t) => 0.8 * t
-const second = (t) => driven(busy(t), 'gear_m', 'gear_s')
+const busy = (t) => 2 * t
 const HANG = 2.05
 const SEAT = TOP + 0.05
 const oneY = (t) => key(t, [4.4, HANG], [6.2, SEAT + 0.03], [6.5, SEAT])
@@ -15,11 +14,11 @@ const CANDIDATES = [['process', 'a', -1.35], ['plan', 'b', 0], ['test', 'c', 1.3
 function Specialist() {
   return (
     <Shot id="04A">
-      <Bench />
+      <Platform />
       <Part name="panel" position={[0, 0.3, -1.3]} scale={[1, 0.95, 1]} />
       {[-2.15, 2.15].map((x) => (
-        <group key={x} position={[x, 2.15, -0.95]}>
-          <Gear name="gear_m" turn={busy} /><Gear name="gear_s" turn={second} position={[x < 0 ? 1.28 : 1.28, 0, 0]} />
+        <group key={x} position={[x, 2.15, -1.2]}>
+          <Actuator phase={busy} scale={0.76} /><Actuator phase={(t) => 1.6 * busy(t)} position={[1.2, 0, 0]} scale={0.38} />
         </group>
       ))}
       <Socket position={[0, TOP, 0]} on={(t) => ss(6.7, 6.9, t)} />
@@ -41,7 +40,7 @@ function Specialist() {
           </Rig>
         </group>
       ))}
-      <Hoist position={[0, 0.7, -0.26]} hook={(t) => [0, oneY(t) + 0.8 - 0.7 + key(t, [6.8, 0], [7.8, 0.9]), key(t, [6.6, 0.76], [6.9, 1.0])]} />
+      <Arm position={[0, 0.7, -0.26]} hook={(t) => [0, oneY(t) + 0.8 - 0.7 + key(t, [6.8, 0], [7.8, 0.9]), key(t, [6.6, 0.76], [6.9, 1.0])]} />
       <Rig pose={(g, t) => { g.position.y = TOP + 0.16 + 0.22 * key(t, [6.6, 0], [6.8, 1], [7.2, 0]); g.visible = t > 6.6 }}><Part name="collar" /></Rig>
       <Pulse line={[[-1.4, TOP + 0.03, 0.62], [-0.2, TOP + 0.03, 0.62], [0, TOP + 0.03, 0.5]]} from={7.0} to={7.6} />
       <Pulse line={[[0, TOP + 0.03, 0.5], [0.2, TOP + 0.03, 0.62], [1.4, TOP + 0.03, 0.62]]} from={7.6} to={8.2} />
@@ -50,7 +49,7 @@ function Specialist() {
   )
 }
 
-// 04B · four skills meet on one sled, take in a rough part and give back a finished one.
+// 04B · four skills meet on one magnetic carrier, take in a rough part and give back a finished one.
 const POD = [['process', -0.52, -0.5, -2.8, 0], ['comms', 0.52, -0.5, 0, -2.4], ['test', 0.52, 0.5, 2.8, 0], ['plan', -0.52, 0.5, 0, 2.4]]
 const sled = (t) => key(t, [6.6, 0], [8.6, 3.6])
 const DONE = 5.0
@@ -121,7 +120,6 @@ function Floor() {
           </Rig>
         </group>
       ))}
-      <group position={[4.9, 1.3, -2.4]}><Gear name="gear_m" turn={(t) => 0.9 * spin(t, -5)} axle={false} /></group>
     </Shot>
   )
 }

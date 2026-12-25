@@ -2,7 +2,7 @@
 // does not work yet, and is then put right.
 import { clamp, hit, key, spin, ss } from '../../story/clock'
 import { Line, Pulse, Trace } from '../../world/light'
-import { KeyCap, PI, press } from '../../world/machines'
+import { Beam, KeyCap, PI, press } from '../../world/machines'
 import { Lamp, Lit, Part, Rig, Shot, Spring } from '../../world/parts'
 
 // The lit track that leads from one key to the next.
@@ -53,13 +53,14 @@ function MissingContact() {
   )
 }
 
-// 02B · a drawing becomes a key. The first press meets a guide that sits a little to the side.
+// 02B · an etched blueprint becomes a key, set by two robot arms. The first press meets a guide that sits a little to the side.
 const DRAWING = [
   [[-1.35, 0.11, -0.95], [1.35, 0.11, -0.95], [1.35, 0.11, 0.95], [-1.35, 0.11, 0.95], [-1.35, 0.11, -0.95]],
   [[-0.95, 0.11, -0.95], [-0.95, 0.11, 0.95]], [[0.95, 0.11, -0.95], [0.95, 0.11, 0.95]],
   Array.from({ length: 41 }, (_, i) => [Math.cos((i / 40) * PI * 2) * 0.45, 0.11, Math.sin((i / 40) * PI * 2) * 0.45]),
   [[-1.35, 0.11, 0], [-0.5, 0.11, 0]], [[0.5, 0.11, 0], [1.35, 0.11, 0]],
 ]
+const TIP = [[[0, 0.2, 0], [0, 0, 0]]] // the beam of the etching laser
 const pen = (t) => {
   const k = clamp((t - 0.4) / 1.5) * PI * 2
   return [Math.cos(k * 3) * (0.45 + 0.6 * ss(0, PI, k)), Math.sin(k * 3) * (0.45 + 0.4 * ss(0, PI, k))]
@@ -74,7 +75,7 @@ function DrawingToKey() {
       <Part name="board_b" />
       <Part name="plan" />
       <Trace lines={DRAWING} width={0.045} update={(t) => [clamp((t - 0.4) / 1.5), 1 - 0.6 * ss(2, 3, t)]} />
-      <Rig pose={(g, t) => { const [x, z] = pen(t); g.position.set(x, 0.12 + key(t, [0, 0.6], [0.4, 0], [1.9, 0], [2.5, 2.6]), z); g.rotation.set(-0.25, 0, -0.35); g.visible = t < 2.6 }}><Part name="stylus" /></Rig>
+      <Rig pose={(g, t) => { const [x, z] = pen(t); g.position.set(x, 0.12 + key(t, [0, 0.6], [0.4, 0], [1.9, 0], [2.5, 2.6]), z); g.rotation.set(-0.25, 0, -0.35); g.visible = t < 2.6 }}><Part name="stylus" /><Beam line={TIP} width={0.05} glow={2} on={(t) => 1.6 * ss(0.35, 0.45, t) * (1 - ss(1.85, 1.95, t))} /></Rig>
       <Rig pose={down(1.9, 1.1, 0.1)}><Part name="sw_base" /></Rig>
       <Rig pose={(g, t) => { down(2.2, 1.9, 0.18)(g, t); g.position.x = guide(t) }}><Part name="sleeve" /></Rig>
       {[0, PI].map((turn, i) => (
@@ -127,41 +128,46 @@ function Unfamiliar() {
   )
 }
 
-// 02D · three sliders on one camshaft. The middle one is stuck; its cam is set back, so
-// the free lanes go first and all three meet in the latch.
-const way = [ // how far each slider has moved, 0 to 1
+// 02D · one timing controller, three electronic switches. The middle link hangs back, so the
+// controller lets the free lanes go first, and all three signals meet in the merge chip.
+const way = [ // how far each link has closed, 0 to 1
   (t) => key(t, [1.0, 0], [1.5, 0.22], [3.5, 0.22], [4.3, 1]),
-  (t) => key(t, [1.0, 0], [1.3, 0.1], [4.5, 0.1], [5.5, 1]) + 0.012 * Math.sin(t * 60) * ss(1.3, 1.5, t) * (1 - ss(2.2, 2.5, t)),
+  (t) => key(t, [1.0, 0], [1.3, 0.1], [4.5, 0.1], [5.5, 1]) + 0.02 * Math.sin(t * 60) * ss(1.3, 1.5, t) * (1 - ss(2.2, 2.5, t)),
   (t) => key(t, [1.0, 0], [1.5, 0.22], [3.8, 0.22], [4.6, 1]),
 ]
-const REACH = 0.56
-const camAngle = (k) => PI - Math.acos(clamp(2 * k - 1, -1, 1))
+const SHUT = [4.3, 5.5, 4.6]
+const CLOCK = [Array.from({ length: 61 }, (_, i) => [Math.sin((i / 60) * PI * 2) * 0.33, 0.302, -Math.cos((i / 60) * PI * 2) * 0.33])]
+const INTO = [[-0.6, 0.02, 0], [-0.1, 0.02, 0]]
+const OUTOF = [[0.95, 0.02, 0], [1.5, 0.02, 0]]
 
 function LateHandoff() {
-  const lock = (t) => key(t, [5.6, 0], [6.0, 1])
+  const pressed = (t) => 0.5 * key(t, [6.0, 0], [6.35, 1], [6.55, 1], [6.9, 0])
   return (
     <Shot id="02D">
       <Part name="board_b" />
-      <Part name="plinth" />
+      <Part name="tray" scale={[1, 1.5, 1]} />
       <group position={[0, 0.75, 0]}>
+        <group position={[-1.5, 0, 0]}>
+          <Part name="timer" />
+          {/* the sequence: it runs, halts for the late lane, and then completes */}
+          <Trace lines={CLOCK} width={0.13} update={(t) => [key(t, [0.4, 0], [1.5, 0.35], [2.6, 0.35], [4.4, 0.75], [5.5, 1]), 1.2]} />
+        </group>
         {way.map((move, i) => (
-          <group key={i === 1 ? 'late' : `free${i}`} position={[0, 0, (i - 1) * 0.8]}>
-            <Part name="lane" position={[0.35, 0, 0]} />
-            <Rig pose={(g, t) => { g.position.x = 0.48 + REACH * move(t) + hit(t, [4.3, 5.5, 4.6][i], 0.012) }}><Part name="slider" position={[0, 0.1, 0]} /></Rig>
-            <Rig pose={(g, t) => { g.position.set(-0.74, 0.18, 0); g.rotation.z = PI - camAngle(move(t)) }}><Part name="cam" /></Rig>
-            <Lamp position={[1.5, 0, -0.34]} color={i === 1 ? 'amber' : 'cool'} on={(t) => (i === 1 ? ss(1.4, 1.6, t) * (1 - ss(5.3, 5.5, t)) : ss(4.4, 4.7, t))} />
+          <group key={SHUT[i]} position={[0, 0, (i - 1) * 0.8]}>
+            <Part name="cell" position={[0.4, 0, 0]} />
+            <Rig pose={(g, t) => { g.position.set(0.4, 0.265 + 0.34 * (1 - move(t)) + hit(t, SHUT[i], 0.01), 0) }}><Part name="cell_link" /></Rig>
+            <Line line={INTO} from={0.8} to={1.3} width={0.05} />
+            <Line line={OUTOF} from={SHUT[i]} to={SHUT[i] + 0.3} width={0.05} tint="cool" gain={1.2} />
+            <Pulse line={[[-0.6, 0.03, 0], [1.5, 0.03, 0]]} from={5.5} to={6.0} />
+            <Lamp position={[1.15, 0, -0.3]} color={i === 1 ? 'amber' : 'cool'} on={(t) => (i === 1 ? ss(1.4, 1.6, t) * (1 - ss(5.3, 5.5, t)) : ss(4.4, 4.7, t))} />
           </group>
         ))}
-        <Part name="shaft" position={[-0.74, 0.18, 0]} />
-        <group position={[-0.74, 0.34, 1.62]} rotation={[PI / 2, 0, 0]} scale={0.62}>
-          <Rig pose={(g, t) => { g.rotation.y = -(0.5 * ss(1, 1.5, t) + 2.4 * key(t, [2.6, 0], [4.4, 0.75], [5.5, 1])) }}><Part name="wheel" /></Rig>
-        </group>
-        <Part name="latch" position={[2.12, 0, 0]} />
-        <Rig pose={(g, t) => { g.position.y = 0.36 + 0.34 * (1 - lock(t)) + hit(t, 6, 0.012) }}><Part name="bar" position={[2.12, 0, 0]} /></Rig>
+        <Part name="merge" position={[2.02, 0, 0]} />
+        <Trace lines={[[[1.76, 0.31, -0.34], [2.28, 0.31, -0.34], [2.28, 0.31, 0.34], [1.76, 0.31, 0.34], [1.76, 0.31, -0.34]]]} width={0.05} glow={3} update={(t) => [clamp((t - 5.8) / 0.4), 1.4]} />
       </group>
-      <KeyCap sign="links" x={3.0} z={-2.4} height={(t) => 2.35 - 0.5 * key(t, [6.0, 0], [6.35, 1], [6.55, 1], [6.9, 0])} tilt={() => 0} />
-      <group position={[3.0, 0, -2.4]}><Rig pose={(g, t) => { g.position.y = 1.51 - 0.5 * key(t, [6.0, 0], [6.35, 1], [6.55, 1], [6.9, 0]) }}><Part name="stem" /></Rig><Part name="sw_base" /><Part name="sw_top" /></group>
-      <Lamp position={[2.12, 1.11, 1.12]} on={(t) => ss(6.2, 6.3, t)} />
+      <KeyCap sign="links" x={3.0} z={-2.4} height={(t) => 2.35 - pressed(t)} />
+      <group position={[3.0, 0, -2.4]}><Rig pose={(g, t) => { g.position.y = 1.51 - pressed(t) }}><Part name="stem" /></Rig><Part name="sw_base" /><Part name="sw_top" /></group>
+      <Lamp position={[2.3, 0.75, 1.22]} on={(t) => ss(6.2, 6.3, t)} />
       <Onward from={7.0} />
     </Shot>
   )
@@ -202,37 +208,37 @@ function SecondFeed() {
   )
 }
 
-// 02F · four checks. Each pin rides on the cartridge, drops into its slot, and is
-// released in order; only then does the cartridge reach the lock and turn it.
-const PINS = [1.05, 0.35, -0.35, -1.05]
-const RELEASE = [3.0, 3.45, 3.9, 4.35]
-const cart = (t) => key(t, [0.4, -4.4], [2.6, 0], [4.8, 0], [5.15, 0.33])
-const rest = (x, t) => 0.5 - 0.2 * Math.max(...PINS.map((slot) => 1 - ss(0.0, 0.13, Math.abs(cart(t) + slot - x)))) * (cart(t) > -4.3 ? 1 : 0)
-const pinAt = (i, t) => {
-  const up = key(t, [RELEASE[i], 0], [RELEASE[i] + 0.3, 1])
-  return rest(PINS[i], t) * (1 - up) + 0.66 * up + hit(t, RELEASE[i] + 0.3, 0.01)
-}
+// 02F · four checks. The secure chip floats into the verification socket, four optical heads
+// read one mark each, in order; only then does it move on into the output port.
+const MARKS = [1.05, 0.35, -0.35, -1.05]
+const CHECK = [2.9, 3.4, 3.9, 4.4]
+const chipX = (t) => key(t, [0.4, -4.4], [2.6, 0], [4.9, 0], [5.3, 0.33])
+const reading = (t, i) => ss(CHECK[i] - 0.15, CHECK[i], t) * (1 - ss(CHECK[i] + 0.3, CHECK[i] + 0.42, t))
 
 function FourChecks() {
-  const turn = (t) => key(t, [5.2, 0], [5.6, PI / 2])
   return (
     <Shot id="02F">
       <Part name="board_b" />
-      <Part name="lockbody" />
-      <Rig pose={(g, t) => { g.position.x = cart(t) + hit(t, 2.6, 0.012) + hit(t, 5.15, 0.008) }}>
-        <Part name="cartridge" position={[0, 0.03, 0]} />
-        {PINS.map((x, i) => <Part key={x} name={`mark_${i}`} position={[x, 0.3, 0.405]} scale={0.9} />)}
+      <Part name="verifier" />
+      <Rig pose={(g, t) => { g.position.set(chipX(t) + hit(t, 2.6, 0.012) + hit(t, 5.3, 0.008), 0.03 + 0.14 * (1 - key(t, [2.3, 0], [2.75, 1])), 0) }}>
+        <Part name="securechip" />
+        {MARKS.map((x, i) => <Part key={x} name={`mark_${i}`} position={[x, 0.315, 0.02]} rotation={[-PI / 2, 0, 0]} />)}
+        {MARKS.map((x, i) => <Trace key={x} lines={[[[x - 0.26, 0.33, -0.25], [x + 0.26, 0.33, -0.25], [x + 0.26, 0.33, 0.25], [x - 0.26, 0.33, 0.25], [x - 0.26, 0.33, -0.25]]]} width={0.035} update={(t) => [clamp((t - CHECK[i]) / 0.3), 1.2]} />)}
       </Rig>
-      {PINS.map((x, i) => (
+      {MARKS.map((x, i) => (
         <group key={x} position={[x, 0, 0]}>
-          <Rig pose={(g, t) => { g.position.y = pinAt(i, t) }}><Part name={`pin_${i}`} /></Rig>
-          <Spring name="spring_s" wide={1.25} ends={(t) => [pinAt(i, t) + 0.54, 1.38]} />
-          <Lamp position={[0, 1.52, -0.32]} on={(t) => ss(RELEASE[i] + 0.25, RELEASE[i] + 0.4, t)} />
+          <Rig pose={(g, t) => { g.position.y = 0.82 - 0.12 * reading(t, i) }}>
+            <Part name="eye" />
+            {/* the reading light sweeps over the mark */}
+            <Rig pose={(g, t) => { g.rotation.x = 0.4 - 0.8 * clamp((t - CHECK[i] + 0.1) / 0.4) }}><Beam line={[[[0, 0, 0], [0, -0.42, 0]]]} width={0.16} glow={2.5} on={(t) => 1.5 * reading(t, i)} /></Rig>
+          </Rig>
+          <Lamp position={[0, 1.46, -0.2]} on={(t) => ss(CHECK[i] + 0.25, CHECK[i] + 0.4, t)} />
         </group>
       ))}
-      <group position={[2.36, 0.37, 0]}><Rig pose={(g, t) => { g.rotation.x = turn(t) + hit(t, 5.6, 0.05) }}><Part name="barrel" skip="dark" /></Rig><Part name="barrel" skip="brass" /></group>
-      <Line line={[[-1.4, 0.2, 0.42], [1.4, 0.2, 0.42], [1.95, 0.37, 0.42]]} from={4.9} to={5.2} tint="cool" />
-      <Pulse line={[[2.7, 0.37, 0], [4.4, 0.37, 0], [5.6, 0.9, -1.2], [8, 2.2, -5]]} from={5.5} to={6.2} glow={5} />
+      <Part name="port" position={[2.08, 0.25, 0]} />
+      <Lit name="port_ring" position={[2.55, 0.25, 0]} on={(t) => ss(5.3, 5.5, t)} />
+      <Line line={[[-1.4, 0.05, 0.62], [1.75, 0.05, 0.62], [2.1, 0.05, 0.62]]} from={4.9} to={5.3} tint="cool" />
+      <Pulse line={[[2.6, 0.25, 0], [4.4, 0.3, 0], [5.6, 0.9, -1.2], [8, 2.2, -5]]} from={5.5} to={6.2} glow={5} />
     </Shot>
   )
 }

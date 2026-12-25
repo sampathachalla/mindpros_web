@@ -1,7 +1,7 @@
 // P11-C02 · archive, service line and document scanner.
-import { clamp, hit, key, spin, ss } from '../../../LCG03-Capabilities/story/clock'
+import { clamp, hit, key, ss } from '../../../LCG03-Capabilities/story/clock'
 import { Line, Pulse, Trace } from '../../../LCG03-Capabilities/world/light'
-import { Arch, Barrier, Bench, PI, TOP } from '../../../LCG03-Capabilities/world/machines'
+import { Arch, Gate, PI, Platform, Switch, TOP, Track } from '../../../LCG03-Capabilities/world/machines'
 import { Lamp, Part, Rig, Shot } from '../../../LCG03-Capabilities/world/parts'
 
 // 09A · only matching shelves open. Every plate of the answer keeps its line to its source.
@@ -28,7 +28,7 @@ function Archive() {
       }))}
       <Rig pose={(g, t) => { const [x, y] = query(t); g.position.set(x, y, 0.02); g.visible = t > 0.6 && t < 7.3; g.rotation.x = 0.1 * Math.sin(t * 3) }}><Part name="query" /></Rig>
       <Trace lines={[[[-3.4, 0.7, 0], [0.4, 0.7, 0]]]} width={0.03} tint="copper" update={(t) => [clamp(t / 1.2), 0.5]} />
-      <Bench position={[FRAME[0], 0, FRAME[2]]} scale={[0.75, 1, 0.9]} />
+      <Platform position={[FRAME[0], 0, FRAME[2]]} scale={[0.75, 1, 0.9]} />
       <Part name="frame" position={FRAME} />
       {MATCH.map(([c, r, at], i) => {
         const from = cell(c, r)
@@ -50,17 +50,18 @@ function Archive() {
       })}
       <Lamp position={[FRAME[0] + 0.75, TOP, 0.55]} on={(t) => ss(7.1, 7.3, t)} />
       {/* a second question without enough evidence stops at the review gate */}
-      <Barrier position={[-0.95, 0.95, 0.95]} open={() => 0} />
-      <Rig pose={(g, t) => { g.position.set(key(t, [7.8, -4], [9.2, -1.55]) + hit(t, 9.2, 0.01), 0.95, 1.1); g.visible = t > 7.7 }}><Part name="query" /></Rig>
-      <Lamp color="amber" position={[-0.95, 1.15, 0.95]} scale={1.5} on={(t) => ss(9.1, 9.25, t) * (0.8 + 0.2 * Math.sin(t * 5))} />
+      <Track position={[-1.9, 0.56, 1.1]} scale={[0.55, 0.9, 0.5]} />
+      <Gate position={[-0.95, 0.54, 1.1]} scale={0.62} open={() => 0} />
+      <Rig pose={(g, t) => { g.position.set(key(t, [7.8, -4], [9.2, -1.55]) + hit(t, 9.2, 0.01), 0.8, 1.1); g.visible = t > 7.7 }}><Part name="query" /></Rig>
+      <Lamp color="amber" position={[-0.6, 0.56, 1.1]} scale={1.3} on={(t) => ss(9.1, 9.25, t) * (0.8 + 0.2 * Math.sin(t * 5))} />
     </Shot>
   )
 }
 
-// A roller conveyor along x. turn(t) is how far the belt has moved.
+// The paper track of the scanner: sheets still need rollers. moved(t) is how far the paper has come.
 const ROLLERS = Array.from({ length: 17 }, (_, i) => -2.4 + i * 0.3)
 const DECK = 1.02
-function Conveyor({ moved }) {
+function PaperTrack({ moved }) {
   return (
     <>
       <Part name="conveyor" position={[0, 0.95, 0]} />
@@ -81,7 +82,7 @@ const PASS = 6.1
 function ServiceLine() {
   return (
     <Shot id="09B">
-      <Conveyor moved={(t) => 0.9 * t} />
+      <Track position={[0, 0.95, 0]} />
       <group position={[-1.2, 0.86, 0]} rotation={[0, PI / 2, 0]}><Arch scale={1.28} on={(t) => Math.max(...[1.3, 3.0].map((at) => ss(at - 0.1, at, t) * (1 - ss(at + 0.3, at + 0.45, t))))} /></group>
       <Part name="magazine" position={[-0.1, 1.95, 0]} />
       {[-0.55, 0.35].map((x) => <Part key={x} name="tower" position={[x, 0, -0.95]} scale={[0.5, 1.2, 0.5]} />)}
@@ -91,10 +92,10 @@ function ServiceLine() {
           <Rig pose={(g, t) => { g.position.y = 0.21 + key(t, [strip[i], 0.62], [strip[i] + 0.25, 0]); g.visible = t > strip[i] }}><Part name="context" /></Rig>
         </Rig>
       ))}
-      <Barrier position={[1.55, DECK + 0.32, 0.78]} open={(t) => key(t, [2.8, 0], [3.2, 1], [4.2, 1], [4.6, 0], [PASS + 0.2, 0], [PASS + 0.7, 1])} />
+      <Gate position={[1.55, 0.92, 0]} open={(t) => key(t, [2.8, 0], [3.2, 1], [4.2, 1], [4.6, 0], [PASS + 0.2, 0], [PASS + 0.7, 1])} />
       <Lamp color="amber" position={[1.55, DECK + 0.05, -0.75]} scale={1.5} on={(t) => ss(4.9, 5.05, t) * (1 - ss(PASS + 0.1, PASS + 0.3, t))} />
       <Lamp position={[1.85, DECK + 0.05, -0.75]} scale={1.5} on={(t) => Math.max(ss(3, 3.1, t) * (1 - ss(4.3, 4.5, t)), ss(PASS + 0.1, PASS + 0.3, t))} />
-      <group position={[0.75, DECK, 0.95]}><Part name="tower" scale={[0.5, 0.01, 0.5]} /><Rig pose={(g, t) => { g.rotation.z = 0.6 - 1.2 * key(t, [PASS - 0.35, 0], [PASS, 1]) + hit(t, PASS, 0.04) }}><Part name="lever" /></Rig></group>
+      <group position={[0.75, DECK, 0.95]}><Part name="tower" position={[0, -DECK, 0]} scale={[0.6, DECK / 2, 0.6]} /><Switch on={(t) => ss(PASS - 0.2, PASS, t)} color="mint" /></group>
       <Line line={[[1.9, DECK + 0.02, 0.72], [2.55, DECK + 0.02, 0.72]]} from={7.6} to={8} tint="cool" gain={1.2} />
       <Pulse line={[[2.6, DECK, 0], [3.4, 0.04, 0.6], [7, 0.04, 0.8]]} from={7.8} to={8.8} />
     </Shot>
@@ -133,8 +134,9 @@ function Documents() {
   const lifted = (side) => { const p = slot(5, side * 0.17); return [p[0], p[1] + 0.2, p[2] + 0.28] }
   return (
     <Shot id="09C">
-      <Conveyor moved={(t) => 0.9 * t} />
+      <PaperTrack moved={(t) => 0.9 * t} />
       <group position={[-1.0, 0.86, 0]} rotation={[0, PI / 2, 0]}><Arch scale={1.28} on={(t) => ss(0.8, 1, t) * (1 - 0.7 * ss(4.4, 4.8, t))} /></group>
+      <Part name="optic" position={[-1.0, 1.5, 0]} scale={0.8} />
       <Trace lines={[[[-1.0, DECK + 0.03, -0.5], [-1.0, DECK + 0.03, 0.5]]]} width={0.09} glow={1.5} update={(t) => [1, ss(0.9, 1.1, t) * (1 - ss(4.2, 4.5, t))]} />
       {[0, 1, 2].map((i) => (
         <Rig key={i} pose={(g, t) => { const x = sheetX(i)(t); g.position.set(x, DECK, 0); g.rotation.y = [0.05, -0.04, 0.03][i]; g.visible = x > -3.55 && x < 3.55 }}><Part name="sheet" scale={[1.15, 1, 1.05]} /><Part name={`form_${i}`} shadow={false} scale={[1.15, 1, 1.05]} /></Rig>
@@ -147,7 +149,8 @@ function Documents() {
       <Lamp color="amber" position={[JIG[0] + 1.0, 2.35, JIG[2]]} scale={1.6} on={(t) => ss(5.0, 5.2, t) * (1 - ss(6.3, 6.5, t))} />
       <Lamp position={[JIG[0] - 1.0, 2.35, JIG[2]]} scale={1.6} on={(t) => ss(6.9, 7.05, t)} />
       <Trace lines={[[[JIG[0] - 0.82, 2.42, JIG[2] - 0.22], [JIG[0] + 0.82, 2.42, JIG[2] - 0.22]]]} width={0.04} update={(t) => [clamp((t - 6.9) / 0.5), 1.1]} />
-      <group position={[2.35, 1.3, -1]}><Rig pose={(g, t) => { g.rotation.z = -spin(t, 0) }}><Part name="spool" scale={0.8} /></Rig></group>
+      <Part name="tower" position={[2.5, 0, -1.1]} scale={[0.8, 0.65, 0.8]} />
+      <Part name="membank" position={[2.5, 1.3, -1.1]} scale={0.95} />
     </Shot>
   )
 }

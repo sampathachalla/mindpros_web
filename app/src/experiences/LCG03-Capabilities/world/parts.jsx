@@ -5,7 +5,7 @@ import { createContext, use, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { clock, story } from '../story/clock'
-import { finish } from './surface'
+import { finish, isGlass } from './surface'
 
 const BASE = `${import.meta.env.BASE_URL}cinematic/LCG03/_group/v001/`
 const DRACO = `${import.meta.env.BASE_URL}draco/`
@@ -38,7 +38,7 @@ export function Part({ name, skip, shadow = true, children, ...props }) {
   return (
     <group {...props}>
       {meshes.map(([surface, geometry, material]) => surface !== skip && (
-        <mesh key={surface} geometry={geometry} material={material} castShadow={shadow && surface !== 'clear'} receiveShadow />
+        <mesh key={surface} geometry={geometry} material={material} castShadow={shadow && !isGlass(surface)} receiveShadow />
       ))}
       {children}
     </group>

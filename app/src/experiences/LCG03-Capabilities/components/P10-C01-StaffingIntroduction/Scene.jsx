@@ -1,24 +1,20 @@
-// P10-C01 · one line of the workshop stands still: a drive is missing. The gap is
-// measured, the matching gear goes in, and its first turn reaches the three bays.
-import { clamp, hit, key, spin, ss } from '../../story/clock'
+// P10-C01 · one line of the control board stands still: a drive is missing. The gap is
+// measured, the matching actuator goes in, and its field reaches the three bays.
+import { clamp, hit, key, ss } from '../../story/clock'
 import { Line, Pulse, Trace } from '../../world/light'
-import { driven, Gear, Hoist, PI } from '../../world/machines'
+import { Actuator, Arm, PI } from '../../world/machines'
 import { Lamp, Lit, Part, Rig, Shot } from '../../world/parts'
 
-const [AXIS, DRIVE, GAP, LAST] = [1.75, -2.2, -0.6, 1.48]
-// The drive runs, slows down for the repair, and starts again with the new gear.
-const STOP = 5
-const drive = (t) => (t < STOP ? -0.9 * (t - 0.5 * ss(STOP - 1, STOP, t)) : -0.9 * (STOP - 0.5) - 0.9 * spin(t, 6.7, 1.2))
-const link = (t) => driven(drive(t), 'gear_m', 'gear_m')
-const last = (t) => driven(link(Math.max(t, 6.7)), 'gear_m', 'gear_l')
-const small = (t) => driven(last(t), 'gear_l', 'gear_s', PI / 3)
-const idle = (t) => driven(drive(t), 'gear_m', 'gear_s', PI / 2)
+const [AXIS, DRIVE, GAP, LAST] = [1.75, -2.2, -0.6, 1.4]
+const DEPTH = -0.2 // the back of an actuator on the board
+const field = (t) => 2.4 * t
+const awake = (t) => 0.06 + 0.94 * ss(6.6, 7.2, t) // what stands behind the gap has no field until then
 
-const RING = [Array.from({ length: 49 }, (_, i) => [GAP + Math.cos((i / 48) * PI * 2) * 0.86, AXIS + Math.sin((i / 48) * PI * 2) * 0.86, 0.02])]
-const gearAt = (t) => [key(t, [4.0, 1.9], [5.0, GAP]), key(t, [4.0, 2.05], [5.0, 2.05], [5.7, AXIS]), key(t, [5.7, 0.56], [6.2, 0])]
+const RING = [Array.from({ length: 49 }, (_, i) => [GAP + Math.cos((i / 48) * PI * 2) * 0.78, AXIS + Math.sin((i / 48) * PI * 2) * 0.78, 0.06])]
+const partAt = (t) => [key(t, [4.0, 1.9], [5.0, GAP]), key(t, [4.0, 2.05], [5.0, 2.05], [5.7, AXIS]), key(t, [5.7, 0.56 + DEPTH], [6.2, DEPTH])]
 const hook = (t) => {
   if (t < 4) return [key(t, [1.8, -1.5], [2.5, GAP - 0.55], [3.5, GAP + 0.55], [4, 1.9]), 2.72, null]
-  const [x, y] = gearAt(t)
+  const [x, y] = partAt(t)
   return [x, y + 0.8 + 0.04 + key(t, [6.2, 0], [6.8, 0.25]), null]
 }
 const BAYS = [-2, 0, 2]
@@ -29,13 +25,16 @@ export default function Scene() {
       {/* two contact leaves the camera passes between */}
       {[[6.2, 4.9, 0.4], [8.3, 4.2, -0.5]].map(([x, z, turn]) => <Part key={x} name="leafwall" position={[x, 0, z]} rotation={[0, turn, 0]} />)}
       <Part name="panel" position={[0, 0.05, -0.3]} scale={[1, 0.82, 1]} />
-      <Gear name="gear_m" turn={drive} position={[DRIVE, AXIS, 0]} />
-      <Gear name="gear_s" turn={idle} position={[DRIVE, AXIS + 1.28, 0]} />
-      <Part name="axle" position={[GAP, AXIS, -0.12]} />
-      <Gear name="gear_l" turn={last} position={[LAST, AXIS, 0]} />
-      <Gear name="gear_s" turn={small} position={[LAST + 0.88, AXIS + 1.524, 0]} />
-      <Rig pose={(g, t) => { g.position.set(...gearAt(t)); g.position.z += hit(t, 6.2, 0.01); g.visible = t > 3.9 }}><Gear name="gear_m" axle={false} turn={link} /></Rig>
-      <Hoist hook={hook} wide={1.42} position={[0, 0.35, 0.3]} />
+      <Actuator phase={field} position={[DRIVE, AXIS, DEPTH]} scale={0.72} />
+      <Actuator phase={field} position={[DRIVE, AXIS + 1.12, DEPTH]} scale={0.34} />
+      <Part name="drivebay" position={[GAP, AXIS, DEPTH]} />
+      <Actuator phase={field} on={awake} position={[LAST, AXIS, DEPTH]} scale={1.08} />
+      <Actuator phase={field} on={awake} position={[LAST + 1.32, AXIS + 0.98, DEPTH]} scale={0.34} />
+      <Rig pose={(g, t) => { g.position.set(...partAt(t)); g.position.z += hit(t, 6.2, 0.01); g.visible = t > 3.9 }}><Actuator phase={field} on={awake} scale={0.72} /></Rig>
+      {/* the supply runs from drive to drive over the board */}
+      <Trace lines={[[[DRIVE, 1.0, DEPTH + 0.03], [DRIVE, 0.72, DEPTH + 0.03], [GAP, 0.72, DEPTH + 0.03], [GAP, 1.0, DEPTH + 0.03]]]} width={0.05} tint="copper" update={() => [1, 0.9]} />
+      <Line line={[[GAP, 0.72, DEPTH + 0.03], [LAST, 0.72, DEPTH + 0.03]]} from={6.5} to={7} width={0.05} gain={0.9} />
+      <Arm hook={hook} wide={1.42} position={[0, 0.35, 0.3]} />
       <Rig pose={(g, t) => { const [x, y] = hook(t); g.position.set(x, y - 0.42, 0.56); g.visible = t < 4 }}>
         <Part name="probe" skip="lens" position={[0, 0, 0]} scale={0.8} /><Lit name="probe" scale={0.8} on={(t) => ss(2.3, 2.5, t) * (1 - ss(3.6, 3.8, t))} />
       </Rig>

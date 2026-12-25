@@ -1,7 +1,7 @@
 // P07-C02 · four regions of one board, each put in order before it works.
 import { clamp, hit, key, ss } from '../../../LCG03-Capabilities/story/clock'
 import { Line, Pulse, Trace } from '../../../LCG03-Capabilities/world/light'
-import { Dial, Module, PI } from '../../../LCG03-Capabilities/world/machines'
+import { Beam, Meter, Module, PI } from '../../../LCG03-Capabilities/world/machines'
 import { Lamp, Part, Rig, Shot } from '../../../LCG03-Capabilities/world/parts'
 
 const ALL = { lead: 60, tail: 60 } // all regions stay in the picture of the whole board
@@ -54,7 +54,7 @@ function SpecificFit() {
       ))}
       <Lamp color="amber" position={[2.9, 0, 1.6]} scale={1.5} on={(t) => ss(0.3, 0.5, t) * (1 - ss(6.5, 6.7, t))} />
       <Pulse line={BACK} from={2.6} to={3.5} tint="amber" />
-      <Rig pose={(g, t) => { g.position.set(EMPTY, 0.75 + key(t, [3.2, 1.6], [3.7, 0], [4.4, 0], [4.8, 1.6]), -0.2); g.visible = t > 3.1 && t < 4.9 }}><Dial value={(t) => key(t, [3.7, 0], [4.2, 0.5])} scale={0.7} /></Rig>
+      <Rig pose={(g, t) => { g.position.set(EMPTY, 0.75 + key(t, [3.2, 1.6], [3.7, 0], [4.4, 0], [4.8, 1.6]), -0.2); g.visible = t > 3.1 && t < 4.9 }}><Meter value={(t) => key(t, [3.7, 0], [4.2, 0.5])} scale={0.7} /></Rig>
       <Rig pose={(g, t) => { const k = fit(t); g.position.set(EMPTY, 0.17 + 0.5 * (1 - clamp(k)), key(k, [0, 2.6], [1, 0.75], [2, -0.1]) + hit(t, 6.3, 0.01)); g.visible = t > 4.4 }}><Part name="plug" /></Rig>
       <Pulse line={FORTH} from={6.4} to={7.1} />
       <Line line={FORTH} from={6.4} to={7.1} width={0.05} />
@@ -64,13 +64,14 @@ function SpecificFit() {
   )
 }
 
-// 07C · the map slides over the board, its marks line up, and the feed follows the recorded route.
+// 07C · a transparent multilayer circuit diagram slides over the board, its marks line up, and the feed follows the recorded route.
 const [FAILS, OVER] = [1.0, 4.3]
 const FIRST = [[-1.5, 0.05, 0.1], [-0.6, 0.05, -0.3], [0.6, 0.05, -0.3], [1.5, 0.05, 0.1]]
 const OTHER = [[-1.5, 0.05, 0.1], [-0.9, 0.05, 0.75], [0.9, 0.05, 0.75], [1.5, 0.05, 0.1]]
 const up = (line, y) => line.map(([x, , z]) => [x, y, z])
-const MAP = [up(FIRST, 0.06), up(OTHER, 0.06), [[-1.6, 0.06, -0.9], [1.6, 0.06, -0.9]], ...[-1.5, 1.5].map((x) => [[x - 0.16, 0.06, 0.1], [x, 0.06, -0.06], [x + 0.16, 0.06, 0.1], [x, 0.06, 0.26], [x - 0.16, 0.06, 0.1]])]
-const NOTE = [[[1.0, 0.07, 0.95], [1.12, 0.07, 1.05], [1.38, 0.07, 0.78]]]
+// one layer for the first route, one for the second, one for notes
+const MAP = [up(FIRST, 0.04), up(OTHER, 0.12), [[-1.6, 0.12, -0.9], [1.6, 0.12, -0.9]], [[-1.6, 0.2, 1.05], [0.4, 0.2, 1.05]], [[-1.2, 0.04, -1.05], [-1.2, 0.04, 0.9]], [[1.2, 0.2, -1.05], [1.2, 0.2, 0.6]], ...[-1.5, 1.5].map((x) => [[x - 0.16, 0.06, 0.1], [x, 0.06, -0.06], [x + 0.16, 0.06, 0.1], [x, 0.06, 0.26], [x - 0.16, 0.06, 0.1]])]
+const NOTE = [[[1.0, 0.2, 0.95], [1.12, 0.2, 1.05], [1.38, 0.2, 0.78]]]
 
 function TheMap() {
   const slide = (t) => [key(t, [1.8, 4.6], [3.0, 0.12], [3.4, 0.0]), 0.55 + key(t, [3.4, 0.25], [3.7, 0]) + hit(t, 3.7, 0.01)]
@@ -86,19 +87,19 @@ function TheMap() {
       <Rig pose={(g, t) => { const [x, y] = slide(t); g.position.set(x, y, 0); g.visible = t > 1.7 }}>
         <Part name="mapframe" /><Part name="map" />
         <Trace lines={MAP} width={0.022} update={(t) => [1, 0.35 + 0.35 * ss(3.6, 4, t)]} />
-        <Trace lines={[up(OTHER, 0.065)]} width={0.035} update={(t) => [clamp((t - 3.7) / 0.6), 1.2]} />
+        <Trace lines={[up(OTHER, 0.125)]} width={0.035} update={(t) => [clamp((t - 3.7) / 0.6), 1.2]} />
         <Trace lines={NOTE} width={0.035} tint="copper" update={(t) => [clamp((t - 6.2) / 0.9), 1.4]} />
         <Rig pose={(g, t) => {
           const k = clamp((t - 6.2) / 0.9) * 2
           const i = Math.min(1, Math.floor(k))
           const [a, b] = [NOTE[0][i], NOTE[0][i + 1]]
           const lift = key(t, [5.4, 2.4], [6.1, 0], [7.2, 0], [7.9, 2.4])
-          g.position.set(a[0] + (b[0] - a[0]) * (k - i), 0.07 + lift, a[2] + (b[2] - a[2]) * (k - i))
+          g.position.set(a[0] + (b[0] - a[0]) * (k - i), 0.2 + lift, a[2] + (b[2] - a[2]) * (k - i))
           g.rotation.set(0.35, 0, -0.4)
           g.visible = t > 5.4 && t < 7.9
         }}
         >
-          <Part name="stylus" scale={0.8} />
+          <Part name="stylus" scale={0.8} /><Beam line={[[[0, 0.16, 0], [0, 0, 0]]]} width={0.05} glow={2} on={(t) => 1.6 * ss(6.05, 6.15, t) * (1 - ss(7.1, 7.2, t))} />
         </Rig>
       </Rig>
       <Lamp color="amber" position={[2.3, 0, 0.5]} scale={1.4} on={(t) => ss(FAILS, FAILS + 0.1, t) * (1 - ss(OVER + 0.9, OVER + 1, t))} />
@@ -116,8 +117,8 @@ function BeforeAward() {
     <Shot id="07D" {...ALL}>
       <Part name="authslot" position={[0, 0, 0.9]} />
       <Rig pose={(g, t) => { g.position.set(cart(t), 0.13, 0.9); g.visible = t > 4.5 }}>
-        <Part name="cartridge" />
-        {[1.05, 0.35, -0.35, -1.05].map((x, i) => <Part key={x} name={`mark_${i}`} position={[x, 0.28, 0.405]} scale={0.9} />)}
+        <Part name="securechip" />
+        {[1.05, 0.35, -0.35, -1.05].map((x, i) => <Part key={x} name={`mark_${i}`} position={[x, 0.315, 0.02]} rotation={[-PI / 2, 0, 0]} />)}
       </Rig>
       {/* contacts align */}
       {[-0.32, 0, 0.32].map((z, i) => <Rig key={z} pose={(g, t) => { const off = 1 - key(t, [0.6 + i * 0.1, 0], [READY[0] - 0.1, 1]); g.position.set(-1.9 + off * [0.3, -0.25, 0.35][i], 0, -1.1 + z); g.rotation.y = off * [0.4, -0.3, 0.5][i] }}><Part name="contact" /></Rig>)}
@@ -126,7 +127,7 @@ function BeforeAward() {
         <group key={kind} position={[-0.95 + i * 0.85, 0, -1.1]}><Part name="socket" scale={0.72} /><Rig pose={(g, t) => { g.position.y = 0.04 + key(t, [READY[0] + i * 0.15, 1.8], [READY[1] - 0.2 + i * 0.15, 0]) + hit(t, READY[1] - 0.2 + i * 0.15, 0.01) }}><Module kind={kind} scale={0.8} /></Rig></group>
       ))}
       {/* the gauge is set */}
-      <Dial value={(t) => key(t, [READY[1], 0.05], [READY[2] - 0.2, 0.72], [READY[2], 0.66])} position={[0.95, 0.62, -1.1]} scale={0.85} />
+      <Meter value={(t) => key(t, [READY[1], 0.05], [READY[2] - 0.2, 0.72], [READY[2], 0.66])} position={[0.95, 0.62, -1.1]} scale={0.85} />
       {/* the output is connected */}
       <Part name="node" position={[2.6, 0, -1.1]} />
       <group position={[1.75, 0.2, -1.1]}><Rig pose={(g, t) => { g.rotation.z = 1.2 * (1 - key(t, [READY[2] + 0.1, 0], [READY[3] - 0.1, 1])) }}><Part name="bridge" scale={0.8} /></Rig></group>
