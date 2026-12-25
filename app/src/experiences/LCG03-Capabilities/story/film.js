@@ -1,8 +1,8 @@
 // LCG03 + LCG04 · the pictures of the film: where they are, and where one shot cuts to the next.
 import story from './story.json'
 
-export const fps = 12
-const BASE = `${import.meta.env.BASE_URL}cinematic/LCG03/_group/film_v001/`
+export const fps = 24
+const BASE = `${import.meta.env.BASE_URL}cinematic/LCG03/_group/film_v002/`
 export const frameUrl = (i) => `${BASE}f_${String(i).padStart(5, '0')}.webp`
 
 // 01 flows on from PC-EXIT, the desk shot runs on to `spark` (inside the DGX Spark), and the last shot runs into the way out.

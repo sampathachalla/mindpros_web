@@ -1,6 +1,7 @@
-// LCG03 + LCG04 · the rendered film behind the text: 12 pictures per story
+// LCG03 + LCG04 · the rendered film behind the text: 24 pictures per story
 // second, from Blender (production: LCG03 _Group/03_Assembly/Film). The clock
 // says which one; two neighbours are blended so slow scrolling stays smooth.
+// Every second picture loads first, so fast scrolling keeps up; phones load only those.
 import { useEffect, useRef } from 'react'
 import { subscribeFrame } from '../../core/animation/AnimationManager'
 import FrameCache from '../../core/loading/FrameCache'
@@ -41,12 +42,18 @@ export default function Film({ phone, onReady }) {
       urlFor: frameUrl,
       cache,
       total: TOTAL,
-      ahead: Math.min(24, Math.floor(room * 0.6)),
-      behind: Math.min(8, Math.floor(room * 0.2)),
+      ahead: Math.min(48, Math.floor(room * (phone ? 1.2 : 0.6))),
+      behind: Math.min(16, Math.floor(room * (phone ? 0.4 : 0.2))),
       concurrency: 6,
       onLoaded: () => { dirty = true },
       onError: (i, error) => console.error(`LCG03 film, picture ${i}:`, error.message),
     })
+    const around = preloader.windowFor.bind(preloader)
+    preloader.windowFor = (target, direction) => {
+      const order = around(target, direction)
+      const even = order.filter((i) => i % 2 === 0)
+      return phone ? even : [...even, ...order.filter((i) => i % 2)]
+    }
 
     const resize = () => {
       const box = canvas.parentElement.getBoundingClientRect()
@@ -87,13 +94,16 @@ export default function Film({ phone, onReady }) {
       }
       if (!dirty) return
       dirty = false
-      const near = cache.nearest(base)
+      // A picture of another shot would tell the wrong story: stay dark until the right one is here.
+      const pick = (...list) => list.find((i) => cache.has(i) && sameShot(i, base)) ?? -1
+      const before = pick(base, base - 1)
+      const after = pick(base + 1, base + 2)
+      const near = before >= 0 ? before : after >= 0 ? after : pick(cache.nearest(base))
       ctx.fillStyle = '#020304'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      // A picture of another shot would tell the wrong story: stay dark until the right one is here.
-      if (near < 0 || !sameShot(near, base)) return
+      if (near < 0) return
       paint(cache.get(near), 1)
-      if (near === base && cache.has(base + 1) && sameShot(base, base + 1) && exact > base) paint(cache.get(base + 1), exact - base)
+      if (before >= 0 && after >= 0 && exact > before) paint(cache.get(after), (exact - before) / (after - before))
       if (phone) {
         fade(rect.y - 1, rect.height * 0.12, 1, 0)
         fade(rect.y + rect.height * 0.8, rect.height * 0.2 + 1, 0, 1)
