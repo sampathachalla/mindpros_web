@@ -22,12 +22,12 @@ import { MIDNIGHT } from '../art/common'
 import ProductStage from '../ProductStage'
 import { PRODUCTS } from '../products'
 import { getProductState } from '../productState'
-import { Display, Kiosk, Phone, Rack, Tablet } from './devices'
+import { ClassroomDesk, Display, Kiosk, MedicalCart, Rack } from './devices'
 import { STATIONS } from './layout'
 import styles from './world.module.css'
 
 const N = PRODUCTS.length
-const DEVICES = [null, Kiosk, Tablet, Rack, Phone]
+const DEVICES = [null, Kiosk, MedicalCart, Rack, ClassroomDesk]
 const BG = '#04080f'
 const SHIFT = 0.2 // the subject sits right of centre, clear of the copy
 // The copy for the small device screens: drawn small (they are a few
