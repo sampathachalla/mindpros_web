@@ -29,6 +29,9 @@ const MIN_TARGET = 44 // px, smallest comfortable touch target
 // `prepare` starts loading that world during the zoom, and the way in waits for it.
 const INSIDE = {
   pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 4, label: 'Go inside the PC' },
+  // The Codex Micro and the DGX Spark open onto their own groups (LCG03, LCG04): direct cuts.
+  codex: { scene: 'section-2', trigger: null, label: 'Explore capabilities' },
+  spark: { scene: 'section-8', trigger: null, label: 'Explore insights and AI' },
   // The products opening has no scrubbed build to play through: a direct cut.
   'monitor-main': { scene: 'P04-C01', trigger: null, label: 'Explore the products', auto: 3 },
   'monitor-left': { scene: 'LCG07', trigger: 'scene:TR_LCG06_to_LCG07', via: 'none', rest: 1.4, seconds: 10.6, label: 'Enter Government', auto: 1, prepare: () => import('../LCG07-Government/story/ready').then((m) => m.askForWorld()) },

@@ -1,0 +1,25 @@
+// P11-C02 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are story seconds.
+export const content = {
+  heading: { shot: '09A', from: 199.4, to: 202.2,
+    label: 'FOCUSED USE CASES',
+    title: 'Start where better information *changes an action.*',
+    body: 'The strongest first use case has a known audience, a bounded information set, a repeated task, and a result the organization can measure.',
+  },
+  cards: [
+    { shot: '09A', label: '01 / KNOWLEDGE',
+      title: 'Enterprise assistants',
+      body: 'Help employees locate approved policies, procedures, technical guidance, and operational answers with citations and escalation paths.',
+      points: ['Approved knowledge sources', 'Source citations and access boundaries', 'Escalation to a human owner'],
+    },
+    { shot: '09B', label: '02 / WORKFLOW',
+      title: 'Service automation',
+      body: 'Classify requests, summarize context, prepare responses, route work, and support next actions inside an existing process.',
+      points: ['Request classification and routing', 'Context-aware response preparation', 'Workflow integration and approvals'],
+    },
+    { shot: '09C', label: '03 / DOCUMENTS',
+      title: 'Document intelligence',
+      body: 'Extract, compare, organize, and review information from forms, contracts, reports, and correspondence with human validation.',
+      points: ['Extraction and structured review', 'Comparison and exception handling', 'Human validation before action'],
+    },
+  ],
+}
