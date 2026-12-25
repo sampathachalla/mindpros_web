@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { createPortal, useFrame } from '@react-three/fiber'
 import { useAnimations, useGLTF } from '@react-three/drei'
 import { LoopOnce, LoopRepeat, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry } from 'three'
+import { Story3DScreen } from './stories3d'
 
 const STORY_ASPECT = 16 / 9
 const DEG = Math.PI / 180
@@ -128,13 +129,16 @@ function StoryScreen({ w, h, texture, on, level = 1, ...props }) {
 
 // A large commercial display on a dual-pole mobile floor stand (castors, media
 // shelf, cable cover). The GLB's origin is the panel centre; its black-glass
-// front sits at z = 0.015, where the live story layer lines up.
-export function Display({ w, texture, on }) {
+// front sits at z = 0.015, where the live story layer lines up. With story3d
+// (stories3d.jsx) the glass shows that 3D story scene instead.
+export function Display({ w, texture, on, story3d = null }) {
   const model = useDeviceModel(w > 2.2 ? GLB.displayOps : GLB.displayStd, '#ffffff', false)
   return (
     <group>
       <primitive object={model} />
-      <StoryScreen w={w} h={w / STORY_ASPECT} texture={texture} on={on} position={[0, 0, 0.0155]} />
+      {story3d
+        ? <Story3DScreen {...story3d} on={on} w={w} h={w / STORY_ASPECT} position={[0, 0, 0.0155]} />
+        : <StoryScreen w={w} h={w / STORY_ASPECT} texture={texture} on={on} position={[0, 0, 0.0155]} />}
     </group>
   )
 }

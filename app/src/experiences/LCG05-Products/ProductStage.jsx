@@ -3,7 +3,8 @@
 // SVG; only the active one is visible. A change to the next or previous
 // product morphs a shared stroke from one product's bridge shape into the
 // other's (TR01–TR04, TR06), a jump of several products uses a light sweep.
-// A product plays its animation once, then only its quiet idle loop.
+// A product plays its animation once, then only its quiet idle loop; in the
+// pinned carousel (scrub) the scroll plays it instead, forwards and back.
 // Reduced motion and pause show still end poses and swap directly.
 import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
@@ -14,7 +15,9 @@ import { getProductState, markPlayed } from './productState'
 const N = PRODUCTS.length
 const BRIDGE = 0.9 // seconds of shape morph between neighbours
 
-export default function ProductStage({ index, active = true, paused = false, reducedMotion = false, className }) {
+// scrub (optional): () => ({ k, p }). The story of product k is then driven by
+// the scroll (p from 0 to 1) instead of playing on a clock, and has no idle loop.
+export default function ProductStage({ index, active = true, paused = false, reducedMotion = false, scrub = null, className }) {
   const uid = `lcg05${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const svgRef = useRef(null)
   const run = useRef({ intros: [], idles: [], shown: -1, tl: null })
@@ -69,6 +72,12 @@ export default function ProductStage({ index, active = true, paused = false, red
     const still = paused || reducedMotion
 
     const play = (i) => {
+      if (scrub && !still) {
+        // The scroll drives it (ticker below); start from the scroll's place.
+        r.cur = null
+        markPlayed(i)
+        return
+      }
       const played = getProductState().played.includes(i)
       if (still || played) {
         r.intros[i].progress(1).pause()
@@ -91,11 +100,26 @@ export default function ProductStage({ index, active = true, paused = false, red
       r.idles[i]?.pause()
     }
 
+    // Scroll-driven story: follow the scroll with a light ease, so a wheel
+    // step glides instead of jumping.
+    const follow = (time, dt) => {
+      if (r.shown < 0) return
+      const { k, p } = scrub()
+      if (k !== r.shown) return
+      const tl = r.intros[k]
+      const cur = r.cur ?? p
+      const next = Math.abs(p - cur) < 0.0005 ? p : cur + (p - cur) * (1 - Math.exp(-dt / 1000 * 9))
+      r.cur = next
+      if (Math.abs(tl.progress() - next) > 1e-5) tl.progress(next).pause()
+    }
+    const driven = scrub && !still
+    if (driven) gsap.ticker.add(follow)
+
     const from = r.shown
     const to = index
     if (from === to) {
       // Resume after pause or after the stage was off screen.
-      if (!still) {
+      if (!still && !driven) {
         if (getProductState().played.includes(to)) r.idles[to].play()
         else r.intros[to].play()
       }
@@ -131,13 +155,14 @@ export default function ProductStage({ index, active = true, paused = false, red
     }
 
     return () => {
+      if (driven) gsap.ticker.remove(follow)
       r.tl?.progress(1)
       r.tl?.kill()
       r.tl = null
       r.intros.forEach((t) => t.pause())
       r.idles.forEach((t) => t.pause())
     }
-  }, [index, active, paused, reducedMotion])
+  }, [index, active, paused, reducedMotion, scrub])
 
   const product = PRODUCTS[index]
   return (

@@ -1,7 +1,7 @@
 // P04-C02 · Five Product Showcase (LCG05). The pinned stage with the live
 // product artwork. Scroll position chooses the product: index = floor(p × 5).
 // Visitors see it only once its manifest is ACTIVE; development always shows it.
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { getGSAP } from '../../../../core/animation/GSAPController'
 import { setActiveScene } from '../../../../core/navigation/SceneManager'
 import { useScene } from '../../../../core/rendering/SceneContext'
@@ -48,13 +48,21 @@ export default function Scene({ children }) {
   useSceneScroll(config.sceneId, ref, pinned ? scrollConfig : unpinnedScrollConfig, pinned)
 
   // Scroll chooses the product, except while Explore details (P04-C04) is open.
+  // In the flat pinned stage the scroll also plays each product's story: it
+  // runs across the first 85 percent of the product's stretch.
+  const pos = useRef(0)
   useEffect(() => {
     if (!pinned) return undefined
     return onProgress(config.sceneId, (p) => {
       if (getProductState().details !== null) return
+      pos.current = p
       setProductState({ index: Math.min(N - 1, Math.floor(p * N)) })
     })
   }, [pinned, config.sceneId])
+  const scrub = useMemo(() => (pinned ? () => {
+    const k = Math.min(N - 1, Math.floor(pos.current * N))
+    return { k, p: Math.min(1, Math.max(0, (pos.current * N - k) / 0.85)) }
+  } : null), [pinned])
 
   // Scroll camera: inside each product's stretch of the pin the camera pushes
   // in by 4.5 percent and rises a little, orbits a few degrees around the
@@ -168,6 +176,7 @@ export default function Scene({ children }) {
           active={active}
           paused={paused}
           reducedMotion={reducedMotion}
+          scrub={scrub}
         />
       )}
       {world && (
