@@ -103,7 +103,7 @@ export const TEXTURES = Object.fromEntries([
   ...['metal_rough', 'metal_normal', 'stone_rough', 'stone_normal', 'ground', 'ground_pool', 'ground_rough', 'sky'].map((name) => [name, `${TEX}v002/tex/${name}.webp`]),
   ...BUILDINGS.map((name) => [name, `${TEX}v003/tex/${name}.webp`]),
 ])
-export const NO_SHADOW = new Set(['rim', 'gold', 'lamp', 'tail', undefined])
+export const NO_SHADOW = new Set(['rim', 'gold', 'lamp', undefined])
 
 const COLOUR = new Set(['ground', 'sky'])
 function setUp(textures) {
@@ -142,11 +142,9 @@ export function Surface({ name }) {
     case 'frame': return <meshStandardMaterial color="#39434f" roughness={0.45} metalness={0.8} />
     case 'suit': return <meshStandardMaterial color="#5f6b7a" roughness={0.46} metalness={0.85} {...metal} normalScale={0.35} />
     case 'sheet': return <meshPhysicalMaterial color="#0a1424" roughness={0.35} metalness={0.4} clearcoat={0.4} />
-    case 'paint': return <meshPhysicalMaterial roughness={0.35} metalness={0.5} clearcoat={1} clearcoatRoughness={0.06} />
     case 'bark': return <meshStandardMaterial color="#2a221c" roughness={0.95} />
     case 'leaf': return <meshStandardMaterial color="#2f4a38" roughness={0.8} side={DOUBLE} />
     case 'lamp': return <meshBasicMaterial color={[2.6, 2.9, 3.2]} />
-    case 'tail': return <meshBasicMaterial color={[1.6, 0.06, 0.04]} />
     case 'gold': return <meshBasicMaterial color={[1.5, 0.78, 0.2]} />
     default: return <meshBasicMaterial color={[0.1, 0.34, 0.56]} />
   }
