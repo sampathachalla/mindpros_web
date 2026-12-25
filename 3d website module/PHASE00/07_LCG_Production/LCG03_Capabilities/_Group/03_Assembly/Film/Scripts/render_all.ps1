@@ -4,7 +4,7 @@ $F = Split-Path $PSScriptRoot
 $B = 'C:\Users\sampa\AppData\Local\Programs\Blender Foundation\Blender 5.3\blender.exe'
 foreach ($s in $Shots.Split(',')) {
   $t0 = Get-Date
-  if ($s -eq 'desk') { & $B -b F:\mindpros\06_Master_Workstation\02_Assembly\MW_P00_Master_v051.blend --factory-startup --python-exit-code 3 -P $PSScriptRoot\desk.py -- $F\Frames all 1280 720 40 *> $F\last_$s.log }
-  else { & $B -b --factory-startup --python-exit-code 3 -P $PSScriptRoot\film.py -- $s $F\Frames all 1280 720 40 *> $F\last_$s.log }
-  "$s exit $LASTEXITCODE, $([int]((Get-Date) - $t0).TotalSeconds) s, $((Get-ChildItem $F\Frames).Count) pictures" | Tee-Object -Append $F\render.log
+  if ($s -eq 'desk') { & $B -b F:\mindpros\06_Master_Workstation\02_Assembly\MW_P00_Master_v051.blend --factory-startup --python-exit-code 3 -P $PSScriptRoot\desk.py -- $F\Frames24 all 1280 720 40 *> $F\last_$s.log }
+  else { & $B -b --factory-startup --python-exit-code 3 -P $PSScriptRoot\film.py -- $s $F\Frames24 all 1280 720 40 *> $F\last_$s.log }
+  "$s exit $LASTEXITCODE, $([int]((Get-Date) - $t0).TotalSeconds) s, $((Get-ChildItem $F\Frames24).Count) pictures" | Tee-Object -Append $F\render.log
 }

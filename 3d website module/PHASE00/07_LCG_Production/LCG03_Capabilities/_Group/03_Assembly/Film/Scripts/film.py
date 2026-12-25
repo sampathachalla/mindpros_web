@@ -1,5 +1,5 @@
 """blender -b --factory-startup --python-exit-code 3 -P film.py -- SHOT OUT_DIR T1,T2|all WIDTH HEIGHT SAMPLES
-Pictures are named by story frame (12 per second) and are never drawn twice. The times on the command line are seconds of the shot."""
+Pictures are named by story frame (24 per second) and are never drawn twice. The times on the command line are seconds of the shot."""
 import importlib
 import os
 import sys
