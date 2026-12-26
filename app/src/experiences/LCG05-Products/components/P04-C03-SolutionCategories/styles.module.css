@@ -71,16 +71,9 @@
   line-height: 1.6;
 }
 
+/* No frame: the film's parts stand straight on the page. */
 .figure {
   margin: 0;
-  border: 1px solid rgb(233 238 248 / 0.1);
-  border-radius: 2px;
-}
-
-.figure > svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 @media (max-width: 900px) {

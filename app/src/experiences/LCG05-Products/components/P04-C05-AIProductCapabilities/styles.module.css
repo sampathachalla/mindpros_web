@@ -30,10 +30,10 @@
   position: relative;
 }
 
-.network {
-  display: block;
-  width: 100%;
-  height: auto;
+/* The film's edges run into the page. */
+.soft {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
 }
 
 .caps {
@@ -65,11 +65,9 @@
   letter-spacing: -0.02em;
 }
 
-.cap > svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.capFilm {
   margin-top: 0.75rem;
+  border-radius: 2px;
 }
 
 @media (max-width: 900px) {

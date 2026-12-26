@@ -8,6 +8,7 @@ import { getProductState, useProductState } from '../../productState'
 import { selectProduct } from '../../selectProduct'
 import styles from './styles.module.css'
 
+const THUMBS = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/thumbs_v001/`
 const SWIPE = 50 // px of horizontal travel that counts as a swipe
 
 export default function Interactions() {
@@ -66,7 +67,7 @@ export default function Interactions() {
           style={{ '--mini': p.art.color.main }}
           onClick={() => selectProduct(config.sceneId, i)}
         >
-          <svg viewBox="0 0 64 64" aria-hidden="true" dangerouslySetInnerHTML={{ __html: p.art.miniature }} />
+          <img src={`${THUMBS}${p.id}.webp`} width="96" height="72" alt="" loading="lazy" />
           <span>{p.name}</span>
         </button>
       ))}
