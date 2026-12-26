@@ -30,14 +30,11 @@ def build():
     studio(floor=False)
     board(560, 420, 21, (90, 20, 0), 330, lambda x, y: -110 < x < 135 and -45 < y < 60, 260)
     for i, x in enumerate(X):         # each mechanism has its own machined bed
-        obj("bed", prism_me(rr(58, 72, 4), 3, M("graphite"), .7), None, None, (x, 8, 0))
-        for dx in (-25, 25):
-            for y in (-24, 40):
-                obj("screw", cyl_me(1.5, .8, M("steel"), 32, .2), None, None, (x + dx, y, 3))
-                obj("hex", cyl_me(.7, .1, M("black"), 6, 0), None, None, (x + dx, y, 3.8))
+        part("plinth", at=(x, 8, 0))
+        text(f"{i + 1:02}", 2.6, M("ink"), None, (x - 21.5, 38.2, 3.02), thick=.02)
     for x in (-40, 26, 92, 158, 236):          # the underside of the keys overhead
-        obj("key", box_me(56, 56, 26, mat("F9_capw", (.36, .37, .39), .5, 0, .05, .08), 4), None, None, (x + 8, 116, 52))
-        obj("stem", box_me(16, 12, 26, surface("RED"), 1), None, None, (x + 8, 116, 28))
+        part("key_under", at=(x + 8, 116, 52), skin={"WHITE": mat("F9_capw", (.36, .37, .39), .5, 0, .05, .08)})
+        part("switch_top", at=(x + 8, 116, 44))
     three = [K.three((x, 4, 8), 74, .8) for x in X]
     doc_l = K.three((*DOC, 34), 110, .75)
     base_l = [[(o, o.data.energy) for o in l] for l in (*three, doc_l)]
@@ -68,6 +65,10 @@ def build():
     # 3 timing
     dials = [part(k, at=(X[2], -8, z0 + 2 + .0 * i)) for i, k in enumerate(("dial_a", "dial_b", "dial_c"))]
     part("dial_hub", at=(X[2], -8, z0 + .8))
+    for q, r, m, step in zip(dials, (14.9, 10.1, 5.4), (31, 24, 12), (5, 4, 3)):         # days, hours, months
+        for v in range(step, m, step):
+            a = 2 * math.pi * v / m
+            text(str(v), 1.5, M("ink"), q, (r * math.sin(a), r * math.cos(a), 2.6), (0, 0, -math.degrees(a)), thick=.03)
     idx = part("dial_index", at=(X[2], -8, z0 + 1))
     # 4 constraints
     part("bed", at=(X[3], -8, z0))
@@ -75,7 +76,7 @@ def build():
     cr = part("carriage", at=(X[3], -8, z0))
     plates = [plate(i) for i in range(4)]
     heads = [part("press", at=(x, 24, 40)) for x in X]
-    rails = [part("rail", at=(DOC[0] + s * 18.9, 30, z0 + 1), turn=(0, 0, 0)) for s in (-1, 1)]
+    rails = [part("rail", at=(DOC[0] + s * 18.9, 56, 0)) for s in (-1, 1)]
     frame = obj("doc", prism_me(rr(50, 74, 3), 2, M("graphite"), .5, holes=[rr(43, 67, 2)]), None, None, (0, 0, 0))
     back = obj("docb", prism_me(rr(47, 71, 2), 1, M("black"), .2), None, None, (0, 0, 0))
     edge = tint(wire("edge", [(x, y, 1.2) for x, y in rr(47, 71, 2.4) + rr(47, 71, 2.4)[:1]], .35, glow("F9_edge", 6)), ICE, 0)

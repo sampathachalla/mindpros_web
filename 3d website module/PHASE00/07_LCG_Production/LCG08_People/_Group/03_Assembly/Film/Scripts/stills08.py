@@ -47,7 +47,7 @@ def cam(pos, aim, angle, stop, focus=None, shift=-.15):
 
 def lens():
     K.studio(floor=False, sky=.003)
-    X.load("WEB-01_v001")
+    X.load("WEB-01_v002")
     X.webcam(1., (0, 0, 0), (90, 0, -80))
     c = (0, 0, 0)
     card((-210, -150, 170), c, (34, 300), 1.5)                        # neutral, front left
@@ -70,7 +70,7 @@ def lensclose():
 
 def owner():
     studio()
-    X.load("WEB-03_v001")
+    X.load("WEB-03_v002")
     X.desk()
     c = (30, -15, 10)
     card((-230, -190, 270), c, (90, 330), 5.2)
@@ -85,7 +85,7 @@ def owner():
 
 def overview():
     K.studio(floor=False, sky=.004)
-    X.load("WEB-03_v001", "WEB-05_v001")
+    X.load("WEB-03_v002", "WEB-05_v002")
     X.observatory()
     c = (0, 0, 20)
     card((-520, -420, 640), c, (180, 700), 20)
@@ -101,7 +101,7 @@ def overview():
 
 def respect():
     studio()
-    X.load("WEB-05_v001")
+    X.load("WEB-05_v002")
     p = X.P("w5_plate", at=(26, 0, 0))
     p.parent = None
     X.clarity(None, (-52, 0, 1.6))
@@ -123,7 +123,7 @@ def respect():
 
 def vault():
     studio()
-    X.load("WEB-05_v001")
+    X.load("WEB-05_v002")
     X.P("w6_housing", at=(-86, 0, 0))
     X.delivery(None, (-43, 0, 1.6))
     X.security(None, (0, 0, 1.6))

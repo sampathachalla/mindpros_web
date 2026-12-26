@@ -1,0 +1,54 @@
+units("mm")
+# ELEC-01 electronics for the LCG03/04 film, v001: laptop body, business system box, power unit, fan guard, plugs, screws.
+# x right, fronts face -y, z up, origin at the bottom centre of each thing. Our own design, no maker's model.
+
+# laptop body 300 x 205, deck at z = 10; keyboard well, touchpad seat, speaker holes, ports, hinge seats
+_lp = box(300,205,9) | bevel(vertical,9,segs=10) | bevel(top_rim,0.8,segs=3) | move(0,0,5.5)
+_lp2 = _lp | cut(box(273.6,88.4,2) | move(0,34.6,9.4)) | cut(box(106,62,0.7) | move(0,-55,9.95)) | cut(box(44,4,1.4) | move(0,-102.2,9.6))
+_lp3 = _lp2 | cut([cyl(0.6,2,segs=10) | move(-129+3*(i%87),85+3*(i//87),10) for i in range(174)]) | cut([box(46,9,7) | move(95*(1-2*i),100,9) for i in range(2)])
+lp_body = _lp3 | cut([box(8,9,3.2) | move(-150,60-16*i,5.6) for i in range(2)]) | cut(box(8,13,5) | move(150,58,5.6)) | cut(cyl(1.8,8,segs=32,axis=x) | move(150,38,5.6)) | mat("GRAPHITE")
+lp_port = [box(3,7.6,1.2) | move(-147.6,60-16*i,5.6) for i in range(2)] | mat("STEEL")
+lp_usb = box(3,11,1.6) | move(147.4,58,6.6) | mat("STEEL")
+lp_pad = box(105,61,0.5) | bevel(vertical,3,segs=6) | bevel(top_rim,0.15) | move(0,-55,9.86) | mat("SHELL")
+lp_foot = [cyl(5,1.2,segs=40) | bevel(all,0.3) | move(128*(1-2*(i%2)),84*(1-2*(i//2)),0.6) for i in range(4)] | mat("RUBBER")
+lp_hinge = [cyl(2.7,40,segs=48,axis=x) | bevel(all,0.4) | move(95*(1-2*i),99.5,10.4) for i in range(2)] | mat("DARK_STEEL")
+
+# business system 190 x 150 x 70: front recess for the name, air slots, side slots, lid seam, port seat at the back
+_sy = box(190,150,66) | bevel(vertical,10,segs=10) | bevel(top_rim,2.4,segs=4) | move(0,0,37)
+_seam = box(171.4,131.4,1.4) | cut(box(170,130,3)) | move(0,0,70)
+_sy2 = _sy | cut(_seam) | cut(box(150,3,40) | move(0,-75,43)) | cut([box(1.9,9,9) | move(-78+4*i,-75,16.5) for i in range(40)])
+sy_body = _sy2 | cut([box(8,84,1.8) | move(-95,0,20+5*i) for i in range(8)]) | cut([box(8,84,1.8) | move(95,0,20+5*i) for i in range(8)]) | cut(box(196,156,0.8) | cut(box(187.6,147.6,3)) | move(0,0,10)) | mat("SHELL")
+sy_edge = box(151.6,1,41.6) | cut(box(149.4,3,39.4)) | move(0,-75.1,43) | mat("ALU")
+sy_foot = [cyl(9,5,segs=48) | bevel(all,0.6) | move(74*(1-2*(i%2)),54*(1-2*(i//2)),2.5) for i in range(4)] | mat("RUBBER")
+# round metal connector at the back: flange and plug, axis along y, origin where the flange meets the wall
+sy_flange = box(32,3,32) | bevel(all,0.8,segs=2) | cut(cyl(9.4,6,segs=64,axis=y)) | move(0,1.5,0) | mat("DARK_STEEL")
+sy_collar = cyl(10.4,13,segs=72,axis=y) | bevel(all,0.8,segs=2) | cut([box(0.8,9,1.1) | move(10.4,0,0) | rot(0,12*i,0) for i in range(30)]) | move(0,9,0) | mat("ALU")
+sy_boot = [cyl(8-0.55*i,2.1,segs=48,axis=y) | bevel(all,0.45) | move(0,16.4+2.3*i,0) for i in range(6)] | mat("RUBBER")
+sy_boot_core = cyl(4.9,14,segs=40,axis=y) | move(0,22,0) | mat("BLACK")
+
+# power unit 120 x 56 x 30: name on the front, breaker and meter on top, two outlets at the back
+_pw = box(120,56,28) | bevel(vertical,5,segs=6) | bevel(top_rim,1.4,segs=3) | move(0,0,16)
+pw_body = _pw | cut(box(106,3,22) | move(0,-28,13.5)) | cut([box(2,30,3) | move(-50+5*i,4,30) for i in range(9)]) | cut(box(36,24,3) | move(34,4,30)) | cut([box(18,4,19) | move(-10+20*i,28,14) for i in range(2)]) | mat("SHELL")
+pw_front = box(120.6,1.4,2.2) | bevel(all,0.4) | move(0,-28,3.4) | mat("ALU")
+pw_foot = [cyl(5,2.4,segs=32) | move(48*(1-2*(i%2)),18*(1-2*(i//2)),1.2) for i in range(4)] | mat("RUBBER")
+pw_breaker = [box(9,18,4) | bevel(all,0.6) | cut(box(4.6,9,3) | move(0,0,1.6)) | move(24+10*i,4,29.4) for i in range(3)] | mat("BLACK")
+pw_toggle = [box(4,4.6,4.4) | bevel(all,0.7,segs=2) | rot(18,0,0) | move(24+10*i,5.6,31.6) for i in range(3)] | mat("STEEL")
+pw_outlet = [box(17,2,18) | bevel(all,0.5) | cut([box(1.6,6,4) | move(-4+4*k,0,1.5-3*(k%2)) for k in range(3)]) | move(-10+20*i,27.4,14) for i in range(2)] | mat("BLACK")
+# power plug: goes into the outlet, cable leaves towards +y
+pl_body = box(15.4,14,12) | bevel(all,2,segs=4) | cut([box(17,0.8,1) | move(0,-2+2.4*i,6) for i in range(3)]) | move(0,7,0) | mat("BLACK")
+pl_boot = [cyl(4.8-0.25*i,1.5,segs=32,axis=y) | bevel(all,0.35) | move(0,14.6+1.7*i,0) for i in range(5)] | mat("RUBBER")
+
+# network plug and its port, origin at the front of the port, cable leaves towards -y
+nt_port = box(15.6,4,14) | bevel(all,0.6,segs=2) | cut(box(12.2,6,9) | move(0,0,-0.6)) | move(0,-2,0) | mat("STEEL")
+nt_plug = box(11.4,13,7.8) | bevel(all,0.5) | cut([box(0.55,5,1) | move(-3.85+1.1*i,4.6,3.9) for i in range(8)]) | move(0,-6.4,-0.6) | mat("GRAPHITE")
+nt_clip = box(5.4,11,0.9) | bevel(all,0.3) | rot(-9,0,0) | move(0,-9.5,4.7) | mat("BLUE")
+nt_boot = [cyl(4.1-0.2*i,1.7,segs=32,axis=y) | bevel(all,0.35) | move(0,-13.8-1.9*i,-0.6) for i in range(5)] | mat("BLUE")
+
+# wire guard of a fan, axis along y
+_ring = pipe(17.6,16.6,0.9,segs=72) | bevel(all,0.25)
+fg_rings = [pipe(17.6-4.3*i,16.7-4.3*i,0.9,segs=72) | rot(90,0,0) for i in range(4)] | mat("STEEL")
+fg_bars = [box(36.6,0.8,1) | bevel(all,0.25) | rot(0,45+90*i,0) | move(0,0.7,0) for i in range(2)] | mat("STEEL")
+
+# socket screw, 6 mm head, lying on z = 0
+hw_screw = cyl(3,1.4,segs=40) | bevel(all,0.3,segs=2) | cut(cyl(1.55,2,segs=6) | move(0,0,1)) | move(0,0,0.7) | mat("STEEL")
+hw_washer = pipe(4.2,2.9,0.5,segs=40) | move(0,0,0.25) | mat("DARK_STEEL")

@@ -63,7 +63,7 @@ def phone():
     e = seat("F1")
     d = [part("diaphragm", e, (s * 4.4, 0, 0), (0, 0, 90 * s)) for s in (-1, 1)]
     w = [ring_wave(e, ICE) for _ in range(5)]
-    r = part("phone", e, (0, 0, 0), old=True, size=12.5, skin={"STONE": M("shell")})
+    r = part("phone", e, (0, 0, 0), skin={"STONE": M("shell"), "DARK": M("black")})
     lamp_of(r, 0, ICE)
     base = r.location.copy()
 
@@ -146,7 +146,7 @@ def printed(parent, w, h, photo=True, rows=6):
 
 def government():
     e = seat("F3")
-    st, co, ro = (part(k, e, old=True, size=14) for k in ("gov_steps", "gov_columns", "gov_roof"))
+    st, co, ro = (part(k, e) for k in ("gov_steps", "gov_columns", "gov_roof"))
     doc = printed(e, 2.6, 3.5, False, 3)
     for q in doc.children:
         q.scale.z = 1

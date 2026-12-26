@@ -1,0 +1,99 @@
+units("mm")
+# LCG05 P04-C02 · AN04 eDataPROS story scene, v001 (draft, live 3D).
+# "From Data to Intelligence": a database, a storage unit, a spreadsheet panel
+# and an enterprise server release data particles; a processing core rises and
+# draws them in; they come out as sorted blocks that grow into bar charts while
+# a trend line and a gauge fill on the wall; a hidden pattern lights up.
+# The particles, trend line, gauge and pattern line are made in build_story_glb.py.
+# Origin: table top centre. Z up, front = -Y (glTF: front = +Z).
+
+story_table = box(3600, 2400, 40) | align_z0(-40) | move(0, 200, 0) | cut(box(260, 260, 60), at=(0, 60, -20)) | mat("MP_Desk")
+
+# --- database (back left) ------------------------------------------------------------
+db_root = cyl(120, 14, segs=48) | align_z0(0) | move(-600, 280, 0) | mat("MP_Alu")
+db_discs = [cyl(110, 50, segs=48) | bevel(top_rim, 6, segs=2) | align_z0(20 + 62 * i) | move(-600, 280, 0) for i in range(3)] | mat("MP_SpaceGrey")
+db_rings = [cyl(112, 6, segs=48) | align_z0(70 + 62 * i) | move(-600, 280, 0) for i in range(3)] | mat("MP_Glow_A")
+
+# --- storage unit (back right) ----------------------------------------------------------
+nas_root = box(260, 220, 200) | bevel(vertical, 16, segs=3) | bevel(top_rim, 6, segs=2) | align_z0(0) | move(600, 280, 0) | mat("MP_SpaceGrey")
+nas_bays = [box(52, 4, 150) | move(510 + 60 * i, 168, 105) for i in range(4)] | mat("MP_BlackGlass")
+nas_leds = [box(30, 2, 4) | move(510 + 60 * i, 165.5, 160) for i in range(4)] | mat("MP_Glow_B")
+
+# --- spreadsheet panel (front left) -------------------------------------------------------
+sheet_root = box(300, 200, 12) | bevel(vertical, 10, segs=3) | align_z0(0) | move(-600, -220, 0) | mat("MP_Alu")
+sheet_panel = box(300, 20, 200) | bevel(all, 8, segs=2) | rot(-20, 0, 0) | move(-600, -200, 106) | mat("MP_SpaceGrey")
+sheet_cells = [box(40, 2, 24) | move(-110 + 44 * (i % 6), -11, 60 - 30 * (i // 6)) | rot(-20, 0, 0) | move(-600, -200, 106) for i in range(24)] | mat("MP_Glow_C")
+
+# --- enterprise server (front right) -------------------------------------------------------
+ent_root = box(160, 280, 320) | bevel(vertical, 12, segs=3) | bevel(top_rim, 4, segs=2) | align_z0(0) | move(620, -200, 0) | mat("MP_SpaceGrey")
+ent_front = box(140, 2, 290) | move(620, -341, 165) | mat("MP_BlackGlass")
+ent_leds = [box(60, 2, 4) | move(620, -343, 60 + 40 * i) for i in range(6)] | mat("MP_Glow_D")
+
+# --- processing core (rises from the slot) ---------------------------------------------------
+core_base = box(220, 220, 200) | bevel(vertical, 20, segs=4) | bevel(top_rim, 6, segs=2) | align_z0(-20) | move(0, 60, 0) | mat("MP_Alu")
+core_housing = cyl(90, 150, segs=48) | align_z0(180) | move(0, 60, 0) | mat("MP_Glass")
+core_glow = box(80, 80, 80) | bevel(all, 10, segs=3) | move(0, 60, 255) | mat("MP_Accent")
+core_cap = cyl(96, 14, segs=48) | bevel(top_rim, 4, segs=2) | align_z0(330) | move(0, 60, 0) | mat("MP_SpaceGrey")
+
+# --- trend wall (back centre) ---------------------------------------------------------------
+trend_base = box(760, 80, 30) | bevel(vertical, 16, segs=3) | align_z0(0) | move(0, 540, 0) | mat("MP_Alu")
+trend_panel = box(720, 24, 260) | bevel(all, 8, segs=3) | align_z0(30) | move(0, 540, 0) | mat("MP_SpaceGrey")
+trend_glass = box(696, 2, 236) | move(0, 527, 160) | mat("MP_BlackGlass")
+trend_axes = [box(520, 2, 2) | move(-60, 525.5, 70), box(2, 2, 180) | move(-320, 525.5, 160)] | mat("MP_Track")
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+slot_trim = trimz(0, 60, 260, 260, 11, 2.4) | mat("MP_SpaceGrey")
+slot_screws = [cyl(3.4, 1, segs=12) | align_z0(2.2) | move((i % 2 * 2 - 1) * 135.5, 60 + (i // 2 * 2 - 1) * 135.5, 0) for i in range(4)] | mat("MP_Alu")
+
+db_slots = [box(34, 4, 26) | bevel(all, 1.4, segs=1) | move(0, -109.4, 0) | rot(0, 0, -72 + 24 * (i % 7)) | move(-600, 280, 45 + 62 * (i // 7)) for i in range(21)] | mat("MP_BlackGlass")
+db_handles = [box(18, 3, 4) | bevel(all, 1, segs=1) | move(0, -112, 6) | rot(0, 0, -72 + 24 * (i % 7)) | move(-600, 280, 45 + 62 * (i // 7)) for i in range(21)] | mat("MP_Alu")
+db_leds = [box(4, 2, 3) | move(-9, -112, -7) | rot(0, 0, -72 + 24 * (i % 7)) | move(-600, 280, 45 + 62 * (i // 7)) for i in range(21)] | mat("MP_Glow_A")
+db_top = [discringz(92, 4, 3) | move(-600, 280, 195), discringz(60, 3, 3) | move(-600, 280, 195), cyl(24, 6, segs=36) | bevel(top_rim, 2, segs=1) | align_z0(193) | move(-600, 280, 0)] | mat("MP_Alu")
+db_bolts = ([cyl(5, 4, segs=6) | align_z0(193) | move(76, 0, 0) | rot(0, 0, 60 * i) | move(-600, 280, 0) for i in range(6)] + [scz(113, 0, 13, 3.4) | rot(0, 0, 22.5 + 45 * i) | move(-600, 280, 0) for i in range(8)]) | mat("MP_SpaceGrey")
+db_glands = [discringz(11, 5, 4) | move(-560 + 24 * i, 440, 1.5) for i in range(2)] | mat("MP_Alu")
+db_cable = [tube([(-560 + 24 * i, 392, 30), (-560 + 24 * i, 420, 28), (-560 + 24 * i, 438, 14), (-560 + 24 * i, 440, -8)], r=4) for i in range(2)] | mat("MP_Ink")
+
+nas_frame = [framey(238, 152, 3, 4) | move(600, 168.6, 105)] | mat("MP_Alu")
+nas_handles = [box(8, 6, 70) | bevel(all, 2, segs=2) | move(528 + 60 * i, 164, 80) for i in range(4)] | mat("MP_Alu")
+nas_grilles = [box(26, 1, 2.4) | move(503 + 60 * (i % 4), 165.6, 44 + 7 * (i // 4)) for i in range(56)] | mat("MP_Track")
+nas_panel = ([cyl(6, 3, segs=24, axis=y) | move(706, 169, 16), box(14, 2, 7) | move(684, 169.4, 16)] + [scr(488, 169.4, 16, 3)]) | mat("MP_Alu")
+nas_top_vents = [box(150, 3, 1) | align_z0(199.6) | move(600, 230 + 9 * i, 0) for i in range(12)] | mat("MP_Ink")
+nas_feet = [cyl(14, 6, segs=20) | align_z0(-2) | move(600 + (i % 2 * 2 - 1) * 105, 280 + (i // 2 * 2 - 1) * 85, 0) for i in range(4)] | mat("MP_Ink")
+nas_gland = discringz(12, 6, 4) | move(640, 440, 1.5) | mat("MP_Alu")
+nas_cable = tube([(640, 388, 40), (640, 420, 38), (640, 438, 20), (640, 440, -8)], r=4) | mat("MP_Ink")
+
+sheet_frame = framey(286, 186, 2.4, 3) | move(0, -9.6, 0) | rot(-20, 0, 0) | move(-600, -200, 106) | mat("MP_Alu")
+sheet_glass = box(286, 1, 186) | move(0, -10, 0) | rot(-20, 0, 0) | move(-600, -200, 106) | mat("MP_BlackGlass")
+sheet_heads = [box(40, 2, 9) | move(-110 + 44 * i, -11, 82) | rot(-20, 0, 0) | move(-600, -200, 106) for i in range(6)] | mat("MP_Track")
+sheet_values = [box(16 + 6 * (i * 7 % 3), 1, 3) | move(-114 + 44 * (i % 6), -12.4, 60 - 30 * (i // 6)) | rot(-20, 0, 0) | move(-600, -200, 106) for i in range(24)] | mat("MP_White")
+sheet_tabs = [box(34, 2, 7) | move(-112 + 40 * i, -11, -84) | rot(-20, 0, 0) | move(-600, -200, 106) for i in range(3)] | mat("MP_Track")
+sheet_stand = ([box(120, 14, 150) | bevel(all, 3, segs=1) | rot(16, 0, 0) | move(-600, -150, 82), cyl(9, 140, segs=20, axis=x) | move(-600, -182, 150)] + [scz(-600 + (i % 2 * 2 - 1) * 136, -220 + (i // 2 * 2 - 1) * 86, 11, 5) for i in range(4)]) | mat("MP_SpaceGrey")
+
+ent_frame = framey(140, 290, 3, 4) | move(620, -340.6, 165) | mat("MP_Alu")
+ent_grille = [box(120, 1, 2) | move(620, -342.4, 46 + 6.6 * i) for i in range(36)] | mat("MP_Track")
+ent_blades = [box(126, 2, 2.4) | move(620, -342.8, 80 + 40 * i) for i in range(5)] | mat("MP_Alu")
+ent_handles = [box(6, 12, 40) | bevel(all, 2.4, segs=2) | move(620 + s * 60, -346, 285) for s in [-1, 1]] | mat("MP_Alu")
+ent_power = [cyl(6, 3, segs=24, axis=y) | move(620, -343, 292)] | mat("MP_Glow_D")
+ent_side = [box(1.4, 150, 3) | move(620 + (i % 2 * 2 - 1) * 80, -170, 90 + 12 * (i // 2)) for i in range(28)] | mat("MP_Ink")
+ent_top = ([scz(620 + (i % 2 * 2 - 1) * 66, -200 + (i // 2 * 2 - 1) * 126, 319, 4) for i in range(4)] + [box(100, 14, 5) | bevel(all, 2, segs=2) | align_z0(319) | move(620, -140, 0)]) | mat("MP_Alu")
+ent_feet = [cyl(13, 6, segs=20) | align_z0(-2) | move(620 + (i % 2 * 2 - 1) * 62, -200 + (i // 2 * 2 - 1) * 120, 0) for i in range(4)] | mat("MP_Ink")
+
+core_rods = [cyl(5, 152, segs=18) | align_z0(179) | move(99, 0, 0) | rot(0, 0, 45 + 90 * i) | move(0, 60, 0) for i in range(4)] | mat("MP_Alu")
+core_rings = [discringz(106, 14, 7) | bevel(all, 1.5, segs=1) | move(0, 60, z) for z in [186, 328]] | mat("MP_SpaceGrey")
+core_nuts = [cyl(9, 6, segs=6) | align_z0(189) | move(99, 0, 0) | rot(0, 0, 45 + 90 * i) | move(0, 60, 0) for i in range(4)] | mat("MP_SpaceGrey")
+core_posts = [cyl(12, 30, segs=24) | align_z0(180) | move(0, 60, 0), cyl(12, 30, segs=24) | align_z0(301) | move(0, 60, 0)] | mat("MP_Alu")
+core_fins = [box(150, 3, 3) | move(0, -50.6, 40 + 9 * i) for i in range(12)] | mat("MP_SpaceGrey")
+core_ports = [box(22, 4, 14) | bevel(all, 1.4, segs=1) | move(-54 + 36 * i, -50.6, 20) for i in range(4)] | mat("MP_BlackGlass")
+core_cap_vents = [box(3, 34, 1.4) | move(0, 52, 0) | rot(0, 0, 20 * i) | move(0, 60, 344.4) for i in range(18)] | mat("MP_Track")
+
+trend_frame = framey(696, 236, 3, 4) | move(0, 527, 160) | mat("MP_Alu")
+trend_grid = ([box(520, 0.8, 0.8) | move(-60, 525.8, 105 + 35 * i) for i in range(5)] + [box(2, 1, 6) | move(-300 + 500 * i / 9, 525.6, 66) for i in range(10)] + [box(12, 1, 3) | move(-332, 525.6, 72 + 35 * i) for i in range(6)]) | mat("MP_Track")
+trend_title = [box(120, 1, 6) | move(-258, 525.6, 264), box(60, 1, 4) | move(260, 525.6, 246), box(30, 1, 8) | move(260, 525.6, 160)] | mat("MP_Track")
+trend_screws = ([scr((i % 2 * 2 - 1) * 354, 527.4, 160 + (i // 2 * 2 - 1) * 123, 2.6) for i in range(4)] + [scz(s * 350, 512, 29, 5) for s in [-1, 1]]) | mat("MP_SpaceGrey")

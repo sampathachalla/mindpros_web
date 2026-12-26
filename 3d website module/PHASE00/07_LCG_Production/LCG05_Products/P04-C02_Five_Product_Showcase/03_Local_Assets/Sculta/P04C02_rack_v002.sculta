@@ -1,0 +1,99 @@
+units("mm")
+# LCG05 P04-C02 · eDataPROS 42U server cabinet (600 x 1000 x 2000), v001 (draft).
+# Frame with side panels and levelling feet, 19" rails with square holes, patch panel with
+# patch cables into a 48-port switch, seven 2U servers (24 drive caddies each), one 2U server
+# that slides out on its rails (Blender keyframes), a 4U storage shelf, a 2U UPS, blanking plates.
+# Origin: floor, cabinet centre. Z up, front = -Y (glTF: front = +Z). 1U = 44.45 mm, U1 at z 80.
+def uz(n) = 80 + (n - 1) * 44.45
+def plate(n, u) = box(482.6, 6, u * 44.45 - 0.8) | align_z0(uz(n) + 0.4) | move(0, -433, 0)
+def chassis(n, u) = box(440, 760, u * 44.45 - 0.8) | align_z0(uz(n) + 0.4) | move(0, -50, 0)
+# 2U server numbers 21, 23, 25, 29, 31, 33, 35 (27 is the sliding one): n(m) for m = 0..6
+def srv(m) = 21 + 2 * (m + min(1, floor(m / 3)))
+
+# --- cabinet -------------------------------------------------------------
+rack_frame = ([box(40, 40, 1880) | align_z0(60) | move((i % 2 * 2 - 1) * 280, (i // 2 * 2 - 1) * 480, 0) for i in range(4)] + [box(600, 1000, 40) | bevel(top_rim, 4, segs=1) | align_z0(1940), box(600, 1000, 40) | align_z0(20)]) | mat("MP_Powder")
+rack_sides = [box(8, 920, 1880) | align_z0(60) | move(s * 296, 0, 0) for s in [-1, 1]] | mat("MP_Powder")
+rack_feet = [cyl(22, 20, segs=24) | align_z0(0) | move((i % 2 * 2 - 1) * 250, (i // 2 * 2 - 1) * 440, 0) for i in range(4)] | mat("MP_SpaceGrey")
+_hole = box(9.5, 20, 9.5)
+rack_rails = [box(16, 15, 1880) | align_z0(60) | move(s * 241, -422.5, 0) for s in [-1, 1]] | cut(_hole, at=[((i % 2 * 2 - 1) * 241, -422.5, uz(1 + floor(i / 6)) + 6.35 + 15.875 * (floor(i / 2) % 3)) for i in range(252)]) | mat("MP_Alu")
+rack_rails_rear = [box(16, 15, 1880) | align_z0(60) | move(s * 241, 380, 0) for s in [-1, 1]] | mat("MP_Alu")
+
+# --- network: patch panel (U41), cable manager (U40), switch (U39) -------
+rack_patch = box(482.6, 40, 43.6) | align_z0(uz(41) + 0.4) | move(0, -416, 0) | cut(box(11.5, 12, 10), at=[(-200 + 17.4 * i, -436, uz(41) + 22) for i in range(24)]) | mat("MP_Powder")
+rack_manager = box(482.6, 60, 43.6) | align_z0(uz(40) + 0.4) | move(0, -406, 0) | cut(box(420, 30, 26), at=(0, -436, uz(40) + 22)) | mat("MP_Powder")
+rack_switch = [chassis(39, 1) | move(0, 140, 0) | scale(1, 0.4, 1), plate(39, 1)] | mat("MP_SpaceGrey")
+rack_switch_ports = [box(12, 2, 9.5) | move(-200 + 16.6 * (i % 24), -436.5, uz(39) + 15 + 14 * floor(i / 24)) for i in range(48)] | mat("MP_Speaker")
+rack_boots_blue = ([box(11, 14, 9) | move(-200 + 17.4 * (2 * i), -440, uz(41) + 22) for i in range(6)] + [box(11.5, 14, 9) | move(-200 + 16.6 * (2 * i), -440, uz(39) + 29) for i in range(6)]) | mat("MP_Cable_Blue")
+rack_boots_yellow = ([box(11, 14, 9) | move(-200 + 17.4 * (2 * i + 13), -440, uz(41) + 22) for i in range(5)] + [box(11.5, 14, 9) | move(-200 + 16.6 * (2 * i + 13), -440, uz(39) + 29) for i in range(5)]) | mat("MP_Cable_Yellow")
+def cable(xa, xb) = tube([(xa, -446, uz(41) + 22), (xa, -462, uz(41) + 16), (xa + (xb - xa) * 0.3, -474, uz(40) + 30), (xb - (xb - xa) * 0.3, -474, uz(40) + 12), (xb, -462, uz(39) + 34), (xb, -446, uz(39) + 29)], r=2.8)
+rack_cables_blue = [cable(-200 + 17.4 * (2 * i), -200 + 16.6 * (2 * i)) for i in range(6)] | mat("MP_Cable_Blue")
+rack_cables_yellow = [cable(-200 + 17.4 * (2 * i + 13), -200 + 16.6 * (2 * i + 13)) for i in range(5)] | mat("MP_Cable_Yellow")
+rack_switch_leds = [box(2.5, 1, 2.5) | move(-200 + 16.6 * i, -437, uz(39) + 6) for i in range(24)] | mat("MP_LED_Status")
+
+# --- seven static 2U servers ----------------------------------------------
+rack_servers = ([chassis(srv(m), 2) for m in range(7)] + [plate(srv(m), 2) for m in range(7)]) | mat("MP_SpaceGrey")
+rack_caddies = [box(15, 4, 74) | move(-186.3 + 16.2 * (i % 24), -438, uz(srv(floor(i / 24))) + 44.45) for i in range(168)] | mat("MP_Caddy")
+rack_leds = [box(3, 1, 3) | move(-186.3 + 16.2 * (i % 24), -440.5, uz(srv(floor(i / 24))) + 12) for i in range(168)] | mat("MP_LED_Status")
+rack_handles = [box(18, 20, 60) | bevel(all, 4, segs=1) | move((i % 2 * 2 - 1) * 228, -446, uz(srv(floor(i / 2))) + 44.45) for i in range(14)] | mat("MP_Alu")
+rack_accent = [box(4, 1, 4) | move(212, -436.5, uz(srv(m)) + 70) for m in range(7)] | mat("MP_LED_Accent")
+
+# --- the sliding 2U server (U27), moved as one group in Blender ------------
+rack_pull_chassis = [chassis(27, 2) | cut(box(320, 10, 10), at=[(0, -330 + 50 * i, uz(27) + 88) for i in range(12)]), plate(27, 2)] | mat("MP_SpaceGrey")
+rack_pull_caddies = [box(15, 4, 74) | move(-186.3 + 16.2 * i, -438, uz(27) + 44.45) for i in range(24)] | mat("MP_Caddy")
+rack_pull_leds = [box(3, 1, 3) | move(-186.3 + 16.2 * i, -440.5, uz(27) + 12) for i in range(24)] | mat("MP_LED_Status")
+rack_pull_handles = [box(18, 20, 60) | bevel(all, 4, segs=1) | move(s * 228, -446, uz(27) + 44.45) for s in [-1, 1]] | mat("MP_Alu")
+rack_pull_accent = box(4, 1, 4) | move(212, -436.5, uz(27) + 70) | mat("MP_LED_Accent")
+rack_pull_rails = [box(6, 720, 30) | move(s * 223, -60, uz(27) + 44.45) for s in [-1, 1]] | mat("MP_Alu")
+rack_slide_outer = [box(8, 820, 36) | move(s * 230, -20, uz(27) + 44.45) for s in [-1, 1]] | mat("MP_Powder")
+
+# --- storage shelf (U16-19, 12 large bays) and UPS (U3-4) -----------------
+rack_storage = [chassis(16, 4), plate(16, 4)] | mat("MP_SpaceGrey")
+rack_storage_bays = [box(100, 4, 40) | move(-165 + 110 * (i % 4), -438, uz(16) + 27 + 44 * floor(i / 4)) for i in range(12)] | mat("MP_Caddy")
+rack_storage_leds = [box(3, 1, 3) | move(-205 + 110 * (i % 4), -440.5, uz(16) + 27 + 44 * floor(i / 4)) for i in range(12)] | mat("MP_LED_Status")
+rack_ups = [chassis(3, 2), plate(3, 2) | cut(box(8, 10, 60), at=[(-200 + 14 * i, -436, uz(3) + 44) for i in range(18)])] | mat("MP_SpaceGrey")
+rack_ups_lcd = box(70, 2, 28) | move(150, -437, uz(3) + 50) | mat("MP_BlackGlass")
+rack_ups_led = box(4, 1, 4) | move(150, -437, uz(3) + 24) | mat("MP_LED_Accent")
+
+# --- blanking plates: U5-15, U37-38, U42 ----------------------------------
+rack_blanks = [box(482.6, 3, 43.6) | align_z0(uz(n) + 0.4) | move(0, -434.5, 0) for n in [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 37, 38, 42]] | mat("MP_Powder")
+
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+def ear(i) = scr((i % 2 * 2 - 1) * 233, -437, uz(srv(i // 4)) + 44.45 + (i // 2 % 2 * 2 - 1) * 37.5, 3.6)
+rack_screws = ([ear(i) for i in range(28)] + [scr((i % 2 * 2 - 1) * 233, -437, uz(41 - i // 2) + 22, 3.6) for i in range(6)] + [scr((i % 2 * 2 - 1) * 233, -437, uz(16) + 24 + 43 * (i // 2), 3.6) for i in range(8)] + [scr((i % 2 * 2 - 1) * 233, -437, uz(3) + 12 + 64 * (i // 2), 3.6) for i in range(4)]) | mat("MP_Alu")
+rack_blank_screws = [scr((i % 2 * 2 - 1) * 233, -436.6, uz(5 + i // 2) + 22, 3.6) for i in range(22)] | mat("MP_Alu")
+rack_blank_vents = [box(52, 1, 3.4) | move(-168 + 56 * (i % 7), -436.3, 80 + (5 + 2 * (i // 7 // 3)) * 44.45 + 13 + 9 * (i // 7 % 3)) for i in range(105)] | mat("MP_Speaker")
+rack_latches = [box(9, 3, 12) | bevel(top_rim, 1, segs=1) | move(-186.3 + 16.2 * (i % 24), -440.8, 80 + (20 + 2 * (i // 24 + min(1, i // 72))) * 44.45 + 70) for i in range(168)] | mat("MP_Alu")
+rack_grilles = [box(10, 1, 28) | move(-186.3 + 16.2 * (i % 24), -440.3, 80 + (20 + 2 * (i // 24 + min(1, i // 72))) * 44.45 + 40) for i in range(168)] | mat("MP_Speaker")
+rack_patch_labels = [box(12.5, 1, 4) | move(-200 + 17.4 * i, -436.4, uz(41) + 34) for i in range(24)] | mat("MP_Badge")
+rack_patch_ports = [box(10, 1, 8.6) | move(-200 + 17.4 * i, -431, uz(41) + 22) for i in range(24)] | mat("MP_Speaker")
+rack_fingers = [box(5, 34, 5) | bevel(all, 1.2, segs=1) | move(-198 + 36 * (i % 12), -452, uz(40) + 5 + 34 * (i // 12)) for i in range(24)] | mat("MP_Powder")
+rack_switch_sfp = [box(16, 2, 11) | move(204 + 0 * i, -436.6, uz(39) + 14 + 15 * i) for i in range(2)] | mat("MP_Alu")
+rack_storage_latches = [box(34, 3, 7) | bevel(all, 1, segs=1) | move(-148 + 110 * (i % 4), -441, uz(16) + 27 + 44 * floor(i / 4)) for i in range(12)] | mat("MP_Alu")
+rack_storage_grilles = [box(2, 1, 26) | move(-196 + 110 * (i % 4) + 6 * (i // 12), -440.4, uz(16) + 27 + 44 * (floor(i / 4) % 3)) for i in range(48)] | mat("MP_Speaker")
+rack_ups_buttons = [cyl(5, 3, segs=20, axis=y) | move(196 + 0 * i, -437, uz(3) + 34 + 22 * i) for i in range(2)] | mat("MP_Alu")
+rack_ups_text = [box(44 - 12 * i, 0.6, 3) | move(140 - 6 * i, -438.3, uz(3) + 57 - 7 * i) for i in range(3)] | mat("MP_LED_Status")
+rack_top_vents = [box(4, 300, 2) | align_z0(1979.5) | move(-210 + 14 * i, -180, 0) for i in range(31)] | mat("MP_Speaker")
+rack_top_glands = [cyl(34, 5, segs=32) | align_z0(1979) | move(-150 + 150 * i, 330, 0) for i in range(3)] | mat("MP_Rubber")
+rack_top_bolts = [cyl(9, 7, segs=6) | align_z0(1979) | move((i % 2 * 2 - 1) * 280, (i // 2 * 2 - 1) * 480, 0) for i in range(4)] | mat("MP_Alu")
+rack_side_latches = [box(4, 26, 70) | bevel(all, 1.5, segs=1) | move((i % 2 * 2 - 1) * 301, (i // 2 % 2 * 2 - 1) * 400, 420 + 1160 * (i // 4)) for i in range(8)] | mat("MP_SpaceGrey")
+rack_side_seams = [box(1, 900, 3) | move(s * 300.3, 0, 1000) for s in [-1, 1]] | mat("MP_Speaker")
+rack_casters = [cyl(26, 22, segs=24, axis=x) | move((i % 2 * 2 - 1) * 190, (i // 2 * 2 - 1) * 440, 27) for i in range(4)] | mat("MP_Rubber")
+rack_feet_nuts = [cyl(12, 18, segs=6) | align_z0(12) | move((i % 2 * 2 - 1) * 250, (i // 2 * 2 - 1) * 440, 0) for i in range(4)] | mat("MP_Alu")
+rack_post_frame = [box(3, 3, 1870) | move((i % 2 * 2 - 1) * 261, -500, 1000) for i in range(2)] | mat("MP_Alu")
+rack_pdu = box(48, 44, 1500) | bevel(vertical, 3, segs=1) | align_z0(200) | move(-262, 440, 0) | mat("MP_Powder")
+rack_pdu_outlets = [box(24, 2, 26) | move(-262, 462.4, 280 + 58 * i) for i in range(24)] | mat("MP_Speaker")
+rack_strap = tube([(262, -492, 80), (262, -508, 74), (255, -508, 50), (250, -470, 40)], r=3) | mat("MP_Cable_Yellow")
+rack_pull_chassis__screws = ([scr((i % 2 * 2 - 1) * 233, -437, uz(27) + 44.45 + (i // 2 * 2 - 1) * 37.5, 3.6) for i in range(4)] + [scz((i % 2 * 2 - 1) * 206, -390 + 230 * (i // 2), uz(27) + 88, 4) for i in range(8)]) | mat("MP_Alu")
+rack_pull_chassis__lid = [box(90, 26, 2) | align_z0(uz(27) + 88) | move(0, 60, 0), box(430, 2, 1) | align_z0(uz(27) + 88.2) | move(0, 20, 0)] | mat("MP_Powder")
+rack_pull_chassis__label = [box(70, 46, 0.6) | align_z0(uz(27) + 88.4) | move(-140, 60, 0)] | mat("MP_Badge")
+rack_pull_caddies__latches = [box(9, 3, 12) | bevel(top_rim, 1, segs=1) | move(-186.3 + 16.2 * i, -440.8, uz(27) + 70) for i in range(24)] | mat("MP_Alu")
+rack_pull_caddies__grilles = [box(10, 1, 28) | move(-186.3 + 16.2 * i, -440.3, uz(27) + 40) for i in range(24)] | mat("MP_Speaker")
+rack_pull_rails__holes = [box(2, 26, 6) | move((i % 2 * 2 - 1) * 226, -360 + 70 * (i // 2), uz(27) + 44.45) for i in range(20)] | mat("MP_Speaker")

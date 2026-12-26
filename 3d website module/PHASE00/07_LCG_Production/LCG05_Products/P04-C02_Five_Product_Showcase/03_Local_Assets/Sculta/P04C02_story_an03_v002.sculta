@@ -1,0 +1,135 @@
+units("mm")
+# LCG05 P04-C02 · AN03 eHealthPROS story scene, v001 (draft, live 3D).
+# "Connected Healthcare Information": an ECG line draws on a monitor wall;
+# medical records, lab results (test tubes), a prescription and a diagnostics
+# screen appear; their data cards fly into one patient record that rises from
+# the table; a glass shield closes around it while workflow lamps activate;
+# two report panels open out with their analytics.
+# Moving pieces are separate parts at their FINAL positions (see build_story_glb.py).
+# Origin: table top centre. Z up, front = -Y (glTF: front = +Z).
+
+story_table = box(3600, 2400, 40) | align_z0(-40) | move(0, 200, 0) | cut(box(340, 80, 60), at=(0, -20, -20)) | mat("MP_Desk")
+
+# --- ECG monitor wall (back) -------------------------------------------------------
+ecg_base = box(980, 90, 40) | bevel(vertical, 20, segs=4) | align_z0(0) | move(0, 440, 0) | mat("MP_Alu")
+ecg_panel = box(940, 30, 300) | bevel(all, 10, segs=3) | align_z0(40) | move(0, 440, 0) | mat("MP_SpaceGrey")
+ecg_glass = box(910, 2, 270) | move(0, 424, 190) | mat("MP_BlackGlass")
+ecg_grid = [box(2, 1, 250) | move(-400 + 100 * i, 422.5, 190) for i in range(9)] | mat("MP_Glow_A")
+
+# --- medical records (front left) ---------------------------------------------------
+it0_root = box(210, 160, 6) | bevel(vertical, 6, segs=2) | align_z0(0) | move(-580, -220, 0) | mat("MP_White")
+it0_sheets = [box(200, 150, 4) | bevel(vertical, 5, segs=2) | align_z0(6 + 4 * (i - 1)) | move(-580 + 6 * i, -220 + 5 * i, 0) for i in [1, 2]] | mat("MP_White")
+it0_lines = [box(130, 8, 1) | align_z0(14) | move(-578, -170 - 22 * i, 0) for i in range(4)] | mat("MP_Ink")
+it0_tab = box(60, 20, 2) | align_z0(14) | move(-520, -150, 0) | mat("MP_Accent")
+
+# --- lab results: test-tube rack (back left) -------------------------------------------
+it1_root = box(240, 80, 50) | bevel(vertical, 10, segs=3) | bevel(top_rim, 3, segs=2) | align_z0(0) | move(-580, 200, 0) | cut(cyl(16, 30, segs=24), at=[(-580 + 44 * (i - 2), 200, 50) for i in range(5)]) | mat("MP_Alu")
+it1_tubes = [cyl(15, 170, segs=24) | align_z0(25) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Glass")
+it1_liquid = [cyl(12, 60 + 18 * i, segs=20) | align_z0(28) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Liquid")
+it1_caps = [cyl(16, 14, segs=24) | align_z0(195) | move(-580 + 44 * (i - 2), 200, 0) for i in range(5)] | mat("MP_Accent")
+
+# --- prescription: blister pack and bottle (front right) ---------------------------------
+it2_root = box(200, 130, 8) | bevel(vertical, 8, segs=2) | align_z0(0) | move(620, -230, 0) | mat("MP_Alu")
+it2_pills = [cyl(13, 8, segs=20) | bevel(top_rim, 5, segs=3) | align_z0(8) | move(560 + 40 * (i % 4), -260 + 50 * (i // 4), 0) for i in range(8)] | mat("MP_White")
+it2_bottle = cyl(55, 150, segs=40) | align_z0(0) | move(650, -105, 0) | mat("MP_White")
+it2_label = cyl(56, 60, segs=40) | align_z0(40) | move(650, -105, 0) | mat("MP_Accent")
+it2_cap = cyl(58, 30, segs=40) | bevel(top_rim, 6, segs=2) | align_z0(150) | move(650, -105, 0) | mat("MP_SpaceGrey")
+
+# --- diagnostics screen on a stand (back right) -----------------------------------------
+it3_root = box(240, 170, 14) | bevel(vertical, 20, segs=4) | align_z0(0) | move(580, 200, 0) | mat("MP_Alu")
+it3_neck = box(50, 30, 90) | align_z0(14) | move(580, 230, 0) | mat("MP_SpaceGrey")
+it3_body = box(300, 16, 200) | bevel(all, 10, segs=3) | rot(-12, 0, 0) | move(580, 215, 200) | mat("MP_SpaceGrey")
+it3_glass = box(284, 2, 184) | move(0, -8.5, 0) | rot(-12, 0, 0) | move(580, 215, 200) | mat("MP_BlackGlass")
+it3_scan = [box(18, 1, 30 + 22 * (i % 4)) | move(-100 + 30 * i, -10, -40 + (30 + 22 * (i % 4)) / 2) | rot(-12, 0, 0) | move(580, 215, 200) for i in range(8)] | mat("MP_Glow_D")
+
+# --- patient record (rises from the slot) -------------------------------------------------
+pr_body = box(300, 30, 400) | bevel(all, 10, segs=3) | align_z0(-20) | move(0, -20, 0) | mat("MP_SpaceGrey")
+pr_glass = box(276, 2, 376) | move(0, -36, 180) | mat("MP_BlackGlass")
+pr_head = [box(60, 3, 60) | move(-90, -38, 330), box(130, 3, 12) | move(30, -38, 345), box(90, 3, 8) | move(10, -38, 322)] | mat("MP_Accent")
+pr_slots = [box(240, 2, 40) | move(0, -37.5, 255 - 60 * i) for i in range(4)] | mat("MP_Track")
+pr_lamp_dim = [cyl(10, 4, segs=20, axis=y) | move(-90 + 60 * i, -37, 30) for i in range(4)] | mat("MP_Track")
+pr_lamp_0 = cyl(10, 6, segs=20, axis=y) | move(-90, -39, 30) | mat("MP_Accent")
+pr_lamp_1 = cyl(10, 6, segs=20, axis=y) | move(-30, -39, 30) | mat("MP_Accent")
+pr_lamp_2 = cyl(10, 6, segs=20, axis=y) | move(30, -39, 30) | mat("MP_Accent")
+pr_lamp_3 = cyl(10, 6, segs=20, axis=y) | move(90, -39, 30) | mat("MP_Accent")
+card_0 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 255) | mat("MP_Accent")
+card_1 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 195) | mat("MP_Accent")
+card_2 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 135) | mat("MP_Accent")
+card_3 = box(240, 5, 40) | bevel(all, 2, segs=1) | move(0, -40, 75) | mat("MP_Accent")
+
+# --- report panels (open out at the end) ---------------------------------------------------
+rep_0_root = [box(160, 120, 10) | bevel(vertical, 10, segs=2) | align_z0(0) | move(-400, -200, 0), box(30, 20, 150) | align_z0(10) | move(-400, -190, 0)] | mat("MP_Alu")
+rep_0_panel = box(260, 16, 180) | bevel(all, 8, segs=2) | move(-400, -200, 250) | mat("MP_SpaceGrey")
+rep_0_glass = box(244, 2, 164) | move(-400, -209, 250) | mat("MP_BlackGlass")
+rep_0_bars = [box(26, 3, 20 + 22 * (i % 3) + 15 * i) | align_z0(180) | move(-480 + 40 * i, -211, 0) for i in range(5)] | mat("MP_Accent")
+rep_1_root = [box(160, 120, 10) | bevel(vertical, 10, segs=2) | align_z0(0) | move(400, -200, 0), box(30, 20, 150) | align_z0(10) | move(400, -190, 0)] | mat("MP_Alu")
+rep_1_panel = box(260, 16, 180) | bevel(all, 8, segs=2) | move(400, -200, 250) | mat("MP_SpaceGrey")
+rep_1_glass = box(244, 2, 164) | move(400, -209, 250) | mat("MP_BlackGlass")
+rep_1_bars = [box(26, 3, 90 - 12 * i + 18 * (i % 2)) | align_z0(180) | move(320 + 40 * i, -211, 0) for i in range(5)] | mat("MP_Accent")
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+slot_trim = trimz(0, -20, 340, 80, 11, 2.4) | mat("MP_SpaceGrey")
+slot_screws = [cyl(3.4, 1, segs=12) | align_z0(2.2) | move((i % 2 * 2 - 1) * 175.5, -20 + (i // 2 * 2 - 1) * 45.5, 0) for i in range(4)] | mat("MP_Alu")
+
+ecg_frame = framey(910, 270, 3, 4) | move(0, 424, 190) | mat("MP_Alu")
+ecg_rows = [box(860, 0.8, 0.8) | move(0, 422.6, 90 + 40 * i) for i in range(6)] | mat("MP_Track")
+ecg_ticks = [box(1.4, 1, 6) | move(-440 + 20 * i, 422.5, 62) for i in range(45)] | mat("MP_Track")
+ecg_screws = [scr((i % 2 * 2 - 1) * 463, 424.6, 190 + (i // 2 * 2 - 1) * 142, 3) for i in range(4)] | mat("MP_Alu")
+ecg_knobs = [cyl(11, 12, segs=28, axis=y) | bevel(all, 2, segs=1) | move(-420 + 46 * i, 390, 20) for i in range(3)] | mat("MP_SpaceGrey")
+ecg_knob_marks = [box(2, 1, 8) | move(-420 + 46 * i, 383.6, 23) for i in range(3)] | mat("MP_White")
+ecg_sockets = [cyl(8, 4, segs=24, axis=y) | move(260 + 34 * i, 394, 20) for i in range(5)] | mat("MP_SpaceGrey")
+ecg_plugs = [cyl(6, 18, segs=18, axis=y) | move(260 + 34 * i, 384, 20) for i in range(3)] | mat("MP_White")
+ecg_leads = [tube([(260 + 34 * i, 376, 20), (260 + 34 * i, 350, 14), (262 + 32 * i, 334, 8), (264 + 30 * i, 322, 3), (264 + 30 * i, 318, -8)], r=2.6) for i in range(3)] | mat("MP_White")
+ecg_glands = [discringz(9, 5, 4) | move(264 + 30 * i, 318, 1.5) for i in range(3)] | mat("MP_Alu")
+ecg_handles = [box(12, 26, 120) | bevel(all, 5, segs=3) | move(s * 477, 440, 190) for s in [-1, 1]] | mat("MP_Alu")
+ecg_vents = [box(60, 1, 3) | move(-130 + 80 * (i % 4), 394.6, 14 + 7 * (i // 4)) for i in range(12)] | mat("MP_Ink")
+
+it0_clip = [box(80, 24, 6) | bevel(all, 2, segs=2) | align_z0(14) | move(-590, -136, 0), cyl(5, 66, segs=16, axis=x) | move(-590, -128, 20), box(44, 14, 4) | bevel(all, 1.5, segs=1) | align_z0(20) | move(-590, -142, 0)] | mat("MP_Alu")
+it0_cross = [box(26, 8, 1) | align_z0(14) | move(-516, -222, 0), box(8, 26, 1) | align_z0(14) | move(-516, -222, 0)] | mat("MP_Accent")
+it0_table = ([box(170, 1.4, 0.8) | align_z0(14) | move(-568, -181 - 22 * i, 0) for i in range(4)] + [box(34, 5, 0.8) | align_z0(14) | move(-496, -192 - 0 * i, 0) for i in range(1)]) | mat("MP_Track")
+it0_edge = [box(212, 5, 7) | bevel(all, 1.5, segs=1) | align_z0(0) | move(-580, -300, 0)] | mat("MP_SpaceGrey")
+
+it1_rims = [discringz(18.5, 2.5, 3) | move(-580 + 44 * (i - 2), 200, 50.6) for i in range(5)] | mat("MP_SpaceGrey")
+it1_labels = [box(20, 1.4, 34) | move(-580 + 44 * (i - 2), 184.8, 150) for i in range(5)] | mat("MP_White")
+it1_codes = ([box(1 + (i // 5 % 2), 0.8, 12) | move(-580 + 44 * (i % 5 - 2) - 7 + 2.6 * (i // 5), 183.9, 144) for i in range(30)] + [box(12, 0.8, 2.4) | move(-582 + 44 * (i - 2), 183.9, 160) for i in range(5)]) | mat("MP_Ink")
+it1_marks = [box(7, 1, 1) | move(-588 + 44 * (i % 5 - 2), 185.4, 70 + 10 * (i // 5)) for i in range(30)] | mat("MP_Track")
+it1_cap_ribs = [box(2, 1.6, 11) | move(16, 0, 0) | rot(0, 0, 45 * (i // 5)) | move(-580 + 44 * (i % 5 - 2), 200, 202) for i in range(40)] | mat("MP_Accent")
+it1_plate = ([box(70, 1.6, 14) | move(-580, 159.6, 24)] + [scr(-580 + s * 104, 159.6, 25, 4) for s in [-1, 1]]) | mat("MP_SpaceGrey")
+
+it2_foil = [box(188, 118, 0.8) | bevel(vertical, 0.3, segs=1) | align_z0(7.8) | move(620, -230, 0)] | mat("MP_Track")
+it2_cells = [discringz(17, 2, 3) | move(560 + 40 * (i % 4), -260 + 50 * (i // 4), 9.6) for i in range(8)] | mat("MP_Alu")
+it2_scores = ([box(1.4, 116, 1) | align_z0(8.4) | move(580 + 40 * i, -230, 0) for i in range(3)] + [box(186, 1.4, 1) | align_z0(8.4) | move(620, -235, 0)]) | mat("MP_Ink")
+it2_cap_ribs = [box(3, 3, 22) | bevel(all, 0.9, segs=1) | move(58, 0, 0) | rot(0, 0, 15 * i) | move(650, -105, 164) for i in range(24)] | mat("MP_SpaceGrey")
+it2_label_ink = [box(40, 1, 5) | move(650, -161.4, 88), box(30, 1, 3) | move(645, -161.4, 78), box(34, 1, 3) | move(647, -161.4, 70), box(24, 1, 3) | move(642, -161.4, 62)] | mat("MP_White")
+it2_neck = cyl(50, 6, segs=40) | align_z0(147) | move(650, -105, 0) | mat("MP_Track")
+
+it3_frame = framey(284, 184, 2.4, 3) | move(0, -8, 0) | rot(-12, 0, 0) | move(580, 215, 200) | mat("MP_Alu")
+it3_hinge = ([cyl(12, 82, segs=24, axis=x) | move(580, 230, 104)] + [scz(580 + (i % 2 * 2 - 1) * 104, 200 + (i // 2 * 2 - 1) * 68, 13, 5) for i in range(4)]) | mat("MP_SpaceGrey")
+it3_buttons = [cyl(3, 2, segs=14, axis=y) | move(98 + 12 * i, -8.4, -96.4) | rot(-12, 0, 0) | move(580, 215, 200) for i in range(4)] | mat("MP_Alu")
+it3_lines = [box(250, 0.8, 1) | move(0, -9.6, -40 + 30 * i) | rot(-12, 0, 0) | move(580, 215, 200) for i in range(4)] | mat("MP_Track")
+it3_probe = [cyl(9, 60, segs=24, axis=y) | bevel(all, 3, segs=2) | move(724, 160, 12), box(26, 20, 16) | bevel(all, 6, segs=3) | move(724, 122, 12)] | mat("MP_White")
+it3_probe_cord = tube([(724, 190, 12), (724, 220, 6), (700, 250, 5), (660, 262, 6), (600, 262, 10)], r=3) | mat("MP_Ink")
+
+pr_frame = framey(276, 376, 2.4, 3) | move(0, -35.4, 180) | mat("MP_Alu")
+pr_person = [cyl(10, 1, segs=24, axis=y) | move(-90, -40, 340), cyl(19, 1, segs=30, axis=y) | cut(box(50, 6, 24), at=(0, 0, -15)) | move(-90, -40, 309)] | mat("MP_White")
+pr_slot_frames = [framey(240, 40, 1.6, 2) | move(0, -37.6, 255 - 60 * i) for i in range(4)] | mat("MP_Alu")
+pr_lamp_rims = [discring(13, 2, 3) | move(-90 + 60 * i, -37.4, 30) for i in range(4)] | mat("MP_Alu")
+pr_vents = [box(1.6, 14, 4) | move((i % 2 * 2 - 1) * 150, -20, 60 + 10 * (i // 2)) for i in range(20)] | mat("MP_Ink")
+card_0__ink = [cyl(9, 1, segs=22, axis=y) | move(-98, -42.8, 255), box(96, 1, 6) | move(-24, -42.8, 255 + 6), box(70, 1, 4) | move(-37, -42.8, 255 - 6), box(24, 1, 14) | move(92, -42.8, 255)] | mat("MP_White")
+card_1__ink = [cyl(9, 1, segs=22, axis=y) | move(-98, -42.8, 195), box(96, 1, 6) | move(-24, -42.8, 195 + 6), box(70, 1, 4) | move(-37, -42.8, 195 - 6), box(24, 1, 14) | move(92, -42.8, 195)] | mat("MP_White")
+card_2__ink = [cyl(9, 1, segs=22, axis=y) | move(-98, -42.8, 135), box(96, 1, 6) | move(-24, -42.8, 135 + 6), box(70, 1, 4) | move(-37, -42.8, 135 - 6), box(24, 1, 14) | move(92, -42.8, 135)] | mat("MP_White")
+card_3__ink = [cyl(9, 1, segs=22, axis=y) | move(-98, -42.8, 75), box(96, 1, 6) | move(-24, -42.8, 75 + 6), box(70, 1, 4) | move(-37, -42.8, 75 - 6), box(24, 1, 14) | move(92, -42.8, 75)] | mat("MP_White")
+
+rep_0_frame = ([framey(244, 164, 2, 3) | move(-400, -208.4, 250)] + [cyl(8, 60, segs=20, axis=x) | move(-400, -190, 164)]) | mat("MP_Alu")
+rep_1_frame = ([framey(244, 164, 2, 3) | move(400, -208.4, 250)] + [cyl(8, 60, segs=20, axis=x) | move(400, -190, 164)]) | mat("MP_Alu")
+rep_0_grid = ([box(214, 0.8, 1) | move(-400, -210.2, 179 + 28 * i) for i in range(5)] + [box(70, 1, 5) | move(-470, -210.2, 320)]) | mat("MP_Track")
+rep_1_grid = ([box(214, 0.8, 1) | move(400, -210.2, 179 + 28 * i) for i in range(5)] + [box(70, 1, 5) | move(330, -210.2, 320)]) | mat("MP_Track")
+rep_0_screws = [scz(-400 + (i % 2 * 2 - 1) * 66, -200 + (i // 2 * 2 - 1) * 46, 9, 4) for i in range(4)] | mat("MP_SpaceGrey")
+rep_1_screws = [scz(400 + (i % 2 * 2 - 1) * 66, -200 + (i // 2 * 2 - 1) * 46, 9, 4) for i in range(4)] | mat("MP_SpaceGrey")

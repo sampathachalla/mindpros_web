@@ -38,7 +38,7 @@ def s03():
     new = blade("CLOUD ENGINEER")
     one = blade("SPECIALIST")
     put(one[0], (-330, -40, 20), (0, 0, 14))
-    join("stand", [(box_me(200, 240, 18, M("shell"), 2), (0, 110, 0))], None, (-330, -40, 0), (0, 0, 14))
+    join("stand", [(m, (a, b + 150, c), *t) for m, (a, b, c), *t in deck_me(262, 356, 18, 10)], None, (-330, -40, 0), (0, 0, 14))
     big, bs, BH = rack(8)
     prog = filled(big, bs, ("CLOUD", "DATA", "SECURITY", "QA", "PMO", "CLOUD", "DATA", "SECURITY"), (350, 160, 0))
     lab = [label(s, 21, w, None, p) for s, w, p in (("INDIVIDUAL", 180, (-330, -120, 20)), ("TEAM", 100, (0, -60, 20)), ("PROGRAM", 160, (350, 100, 20)))]
@@ -57,12 +57,12 @@ def s03():
 
 def s04A():
     studio()
-    dock = join("dock", [(prism_me(rr(290, 380, 8), 16, M("shell"), 2), (0, 165, 0)), (box_me(8, 340, 30, M("alu"), 1.4), (-128, 165, 14)), (box_me(8, 340, 30, M("alu"), 1.4), (128, 165, 14)), (box_me(256, 16, 44, M("shell"), 2), (0, 345, 14))])
+    docking_bay()
     b = blade("CLOUD SPECIALIST", size=13)
     checks = []
     for i, n in enumerate(("ROLE", "TOOLS", "TEAM")):
-        e = label(n, 13, 74, None, (-86 + i * 86, -34, 14))
-        checks.append(lamp(74, 1.6, 2, None, (-86 + i * 86, -34, 0), MINT))
+        label(n, 13, 74, None, (-86 + i * 86, -34, 15), 22, feet=False)
+        checks.append(lamp(70, 1.6, 2, None, (-86 + i * 86, -35.4, .4), MINT))
     three((0, 100, 40), 520, 1.5)
     card((0, 160, 560), (0, 160, 0), (300, 300), 3)
     cam = view((0, (0, 120, 70), 1000, -42, 34), (3.4, (0, 110, 50), 900, -30, 28), (7.5, (0, 90, 40), 840, -4, 22), (12, (0, 90, 40), 860, 18, 22))
@@ -143,7 +143,9 @@ def s05A():
 
 def s05B():
     studio()
-    obj("bench", prism_me(rr(980, 420, 12), 18, M("shell"), 2), None, None, (0, 130, 0))
+    deck(980, 440, 18, 14, None, (0, 140, 0))
+    for x in (-320, 0, 320):
+        join("cradle", [(box_me(12, 316, 6, M("alu"), 1.2), (x + a, 170, 17.8)) for a in (-84, 84)] + [(box_me(22, 14, 10, M("dark_steel"), 1.4), (x + a, 346, 17.8)) for a in (-84, 84)])
     names = ("EXPERIENCE", "PROBLEM SOLVING", "COMMUNICATION", "AVAILABILITY")
     cand, lamps = [], []
     for i in range(3):
@@ -151,14 +153,9 @@ def s05B():
         b = blade("CANDIDATE " + "ABC"[i])
         put(b[0], (x, 10, 24))
         cand.append(b)
-        plate = empty("pl", None, (x, -34, 18.2))
-        obj("p", box_me(274, 66, 2, M("matte"), .5), None, plate)
-        ls = []
-        for k, n in enumerate(names):
-            text(n, 11.5, M("ink"), plate, (-60 + (k % 2) * 132 + 6, 12 - (k // 2) * 26, 2.1))
-            ls.append(lamp(6, 6, 2, plate, (-129 + (k % 2) * 131, 12 - (k // 2) * 26, 2), MINT))
+        plate, ls = candidate_plate(names, (x, -34, 18))
         lamps.append(ls)
-    head = join("head", [(box_me(290, 14, 14, M("alu"), 2), (0, 0, 96)), (box_me(12, 14, 96, M("alu"), 2), (-139, 0, 0)), (box_me(12, 14, 96, M("alu"), 2), (139, 0, 0))])
+    head = checking_arch()
     beam = lamp(250, 3, 2, head, (0, 0, 93.6), COOL, 1)
     three((0, 60, 50), 960, 1.6)
     cam = view((0, (-240, 20, 45), 950, -18, 26), (4, (0, 10, 45), 1350, 0, 27), (8, (60, 10, 45), 1420, 10, 26), k=1.12, dx=40)
@@ -184,12 +181,12 @@ def s05C():
     for s, n in ((-1, 1), (1, 2)):
         b = blade("CANDIDATE " + "AB"[n - 1])
         x = s * 180
-        join("st", [(box_me(260, 330, 14, M("shell"), 2), (0, 160, 0))], None, (x, 0, 0))
+        join("st", [(m, (a, c + 165, d), *q) for m, (a, c, d), *q in deck_me(262, 362, 14, 10)], None, (x, 0, 0))
         put(b[0], (x, 0, 15))
         show(b[2], .9)
         p, pic = panel(f"profile{n}", 230, 194, 2.6, foot=False)
         put(p, (x, 130, 70))
-        join("leg", [(box_me(12, 8, 80, M("alu"), 1.5), (q, 140, 14)) for q in (-90, 90)], None, (x, 0, 0))
+        join("leg", [(box_me(14, 8, 90, M("alu"), 1.5), (q, 148, 58)) for q in (-90, 90)] + [(box_me(26, 26, 5, M("dark_steel"), 1.2), (q, 148, 58)) for q in (-90, 90)], None, (x, 0, 0))
         pics.append(pic)
     three((0, 80, 120), 700, 1.5)
     cam = view((0, (-180, 60, 120), 900, -16, 15), (3, (-60, 60, 130), 1050, -8, 15), (8, (10, 60, 130), 1180, 8, 14))

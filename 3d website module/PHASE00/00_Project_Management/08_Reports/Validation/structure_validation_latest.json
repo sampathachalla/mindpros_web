@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T03:48:28",
+ "generated": "2026-12-25T19:55:37",
  "passed": 26,
  "failed": 0,
  "checks": [
@@ -18,7 +18,7 @@
   {
    "check": "all JSON metadata parses",
    "ok": true,
-   "detail": "3049 files",
+   "detail": "3061 files",
    "items": []
   },
   {
@@ -126,7 +126,7 @@
   {
    "check": "no invalid .blend files",
    "ok": true,
-   "detail": "461 .blend file(s)",
+   "detail": "464 .blend file(s)",
    "items": []
   },
   {

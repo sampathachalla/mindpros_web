@@ -50,7 +50,7 @@ def aim(o, pos, at):
 # ---------------------------------------------------------------- S00, 0 to 3 s: real size, in the webcam's own frame (front = -Y, lens axis z 43.9)
 def s00():
     K.studio(floor=False, sky=.003)
-    X.load("WEB-01_v001")
+    X.load("WEB-01_v002")
     root = (-10.1, -167.8, -1340.6)                                   # the webcam's place in the master
     body = K.hardware(str(START), "AST_008_", root)
     K.hardware(str(START), "AST_005_", root)
@@ -221,7 +221,7 @@ W = {}                                                                # what sho
 
 def s01(more=False):
     K.studio(floor=False, sky=.004)
-    X.load("WEB-03_v001", "WEB-01_v001", *(["WEB-05_v001"] if more else []))
+    X.load("WEB-03_v002", "WEB-01_v002", *(["WEB-05_v002"] if more else []))
     D = X.desk()
     e, O = D["desk"], bpy.data.objects
     # the round room of the webcam around the desk, as in the overview

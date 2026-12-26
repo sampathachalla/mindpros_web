@@ -91,6 +91,8 @@ def surface(k):
         return M("ink")
     if k in ("LIGHT", "SIGNAL", "SCREEN", "LINE"):
         return glow("F9_glow", 5)
+    if k in ("STEEL", "GOLD", "WHITE", "BLUE"):
+        return M(k.lower())
     return {"METAL": M("alu"), "STONE": M("alu"), "DARK": M("graphite"), "BLACK": M("shell"), "COPPER": M("copper"), "PAPER": M("paper"), "FIGURE": M("alu"), "GLASS": M("glass"), "LEAF": M("alu")}[k]
 
 
@@ -118,7 +120,7 @@ def library(file, scale):
 
 def part(name, parent=None, at=(0, 0, 0), turn=(0, 0, 0), old=False, size=1., skin=None):
     """One thing from the Sculta sets: an empty with one mesh per surface. old: the KEY-02 set, one key pitch = `size` mm."""
-    lib = library("KEY-02_parts_v002.glb", MM) if old else library("KEY-03_film_v001.glb", 1.)
+    lib = library("KEY-02_parts_v002.glb", MM) if old else library("KEY-03_film_v002.glb", 1.)
     e = empty(name, parent, at, turn)
     e.scale = (size,) * 3
     hits = [k for k in lib if k.split("__")[0] == name]
@@ -277,37 +279,101 @@ def press(rest, k, mm):
 
 
 # ---------------------------------------------------------------- a circuit board with real relief
+def tracks(R, w, d, n, z, width=.34, pitch=.8):
+    """Bundles of parallel tracks with 45 degree corners, and the ends that get a via."""
+    bm, ends, used = K.bmesh.new(), [], set()
+    inside = lambda p: abs(p[0]) < w * .485 and abs(p[1]) < d * .485
+    tries = 0
+    while n and tries < 60000:
+        tries += 1
+        x, y, k = (R.random() - .5) * w, (R.random() - .5) * d, R.randint(3, 9)
+        sx, sy, side = R.choice((-1, 1)), R.choice((-1, 1)), R.random() < .5
+        l1, l2, l3 = R.uniform(10, 46), R.uniform(3, 12), R.uniform(8, 40)
+        q = [[(0, sy * o), (sx * (l1 - o * .41), sy * o), (sx * (l1 + l2 - o * .41), sy * (o + l2)), (sx * (l1 + l2 - o * .41), sy * (o + l2 + l3))] for o in (i * pitch for i in range(k))]
+        q = [[(x + v, y + u) if side else (x + u, y + v) for u, v in p] for p in q]
+        if not all(inside(a) for p in q for a in p):
+            continue
+        mine = {(int((a[0] + (b[0] - a[0]) * i / 24) // 1.2), int((a[1] + (b[1] - a[1]) * i / 24) // 1.2)) for p in q for a, b in zip(p, p[1:]) for i in range(25)}
+        if mine & used:                      # bundles never cross
+            continue
+        used |= mine
+        n -= 1
+        for p in q:
+            ends += [p[0], p[-1]]
+            for (x0, y0), (x1, y1) in zip(p, p[1:]):
+                e = math.hypot(x1 - x0, y1 - y0)
+                if e < .05:
+                    continue
+                nx, ny = -(y1 - y0) / e * width / 2, (x1 - x0) / e * width / 2
+                bm.faces.new([bm.verts.new(Vector((a, b, z)) * MM) for a, b in ((x0 - nx, y0 - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, y0 + ny))])
+    return bm, ends
+
+
+def discs(at, r, z):
+    bm = K.bmesh.new()
+    for x, y in at:
+        bm.faces.new([bm.verts.new(Vector((x + r * math.cos(a * math.pi / 6), y + r * math.sin(a * math.pi / 6), z)) * MM) for a in range(12)])
+    return bm
+
+
+_smd = {}
+
+
+def small_parts():
+    """The parts of a populated board, once per file."""
+    if not _smd:
+        st, bk, ce, gr = M("steel"), M("black"), mat("F9_ceramic", (.34, .23, .14), .5, 0, .04, .05), M("graphite")
+        two = lambda w, d, h, m: join("s", [box_me(w, d, h, m, .07, 1)] + [(box_me(w * .2, d * 1.05, h * 1.05, st, .05, 1), (s * w * .42, 0, 0)) for s in (-1, 1)]).data
+        _smd["res"], _smd["cer"], _smd["cap"] = two(1.6, .8, .5, bk), two(1.8, 1.0, .9, ce), two(3.4, 2.7, 1.7, mat("F9_tantal", (.5, .28, .04), .45, 0, .05, .05))
+        for w, d, n in ((5, 5, 7), (9, 6, 11), (4, 3, 4)):
+            legs = [(box_me(.28, 1.0, .22, st, .04, 1), ((i - (n - 1) / 2) * w * .88 / n, s * (d / 2 + .3), 0)) for i in range(n) for s in (-1, 1)]
+            line = [(box_me(w * .5, .22, .04, M("ink"), 0), (0, d * .12, 1.2)), (box_me(w * .34, .16, .04, M("ink"), 0), (-w * .08, -d * .1, 1.2))]
+            _smd[f"ic{w}"] = join("s", [(box_me(w, d, 1.1, bk, .12, 2), (0, 0, .12)), (cyl_me(.3, .05, gr, 16, 0), (-w * .38, -d * .34, 1.2))] + legs + line).data
+        pads = [(box_me(.3, .8, .12, st, 0), ((i - 6.5) * .72, s * 6.0, 0), t) for i in range(14) for s, t in ((-1, 0), (1, 0))]
+        _smd["chip"] = join("s", [(box_me(12, 12, 1.3, bk, .2, 2), (0, 0, .1)), (box_me(9, .3, .04, M("ink"), 0), (0, 1.6, 1.4)), (box_me(6, .24, .04, M("ink"), 0), (-1.5, .4, 1.4)), (cyl_me(.5, .05, gr, 24, 0), (-4.6, -4.6, 1.4))] + pads).data
+        rim = K.bmesh.new()
+        K.bmesh.ops.create_cone(rim, cap_ends=True, segments=48, radius1=2.5 * MM, radius2=2.5 * MM, depth=.12 * MM)
+        _smd["can"] = join("s", [(box_me(5.6, 5.6, .8, bk, .2, 1), (0, 0, 0)), (cyl_me(2.5, 5.0, M("alu"), 48, .45), (0, 0, .8)), (prism_me([(2.3 * math.cos(a), 2.3 * math.sin(a)) for a in (math.radians(20 + 14 * i) for i in range(11))], .06, bk, 0, z0=5.8), (0, 0, 0))]).data
+        _smd["coil"] = join("s", [(box_me(6.4, 6.4, 3.2, gr, .5, 2), (0, 0, 0)), (box_me(1.6, 6.9, .8, M("copper"), .1, 1), (-2, 0, 0)), (box_me(1.6, 6.9, .8, M("copper"), .1, 1), (2, 0, 0))]).data
+        _smd["xtal"] = join("s", [(box_me(7.6, 3.2, 1.5, st, .5, 3), (0, 0, .1)), (box_me(5, .22, .04, M("ink_dark"), 0), (0, 0, 1.6))]).data
+        for me in _smd.values():
+            for o in [o for o in O if o.data is me]:
+                O.remove(o)
+    return _smd
+
+
 def board(w, d, seed=3, at=(0, 0, 0), traces=70, keep=None, parts=46):
+    """Populated board: bundles of tracks, vias, and parts in rows with free lanes between them. keep(x, y): leave this place free of parts."""
     R = random.Random(seed)
     e = empty("board", None, at)
     obj("pcb", prism_me(rr(w, d, 2), 1.6, M("pcb"), .2, z0=-1.6), None, e)
     tr = mat("F9_trace", (.012, .07, .085), .45, .55, .05, .03)
-    bits = []
-    for i in range(traces):
-        x, y = (R.random() - .5) * w * .96, (R.random() - .5) * d * .96
-        pts, a = [(x, y)], R.randrange(8)
-        for _ in range(R.randrange(2, 6)):
-            L = R.choice((4, 7, 11, 18, 26))
-            a = (a + R.choice((-1, 0, 1))) % 8
-            x, y = clamp(x + L * math.cos(a * math.pi / 4), -w * .485, w * .485), clamp(y + L * math.sin(a * math.pi / 4), -d * .485, d * .485)
-            pts.append((x, y))
-        for s in range(R.choice((1, 1, 2, 3))):
-            o = wire("tr", [(p[0] + s * .62, p[1] + s * .25, .02) for p in pts], .16, tr, e)
-            o.scale.z = .35
-        bits.append((cyl_me(.5, .1, M("copper"), 20, 0), (pts[0][0], pts[0][1], 0)))
-        bits.append((cyl_me(.5, .1, M("copper"), 20, 0), (pts[-1][0], pts[-1][1], 0)))
-    for i in range(parts):
-        x, y = (R.random() - .5) * w * .94, (R.random() - .5) * d * .94
-        if keep and keep(x, y):
+    area = w * d / 1000
+    bm, ends = tracks(R, w, d, int(area * 1.05) + 8, .03)
+    obj("tr", mesh(bm, tr, False), None, e)
+    lone = [((R.random() - .5) * w * .95, (R.random() - .5) * d * .95) for _ in range(int(area * 7))]
+    obj("via", mesh(discs(ends + lone, .36, .05), M("copper"), False), None, e)
+    obj("hole", mesh(discs(ends + lone, .17, .07), M("black"), False), None, e)
+    kit, cells, bits, n = small_parts(), set(), {}, int(area * 5.2)
+    size = {"res": (1.3, .8), "cer": (1.4, .9), "cap": (2.2, 1.8), "ic5": (3.2, 3.8), "ic9": (5.2, 4.4), "ic4": (2.6, 2.6), "chip": (7.2, 7.2), "can": (3.4, 3.4), "coil": (3.9, 4.0), "xtal": (4.4, 2.2)}
+    names = ["chip"] * 1 + ["ic9"] * 3 + ["ic5"] * 4 + ["ic4"] * 5 + ["coil"] * 3 + ["can"] * 4 + ["xtal"] * 1 + ["cap"] * 6 + ["cer"] * 22 + ["res"] * 26
+    tries = 0
+    while n and tries < 40000:
+        tries += 1
+        k = R.choice(names)
+        x, y, t = (R.random() - .5) * w * .95, (R.random() - .5) * d * .95, R.choice((0, 90))
+        a, b = size[k] if t == 0 else size[k][::-1]
+        row = R.choice((1, 2, 4, 6)) if k in ("res", "cer") else R.choice((1, 1, 2, 3)) if k in ("can", "cap") else 1
+        spots = [(x, y + i * 2.1 * b) if t == 0 else (x + i * 2.1 * a, y) for i in range(row)]
+        mine = {(int((u + p * a) // 1.5), int((v + q * b) // 1.5)) for u, v in spots for p in (-1, -.5, 0, .5, 1) for q in (-1, -.5, 0, .5, 1)}
+        if mine & cells or any(abs(u) > w * .48 or abs(v) > d * .48 or keep and keep(u, v) for u, v in spots):
             continue
-        t = R.choice((0, 90))
-        kind = R.random()
-        if kind < .7:
-            bits += [(box_me(1.7, .95, .7, M("shell"), .1), (x, y, 0), t), (box_me(2.2, 1.0, .5, M("steel"), .1), (x, y, 0), t)]
-        elif kind < .9:
-            bits.append((box_me(4.6, 3.6, 1.2, M("black"), .15), (x, y, .1), t))
-            bits += [(box_me(.35, 5.0, .3, M("steel"), .05), (x + (j - 1.5) * 1.1, y, 0), 0) for j in range(4)] if t == 0 else []
-        else:
-            bits.append((cyl_me(1.8, 3.2, M("alu"), 32), (x, y, 0)))
-    join("smd", bits, e)
+        cells |= mine
+        n -= 1
+        for u, v in spots:
+            bits.setdefault(k, []).append((kit[k], (u, v, 0), t))
+    for k, l in bits.items():                # one mesh per kind
+        o = join("smd_" + k, l, e)
+        o.data.shade_smooth()
+        o.data.set_sharp_from_angle(angle=math.radians(32))
     return e

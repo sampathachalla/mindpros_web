@@ -104,16 +104,30 @@ def set_origin(obj, point):
     obj.matrix_world = obj.matrix_world @ Matrix.Translation(local)
 
 
+def join_details(scene):
+    """Detail parts named <part>__<detail> become extra surfaces of <part>, so they move with it."""
+    hosts = {}
+    for o in [o for o in scene.objects if '__' in o.name]:
+        hosts.setdefault(o.name.split('__')[0], []).append(o)
+    for host, extra in hosts.items():
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in [scene.objects[host], *extra]:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = scene.objects[host]
+        bpy.ops.object.join()
+
+
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument('--device', required=True)
     ap.add_argument('--version', default='v001')
+    ap.add_argument('--folder', default='', help='subfolder of 11_Exports/Web for a new web version')
     args = ap.parse_args(argv)
 
     src = ROOT / '03_Local_Assets' / 'Sculta' / f'P04C02_{args.device}_{args.version}.glb'
     blend = ROOT / '03_Local_Assets' / 'Blender' / f'P04C02_{args.device}_{args.version}.blend'
-    out = ROOT / '11_Exports' / 'Web' / f'{args.device}.glb'
+    out = ROOT / '11_Exports' / 'Web' / args.folder / f'{args.device}.glb'
     out.parent.mkdir(parents=True, exist_ok=True)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -158,6 +172,8 @@ def main():
             poly.use_smooth = True
         o.data.set_sharp_from_angle(angle=math.radians(35))
 
+    join_details(scene)
+    meshes = [o for o in scene.objects if o.type == 'MESH']
     # Hinges and keyframes.
     scene.frame_start, scene.frame_end = 0, 0
     for name, m in MOTION.get(args.device, {}).items():

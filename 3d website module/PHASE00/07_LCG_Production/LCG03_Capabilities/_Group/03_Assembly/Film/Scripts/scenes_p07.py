@@ -2,24 +2,6 @@
 from scenes_p10 import *
 
 
-def flow(names, step=118, w=100, chip=1):
-    """Stations on one rail. Returns the root, the lamps and the chip that belongs in the AI station."""
-    e = empty("flow")
-    n = len(names)
-    L = step * n + 20
-    join("rail", [(prism_me(rr(L, 120, 10), 10, M("shell"), 1.6), (0, 0, 0)), (box_me(L - 20, 3, 2.4, M("alu"), .5), (0, 46, 10))], e)
-    ls = []
-    for i, s in enumerate(names):
-        x = (i - (n - 1) / 2) * step
-        join("st", [(prism_me(rr(w, 72, 5), 8, M("graphite"), 1.2), (0, 6, 10))] + ([(prism_me(rr(66, 66, 3), 1.2, M("black"), .2), (0, 6, 18))] if i == chip else []), e, (x, 0, 0))
-        size = min(13, w * 1.2 / max(6, len(s)))
-        lb = empty("lb", e, (x, -74, 1), (62, 0, 0))
-        obj("p", box_me(w, 22, 1.4, M("black"), .3), None, lb, (0, 11, 0))
-        text(s, size, M("ink"), lb, (0, 11, 1.5))
-        ls.append(lamp(w, 1.6, 1.6, e, (x, -34, 18), COOL))
-    return e, ls, [(i - (n - 1) / 2) * step for i in range(n)]
-
-
 def mini(o, at, k):
     o.scale = (k, k, k)
     put(o, at)
@@ -28,7 +10,7 @@ def mini(o, at, k):
 def s06():
     """The computer seen from above: one processor in the middle, four subjects round it."""
     studio()
-    obj("board", prism_me(rr(900, 640, 16), 6, M("pcb"), 1.2))
+    obj("board", piece("PCB_computer"))
     chip = package(150, "AI")
     put(chip, (0, 10, 6))
     mem = [(box_me(34, 46, 4, M("black"), .6), (s * 112, -58 + i * 56, 6)) for s in (-1, 1) for i in range(3)]
@@ -59,8 +41,8 @@ def s06():
     mini(r3, (spots[2][0] - 70, spots[2][1] - 50, 6), .5)
     tray = empty("tray")
     for i in range(4):
-        obj("s", sheet_me(110, 142, picture(f"plan{i}", 0, .7)), None, tray, (-105 + i * 70, (i % 2) * 12, 4 + i * .8), (0, 0, 6 - i * 4))
-    obj("tp", prism_me(rr(400, 190, 8), 3, M("shell"), .8), None, tray)
+        obj("s", sheet_me(110, 142, picture(f"plan{i}", 0, .7)), None, tray, (-105 + i * 70, (i % 2) * 12, 5 + i * .8), (0, 0, 6 - i * 4))
+    letter_tray(410, 200, 16).parent = tray
     mini(tray, (*spots[3], 6), .75)
     ways = []
     for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1)):
@@ -168,15 +150,11 @@ def s07C():
 def s07D():
     """Four plans become one file before the award arrives."""
     studio()
-    obj("tray", prism_me(rr(270, 350, 10), 6, M("shell"), 1.6))
-    join("rims", [(box_me(5, 350, 20, M("alu"), 1.4), (s * 134, 0, 0)) for s in (-1, 1)] + [(box_me(270, 5, 20, M("alu"), 1.4), (0, 174, 0))])
+    letter_tray(270, 350, 26)
     sh = [obj("s", sheet_me(232, 300, picture(f"plan{i}", 0, .7), 1.5)) for i in range(4)]
     label("BEFORE AWARD", 15, 160, None, (0, -190, 15))
     home = [(-330, 120, 30), (330, 150, 34), (-330, -130, 30), (330, -120, 34)]
-    seal = empty("seal")
-    teeth = [((34 + 2 * (i % 2)) * math.cos(i * math.pi / 40), (34 + 2 * (i % 2)) * math.sin(i * math.pi / 40)) for i in range(80)]
-    obj("wafer", prism_me(teeth, 3, M("gold"), .5), None, seal)
-    text("AWARD", 14, M("ink_dark"), seal, (0, 0, 3.1), thick=.3)
+    seal = seal_unit(34, "AWARD", 11, 3)
     three((0, 0, 20), 640, 1.2)
     cam = view((0, (0, 0, 10), 1350, -18, 50), (4.5, (0, 0, 10), 1050, -8, 44), (9, (10, -10, 10), 900, 14, 40))
 

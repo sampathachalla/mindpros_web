@@ -49,6 +49,14 @@ def load(*sets):
             LIBR[o.name.split(".")[0]] = flat
         for o in new:
             bpy.data.objects.remove(o, do_unlink=True)
+    for host in {n.split("__")[0] for n in LIBR if "__" in n}:             # detail surfaces <part>__<detail> become part of <part>, base material first
+        tmp = [bpy.data.objects.new("t", LIBR.pop(n) if "__" in n else LIBR[n]) for n in [host, *[n for n in LIBR if n.startswith(host + "__")]]]
+        for o in tmp:
+            bpy.context.scene.collection.objects.link(o)
+        with bpy.context.temp_override(active_object=tmp[0], object=tmp[0], selected_objects=tmp, selected_editable_objects=tmp):
+            bpy.ops.object.join()
+        LIBR[host] = tmp[0].data
+        bpy.data.objects.remove(tmp[0])
     for m in [m for m in bpy.data.materials if m.name.split(".")[0].isupper()]:
         bpy.data.materials.remove(m)
 
@@ -236,8 +244,9 @@ def desk(parent=None, stamped=("REQUIREMENTS", "DELIVERABLES"), stamp_at="OWNER"
     for k in (-3.6, 3.6):
         obj("stamp_rod", cyl_me(1.95, 114, M("steel"), z0=-57, axis="y"), None, e, (rx + k, -1, top + 27.1))
     c = P("w3_stamp_carriage", e, (rx, y0, top + 27.1), (0, 0, 90))
-    obj("stamp_arm", box_me(rx - fx + 3, 9, 5, M("graphite"), .8, z0=6.6, at=(-(rx - fx) / 2, 0)), None, e, (rx, y0, top + 27.1))
-    obj("stamp_sleeve", cyl_me(6.4, 9, M("alu"), 72, .7), None, e, (fx, y0, top + 31.6))
+    arm = obj("stamp_arm", box_me(rx - fx + 3, 9, 5, M("graphite"), .8, z0=6.6, at=(-(rx - fx) / 2, 0)), None, e, (rx, y0, top + 27.1))
+    P("w3_stamp_arm", arm)
+    P("w3_sleeve_ring", obj("stamp_sleeve", cyl_me(6.4, 9, M("alu"), 72, .7), None, e, (fx, y0, top + 31.6)), (0, 0, 4.7))
     s = empty("stamp", e, (fx, y0, top + .2 + stamp_up))
     for n in ("w3_stamp_plunger", "w3_stamp_head", "w3_stamp_pad"):
         P(n, s)

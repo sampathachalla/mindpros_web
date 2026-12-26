@@ -1,4 +1,4 @@
-﻿"""Under the main Enter key: the message press (S05). The left half of the picture; the form stands on the right.
+"""Under the main Enter key: the message press (S05). The left half of the picture; the form stands on the right.
 The five answers to the form are drawn as separate little clips: pose.clip(field, k)."""
 from base import *
 
@@ -17,9 +17,18 @@ def build():
         for y in (-44, 52):
             obj("screw", cyl_me(1.7, .8, M("steel"), 32, .2), None, None, (x, y, 0))
             obj("hex", cyl_me(.8, .1, M("black"), 6, 0), None, None, (x, y, .8))
+    for a, b, w, d in ((0, -10.6, 122, .35), (0, -44.5, 122, .35), (31, 18, .35, 50), (-64.5, 4, .35, 86), (64.5, 4, .35, 86)):         # inlaid copper between the four places
+        obj("inlay", box_me(w, d, .14, M("copper"), 0), None, None, (a, b, 1.15))
+    for x in range(7):                  # cooling slots and the plug of the press at the back edge
+        obj("slot", box_me(1.2, 5, .1, M("black"), 0), None, None, (36 + 2.4 * x, 46, 1.2))
+    obj("plug", box_me(22, 9, 6, M("black"), .8), None, None, (-46, 60, -5))
+    for x in range(14):
+        obj("pin", box_me(.8, 6, .3, M("gold"), .05), None, None, (-54.5 + 1.3 * x, 60, 1))
+    for x in range(6):
+        tube("cable", [(-54 + 3 * x, 63, -3), (-54 + 3 * x, 78, -4), (-60 + 5 * x, 100, -6), (-70 + 9 * x, 150, -7), (-74 + 10 * x, 260, -7)], 1.1, M("cable"))
     for x in (-150, -84, -18, 48, 114, 180):
-        obj("key", box_me(60, 60, 30, mat("F9_capt", (.004, .2, .205), .48, 0, .05, .08) if x in (-18, 48) else mat("F9_capw", (.36, .37, .39), .5, 0, .05, .08), 4), None, None, (x, 150, 70))
-        obj("stem", box_me(17, 13, 28, surface("RED"), 1), None, None, (x, 150, 44))
+        part("key_under", at=(x, 150, 70), skin={"WHITE": mat("F9_capt", (.004, .2, .205), .48, 0, .05, .08) if x in (-18, 48) else mat("F9_capw", (.36, .37, .39), .5, 0, .05, .08)}, size=1.07)
+        part("switch_top", at=(x, 150, 60), size=1.07)
     Z = 1.2
     # the document platform, its paper and rollers
     lift = empty("lift", None, (-17, 16, Z))
@@ -27,6 +36,7 @@ def build():
     obj("bedp", prism_me(rr(78, 44, 1.5), .5, M("graphite"), .15, z0=2.8), None, lift)
     for s in (-1, 1):
         obj("side", box_me(3, 50, 7, M("alu"), .6), None, lift, (s * 41.5, 0, 1))
+        part("side", lift, (s * 43, 0, 1), (0, 0, 0 if s > 0 else 180))
     r1 = [part("roller", lift, (0, y, 7.2)) for y in (-17, 17)]
     paper = empty("paper", lift, (0, 0, 3.6))
     ink = M("ink_dark")
@@ -72,6 +82,10 @@ def build():
         obj("n", box_me(10, .9, .16, ink, .04), None, strip, (s * 8, 0, 1.15))
     part("digits_box", at=(43, -29, Z))
     dg = [part("digit", at=(43 + (i - 2.5) * 5.2, -29, Z + 5.8), skin=None) for i in range(6)]
+    for q in dg:                         # the digits stand on the drum, between its notches
+        for v in range(10):
+            a = 2 * math.pi * v / 10
+            text(str(v), 2.7, M("ink"), q, (0, -5.1 * math.cos(a), 5.1 * math.sin(a)), (90 - math.degrees(a), 0, 0), thick=.03)
     dial = empty("dial", None, (49, 17, Z))
     part("knob_ring", dial)
     kn = part("knob", dial)

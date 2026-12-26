@@ -4,6 +4,8 @@ MindPROS / LCG07 Government / production guide, adapted on 2026-12-24 for Blende
 
 The camera enters the left desk monitor through one glowing pixel and finds a digital government city inside. One gold light runs from the client's requirement to delivered work: city, Texas contract, colonnade, four credentials, a project built on the one empty plot, and back out to the desk.
 
+> **Rendered film (owner decision, 2026-12-25).** LCG07 is a Blender film, no longer a live world: 1320 pictures, 15 per story second, from `_Group/03_Assembly/Film/Scripts/film07.py` and `render_film07.ps1`. It reads the same `story.json`, camera path and `LCG07_world` parts, so story, copy and timing are unchanged. The page plays it with `Film.jsx` on the shared `core/rendering/ScrollFilm.jsx`. Where this guide still says live in React, this note wins. The live 3D files (`world/`, `components/*/Scene.jsx`) are kept but not loaded; `world/director.js` still gives the flash and the dip to black.
+
 **Source.** The owner's `LCG07_Claude_Code_Guide.pdf` and its eight attached files are kept unchanged in `LCG07_source_2026-12-24/` (its `CLAUDE.md` is renamed `guide_CLAUDE.md`, so no session loads it as project rules). Story, copy, timing, colours and camera moves come from there. Only the way it is built has changed. This file replaces "The Golden Circuit" (`LCG07_Golden_Circuit_superseded_2026-12-24.md`). Where this file and `F:\mindpros\CLAUDE.md` disagree, `CLAUDE.md` wins.
 
 ## 1. How it is built now

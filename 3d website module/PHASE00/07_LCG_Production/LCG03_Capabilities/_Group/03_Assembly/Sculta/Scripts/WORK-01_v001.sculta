@@ -1,0 +1,53 @@
+units("mm")
+# WORK-01 things for work and control in the LCG03/04 film, v001: rail carriage, gate and arch pieces, docking pieces, padlock, button, dial.
+# x right, fronts face -y, z up. Our own design, no maker's model.
+
+# carriage 44 x 26 on a double rail: rides at z = 10 (table top), body up to 28
+_ca = box(44,26,12.6) | bevel(vertical,4,segs=8) | bevel(top_rim,1.4,segs=4) | move(0,0,21.7)
+ca_body = _ca | cut(box(30,2.6,7) | bevel(all,0.5) | move(0,-13,20.6)) | cut(box(26,12,1.6) | bevel(vertical,2,segs=4) | move(0,0,28)) | cut(box(48,30,0.6) | cut(box(43,25,3)) | move(0,0,16.6)) | mat("ALU")
+ca_top = box(25,11,1) | bevel(vertical,1.8,segs=4) | move(0,0,27.8) | mat("BLACK")
+ca_window = box(29,1,6) | move(0,-12.3,20.6) | mat("BLACK")
+ca_shoe = [box(12,7,5) | bevel(all,0.7,segs=2) | cut(box(14,2.2,3.4) | move(0,0,-1.6)) | move(13*(1-2*(i%2)),9*(1-2*(i//2)),13.4) for i in range(4)] | mat("DARK_STEEL")
+ca_bumper = [cyl(2.6,2.6,segs=32,axis=x) | bevel(all,0.7,segs=2) | move(23*(1-2*i),0,20) for i in range(2)] | mat("RUBBER")
+ca_stop = box(6,26,9) | bevel(all,1.2,segs=3) | cut(cyl(2.4,10,segs=32,axis=x) | move(0,0,1)) | move(0,0,4.5) | mat("DARK_STEEL")
+ca_pin = cyl(6,2,segs=48) | bevel(all,0.4,segs=2) | add(cyl(4.6,4,segs=48) | bevel(all,0.4,segs=2) | move(0,0,2.6)) | cut(cyl(3.6,2,segs=40) | move(0,0,4.8)) | move(0,0,1) | mat("ALU")
+
+# post of a gate or arch, 12 x 14, 96 high, grooves on three sides, and its base
+po_post = box(12,14,90) | bevel(vertical,1.4,segs=3) | cut(box(3,2.4,96) | move(0,-7,0)) | cut(box(3,2.4,96) | move(0,7,0)) | cut(box(2.4,3,96) | move(6,0,0)) | cut(box(2.4,3,96) | move(-6,0,0)) | move(0,0,51) | mat("ALU")
+po_base = box(26,28,6) | bevel(vertical,4,segs=6) | bevel(top_rim,1,segs=2) | move(0,0,3) | mat("DARK_STEEL")
+po_sensor = box(10,9,16) | bevel(all,1.2,segs=3) | cut(cyl(3,4,segs=40,axis=x) | move(-5,0,2)) | mat("BLACK")
+po_eye = cyl(2.6,1.4,segs=40,axis=x) | bevel(all,0.4,segs=2) | move(-4,0,2) | mat("SILICON")
+
+# docking bay: roller guide 340 long, mating block at the back with two connectors and guide pins
+_gd = box(9,340,30) | bevel(vertical,2,segs=4) | bevel(top_rim,1,segs=2) | cut(box(4,344,8) | move(-4.5,0,2))
+dk_guide = _gd | cut([cyl(2.4,12,segs=32,axis=x) | move(0,-150+60*i,-9) for i in range(6)]) | move(0,0,15) | mat("ALU")
+dk_roller = [cyl(3.4,4,segs=40,axis=x) | bevel(all,0.5) | move(-3.4,-140+40*i,17) for i in range(8)] | mat("RUBBER")
+dk_lead = box(9,24,18) | bevel(all,2,segs=3) | rot(0,0,8) | move(0,-180,12) | mat("DARK_STEEL")
+_dk = box(262,18,46) | bevel(vertical,3,segs=5) | bevel(top_rim,1.6,segs=3) | cut([box(58,6,14) | move(-62+124*i,-9,-6) for i in range(2)]) | cut(box(210,4,2) | move(0,-9,14))
+dk_block = _dk | move(0,0,23) | mat("SHELL")
+dk_socket = [box(56,4,12) | bevel(all,0.6) | cut(box(48,6,5)) | move(-62+124*i,-7.4,17) for i in range(2)] | mat("BLACK")
+dk_contact = [box(1.1,3,1.6) | move(-83.2+2.2*(i%20)+124*(i//20),-7,16) for i in range(40)] | mat("GOLD")
+dk_pin = [cyl(3,14,segs=40,axis=y) | bevel(all,1.4,segs=3) | move(112*(1-2*i),-15,17) for i in range(2)] | mat("STEEL")
+
+# padlock 44 x 16 x 36: layered body, key plate, collars where the shackle goes in at x = -13 and 13
+_pd = box(44,16,36) | bevel(vertical,5,segs=8) | bevel(all,1.2,segs=3) | cut([box(48,20,0.7) | cut(box(42.8,14.8,3)) | move(0,0,-12+6*i) for i in range(5)])
+pd_body = _pd | cut([cyl(4.1,6,segs=48) | move(13*(1-2*i),0,18) for i in range(2)]) | move(0,0,18) | mat("GOLD")
+pd_plate = cyl(7.4,1.6,segs=64,axis=y) | bevel(all,0.5,segs=2) | cut(cyl(1.9,4,segs=32,axis=y) | move(0,0,1.4)) | cut(box(1.7,4,6) | move(0,0,-1.6)) | move(0,-8.3,17) | mat("STEEL")
+pd_hole = cyl(5,0.6,segs=40,axis=y) | move(0,-7.9,17) | mat("BLACK")
+pd_collar = [pipe(5.4,3.8,1.4,segs=48) | bevel(all,0.4) | move(13*(1-2*i),0,36.2) for i in range(2)] | mat("STEEL")
+pd_rivet = [cyl(1.5,0.8,segs=24,axis=y) | bevel(all,0.3) | move(17*(1-2*(i%2)),-8.1,6+24*(i//2)) for i in range(4)] | mat("STEEL")
+
+# approve button: housing with collar, cap 25 mm in radius with a dished top edge
+bt_house = box(80,80,9.4) | bevel(vertical,12,segs=10) | bevel(top_rim,1.8,segs=4) | cut(cyl(29.6,8,segs=96) | move(0,0,4.6)) | move(0,0,4.7) | mat("SHELL")
+bt_collar = pipe(28,25.6,5,segs=96) | bevel(all,0.6,segs=2) | cut([box(1.6,1.2,8) | move(28,0,0) | rot(0,0,7.5*i) for i in range(48)]) | move(0,0,10.2) | mat("DARK_STEEL")
+bt_cap = cyl(25,9,segs=96) | bevel(all,1.8,segs=4) | cut(pipe(23,22.2,1,segs=96) | move(0,0,4.5)) | move(0,0,4.5) | mat("ALU")
+
+# control dial 32 mm in radius, 16 high, knurled
+kn_body = cyl(32,13,segs=120) | bevel(all,1.6,segs=4) | cut([box(1.6,1,9) | move(32,0,0) | rot(0,0,4*i) for i in range(90)]) | move(0,0,8.1) | mat("ALU")
+kn_top = cyl(27,2,segs=96) | bevel(top_rim,0.7,segs=3) | cut(cyl(3.6,3,segs=48) | bevel(all,0.8) | move(0,20,1.2)) | move(0,0,15) | mat("DARK_STEEL")
+kn_skirt = cyl(33.4,1.6,segs=120) | bevel(all,0.4) | move(0,0,2.4) | mat("BLACK")
+
+# clamp that holds a card upright (origin at the bottom centre), 24 wide
+cm_base = box(26,24,5) | bevel(vertical,3,segs=5) | bevel(top_rim,0.8,segs=2) | move(0,0,2.5) | mat("DARK_STEEL")
+cm_jaw = box(20,12,15) | bevel(all,1.4,segs=3) | cut(box(24,2.6,14) | rot(-22,0,0) | move(0,0,5)) | move(0,0,11) | mat("ALU")
+cm_knob = cyl(3.6,5,segs=48,axis=y) | bevel(all,0.5) | cut([box(0.6,7,0.9) | move(3.6,0,0) | rot(0,20*i,0) for i in range(18)]) | move(0,-8.4,9) | mat("STEEL")

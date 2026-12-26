@@ -142,3 +142,8 @@ def laptop(w=300, d=205, file="app"):
     obj("glass", box_me(w - 6, d - 6, .3, bk, .1), None, f)
     pic = tint(obj("pic", sheet_me(w - 16, d - 18, picture(file, 3)), None, f, (0, 0, .4)), WHITE, 0)
     return base, lid, pic
+
+
+# The detailed parts take the place of the simple ones above in every shot.
+from detail import blade, rack, panel, package  # noqa: E402
+from more import *  # noqa: E402, F403

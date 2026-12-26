@@ -1,0 +1,62 @@
+units("mm")
+# LCG05 P04-C02 · eSchoolPROS classroom desk with a 13" laptop (lid opens, Blender keyframes)
+# and a phone on a stand, v001 (draft). Replaces the phone-in-dock plinth.
+# Origin: floor, desk centre. Z up, front = -Y (glTF: front = +Z). Desk top at z 750.
+
+# --- desk ----------------------------------------------------------------
+desk_top = box(1100, 600, 25) | align_z0(725) | bevel(all, 3, segs=2) | mat("MP_Oak")
+desk_edge = box(1104, 604, 4) | align_z0(721) | bevel(vertical, 4, segs=2) | mat("MP_Powder")
+desk_frame = ([box(40, 40, 696) | align_z0(25) | move((i % 2 * 2 - 1) * 520, (i // 2 * 2 - 1) * 255, 0) for i in range(4)] + [box(40, 560, 25) | bevel(top_rim, 4, segs=1) | align_z0(0) | move(s * 520, 0, 0) for s in [-1, 1]] + [box(40, 550, 30) | align_z0(691) | move(s * 520, 0, 0) for s in [-1, 1]]) | mat("MP_MedGrey")
+desk_modesty = box(1000, 12, 300) | align_z0(400) | move(0, 270, 0) | mat("MP_MedGrey")
+desk_glides = [cyl(14, 6, segs=16) | align_z0(-1) | move((i % 2 * 2 - 1) * 520, (i // 2 * 2 - 1) * 250, 0) for i in range(4)] | mat("MP_Rubber")
+
+# --- laptop: base centred at (-150, -40), hinge at y = 66, z = 759 ----------
+_kw = box(276, 112, 2)
+laptop_base = box(304, 212, 9) | bevel(vertical, 7, segs=4) | bevel(bottom_rim, 2, segs=1) | align_z0(750) | move(-150, -40, 0) | cut(_kw, at=(-150, -8, 759)) | cut(box(120, 74, 1), at=(-150, -101, 759.2)) | cut(box(2, 9, 4), at=[(-302, -60 + 12 * i, 754) for i in range(3)]) | mat("MP_Alu")
+laptop_keys = [box(89.4, 15.4, 1.2) | bevel(vertical, 2, segs=2) | move(-159.5, -45, 758.6)] + [box(15.4, 15.4, 1.2) | bevel(vertical, 2, segs=2) | move(-150 - 120.5 + 18.5 * (i % 14), -8 - 37 + 18.5 * floor(i / 14), 758.6) for i in range(14, 70)] + [box(15.4, 15.4, 1.2) | bevel(vertical, 2, segs=2) | move(-270.5 + 18.5 * i, -45, 758.6) for i in [0, 1, 2, 3, 9, 10, 11, 12, 13]] | mat("MP_Keys")
+laptop_pad = box(118, 72, 0.6) | move(-150, -101, 758.9) | mat("MP_Pad")
+laptop_feet = [box(40, 6, 1.5) | align_z0(749) | move(-150 + s * 100, -100, 0) for s in [-1, 1]] | mat("MP_Rubber")
+# Lid modelled open (110 deg): built standing on the hinge line, tilted 20 deg back, moved onto the hinge.
+laptop_lid = box(304, 5.5, 212) | bevel(vertical, 7, segs=4) | move(0, 2.75, 106) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_Alu")
+laptop_glass = box(300, 1, 208) | move(0, -0.5, 108) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_BlackGlass")
+laptop_cam = cyl(1.6, 0.6, segs=16, axis=y) | move(0, -1.1, 206) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_Lens")
+
+# --- phone on a stand: phone centre (190, -50, 825), leaning 25 deg back ----
+phone_stand = [box(80, 74, 6) | bevel(vertical, 8, segs=3) | align_z0(750) | move(190, -50, 0), box(76, 10, 12) | align_z0(756) | move(190, -92, 0), box(64, 6, 96) | rot(-25, 0, 0) | move(190, -52.2, 804)] | mat("MP_Alu")
+phone_body = box(71.6, 7.8, 147) | bevel(all, 3.5, segs=4) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_PhoneTi")
+phone_glass = box(70, 1, 145) | bevel(vertical, 0.4, segs=1) | move(0, -4.2, 0) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_BlackGlass")
+phone_camera = box(28, 3, 28) | bevel(vertical, 6, segs=3) | move(-16, 4.8, 52) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_BlackGlass")
+
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+desk_bolts = ([cyl(8, 4, segs=6, axis=x) | move((i % 2 * 2 - 1) * 541, (i // 2 % 2 * 2 - 1) * 255, 60 + 640 * (i // 4)) for i in range(8)] + [cyl(6, 3, segs=16, axis=y) | move((i % 2 * 2 - 1) * 470, 263, 430 + 240 * (i // 2)) for i in range(4)]) | mat("MP_Alu")
+desk_brackets = [box(60, 5, 60) | bevel(vertical, 2, segs=1) | move(s * 470, 262, 550) for s in [-1, 1]] | mat("MP_MedGrey")
+desk_foot_caps = [box(44, 14, 29) | bevel(all, 3, segs=2) | move((i % 2 * 2 - 1) * 520, (i // 2 * 2 - 1) * 280, 12.5) for i in range(4)] | mat("MP_Rubber")
+desk_grommet = discringz(34, 8, 4) | bevel(all, 1, segs=1) | move(400, 215, 751) | mat("MP_Powder")
+desk_grommet_hole = cyl(26, 1, segs=40) | align_z0(749.6) | move(400, 215, 0) | mat("MP_Speaker")
+desk_hook = [box(8, 60, 8) | bevel(all, 2, segs=1) | move(545, -120, 640), box(8, 8, 40) | bevel(all, 2, segs=1) | move(568 - 0, -120, 652), box(30, 8, 8) | bevel(all, 2, segs=1) | move(556, -120, 636)] | mat("MP_Alu")
+desk_tray = [box(700, 2, 40) | move(0, 180, 690), box(700, 90, 2) | move(0, 220, 671)] | mat("MP_MedGrey")
+
+laptop_legends = ([box(2.4, 3, 0.2) | move(-150 - 120.5 + 18.5 * (i % 14) - 2.4, -45 + 18.5 * floor(i / 14) + 2.4, 759.3) for i in range(14, 70)] + [box(5, 1.6, 0.2) | move(-270.5 + 18.5 * i, -45, 759.3) for i in [0, 1, 2, 3, 9, 10]]) | mat("MP_Badge")
+laptop_grille = [cyl(0.8, 0.4, segs=6) | move(-150 + (i % 2 * 2 - 1) * (143 + 3 * (i // 2 % 2)), -56 + 5 * (i // 4), 759) for i in range(80)] | mat("MP_Speaker")
+laptop_hinges = [cyl(4, 54, segs=20, axis=x) | move(-150 + s * 96, 66.5, 758) for s in [-1, 1]] | mat("MP_SpaceGrey")
+laptop_ports = ([box(1, 9, 3) | bevel(all, 0.4, segs=1) | move(1.8, -60 + 14 * i, 754) for i in range(2)] + [cyl(1.8, 1, segs=16, axis=x) | move(1.8, -28, 754), box(1, 13, 4.6) | move(1.8, 0, 754)]) | mat("MP_Speaker")
+laptop_power = box(3, 5, 1) | move(-303.4, -38, 756.4) | mat("MP_LED_Status")
+laptop_plug = [box(18, 9, 6) | bevel(all, 2, segs=2) | move(-311, -36, 754)] | mat("MP_Pad")
+laptop_cable = tube([(-318, -36, 754), (-336, -36, 752.6), (-352, 0, 752.6), (-352, 120, 752.6), (-300, 210, 752.6), (-120, 236, 752.6), (180, 232, 752.6), (340, 226, 752.6), (392, 216, 754), (400, 214, 745)], r=2) | mat("MP_Pad")
+laptop_lid__gasket = framey(296, 204, 2, 0.5) | move(0, -1.2, 108) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_Rubber")
+laptop_lid__mics = [cyl(0.6, 0.4, segs=8, axis=y) | move(s * 9, -1.2, 206) | rot(-20, 0, 0) | move(-150, 66, 759) for s in [-1, 1]] | mat("MP_Speaker")
+laptop_lid__mark = [box(26, 0.6, 5) | move(0, 5.7, 118), box(5, 0.6, 26) | move(-10.5, 5.7, 107), box(5, 0.6, 26) | move(10.5, 5.7, 107)] | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_SpaceGrey")
+
+phone_buttons = [box(1.6, 3, 20) | bevel(all, 0.6, segs=1) | move(36.2, 0, 26) | rot(-25, 0, 0) | move(190, -50, 825), box(1.6, 3, 12) | bevel(all, 0.6, segs=1) | move(-36.2, 0, 40) | rot(-25, 0, 0) | move(190, -50, 825), box(1.6, 3, 12) | bevel(all, 0.6, segs=1) | move(-36.2, 0, 24) | rot(-25, 0, 0) | move(190, -50, 825)] | mat("MP_PhoneTi")
+phone_lens_rings = [cyl(5.6, 1.6, segs=24, axis=y) | move(-22 + 12 * (i % 2), 6.6, 46 + 12 * (i // 2)) | rot(-25, 0, 0) | move(190, -50, 825) for i in range(3)] | mat("MP_Alu")
+phone_lenses = [cyl(4.2, 2, segs=24, axis=y) | move(-22 + 12 * (i % 2), 6.8, 46 + 12 * (i // 2)) | rot(-25, 0, 0) | move(190, -50, 825) for i in range(3)] | mat("MP_Lens")
+phone_pads = [box(60, 3, 3) | move(190, -88.5, 768.4), box(50, 2, 40) | move(0, -4, 6) | rot(-25, 0, 0) | move(190, -52.2, 804)] | mat("MP_Rubber")
+phone_cable = tube([(190, -14, 754), (190, 20, 752.6), (230, 110, 752.6), (330, 190, 752.6), (394, 208, 754), (402, 210, 745)], r=1.8) | mat("MP_Rubber")
