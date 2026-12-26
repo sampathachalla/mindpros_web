@@ -19,7 +19,7 @@ import { Story3DScreen } from './stories3d'
 const STORY_ASPECT = 16 / 9
 const DEG = Math.PI / 180
 
-const MODEL_DIR = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/draft_v001/model/`
+const MODEL_DIR = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/draft_v002/model/`
 const GLB = {
   displayOps: `${MODEL_DIR}display_ops.glb`,
   displayStd: `${MODEL_DIR}display_std.glb`,

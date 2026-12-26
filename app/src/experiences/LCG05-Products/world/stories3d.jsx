@@ -26,7 +26,7 @@ import { Environment, Lightformer, PerspectiveCamera, RenderTexture, useAnimatio
 import { Color, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Vector3 } from 'three'
 import { PRODUCTS } from '../products'
 
-const MODEL_DIR = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/draft_v001/model/`
+const MODEL_DIR = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/draft_v002/model/`
 const DUR = 8
 const TEX_W = 1600
 const TEX_H = 900
@@ -202,9 +202,11 @@ export const STORY3D = {
       if (core) core.rotation.set(0.35 * Math.sin(t * 0.6), t * 0.9, 0)
     }),
   },
-  // eSchoolPROS: the phone's screen wakes for the notification (6.2 s).
+  // eSchoolPROS: the phone's screen wakes for the notification (6.2 s). Its
+  // first motion is at 2.1 s, so the scroll starts it at 1.5 s (units lit).
   4: {
     url: `${MODEL_DIR}story_an05.glb`,
+    start: 1.5,
     ...kit(4, (m, t) => {
       m.MP_Wake.emissiveIntensity = 0.45 * smooth(6.2, 6.5, t)
     }),
@@ -278,7 +280,9 @@ function StoryScene({ story, time }) {
 
   return (
     <>
-      <PerspectiveCamera ref={cam} makeDefault fov={34} aspect={TEX_W / TEX_H} near={0.05} far={20} position={[0, 1.2, 1.95]} />
+      {/* manual: keep the texture's 16:9, not the window's shape (drei would
+          otherwise set the aspect from the canvas and stretch the story). */}
+      <PerspectiveCamera ref={cam} makeDefault manual fov={34} aspect={TEX_W / TEX_H} near={0.05} far={20} position={[0, 1.2, 1.95]} />
       <color attach="background" args={['#050b16']} />
       <fog attach="fog" args={['#050b16', 2.6, 5.5]} />
       <Environment resolution={128} frames={1} environmentIntensity={0.7}>
@@ -296,14 +300,17 @@ function StoryScene({ story, time }) {
 
 // The display glass that shows a 3D story. scrub() → { k, p } for the active
 // product k; this station's story is at p × 8 s while it is the active one,
-// at its start before and at its end after. The texture renders only while on;
-// onTexture receives it, so the station's device screens can show it too.
+// at its start before and at its end after (story.start skips an empty opening).
+// The texture renders only while on; off, the time jumps to its place, so the
+// last frames drawn show the right end state. onTexture receives the texture,
+// so the station's device screens can show it too.
 export function Story3DScreen({ i, story, scrub, on, w, h, onTexture, ...props }) {
-  const time = useRef(0)
+  const start = story.start ?? 0
+  const time = useRef(start)
   useFrame((_, dt) => {
     const { k, p } = scrub()
-    const goal = (k === i ? p : k > i ? 1 : 0) * DUR
-    time.current += (goal - time.current) * (1 - Math.exp(-dt * 9))
+    const goal = start + (k === i ? p : k > i ? 1 : 0) * (DUR - start)
+    time.current = on ? time.current + (goal - time.current) * (1 - Math.exp(-dt * 9)) : goal
   })
   return (
     <mesh {...props}>

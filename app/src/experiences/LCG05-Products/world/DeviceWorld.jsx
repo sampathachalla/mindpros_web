@@ -148,12 +148,13 @@ function StoryFeed({ source, feed, view }) {
 // its start). The camera spends the first fifth travelling from the previous
 // station, then (q = 0 → 1 across the rest):
 //   0 – 0.18     moves straight at the display until its glass fills the view;
-//   0.18 – 0.72  holds there, full screen, while the scroll plays the story;
-//   0.72 – 0.95  pulls back out to the device itself.
+//   0.18 – 0.74  holds there, full screen, while the scroll plays the story
+//                (it ends at 0.68, so its last frame rests before the exit);
+//   0.74 – 0.95  pulls back out to the device itself.
 const TRAVEL = 0.2
 const DIVE = [0, 0.18]
-const STORY = [0.1, 0.72] // the story runs 0 → 1 across this part of the scroll
-const OUT = [0.72, 0.95]
+const STORY = [0.1, 0.68] // the story runs 0 → 1 across this part of the scroll
+const OUT = [0.74, 0.95]
 const TAN = Math.tan((32 / 2) * (Math.PI / 180)) // half of the 32° vertical fov
 const blendPose = (a, b, t) => ({
   x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), z: mix(a.z, b.z, t),
@@ -328,6 +329,8 @@ function LiveScreen({ index, element, overlay }) {
   return null
 }
 
+const ALL_3D = PRODUCTS.every((_, i) => STORY3D[i])
+
 function Station({ i, on, texture, scrub }) {
   const { display, device } = STATIONS[i]
   const Device = DEVICES[i]
@@ -416,7 +419,9 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
   return (
     <WorldBoundary onFail={onFail}>
       <div className={styles.world} data-world>
-        {createPortal(
+        {/* The 2D story only for products without a 3D story: hidden, it still
+            animated on every scroll and warmed its timelines in the background. */}
+        {!ALL_3D && createPortal(
           <ProductStage index={index} active={active} paused={paused} reducedMotion={reducedMotion} scrub={scrub} />,
           element,
         )}
@@ -444,9 +449,9 @@ export default function DeviceWorld({ sceneId, index, active, paused, reducedMot
           </Suspense>
           <ScreenGlow index={index} />
           {/* Copies the 2D story to device screens; not needed once every station has a 3D story. */}
-          {PRODUCTS.some((_, i) => !STORY3D[i]) && <StoryFeed source={source} feed={feed} view={view} />}
+          {!ALL_3D && <StoryFeed source={source} feed={feed} view={view} />}
           <CameraRig s={s} pointer={pointer} dof={dof} view={view} />
-          <LiveScreen index={index} element={element} overlay={overlay} />
+          {!ALL_3D && <LiveScreen index={index} element={element} overlay={overlay} />}
           <EffectComposer multisampling={0}>
             {/* No N8AO: with the depth of field it doubled the GPU's work and the
                 frame rate fell to ~90 with frames over 34 ms (measured in Chrome);
