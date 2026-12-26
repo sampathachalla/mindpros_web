@@ -1,65 +1,68 @@
 {
   "fps": 15,
-  "dur": 40.4,
+  "dur": 72.0,
   "stops": {
-    "Intro": 1.2,
-    "Years": 3.8,
-    "Enterprises": 5.6,
-    "Organizations": 7.4,
-    "Figures": 9.2,
-    "Public": 12.2,
-    "Regulated": 14.6,
-    "Scaled": 17.0,
-    "Government": 22.0,
-    "Healthcare": 25.0,
-    "Financial Services": 26.5,
-    "Enterprise": 31.2,
-    "All": 39.2
+    "Intro": 9.0,
+    "Years": 13.2,
+    "Enterprises": 16.6,
+    "Organizations": 19.2,
+    "Figures": 21.2,
+    "Public": 26.8,
+    "Regulated": 31.0,
+    "Scaled": 35.3,
+    "Industries": 41.2,
+    "Government": 45.6,
+    "Healthcare": 50.6,
+    "Financial Services": 55.6,
+    "Enterprise": 61.6,
+    "All": 67.0
   },
   "signal": {
-    "Figures": 2.4,
-    "Delivery": 10.4,
-    "Government": 19.6,
-    "Healthcare": 23.8,
-    "Financial Services": 25.5,
-    "Enterprise": 26.8,
-    "All": 35.0
+    "Figures": 9.6,
+    "Delivery": 21.6,
+    "Industries": 39.2,
+    "Government": 41.6,
+    "Healthcare": 47.6,
+    "Financial Services": 52.6,
+    "Enterprise": 57.6,
+    "All": 63.6
   },
   "holds": {
-    "Intro": 70,
-    "Years": 45,
-    "Enterprises": 45,
-    "Organizations": 45,
-    "Figures": 70,
-    "Public": 70,
-    "Regulated": 70,
-    "Scaled": 70,
-    "Government": 70,
-    "Healthcare": 70,
-    "Financial Services": 70,
-    "Enterprise": 70,
-    "All": 130
+    "Intro": 60,
+    "Years": 60,
+    "Enterprises": 60,
+    "Organizations": 60,
+    "Figures": 60,
+    "Public": 60,
+    "Regulated": 60,
+    "Scaled": 60,
+    "Industries": 60,
+    "Government": 80,
+    "Healthcare": 80,
+    "Financial Services": 80,
+    "Enterprise": 80,
+    "All": 120
   },
   "scenes": {
     "P06-C01": [
       0,
-      2.4
+      9.6
     ],
     "P02-C03": [
-      2.4,
-      10.4
+      9.6,
+      21.6
     ],
     "P06-C03": [
-      10.4,
-      18.6
+      21.6,
+      37.6
     ],
     "P06-C02": [
-      18.6,
-      35.0
+      37.6,
+      63.6
     ],
     "P06-C04": [
-      35.0,
-      40.4
+      63.6,
+      72.0
     ]
   }
 }

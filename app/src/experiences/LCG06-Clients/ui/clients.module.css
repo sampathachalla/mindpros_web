@@ -30,7 +30,7 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  color: #f4f8ff;
+  color: #0c1626;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -60,6 +60,14 @@
   white-space: normal;
 }
 
+/* 14+, 100+ */
+.caption b,
+.figure {
+  display: block;
+  font-size: 2.2em;
+  line-height: 1;
+}
+
 /* Text: beside the clients, on the side where the board is empty. */
 .cue {
   position: absolute;
@@ -77,8 +85,9 @@
   left: auto;
 }
 
-.cue[data-side='top'] {
-  top: 7%;
+.cue[data-side='bottom'] {
+  top: auto;
+  bottom: 6%;
   left: 50%;
   width: min(80%, 46rem);
   transform: translateX(-50%);
@@ -89,15 +98,15 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: linear-gradient(90deg, rgb(2 3 6 / 0.94) 0%, rgb(2 3 6 / 0.82) 24%, transparent 44%);
+  background: linear-gradient(90deg, rgb(2 3 6 / 0.7) 0%, rgb(2 3 6 / 0.5) 24%, transparent 40%);
 }
 
 .shade[data-side='right'] {
   background: linear-gradient(270deg, rgb(2 3 6 / 0.94) 0%, rgb(2 3 6 / 0.82) 24%, transparent 44%);
 }
 
-.shade[data-side='top'] {
-  background: linear-gradient(180deg, rgb(2 3 6 / 0.8) 0%, transparent 34%);
+.shade[data-side='bottom'] {
+  background: linear-gradient(0deg, rgb(2 3 6 / 0.85) 0%, rgb(2 3 6 / 0.6) 22%, transparent 42%);
 }
 
 .eyebrow {
@@ -298,7 +307,7 @@
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   .cue,
   .cue[data-side='right'],
-  .cue[data-side='top'] {
+  .cue[data-side='bottom'] {
     top: auto;
     right: 6%;
     bottom: 1.5rem;
@@ -310,7 +319,7 @@
 
   .shade,
   .shade[data-side='right'],
-  .shade[data-side='top'] {
+  .shade[data-side='bottom'] {
     background: linear-gradient(0deg, rgb(2 3 6 / 0.94) 0%, rgb(2 3 6 / 0.8) 42%, transparent 58%);
   }
 

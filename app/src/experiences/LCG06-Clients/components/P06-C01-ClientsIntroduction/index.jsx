@@ -1,4 +1,4 @@
-// P06-C01 · Clients Introduction: the tie of the MindPROS logo over the processor.
+// P06-C01 · Clients Introduction: the tie of the MindPROS logo on the central processor of the router.
 import { story } from '../../story/clock'
 import { stillOf } from '../../story/film'
 import styles from '../../ui/clients.module.css'

@@ -1,19 +1,51 @@
-// LCG07 · one pinned stage for the group: the rendered film, the text of every
-// scene over it, and the controls. Each scene brings { id, name, Overlay } (its
-// text). The empty track below the stage gives every scene its scroll length.
-// Reduced motion: the same text in normal page flow, each with one picture.
-import { useCallback, useEffect, useRef, useState } from 'react'
+// LCG07 · one pinned stage for the group: the live 3D world (or the rendered
+// film, once story/film.js says its pictures are there), the text of every scene
+// over it, and the controls. Each scene brings { id, name, Overlay } (its text).
+// The empty track below the stage gives every scene its scroll length. Reduced
+// motion, or no WebGL for the live world: the same text in normal page flow.
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
 import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { onStory, runClock, SCENES, VH_PER_SECOND } from './story/clock'
 import Film from './Film'
-import { stillOf } from './story/film'
+import { FILM_READY, stillOf } from './story/film'
 import { asked, worldReady } from './story/ready'
 import Controls from './ui/Controls'
 import { StillContext } from './ui/still'
 import { blackAt, flashAt } from './world/director'
 import styles from './stage.module.css'
+
+const World = lazy(() => import('./world/World'))
+const POSTER = FILM_READY ? stillOf(0) : `${import.meta.env.BASE_URL}cinematic/LCG07/_group/v001/poster.webp`
+
+class WorldBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { failed: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  componentDidCatch(error) {
+    console.error('LCG07 world:', error)
+    this.props.onFail()
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+const hasWebGL = () => {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'))
+  } catch {
+    return false
+  }
+}
 
 // What each scene is about, in one picture (story seconds), for pages without motion.
 const PICTURES = { TR_LCG06_to_LCG07: 2, 'P05-C01': 14, 'P05-C02': 31, 'P05-C03': 52.5, 'P05-C04': 72, TR_LCG07_to_LCG08: 84.5 }
@@ -44,19 +76,24 @@ function Track({ id }) {
 }
 
 export default function GovernmentStage({ scenes }) {
-  const { reducedMotion: still, mobile } = useDeviceProfile()
-  const [near, setNear] = useState(false) // close enough to load pictures; far away they are released
-  const [seen, setSeen] = useState(false) // on screen: run the clock
+  const { reducedMotion, mobile } = useDeviceProfile()
+  const [failed, setFailed] = useState(() => !FILM_READY && !hasWebGL())
+  const [near, setNear] = useState(false) // close enough to load; far away the film's pictures are released
+  const [seen, setSeen] = useState(false) // on screen: run the clock, draw the world
   const [ready, setReady] = useState(false)
   const root = useRef(null)
   const flash = useRef(null)
   const black = useRef(null)
+  const still = reducedMotion || failed
 
   useEffect(() => {
     if (still) return undefined
     const load = new IntersectionObserver(([e]) => {
-      setNear(e.isIntersecting)
-      if (!e.isIntersecting) setReady(false)
+      if (e.isIntersecting) setNear(true)
+      else if (FILM_READY) {
+        setNear(false)
+        setReady(false)
+      }
     }, { rootMargin: '200% 0px' })
     const show = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '5% 0px' })
     load.observe(root.current)
@@ -67,7 +104,7 @@ export default function GovernmentStage({ scenes }) {
     }
   }, [still])
 
-  // The desk asks for the film as soon as its monitor is clicked.
+  // The desk asks for the world as soon as its monitor is clicked.
   useEffect(() => {
     if (still) worldReady() // nothing to wait for
     else asked.then(() => setNear(true))
@@ -87,6 +124,7 @@ export default function GovernmentStage({ scenes }) {
     setReady(true)
     worldReady()
   }, [])
+  const onFail = useCallback(() => setFailed(true), [])
 
   if (still) {
     return (
@@ -94,7 +132,7 @@ export default function GovernmentStage({ scenes }) {
         <div className={styles.still}>
           {scenes.map(({ id, name, Overlay }) => (
             <section key={id} id={id} aria-label={name}>
-              <img className={styles.photo} src={stillOf(PICTURES[id])} width="1280" height="720" alt="" loading="lazy" />
+              {FILM_READY && <img className={styles.photo} src={stillOf(PICTURES[id])} width="1280" height="720" alt="" loading="lazy" />}
               <Overlay />
             </section>
           ))}
@@ -106,9 +144,15 @@ export default function GovernmentStage({ scenes }) {
   return (
     <div ref={root} className={styles.root}>
       <div className={styles.stage}>
-        <img className={styles.poster} src={stillOf(0)} alt="" loading="lazy" />
+        <img className={styles.poster} src={POSTER} alt="" loading="lazy" />
         <div className={styles.world} data-ready={ready} aria-hidden="true">
-          {(near || seen) && <Film phone={mobile} onReady={onReady} />}
+          {(near || seen) && (FILM_READY ? <Film phone={mobile} onReady={onReady} /> : (
+            <WorldBoundary onFail={onFail}>
+              <Suspense fallback={null}>
+                <World active={seen || !ready} light={mobile} onReady={onReady} />
+              </Suspense>
+            </WorldBoundary>
+          ))}
         </div>
         <div ref={flash} className={styles.flash} />
         <div ref={black} className={styles.black} />

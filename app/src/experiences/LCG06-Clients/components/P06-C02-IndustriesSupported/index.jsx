@@ -1,11 +1,12 @@
-// P06-C02 · Industries Supported: the four sectors as a list beside the spiral.
+// P06-C02 · Industries Supported: the four sectors as a list beside the clients.
 // The open one follows the signal; choosing another moves the page to its stop.
 import { useEffect, useRef, useState } from 'react'
 import { goToStop, onStory, ss, story } from '../../story/clock'
-import { clientsOf, COLORS, SECTORS } from '../../story/film'
+import { clientsOf, COLORS, labelOf, SECTORS } from '../../story/film'
 import ClientList from '../../ui/ClientList'
+import Cue from '../../ui/Cue'
 import styles from '../../ui/clients.module.css'
-import { heading, text } from './content'
+import { heading, intro, text } from './content'
 
 export const id = 'P06-C02'
 export const name = heading
@@ -30,13 +31,17 @@ export function Overlay({ onAll }) {
 
   return (
     <>
+      <Cue from={signal.Industries} to={signal.Government + 0.1} side="bottom">
+        <h2 className={styles.title}>{heading}</h2>
+        <p className={styles.body}>{intro}</p>
+      </Cue>
       <div ref={shade} className={styles.shade} />
       <div ref={list} className={styles.cue}>
-        <h2 className={styles.eyebrow}>{heading}</h2>
+        <p className={styles.eyebrow}>{heading}</p>
         <ul className={styles.sectors}>
           {SECTORS.map((sector) => (
             <li key={sector} style={{ '--sector': COLORS[sector] }}>
-              <h3><button type="button" aria-expanded={sector === now} onClick={() => goToStop(sector)}>{sector}</button></h3>
+              <h3><button type="button" aria-expanded={sector === now} onClick={() => goToStop(sector)}>{labelOf(sector)}</button></h3>
               {sector === now && (
                 <div className={styles.open}>
                   <p className={styles.body}>{text[sector]}</p>
@@ -55,9 +60,10 @@ export function Overlay({ onAll }) {
 export const Still = () => (
   <div className={styles.flow}>
     <h2 className={styles.title}>{heading}</h2>
+    <p className={styles.body}>{intro}</p>
     {SECTORS.map((sector) => (
       <div key={sector}>
-        <h3 style={{ color: COLORS[sector] }}>{sector}</h3>
+        <h3 style={{ color: COLORS[sector] }}>{labelOf(sector)}</h3>
         <p className={styles.body}>{text[sector]}</p>
         <ClientList sector={sector} />
       </div>

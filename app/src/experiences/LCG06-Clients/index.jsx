@@ -1,8 +1,7 @@
-// LCG06 · Clients: The Living Network. The tie of the MindPROS logo stands on the
-// router board; its light forms the company figures and runs on to the three
-// delivery environments. Then the clients leave their places on the board and
-// climb in a spiral around the logo, sector by sector; at the end
-// the spiral unwinds into the map of the network, with all of them connected. Draft pictures. The way in through the port follows.
+// LCG06 · Clients: The World of Connectivity. Through the inside of the desk router:
+// the tie on the processor, the company figures, three delivery environments, then
+// four industry structures around one core, each with its clients. Grey draft
+// pictures played by scroll, no 3D in the browser. The way in from the desk follows.
 import ClientsStage from './ClientsStage'
 import * as Introduction from './components/P06-C01-ClientsIntroduction'
 import * as Statistics from './components/P02-C03-CompanyStatistics'

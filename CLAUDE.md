@@ -18,6 +18,7 @@ Never read all 9 LCGs or all 42 component folders (use the registries in `00_Pro
 | `Tool_Selection.md` | before running any engine or tool (workflow Step 03) |
 | `Reference_Generation.md` | references are missing (Step 04): Nano Banana and Flow prompt format and folders |
 | `Rendering_Strategy.md` | before any preview or render (Steps 06 and 09, LCG, project or final renders) |
+| `final_scene_checklist.md` | refining, checking or improving the look, camera or movement of any scene (the method, and the rules for several chats) |
 | `Checkpoint_Policy.md` | saving a checkpoint (Step 10), modification requests, restores |
 | `Scene_Continuity.md` | starting a scene (predecessor exit state), finishing a scene, any transition |
 | `Performance_Optimization.md` | heavy work (assembly, renders, simulations) and low memory or disk |

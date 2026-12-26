@@ -1,5 +1,4 @@
-// P02-C03 · public copy (LCG06.md section 7). The figures are part of the film:
-// changing one means rendering its scene again. Confirmed by the owner, 2026-12-25.
+// P02-C03 · public copy (LCG06.md section 7). Confirmed by the owner, 2026-12-25.
 export const name = 'Company statistics'
 export const FIGURES = [
   { stop: 'Years', figure: '14+', caption: 'Years Industry Experience' },

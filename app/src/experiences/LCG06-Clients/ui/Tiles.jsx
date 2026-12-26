@@ -1,17 +1,17 @@
-// LCG06 · the live logos and names on the glass tiles of the film. The film holds
-// only blank tiles, so changing a logo never needs a new render. shots.json says
+// LCG06 · the live logos and names on the client panels of the film. The film holds
+// only blank panels, so changing a logo never needs a new render. shots.json says
 // for every picture which tiles can be read, how clearly, and where they stand:
 // [tile, logo %, name %, upper left x y, upper right x y w, lower left x y w],
 // in ten-thousandths of the picture, x and y multiplied by the depth w.
 import { useEffect, useRef } from 'react'
-import { COLORS, logoUrl, SECTORS, tiles } from '../story/film'
+import { COLORS, labelOf, logoUrl, SECTORS, tiles } from '../story/film'
 import { FIGURES } from '../components/P02-C03-CompanyStatistics/content'
 import { ss, story } from '../story/clock'
 import { onPicture } from '../story/picture'
 import styles from './clients.module.css'
 
 const W = 488 // a tile face in CSS pixels
-const H = 308
+const H = 292
 
 export default function Tiles() {
   const faces = useRef([])
@@ -39,13 +39,16 @@ export default function Tiles() {
       faces.current.forEach((el, i) => { if (!open.has(i)) el.style.visibility = 'hidden' })
       // Names of the four sectors, once the whole network is in the picture, and
       // the captions below the three company figures.
-      const { All, Figures } = story.stops
+      const { All, Figures, Industries } = story.stops
       const T = index / story.fps
       for (const [name, el] of Object.entries(names.current)) {
         const at = signs[index]?.[name]
         const sector = SECTORS.includes(name)
-        el.style.opacity = !at ? 0 : sector ? ss(All - 0.7, All - 0.1, T) : ss(Figures - 0.5, Figures - 0.1, T) * (1 - ss(Figures + 0.15, Figures + 0.5, T))
-        if (at) el.style.transform = `translate(${x + at[0] * width}px, ${y + at[1] * height}px) translate(${sector ? '0, -100%' : '-50%, 0'})`
+        el.style.opacity = !at ? 0 : sector ? Math.max(ss(All - 0.7, All - 0.1, T), ss(Industries - 0.9, Industries - 0.3, T) * (1 - ss(Industries + 0.3, Industries + 0.6, T))) : ss(Figures - 0.5, Figures - 0.1, T) * (1 - ss(Figures + 0.15, Figures + 0.5, T))
+        if (!at) continue
+        const half = el.offsetWidth / 2 + 6 // the whole name stays on the screen
+        const middle = Math.min(Math.max(x + at[0] * width, half), el.parentElement.clientWidth - half)
+        el.style.transform = `translate(${middle}px, ${y + at[1] * height}px) translate(-50%, ${sector ? '-100%' : '0'})`
       }
     }
     import('../story/shots.json').then(({ default: { shots, signs } }) => {
@@ -65,8 +68,8 @@ export default function Tiles() {
           <p style={{ fontSize: size }}>{lines.map((line) => <span key={line}>{line}</span>)}</p>
         </div>
       ))}
-      {SECTORS.map((name) => <p key={name} ref={(el) => { names.current[name] = el }} className={styles.sign} style={{ color: COLORS[name] }}>{name}</p>)}
-      {FIGURES.map(({ stop, caption }) => <p key={stop} ref={(el) => { names.current[stop] = el }} className={`${styles.sign} ${styles.caption}`}>{caption}</p>)}
+      {SECTORS.map((name) => <p key={name} ref={(el) => { names.current[name] = el }} className={styles.sign} style={{ color: COLORS[name] }}>{labelOf(name)}</p>)}
+      {FIGURES.map(({ stop, figure, caption }) => <p key={stop} ref={(el) => { names.current[stop] = el }} className={`${styles.sign} ${styles.caption}`}><b>{figure}</b>{caption}</p>)}
     </div>
   )
 }

@@ -1,14 +1,14 @@
 // LCG06 · One clock in story seconds. Scrolling sets it and everything on screen
 // is worked out from it, so scrolling back shows the same pictures. A hold is
 // extra scroll length on one picture. The times are shared with Blender: story.json
-// is a copy of LCG06 _Group/03_Assembly/Film/story.json, made by pack06.py.
+// is a copy of LCG06 _Group/03_Assembly/Film/story_v005.json from its second 3.4 on, made by pack08.py.
 import { subscribeFrame } from '../../../core/animation/AnimationManager'
 import { scrollToY } from '../../../core/scrolling/LenisProvider'
 import { getScrollState } from '../../../core/scrolling/ScrollManager'
 import story from './story.json'
 
 export { story }
-const VH_PER_SECOND = 40 // scroll length: share of the screen height per story second
+const VH_PER_SECOND = 30 // scroll length: share of the screen height per story second
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const mix = (a, b, k) => a + (b - a) * k

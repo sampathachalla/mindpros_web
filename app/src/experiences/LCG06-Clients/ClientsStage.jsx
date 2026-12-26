@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
 import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
-import Stills from './Stills'
+import Film from './Film'
 import { onStory, runClock, sceneLength, SCENES, ss, story } from './story/clock'
 import AllClients from './ui/AllClients'
 import Tiles from './ui/Tiles'
@@ -84,7 +84,7 @@ export default function ClientsStage({ scenes }) {
     <div ref={root} className={styles.root}>
       <div className={styles.stage}>
         <div className={styles.world} data-ready={ready} aria-hidden="true">
-          {(near || seen) && <Stills phone={mobile} onReady={onReady} />}
+          {(near || seen) && <Film phone={mobile} onReady={onReady} />}
           {(near || seen) && <Tiles />}
         </div>
         {scenes.map(({ id, name, Overlay }) => <section key={id} className={styles.scene} aria-label={name}><Overlay onAll={openAll} /></section>)}

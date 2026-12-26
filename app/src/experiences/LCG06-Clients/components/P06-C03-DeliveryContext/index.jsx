@@ -1,5 +1,5 @@
-// P06-C03 · Delivery Context: three stations on the board behind the clients. A
-// switch with three routes, a shield with three rings, an array of nine modules.
+// P06-C03 · Delivery Context: six switches that fall into step, a protected
+// chamber with four checks, one module that becomes nine.
 import { story } from '../../story/clock'
 import { stillOf } from '../../story/film'
 import styles from '../../ui/clients.module.css'

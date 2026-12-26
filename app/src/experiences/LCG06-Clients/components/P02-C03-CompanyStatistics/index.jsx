@@ -1,5 +1,5 @@
-// P02-C03 · Company Statistics: the light over the logo forms one figure after
-// the other, then all three. The film shows the figures; the captions are text.
+// P02-C03 · Company Statistics: fourteen rings, then the receiver fields, then all
+// three together. The figures are live text; only the count of the rings is in the film.
 import { story } from '../../story/clock'
 import { stillOf } from '../../story/film'
 import styles from '../../ui/clients.module.css'
@@ -14,7 +14,7 @@ const times = [signal.Figures, ...FIGURES.slice(1).map(({ stop }) => stops[stop]
 
 export const Overlay = () => FIGURES.map(({ stop, figure, caption }, i) => (
   <Cue key={stop} from={times[i] + 0.1} to={times[i + 1]}>
-    <h2 className={styles.title}><span className={styles.reader}>{`${figure} `}</span>{caption}</h2>
+    <h2 className={styles.title}><span className={styles.figure}>{figure}</span> {caption}</h2>
   </Cue>
 ))
 
