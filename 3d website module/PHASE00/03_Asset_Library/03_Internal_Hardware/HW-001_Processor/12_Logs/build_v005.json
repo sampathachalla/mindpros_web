@@ -1,0 +1,165 @@
+{
+ "asset": "HW-001",
+ "version": "v005",
+ "size_mm": [
+  40.0,
+  40.0,
+  5.226
+ ],
+ "min": [
+  -20.0,
+  -20.0,
+  -0.02
+ ],
+ "max": [
+  20.0,
+  20.0,
+  5.206
+ ],
+ "contact_pads": 1642,
+ "capacitors": 32,
+ "capacitors_under_lid": [],
+ "capacitors_off_board": [],
+ "touching_parts": {
+  "lid / tim": 32,
+  "lid / substrate": 98,
+  "tim / die": 2,
+  "die / substrate": 32
+ },
+ "touching_note": "lid flange on substrate, sheet on die and in the lid cavity, underfill on substrate: bonded layers (intended)",
+ "objects": 11,
+ "triangles": 408636,
+ "anchors": [
+  {
+   "name": "CPU_LID_TOP",
+   "position_mm": [
+    0,
+    0,
+    5.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "lid surface centre; the cooler cold plate sits here"
+  },
+  {
+   "name": "CPU_LID_ENGRAVING",
+   "position_mm": [
+    0,
+    5.4,
+    5.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "MindPROS engraving"
+  },
+  {
+   "name": "CPU_DIE",
+   "position_mm": [
+    0,
+    0,
+    1.645
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die centre (same name as the v001 handoff)"
+  },
+  {
+   "name": "CPU_DIE_TOP",
+   "position_mm": [
+    0,
+    0,
+    2.02
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die surface; six light zones"
+  },
+  {
+   "name": "CPU_CONTACTS",
+   "position_mm": [
+    0,
+    0,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "contact plane, looks up at the pads from below"
+  },
+  {
+   "name": "CPU_SEAT",
+   "position_mm": [
+    0,
+    0,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "seat on the socket contacts (HW-014 CPU_SEAT)"
+  }
+ ],
+ "parameters": {
+  "sub": 40.0,
+  "sub_t": 1.2,
+  "flange": 36.0,
+  "notch": 5.0,
+  "lid_top": 5.2,
+  "die": [
+   18.0,
+   16.0
+  ],
+  "die_z": [
+   1.27,
+   2.02
+  ],
+  "pad_pitch": 0.9,
+  "pad_r": 0.31,
+  "pad_n": 41,
+  "zones": [
+   3,
+   2
+  ],
+  "explode": {
+   "lid": 22.0,
+   "tim": 14.0,
+   "die": 7.0
+  },
+  "glow_colour": [
+   0.02,
+   0.42,
+   1.0
+  ],
+  "glow_strength": 1.4
+ },
+ "materials": [
+  "MP_CPU_Board_Edge",
+  "MP_CPU_Ceramic",
+  "MP_CPU_Die",
+  "MP_CPU_End_Cap",
+  "MP_CPU_Gold",
+  "MP_CPU_Lid_Etch",
+  "MP_CPU_Lid_Nickel",
+  "MP_CPU_Solder",
+  "MP_CPU_Solder_Mask",
+  "MP_CPU_TIM",
+  "MP_CPU_Trace",
+  "MP_CPU_Underfill"
+ ]
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Engagement model: moving sketch</title><style>
+body{margin:0;background:#05080f;overflow:hidden;font-family:Inter,"Segoe UI",sans-serif;color:#f1f5f9}canvas{position:absolute;inset:0}
+#c{position:absolute;left:48px;top:56px;width:272px}.e{color:#7dd3fc;font-size:11px;letter-spacing:.12em}h2{font-size:26px;line-height:1.14;letter-spacing:-.02em;margin:12px 0 0}
+#in{position:absolute;top:104px;color:#cbd5e1;font-size:13.5px;line-height:1.5}#rs{position:absolute;top:104px;width:272px}
+.r{position:relative;padding:9px 0 0 20px;color:#7c8aa0;font-size:16px;font-weight:600}.r i{position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:9px;background:#334155}.r.on{color:#fff}.r.on i{background:#7dd3fc;box-shadow:0 0 10px #38bdf8}.r.done{color:#a9b7ca}.r.done i{background:#3b82b6}
+.r p{margin:3px 0 4px;font-size:13px;line-height:1.45;font-weight:400;color:#cbd5e1;overflow:hidden;max-height:0;opacity:0}.r.on p{max-height:60px;opacity:1}
+#n{position:absolute;right:14px;bottom:10px;font-size:11px;color:#5d6b80}
+</style></head><body><canvas id="k" width="960" height="540"></canvas>
+<div id="c"><div class="e">HOW WE ENGAGE</div><h2><span id="t1">Flexible by design.</span><br><span id="t2">Connected in delivery.</span></h2>
+<div style="position:relative"><div id="in" style="top:18px">Whether you need a single specialist, a focused engineering team, or coordination across multiple workstreams, MindPROS can align the engagement model to the outcome.</div>
+<div id="rs" style="top:14px"><div class="r"><i></i>Define the constraint<p>Understand what is blocked, why it matters, and the conditions for success.</p></div><div class="r"><i></i>Match the capability<p>Choose the right expertise, team structure, and delivery responsibilities.</p></div><div class="r"><i></i>Carry through execution<p>Keep progress, decisions, and handoffs visible through delivery and support.</p></div></div></div></div>
+<div id="n">Moving sketch: shows the movement only, not the final look</div><script>
+const X=k.getContext('2d'),R=Math.PI/180,cl=v=>Math.min(1,Math.max(0,v)),E=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k
+let cam,OX=560
+// mm from the processor seat -> screen
+function setCam(aim,dist,az,el,f){const a=az*R,e=el*R,o=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)];cam={aim,o,r:[Math.cos(a),Math.sin(a),0],u:[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)],dist,f}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function P(p){const q=[p[0]-cam.aim[0],p[1]-cam.aim[1],p[2]-cam.aim[2]],z=cam.dist-dot(q,cam.o),s=cam.f/z;return[OX+dot(q,cam.r)*s,285-dot(q,cam.u)*s,s]}
+function poly(pts,fill,line,w=1,holes){X.beginPath();for(const L of [pts,...(holes||[])]){L.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.closePath()}if(fill){X.fillStyle=fill;X.fill('evenodd')}if(line){X.strokeStyle=line;X.lineWidth=w;X.stroke()}}
+const rect=(a,b,c,d,z)=>[[a,b,z],[c,b,z],[c,d,z],[a,d,z]]
+function box(a,b,c,d,z0,z1,m,top,s1,s2,line){const v=(x,y,z)=>m([x,y,z]);const f=[[[a,b],[c,b]],[[c,b],[c,d]],[[c,d],[a,d]],[[a,d],[a,b]]];
+ f.map(([p,q])=>({q:[v(...p,z0),v(...q,z0),v(...q,z1),v(...p,z1)],o:p})).filter(({q})=>{const s=q.map(P);let A=0;s.forEach((p,i)=>{const n=s[(i+1)%4];A+=p[0]*n[1]-n[0]*p[1]});return A<0}).forEach(({q},i)=>poly(q,i?s2:s1,line));poly([v(a,b,z1),v(c,b,z1),v(c,d,z1),v(a,d,z1)],top,line)}
+function glow(p,r,a){const q=P(p),s=r*q[2],g=X.createRadialGradient(q[0],q[1],0,q[0],q[1],s*3);g.addColorStop(0,`rgba(190,235,255,${a})`);g.addColorStop(.3,`rgba(70,160,255,${a*.7})`);g.addColorStop(1,'rgba(40,120,255,0)');X.fillStyle=g;X.beginPath();X.arc(q[0],q[1],s*3,0,7);X.fill()}
+function path(pts,frac,w,a){let L=0;const n=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j]));n.push(l);L+=l}let r=L*frac;if(r<=0)return;const out=[pts[0]];for(let i=0;i<n.length&&r>0;i++){const f=Math.min(1,r/n[i]);out.push(pts[i].map((v,j)=>mix(v,pts[i+1][j],f)));r-=n[i]}
+ for(const[c,m]of[[`rgba(50,140,255,${a*.35})`,4],[`rgba(150,220,255,${a})`,1]]){X.beginPath();out.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=c;X.lineWidth=w*m;X.lineJoin='round';X.stroke()}if(frac<1)glow(out.at(-1),2.2,a)}
+const $=i=>document.getElementById(i),I=p=>p,up=z=>p=>[p[0],p[1],p[2]+z]
+const lit=(v,b=[24,36,54])=>`rgb(${mix(b[0],80,v)},${mix(b[1],175,v)},${mix(b[2],255,v)})`
+const flash=(a,t)=>E(a-.004,a+.008,t)*(1-E(a+.012,a+.05,t))
+const XA=76,XB=59,CY=-3.6,NY=-6,BASE=.4                   // slots of the two approved sticks, middle of a stick, its notch
+window.draw=t=>{
+ X.globalAlpha=1;X.fillStyle='#05080f';X.fillRect(0,0,960,540)
+ const go=E(0,.14,t),near=E(.21,.27,t)*(1-E(.60,.68,t)),tour=E(.2,.9,t),last=E(.68,.78,t),far=1-E(.02,.11,t)
+ OX=mix(640,650,go);setCam([mix(16,mix(72,68,last),go),mix(-14,-4,go),mix(14,20,go)-5*near],mix(565,318,go)-52*near+22*last,mix(2,62,go)+tour*12,mix(55,20,go)-4*near+12*last,1000)
+ poly(rect(-109,-122,135,90,-3),`rgba(9,15,25,${mix(.55,1,far)})`,`rgba(36,54,80,${.15+far})`,1)
+ // the finished board of the scene before goes dark
+ if(far>0){X.globalAlpha=far;box(-36,-36,36,36,-3,34,I,'#1b2636','#111a27','#0d1520','#4aa3ff');box(-52,-112,100,-84,11,66,I,'#243245','#162130','#101926','#4d6582');X.globalAlpha=1}
+ for(let i=0;i<9;i++)path([[104+i*7,-120,-2.6],[104+i*7,-60+(i*41%90),-2.6],[111+i*7,-50+(i*41%90),-2.6]],1,.4,.10*go)
+ // 01 the stick is turned the wrong way: it comes down, the notch misses the key, it stops
+ // 02 it turns round, notch and key line up, it goes in
+ const try1=E(.215,.285,t)*(1-E(.42,.455,t)),turn=E(.455,.545,t),in1=E(.58,.635,t),in2=E(.71,.77,t)
+ const zA=t<.14?40*E(.03,.13,t):mix(mix(40,5.2,try1),0,in1),zB=t<.14?120*E(.03,.12,t):110*(1-in2),aB=t<.14?1-E(.5,1,E(.03,.12,t)):E(0,.25,in2)
+ const flip=t<.12?1:0,ang=(t<.14?180*E(.07,.14,t):180*(1-turn))*R
+ const spin=(x,z)=>p=>{const dx=p[0]-x,dy=p[1]-CY,c=Math.cos(ang),s=Math.sin(ang);return[x+dx*c-dy*s,CY+dx*s+dy*c,p[2]+z]}
+ const c1=.633,c2=.768,run=E(.80,.86,t),hand=E(.86,.915,t),fl=flash(c1,t),was=1-E(0,.03,t)
+ const slot=(x,shut,f)=>{box(x-3.4,-71,x+3.4,64,-3,5,I,'#1a2736','#1c2939','#0c141f','#3b5068');poly(rect(x-.9,-69,x+.9,NY-1.6,5.1),'#03060a');poly(rect(x-.9,NY+1.6,x+.9,61.5,5.1),'#03060a')
+  for(const[y,s]of[[-71,-1],[64,1]]){const o=(1-shut)*7*s;poly([[x+2.6,y,-1],[x+2.6,y+4*s,-1],[x+2.6,y+4*s+o,15],[x+2.6,y+1*s+o,15]],'#24364a','#5b7690',1.1);if(f>0)glow([x+3,y+2*s,8],3.2,f)}}
+ const stick=(x,m,bar,a,front)=>{if(a<=0)return;X.globalAlpha=a;const F=(y0,y1,z0,z1,d)=>[[x+d,y0,z0],[x+d,y1,z0],[x+d,y1,z1],[x+d,y0,z1]].map(m)
+  // contacts with the notch
+  poly(F(-68.6,NY-1.7,BASE,5.4,0),'#101c2b','#4c6480',1);poly(F(NY+1.7,61.4,BASE,5.4,0),'#101c2b','#4c6480',1);for(let i=0;i<46;i++){const y=-67+i*2.74;if(Math.abs(y+.9-NY)<3)continue;poly(F(y,y+1.7,BASE+.3,4.6,.1),'#a8874a')}
+  poly(F(-68.6,61.4,5.4,8,0),'#101c2b')
+  const O=p=>m(p),d=front?4.1:-4.1;box(x-4,-70,x+4,62.9,7,37.4,O,'#1d2a3a','#182435','#111b28','#51698a')
+  if(front){poly(F(-70,-30,20,37,4.2).map((p,i)=>p),'#223248');const q=P(m([x+4.3,CY,17]));X.fillStyle='#a9cdea';X.font=`600 ${7*q[2]}px Segoe UI`;X.textAlign='center';X.fillText('MINDPROS',q[0],q[1])}
+  else for(let i=0;i<5;i++)path([m([x-4.2,-60+i*26,12]),m([x-4.2,-48+i*26,32])],1,.5,.12)
+  for(let k=0;k<8;k++){const y=-67.1+k*15.9,v=cl(bar*8.6-k);box(x-3.4,y,x+3.4,y+15,37.4,39.8,O,lit(v),lit(v*.85),lit(v*.6))}
+  X.globalAlpha=1}
+ const shut1=t<.14?1-E(.02,.05,t):E(c1-.012,c1+.01,t),shut2=t<.14?1-E(.02,.05,t):E(c2-.012,c2+.01,t),pulse=t>.915?.75+.25*Math.pow(Math.sin((t-.915)*62),2):1
+ slot(XB,shut2,flash(c2,t));stick(XB,up(zB),Math.max(was,hand*pulse,flash(c2,t)*.5),aB,true)
+ slot(XA,shut1,fl);const fr=Math.cos(ang)>0;stick(XA,spin(XA,zA),Math.max(was,run*pulse,fl*.5),1,fr)
+ // where key and notch are, while it does not fit and when it does
+ const see=E(.29,.315,t)*(1-E(.42,.45,t))+E(.545,.56,t)*(1-E(.60,.62,t)),ok=t>.5,ny=ok?NY:2*CY-NY,col=ok?'#7dd3fc':'#ffb45c';if(see>0){X.globalAlpha=see;X.strokeStyle=col;X.fillStyle=col;X.lineWidth=2;X.font='600 13px Segoe UI';X.textAlign='center'
+  const L=(y,z0,z1)=>{const p=P([XA+4.5,y,z0]),q=P([XA+4.5,y,z1]);X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()};L(NY,-9,5);L(ny,zA+BASE,zA+13);const p=P([XA+4.5,NY,-12]);X.fillText(ok?'it fits':'does not fit',p[0],p[1]+12);X.globalAlpha=1}
+ // 03 the light is handed from the first stick to the second and goes on over the board
+ const leave=E(.90,.95,t);if(leave>0)for(let i=0;i<8;i++)path([[82+i,8+i*7,-2.6],[88+i*2,8+i*7,-2.6],[88+i*2,150,-2.6]],leave,1.1,.85*pulse)
+ if(t>.795&&t<.93){const h=E(.845,.875,t);if(h>0&&h<1)glow([mix(XA,XB,h),62,42+7*Math.sin(h*Math.PI)],3.4,1)}
+ const g=X.createLinearGradient(0,0,450,0);g.addColorStop(0,'rgba(3,7,16,.97)');g.addColorStop(.66,'rgba(3,7,16,.86)');g.addColorStop(1,'rgba(3,7,16,0)');X.fillStyle=g;X.fillRect(0,0,450,540)
+ $('c').style.opacity=E(.05,.09,t);$('t1').style.opacity=E(.07,.10,t);$('t2').style.opacity=E(.09,.12,t);$('in').style.opacity=E(.11,.14,t)*(1-E(.185,.2,t));$('rs').style.opacity=E(.2,.215,t)
+ const now=t<.44?0:t<.68?1:t<.94?2:3;document.querySelectorAll('.r').forEach((e,i)=>{e.className='r'+(i===now||(now===3&&i===2)?' on':i<now?' done':'')})
+}
+if(!location.hash){const s=performance.now();(function f(n){draw(((n-s)/24000)%1);requestAnimationFrame(f)})(s)}
+</script></body></html>

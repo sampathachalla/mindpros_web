@@ -1,15 +1,17 @@
 {
- "generated": "2026-12-23T10:29:07",
+ "generated": "2026-12-25T03:47:19",
  "total": 9,
  "by_status": {
-  "PLANNED": 9
+  "PLANNED": 6,
+  "APPROVED": 2,
+  "IN_PROGRESS": 1
  },
  "items": {
   "LCG01": "PLANNED",
   "LCG02": "PLANNED",
-  "LCG03": "PLANNED",
-  "LCG04": "PLANNED",
-  "LCG05": "PLANNED",
+  "LCG03": "APPROVED",
+  "LCG04": "APPROVED",
+  "LCG05": "IN_PROGRESS",
   "LCG06": "PLANNED",
   "LCG07": "PLANNED",
   "LCG08": "PLANNED",

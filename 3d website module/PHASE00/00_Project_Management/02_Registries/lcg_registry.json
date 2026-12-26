@@ -66,7 +66,7 @@
   {
    "lcg_id": "LCG03",
    "name": "Capabilities",
-   "status": "PLANNED",
+   "status": "APPROVED",
    "components": [
     "P03-C01",
     "P03-C02",
@@ -89,7 +89,7 @@
   {
    "lcg_id": "LCG04",
    "name": "Intelligence",
-   "status": "PLANNED",
+   "status": "APPROVED",
    "components": [
     "P07-C01",
     "P07-C02",
@@ -112,7 +112,7 @@
   {
    "lcg_id": "LCG05",
    "name": "Products",
-   "status": "PLANNED",
+   "status": "IN_PROGRESS",
    "components": [
     "P04-C01",
     "P04-C03",

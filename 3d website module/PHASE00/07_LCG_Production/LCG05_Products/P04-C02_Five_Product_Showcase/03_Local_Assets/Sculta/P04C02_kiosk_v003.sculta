@@ -1,0 +1,101 @@
+units("mm")
+# LCG05 P04-C02 · visitorPROS self check-in kiosk + speed-gate lane, v002 (draft).
+# v002: camera, card/NFC reader, document scanner, badge printer (badge slides out),
+# speaker grille holes, accent light lines; a real speed gate (1.3 m cabinets, 600 mm lane,
+# tall glass wings, top indicators, lane lights). Screen head unchanged from v001.
+# Origin: floor, below the kiosk body centre. Z up, front = -Y (glTF: front = +Z).
+
+# --- kiosk ---------------------------------------------------------------
+kiosk_base = box(520, 420, 30) | align_z0(0) | bevel(all, 6, segs=2) | mat("MP_SpaceGrey")
+
+_grille = cyl(2.6, 20, segs=12, axis=y)
+kiosk_body = box(380, 260, 1000) | align_z0(30) | bevel(vertical, 40, segs=6) | bevel(top_rim, 6, segs=2) | cut(box(240, 20, 150), at=(0, -130, 880)) | cut(box(112, 40, 6), at=(0, -130, 735)) | cut(_grille, at=[(-60 + 15 * (i % 9), -130, 600 + 15 * (i // 9)) for i in range(36)]) | mat("MP_Alu")
+kiosk_grille_back = box(150, 2, 70) | move(0, -121, 622) | mat("MP_Speaker")
+kiosk_lines = [box(5, 2, 760) | align_z0(150) | move(s * 150, -130.5, 0) for s in [-1, 1]] | mat("MP_LED_Accent")
+
+# Reader niche: document scanner glass + NFC/card pad with its light ring.
+kiosk_niche = box(236, 2, 146) | move(0, -121, 880) | mat("MP_Speaker")
+kiosk_scanner = box(120, 3, 96) | move(-50, -123, 880) | mat("MP_BlackGlass")
+kiosk_nfc = box(70, 3, 96) | move(72, -123, 880) | mat("MP_BlackGlass")
+kiosk_nfc_led = box(50, 1, 3) | move(72, -125, 838) | mat("MP_LED_Accent")
+kiosk_scanner_led = box(90, 1, 2) | move(-50, -125, 838) | mat("MP_LED_Status")
+
+# Badge printer: slot under the reader; the printed badge is modelled inside and slides out.
+kiosk_slot = box(108, 2, 4) | move(0, -112, 735) | mat("MP_Speaker")
+kiosk_badge = box(86, 54, 1.2) | move(0, -95, 735) | mat("MP_Badge")
+
+kiosk_neck = box(200, 70, 80) | align_z0(1020) | move(0, 20, 0) | bevel(vertical, 10, segs=3) | mat("MP_SpaceGrey")
+
+# Screen head (21.5"-class), built flat at the origin, tilted 18.3 deg back and lifted.
+kiosk_bezel = box(560, 50, 360) | bevel(all, 10, segs=3) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_BlackGlass")
+kiosk_back = box(500, 50, 300) | bevel(all, 10, segs=3) | move(0, 40, 0) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_Alu")
+kiosk_screen = box(520, 1, 300) | move(0, -25.5, 0) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_Screen")
+kiosk_cam_boss = box(46, 18, 16) | bevel(all, 4, segs=2) | move(0, -12, 188) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_SpaceGrey")
+kiosk_cam_lens = cyl(5, 4, segs=24, axis=y) | move(0, -22, 188) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_Lens")
+
+# --- speed gate lane -----------------------------------------------------
+# Two cabinets 160 x 1300 x 1000 at x = 720 and 1480: inner faces at 800 and 1400 (600 mm lane).
+def cabinet(x) = box(160, 1300, 950) | align_z0(20) | bevel(vertical, 30, segs=5) | move(x, 150, 0)
+def topcover(x) = box(170, 1310, 50) | align_z0(970) | bevel(vertical, 32, segs=5) | bevel(top_rim, 10, segs=3) | move(x, 150, 0)
+def kick(x) = box(150, 1290, 20) | align_z0(0) | move(x, 150, 0)
+
+gate_cabinets = [cabinet(720), cabinet(1480)] | mat("MP_SpaceGrey")
+gate_tops = [topcover(720), topcover(1480)] | mat("MP_Alu")
+gate_kick = [kick(720), kick(1480)] | mat("MP_Powder")
+gate_indicators = [box(100, 110, 3) | align_z0(1020) | move(x, -420, 0) for x in [720, 1480]] | mat("MP_BlackGlass")
+gate_arrows = [extrude2d([(-12, -30), (12, -30), (12, 5), (26, 5), (0, 34), (-26, 5), (-12, 5)], 0, 1.5) | move(x, -420, 1023) for x in [720, 1480]] | mat("MP_LED_Status")
+gate_reader = box(80, 100, 14) | bevel(top_rim, 3, segs=2) | align_z0(1020) | move(1480, -250, 0) | mat("MP_BlackGlass")
+gate_lane_lights = [box(3, 1100, 8) | move(x, 150, 760) for x in [801.5, 1398.5]] | mat("MP_LED_Accent")
+
+# Glass wings: 290 mm each, 900 mm tall (z 300..1200), hinged on the cabinet face at y = 150.
+gate_wing_a = box(290, 10, 900) | bevel(all, 4, segs=2) | move(945, 150, 750) | mat("MP_Glass_Flap")
+gate_wing_b = box(290, 10, 900) | bevel(all, 4, segs=2) | move(1255, 150, 750) | mat("MP_Glass_Flap")
+
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+kiosk_gasket = box(510, 410, 4) | align_z0(-1) | mat("MP_Rubber")
+kiosk_base_bolts = [cyl(9, 5, segs=6) | align_z0(29) | move((i % 2 * 2 - 1) * 225, (i // 2 * 2 - 1) * 175, 0) for i in range(4)] | mat("MP_Alu")
+kiosk_plinth = box(388, 268, 26) | bevel(vertical, 42, segs=6) | bevel(top_rim, 5, segs=2) | align_z0(29) | mat("MP_Powder")
+kiosk_reader_frame = [framey(240, 150, 7, 6) | move(0, -131, 880), box(3, 5, 146) | move(24, -124, 880)] | mat("MP_SpaceGrey")
+kiosk_frame_screws = [scr((i % 2 * 2 - 1) * 119, -134, 880 + (i // 2 * 2 - 1) * 78.5, 2.2) for i in range(4)] | mat("MP_Alu")
+kiosk_scan_marks = [box((i % 2) * 14 + 2, 0.6, (1 - i % 2) * 14 + 2) | move(-50 + (i // 2 % 2 * 2 - 1) * (50 - (i % 2) * 6), -124.8, 884 + (i // 4 * 2 - 1) * (38 - (1 - i % 2) * 6)) for i in range(8)] | mat("MP_LED_Accent")
+kiosk_nfc_mark = [discring(9 + 7 * i, 2, 0.8) | cut(box(80, 10, 40), at=(0, 0, -20 + 2 * i)) | cut(box(40, 10, 80), at=(-22 - 1 * i, 0, 0)) | cut(box(40, 10, 80), at=(22 + 5 * i, 0, 0)) | move(72, -125, 872) for i in range(3)] | mat("MP_Badge")
+kiosk_slot_frame = [framey(114, 12, 9, 7) | bevel(all, 1, segs=1) | move(0, -131, 735)] | mat("MP_SpaceGrey")
+kiosk_slot_light = box(100, 1, 2) | move(0, -135, 745.5) | mat("MP_LED_Status")
+kiosk_door = ([box(2, 1, 480) | move(s * 128, -130.4, 340) for s in [-1, 1]] + [box(258, 1, 2) | move(0, -130.4, z) for z in [100, 580]]) | mat("MP_Speaker")
+kiosk_lock = [cyl(9, 4, segs=24, axis=y) | move(104, -131, 340), cyl(9, 4, segs=24, axis=x) | move(191, 40, 400)] | mat("MP_SpaceGrey")
+kiosk_keyway = [box(2, 1, 9) | move(104, -133.3, 340), box(1, 2, 9) | move(193.3, 40, 400)] | mat("MP_Speaker")
+kiosk_side_vents = [box(2, 90, 4) | bevel(all, 0.9, segs=1) | move((i % 2 * 2 - 1) * 190, 30, 200 + 12 * (i // 2)) for i in range(24)] | mat("MP_Speaker")
+kiosk_side_seams = [box(1, 2, 860) | move(s * 190.2, 95, 540) for s in [-1, 1]] | mat("MP_Speaker")
+kiosk_hinge = [cyl(26, 236, segs=32, axis=x) | move(0, 24, 1104), cyl(18, 250, segs=6, axis=x) | move(0, 24, 1104)] | mat("MP_Alu")
+kiosk_head_trim = framey(559, 359, 3.5, 20) | move(0, 4, 0) | rot(-18.3, 0, 0) | move(0, -40, 1200) | mat("MP_Alu")
+kiosk_head_vents = [box(300, 2, 4) | move(0, 65, 60 - 12 * i) | rot(-18.3, 0, 0) | move(0, -40, 1200) for i in range(8)] | mat("MP_Speaker")
+kiosk_head_screws = [scr((i % 2 * 2 - 1) * 225, 65, (i // 2 * 2 - 1) * 125, 4) | rot(-18.3, 0, 0) | move(0, -40, 1200) for i in range(4)] | mat("MP_SpaceGrey")
+kiosk_ir = [cyl(2, 3, segs=12, axis=y) | move(s * 14, -21, 188) | rot(-18.3, 0, 0) | move(0, -40, 1200) for s in [-1, 1]] | mat("MP_LED_Scan")
+kiosk_badge__print = [box(26, 30, 0.4) | move(-24, -91, 735.7), box(38, 4, 0.4) | move(16, -82, 735.7), box(30, 2.5, 0.4) | move(12, -90, 735.7), box(24, 2.5, 0.4) | move(9, -96, 735.7), box(14, 3, 0.4) | move(0, -72, 735.7)] | mat("MP_Speaker")
+kiosk_badge__band = box(86, 8, 0.4) | move(0, -117, 735.7) | mat("MP_LED_Accent")
+
+gate_seams = [box(1, 3, 900) | move(720 + 760 * (i % 2) + (i // 2 % 2 * 2 - 1) * 80.2, -220 + 740 * (i // 4), 490) for i in range(8)] | mat("MP_Speaker")
+gate_sensors = [cyl(8, 2, segs=20, axis=x) | move(800.6 + 598.8 * (i % 2), -420 + 100 * (i // 2 % 11), 420 + 220 * (i // 22)) for i in range(44)] | mat("MP_BlackGlass")
+gate_sensor_rims = [cyl(11, 1, segs=20, axis=x) | move(800.4 + 599.2 * (i % 2), -420 + 100 * (i // 2 % 11), 420 + 220 * (i // 22)) for i in range(44)] | mat("MP_Powder")
+gate_nose = [box(120, 3, 640) | bevel(vertical, 1, segs=1) | move(x, -501, 560) for x in [720, 1480]] | mat("MP_BlackGlass")
+gate_nose_light = [box(70, 1, 5) | move(x, -503, 830) for x in [720, 1480]] | mat("MP_LED_Accent")
+gate_nose_bolts = [cyl(4, 2, segs=12, axis=y) | move(720 + 760 * (i % 2) + (i // 2 % 2 * 2 - 1) * 48, -503, 262 + 596 * (i // 4)) for i in range(8)] | mat("MP_Alu")
+gate_feet = [box(200, 90, 8) | bevel(vertical, 10, segs=2) | align_z0(0) | move(720 + 760 * (i % 2), -455 + 1210 * (i // 2), 0) for i in range(4)] | mat("MP_Alu")
+gate_feet_bolts = [cyl(8, 6, segs=6) | align_z0(7) | move(720 + 760 * (i % 2) + (i // 2 % 2 * 2 - 1) * 90, -455 + 1210 * (i // 4), 0) for i in range(8)] | mat("MP_SpaceGrey")
+gate_locks = [cyl(9, 3, segs=24, axis="x") | move(x, 420, 860) for x in [638.8, 1561.2]] | mat("MP_Alu")
+gate_posts = [cyl(17, 660, segs=24) | align_z0(320) | move(x, 150, 0) for x in [800, 1400]] | mat("MP_Alu")
+gate_reader_mark = [discringz(10 + 8 * i, 2.4, 0.8) | cut(box(90, 40, 10), at=(0, -20 + 2 * i, 0)) | move(1480, -262, 1034.2) for i in range(3)] | mat("MP_LED_Accent")
+gate_wing_a__clamps = [box(58, 26, 60) | bevel(all, 5, segs=2) | move(824, 150, z) for z in [400, 880]] | mat("MP_Alu")
+gate_wing_b__clamps = [box(58, 26, 60) | bevel(all, 5, segs=2) | move(1376, 150, z) for z in [400, 880]] | mat("MP_Alu")
+gate_wing_a__screws = [scr(824 + 14 * (i % 2 * 2 - 1), 136, 400 + 480 * (i // 2 % 2) + 14 * (i // 4 * 2 - 1), 3.5) for i in range(8)] | mat("MP_SpaceGrey")
+gate_wing_b__screws = [scr(1376 + 14 * (i % 2 * 2 - 1), 136, 400 + 480 * (i // 2 % 2) + 14 * (i // 4 * 2 - 1), 3.5) for i in range(8)] | mat("MP_SpaceGrey")
+gate_wing_a__edge = box(8, 14, 890) | bevel(all, 2, segs=1) | move(1087, 150, 750) | mat("MP_Badge")
+gate_wing_b__edge = box(8, 14, 890) | bevel(all, 2, segs=1) | move(1113, 150, 750) | mat("MP_Badge")

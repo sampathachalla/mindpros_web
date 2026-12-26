@@ -1,7 +1,7 @@
 {
  "lcg_id": "LCG03",
  "name": "Capabilities",
- "status": "PLANNED",
+ "status": "APPROVED",
  "components": [
   "P03-C01",
   "P03-C02",

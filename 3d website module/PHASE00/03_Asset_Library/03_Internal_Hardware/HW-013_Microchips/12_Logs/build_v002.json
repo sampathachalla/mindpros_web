@@ -1,0 +1,83 @@
+{
+ "touching_parts": {
+  "qfp_controller / sample_board": 1464,
+  "chipset / sample_board": 4000,
+  "memory_bga / sample_board": 2448,
+  "power_controller / sample_board": 360,
+  "bios_so8 / sample_board": 80,
+  "regulator_sot / sample_board": 60
+ },
+ "asset": "HW-013",
+ "version": "v002",
+ "size_mm": [
+  56.02,
+  44.32,
+  3.75
+ ],
+ "min": [
+  -25.51,
+  -21.51,
+  -1.6
+ ],
+ "max": [
+  30.51,
+  22.81,
+  2.15
+ ],
+ "parts": [
+  "HW-013__bios_so8",
+  "HW-013__chipset",
+  "HW-013__memory_bga",
+  "HW-013__power_controller",
+  "HW-013__qfp_controller",
+  "HW-013__regulator_sot",
+  "HW-013__sample_board",
+  "HW-013__small_parts"
+ ],
+ "empty_parts": [],
+ "triangles": 294302,
+ "anchors": [
+  {
+   "name": "CHIP_MAIN",
+   "position_mm": [
+    14,
+    7,
+    2.15
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "bare die of the chipset"
+  }
+ ],
+ "dimensions": {
+  "standard": "leg pitches 0.5, 0.95 and 1.27 mm, ball pitch 0.8 mm; SO8 3.9x4.9 mm, QFP 14x14 mm",
+  "estimates": [
+   "chipset layout",
+   "body heights",
+   "print",
+   "sample board"
+  ]
+ },
+ "materials": [
+  "HW_Copper",
+  "HW_Core",
+  "HW_Gold",
+  "HW_Hole",
+  "MC_Ceramic",
+  "MC_Die",
+  "MC_Die_Mark",
+  "MC_Laser",
+  "MC_Mask",
+  "MC_Mould",
+  "MC_Silk",
+  "MC_Solder",
+  "MC_Substrate",
+  "MC_Term",
+  "MC_Tin",
+  "MC_Trace",
+  "MC_Underfill"
+ ]
+}

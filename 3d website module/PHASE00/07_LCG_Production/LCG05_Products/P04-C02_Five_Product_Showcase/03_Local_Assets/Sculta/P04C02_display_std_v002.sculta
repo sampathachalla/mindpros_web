@@ -1,0 +1,51 @@
+units("mm")
+# LCG05 P04-C02 · commercial operations display (~90", 16:9) on a dual-pole mobile floor stand, v001.
+# Origin: centre of the panel (React places it at the display position). Z up, front = -Y.
+# The panel front (black glass) sits at y = -15 so the live story layer lines up with it.
+W = 2000
+CY = 1550
+H = W * 9 / 16
+F = -CY
+
+disp_bezel = box(W + 28, 30, H + 28) | bevel(all, 4, segs=2) | mat("MP_BlackGlass")
+disp_rear = box(W - 80, 45, H - 80) | bevel(all, 18, segs=3) | move(0, 37, 0) | mat("MP_SpaceGrey")
+disp_status = box(8, 1, 2) | move(W / 2 - 40, -15.5, -H / 2 - 7) | mat("MP_LED_Status")
+disp_vesa = box(640, 12, 420) | move(0, 66, 0) | mat("MP_Powder")
+
+_pole_h = CY + H / 2 - 160
+disp_poles = [box(70, 45, _pole_h) | bevel(vertical, 8, segs=3) | align_z0(F + 70) | move(s * 360, 95, 0) for s in [-1, 1]] | mat("MP_Alu")
+disp_cross = [box(860, 28, 60) | move(0, 80, z) for z in [H / 2 - 260, -H / 2 + 260]] | mat("MP_Powder")
+disp_cablecover = box(40, 26, _pole_h - 200) | align_z0(F + 160) | move(360, 130, 0) | mat("MP_Powder")
+disp_feet = [box(80, 760, 45) | bevel(top_rim, 6, segs=2) | align_z0(F + 40) | move(s * 360, 95, 0) for s in [-1, 1]] | mat("MP_SpaceGrey")
+disp_basebar = box(660, 70, 45) | align_z0(F + 60) | move(0, 95, 0) | mat("MP_SpaceGrey")
+disp_wheels = [cyl(32, 26, axis=x) | move((i % 2 * 2 - 1) * 360, 95 + (i // 2 * 2 - 1) * 330, F + 32) for i in range(4)] | mat("MP_Rubber")
+disp_shelf = box(520, 300, 14) | bevel(vertical, 10, segs=2) | align_z0(F + 820) | move(0, 220, 0) | mat("MP_Powder")
+disp_mediabox = box(210, 160, 45) | bevel(all, 4, segs=2) | align_z0(F + 834) | move(-80, 230, 0) | mat("MP_SpaceGrey")
+disp_mediabox_led = box(6, 1, 3) | move(-160, 149.5, F + 860) | mat("MP_LED_Status")
+
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+disp_trim = framey(W + 27, H + 27, 4, 24) | move(0, 1, 0) | mat("MP_Alu")
+disp_sensor = [box(70, 6, 10) | bevel(all, 2, segs=1) | move(0, -8, -H / 2 - 20), box(24, 2, 3) | move(-W / 2 + 60, -15.4, -H / 2 - 7)] | mat("MP_Speaker")
+disp_vents = ([box(W - 500, 2, 5) | move(0, 59.8, H / 2 - 120 - 13 * i) for i in range(10)] + [box(W - 900, 2, 5) | move(0, 59.8, -H / 2 + 90 + 13 * i) for i in range(8)]) | mat("MP_Speaker")
+disp_rear_screws = [scr((i % 2 * 2 - 1) * (W / 2 - 80 - 220 * (i // 4)), 60, (i // 2 % 2 * 2 - 1) * (H / 2 - 66), 6) for i in range(12)] | mat("MP_Alu")
+disp_mount = [box(46, 10, H * 0.62) | bevel(vertical, 2, segs=1) | move(s * 250, 73, 0) for s in [-1, 1]] | mat("MP_Alu")
+disp_bolts = ([cyl(10, 6, segs=6, axis=y) | move((i % 2 * 2 - 1) * 360, 119, (i // 2 * 2 - 1) * (H / 2 - 260)) for i in range(4)] + [cyl(8, 6, segs=6, axis=y) | move((i % 2 * 2 - 1) * 300, 96, (i // 2 * 2 - 1) * (H / 2 - 260)) for i in range(4)] + [cyl(7, 4, segs=6) | align_z0(F + 84) | move((i % 2 * 2 - 1) * 360, 95 + (i // 2 * 2 - 1) * 60, 0) for i in range(4)]) | mat("MP_Alu")
+disp_pole_slots = [box(2, 10, 22) | bevel(all, 0.9, segs=1) | move((i % 2 * 2 - 1) * 360 + 35 * (i // 2 % 2 * 2 - 1), 95, F + 500 + 70 * (i // 4)) for i in range(48)] | mat("MP_Speaker")
+disp_collars = [box(86, 61, 34) | bevel(vertical, 9, segs=3) | bevel(top_rim, 4, segs=2) | align_z0(F + 82) | move(s * 360, 95, 0) for s in [-1, 1]] | mat("MP_Powder")
+disp_foot_caps = [box(84, 10, 49) | bevel(all, 3, segs=2) | move((i % 2 * 2 - 1) * 360, 95 + (i // 2 * 2 - 1) * 380, F + 62) for i in range(4)] | mat("MP_Rubber")
+disp_forks = ([box(4, 50, 44) | bevel(all, 1.5, segs=1) | move((i % 2 * 2 - 1) * 360 + (i // 4 * 2 - 1) * 17, 95 + (i // 2 % 2 * 2 - 1) * 330, F + 38) for i in range(8)] + [box(26, 44, 7) | bevel(all, 2, segs=1) | rot(-12, 0, 0) | move(s * 360, -272, F + 50) for s in [-1, 1]]) | mat("MP_SpaceGrey")
+disp_hubs = [cyl(13, 41, segs=20, axis=x) | move((i % 2 * 2 - 1) * 360, 95 + (i // 2 * 2 - 1) * 330, F + 32) for i in range(4)] | mat("MP_Alu")
+disp_shelf_arms = [box(12, 150, 34) | bevel(all, 3, segs=1) | align_z0(F + 786) | move(s * 235, 180, 0) for s in [-1, 1]] | mat("MP_SpaceGrey")
+disp_shelf_lip = [box(520, 5, 26) | align_z0(F + 820) | move(0, 368, 0), box(520, 5, 12) | align_z0(F + 834) | move(0, 73, 0)] | mat("MP_Powder")
+disp_shelf_beam = box(700, 20, 26) | align_z0(F + 790) | move(0, 112, 0) | mat("MP_SpaceGrey")
+disp_media_detail = ([box(150, 2, 3) | move(-80, 149.6, F + 842 + 6 * i) for i in range(2)] + [box(14, 2, 8) | move(-20 - 20 * i, 310.5, F + 852) for i in range(5)]) | mat("MP_Speaker")
+disp_cables = [tube([(-60, 311, F + 852), (-60, 345, F + 850), (60, 350, F + 846), (300, 250, F + 850), (360, 160, F + 900), (360, 142, F + 960)], r=4), tube([(-100, 311, F + 852), (-100, 338, F + 850), (40, 342, F + 844), (290, 238, F + 842), (352, 156, F + 880), (352, 142, F + 940)], r=3), tube([(360, 143, F + 190), (360, 175, F + 120), (380, 300, F + 6), (420, 640, F + 4)], r=4.5)] | mat("MP_Rubber")
+disp_clips = [box(48, 6, 16) | bevel(all, 2, segs=1) | move(360, 144, F + 260 + 260 * i) for i in range(5)] | mat("MP_SpaceGrey")

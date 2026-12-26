@@ -1,0 +1,18 @@
+{
+  "name": "lcg09-communication-keyboard",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --outfile=dist/bundle.js --loader:.json=json",
+    "still": "python3 tools/film.py s 960",
+    "film": "bash tools/render_all.sh"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "esbuild": "0.28.2",
+    "three": "0.188.0",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
+    "world-atlas": "2.0.2"
+  }
+}

@@ -1,0 +1,26 @@
+// P11-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
+export const content = {
+  heading: { shot: '10A', from: 0.4, to: 3.2,
+    label: 'CONTROL BY DESIGN',
+    title: 'Useful, observable, *and governed.*',
+    body: 'AI delivery includes source boundaries, access controls, evaluation criteria, logging, user feedback, and human review at the points where judgment or authority matters.',
+  },
+  cards: [
+    { shot: '10A', label: '01 FRAME',
+      title: 'Define the decision',
+      body: 'Name the user, task, source material, risk, and measurable business outcome.',
+    },
+    { shot: '10B', label: '02 PROTOTYPE',
+      title: 'Test with real work',
+      body: 'Use representative inputs and users to evaluate quality before broad integration.',
+    },
+    { shot: '10C', label: '03 INTEGRATE',
+      title: 'Connect the workflow',
+      body: 'Link approved systems, permissions, escalation, and operational ownership.',
+    },
+    { shot: '10D', label: '04 OPERATE',
+      title: 'Measure and improve',
+      body: 'Monitor accuracy, adoption, exceptions, user feedback, and control performance.',
+    },
+  ],
+}

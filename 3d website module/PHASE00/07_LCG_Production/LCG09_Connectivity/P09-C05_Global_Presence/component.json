@@ -7,7 +7,9 @@
  "shared_assets": [],
  "local_assets": [],
  "destinations": [],
- "scenes": [],
+ "scenes": [
+  "LCG09_P09-C05_S01"
+ ],
  "approved_version": null,
  "current_checkpoint": null,
  "master_workstation_version": null,

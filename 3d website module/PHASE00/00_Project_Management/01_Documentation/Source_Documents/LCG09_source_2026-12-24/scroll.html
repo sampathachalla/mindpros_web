@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LCG09 scroll preview</title>
+<style>
+  body { margin: 0; background: #02040a; height: 1600vh; font-family: Inter, system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; margin: auto; width: 100vw !important; height: auto !important; }
+  nav { position: fixed; left: 0; right: 0; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid #4a5f82; border-radius: 8px;
+    background: #121927; color: #fff; font: inherit; cursor: pointer; }
+</style>
+<body>
+<nav aria-label="Scenes"></nav>
+<script src="dist/bundle.js"></script>
+<script>
+  // Scroll position is the clock. Clicking a scene scrolls to its first shot.
+  const { duration, scenes } = window.TIMELINE;
+  const range = () => document.documentElement.scrollHeight - innerHeight;
+  const goTo = (t) => scrollTo({ top: (t / duration) * range(), behavior: 'smooth' });
+  for (const [name, t] of Object.entries(scenes)) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => goTo(t + 0.5);
+    document.querySelector('nav').append(b);
+  }
+  let shown = -1;
+  (function tick() {
+    const target = (scrollY / range()) * (duration - 1);
+    const next = shown < 0 ? target : shown + (target - shown) * 0.12;
+    if (Math.abs(next - shown) > 0.002) window.renderAt((shown = next), 0);
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>

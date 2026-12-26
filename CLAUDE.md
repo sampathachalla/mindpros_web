@@ -18,6 +18,7 @@ Never read all 9 LCGs or all 42 component folders (use the registries in `00_Pro
 | `Tool_Selection.md` | before running any engine or tool (workflow Step 03) |
 | `Reference_Generation.md` | references are missing (Step 04): Nano Banana and Flow prompt format and folders |
 | `Rendering_Strategy.md` | before any preview or render (Steps 06 and 09, LCG, project or final renders) |
+| `final_scene_checklist.md` | refining, checking or improving the look, camera or movement of any scene (the method, and the rules for several chats) |
 | `Checkpoint_Policy.md` | saving a checkpoint (Step 10), modification requests, restores |
 | `Scene_Continuity.md` | starting a scene (predecessor exit state), finishing a scene, any transition |
 | `Performance_Optimization.md` | heavy work (assembly, renders, simulations) and low memory or disk |
@@ -25,6 +26,7 @@ Never read all 9 LCGs or all 42 component folders (use the registries in `00_Pro
 | `Tool_Responsibilities.md` and `docs/pipeline/setup-report.md` | checking what is installed or verified, or engine limitations |
 | `React_Component_Architecture.md` | any React, web export, sync or website task |
 | `Source_Documents/LCG0102.md` | scenes 00–13 (Phase 00 → PC → LCG01 and LCG02 components → Codex Micro): shot timing, public copy, navigation |
+| `Source_Documents/LCG06.md` | any LCG06 Clients task (desk router, statistics, sectors, client logos): scenes, tools, copy, logo rules, open owner decisions |
 
 ## Phase and approvals (owner only)
 - **The owner sets the phase.** Change it only with `update_registry.py phase <PHASE> --owner-instructed` after an explicit instruction.

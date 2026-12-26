@@ -1,6 +1,10 @@
 // LCG07 · a block of text on screen between two story times. It fades and rises
-// in, fades out, and is hidden (also from the keyboard) in between.
+// in, fades out, and is hidden (also from the keyboard) in between. Its lines
+// come in one by one (core/animation/TextMotion), so the block itself no longer
+// rises; with reduced motion it fades and rises as one. A panel keeps its own
+// entrance (enter).
 import { useContext, useEffect, useRef } from 'react'
+import { textMotion } from '../../../core/animation/TextMotion'
 import { onStory, ss } from '../story/clock'
 import { StillContext } from './still'
 import styles from './text.module.css'
@@ -14,16 +18,22 @@ export default function Cue({ from, to, place = 'left', shade = true, enter, chi
 
   useEffect(() => {
     if (still) return undefined
-    return onStory((T) => {
+    const motion = textMotion(own.current, from, to)
+    const off = onStory((T) => {
       const el = own.current
       const opacity = ss(from, from + 0.6, T) * (1 - ss(to - 0.45, to, T))
       el.style.opacity = opacity
       el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
       if (back.current) back.current.style.opacity = opacity
       const k = ss(from, from + 0.9, T)
-      el.style.setProperty('--rise', `${(1 - k) * 20}px`)
+      el.style.setProperty('--rise', motion ? '0px' : `${(1 - k) * 20}px`)
+      motion?.update(T)
       enter?.(el, k)
     })
+    return () => {
+      off()
+      motion?.revert()
+    }
   }, [still, from, to, enter])
 
   if (still) return <div className={styles.flow}>{children}</div>

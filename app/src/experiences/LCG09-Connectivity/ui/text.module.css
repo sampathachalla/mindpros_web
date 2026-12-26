@@ -1,0 +1,120 @@
+/* LCG09 · text over the film: white on a darkened left side, blue for the accents. */
+.picture {
+  position: absolute;
+  container-type: size;
+  pointer-events: none;
+}
+
+.cue {
+  position: absolute;
+  bottom: clamp(6.5rem, 16vh, 11rem);
+  left: 6%;
+  width: min(36%, 36rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+}
+
+.cue[data-top='true'] {
+  top: clamp(4.5rem, 11vh, 8rem);
+  bottom: auto;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(90% 100% at 0% 80%, rgb(1 3 7 / 0.82) 0%, rgb(1 3 7 / 0.5) 45%, transparent 75%);
+}
+
+.shade[data-top='true'] {
+  background: radial-gradient(80% 90% at 0% 0%, rgb(1 3 7 / 0.82) 0%, rgb(1 3 7 / 0.5) 40%, transparent 72%);
+}
+
+.flow {
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #7fc1ff;
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(3.4vw, 7vh), 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.026em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.blue {
+  color: #5aaeff;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(90 174 255 / 0.8);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.link:hover {
+  color: #a9d6ff;
+}
+
+.body {
+  max-width: 34rem;
+  margin: 0.875rem 0 0;
+  color: #d3dcea;
+  font-size: clamp(1rem, min(1.25vw, 2.5vh), 1.25rem);
+  line-height: 1.45;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 1.5rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #4a9dff;
+  color: #03101f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: #7fbcff;
+}
+
+.link:focus-visible,
+.action:focus-visible {
+  outline: 2px solid #cfe6ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .cue,
+  .cue[data-top='true'] {
+    top: auto;
+    right: 6%;
+    bottom: 5.5rem;
+    width: auto;
+  }
+
+  .shade,
+  .shade[data-top='true'] {
+    background: linear-gradient(0deg, rgb(1 3 7 / 0.92) 0%, rgb(1 3 7 / 0.7) 36%, transparent 60%);
+  }
+}

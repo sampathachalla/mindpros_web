@@ -9,11 +9,23 @@ export default function SiteLayout() {
     if (!hash) return undefined
 
     const id = decodeURIComponent(hash.slice(1))
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView()
-    })
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    const frame = window.requestAnimationFrame(go)
+    // Parts above the section still grow while the page loads. Stay at the
+    // section until the visitor moves, at most ten seconds.
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const observer = new ResizeObserver(go)
+    const stop = () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+      observer.disconnect()
+      inputs.forEach((type) => window.removeEventListener(type, stop))
+    }
+    const timer = window.setTimeout(stop, 10000)
+    observer.observe(document.getElementById('main-content'))
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }))
 
-    return () => window.cancelAnimationFrame(frame)
+    return stop
   }, [hash, pathname])
 
   return (

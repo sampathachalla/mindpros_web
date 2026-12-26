@@ -1,0 +1,78 @@
+units("mm")
+# LCG05 P04-C02 · eHealthPROS clinical computer cart (workstation on wheels), v001 (draft).
+# Five-leg base on castors, oval column, white work surface with a front handle, a lockable
+# medication drawer (slides out), barcode scanner in its holster, 21.5" medical panel on a pole.
+# Origin: floor, at the column. Z up, front = -Y (glTF: front = +Z).
+
+# --- base ----------------------------------------------------------------
+cart_legs = [box(300, 56, 36) | bevel(top_rim, 8, segs=2) | align_z0(64) | move(150, 0, 0) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_MedGrey")
+cart_hub = cyl(80, 60, segs=40) | align_z0(56) | mat("MP_MedGrey")
+cart_caster_forks = [box(40, 46, 34) | bevel(vertical, 6, segs=2) | align_z0(46) | move(285, 0, 0) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_SpaceGrey")
+cart_wheels = [cyl(31, 24, segs=28, axis=y) | move(290, 0, 31) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_Rubber")
+
+# --- column --------------------------------------------------------------
+cart_column = cyl(46, 640, segs=40) | scale(1.35, 1, 1) | align_z0(116) | mat("MP_MedWhite")
+cart_column_inner = cyl(38, 90, segs=40) | scale(1.35, 1, 1) | align_z0(750) | mat("MP_Alu")
+
+# --- work surface, handle, drawer ----------------------------------------
+cart_housing = box(440, 380, 100) | bevel(vertical, 40, segs=5) | align_z0(830) | cut(box(400, 380, 78), at=(0, -40, 880)) | mat("MP_MedGrey")
+cart_drawer = box(392, 340, 70) | align_z0(843) | move(0, -14, 0) | cut(box(360, 300, 60), at=(0, -10, 913)) | add(box(400, 8, 74) | bevel(all, 3, segs=2) | align_z0(841) | move(0, -188, 0)) | cut(box(120, 20, 10), at=(0, -192, 895)) | mat("MP_MedWhite")
+cart_drawer_led = box(14, 1, 4) | move(170, -192.5, 900) | mat("MP_LED_Status")
+cart_surface = box(560, 430, 30) | bevel(vertical, 70, segs=6) | bevel(top_rim, 8, segs=2) | align_z0(930) | mat("MP_MedWhite")
+cart_handle = tube([(-230, -190, 945), (-230, -238, 945), (-218, -252, 945), (218, -252, 945), (230, -238, 945), (230, -190, 945)], r=12) | mat("MP_Alu")
+
+# Barcode scanner holster on the right side, scanner resting in it.
+cart_holster = box(64, 74, 96) | bevel(vertical, 10, segs=3) | align_z0(850) | cut(box(48, 58, 90), at=(0, 0, 906)) | move(312, -60, 0) | mat("MP_MedGrey")
+cart_scanner = [box(40, 46, 120) | bevel(all, 10, segs=3) | rot(12, 0, 0) | move(312, -60, 930), box(70, 84, 46) | bevel(all, 12, segs=3) | rot(-20, 0, 0) | move(312, -76, 1000)] | mat("MP_SpaceGrey")
+cart_scanner_window = box(56, 3, 24) | rot(-20, 0, 0) | move(312, -118, 1002) | mat("MP_LED_Scan")
+
+# --- monitor pole and medical panel ---------------------------------------
+cart_pole = cyl(24, 290, segs=32) | align_z0(960) | move(0, 125, 0) | mat("MP_Alu")
+cart_tilt_head = box(110, 40, 110) | bevel(all, 8, segs=2) | move(0, 115, 1300) | mat("MP_MedGrey")
+# Panel built flat at the origin (front face at y = -27.5), tilted 10 deg back, centred at z 1300.
+cart_panel = box(540, 55, 340) | bevel(all, 14, segs=3) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_MedWhite")
+cart_glass = box(512, 3, 300) | bevel(vertical, 2, segs=1) | move(0, -29, 8) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_BlackGlass")
+cart_panel_led = box(10, 1, 3) | move(230, -28, -158) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_LED_Status")
+
+# === detail added in this version ============================================
+def scr(x, y, z, r) = cyl(r, 2, segs=12, axis="y") | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 2, segs=12) | align_z0(z) | move(x, y, 0)
+def trimz(cx, cy, w, d, b, h) = box(w + 2 * b, d + 2 * b, h) | align_z0(0) | cut(box(w, d, h * 4), at=(0, 0, 0)) | move(cx, cy, 0)
+def framey(w, h, b, t) = box(w + 2 * b, t, h + 2 * b) | cut(box(w, t * 4, h), at=(0, 0, 0))
+def discring(r, w, t) = cyl(r, t, segs=48, axis=y) | cut(cyl(r - w, t * 4, segs=48, axis=y), at=(0, 0, 0))
+def discringz(r, w, t) = cyl(r, t, segs=48) | cut(cyl(r - w, t * 4, segs=48), at=(0, 0, 0))
+
+cart_leg_caps = [box(20, 60, 38) | bevel(all, 5, segs=2) | align_z0(63) | move(296, 0, 0) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_Rubber")
+cart_hub_cap = cyl(72, 14, segs=40) | bevel(top_rim, 6, segs=2) | align_z0(114) | mat("MP_MedWhite")
+cart_hub_screws = [scz(62, 0, 127, 4) | rot(0, 0, 36 + 72 * i) for i in range(5)] | mat("MP_Alu")
+cart_fork_cheeks = [box(48, 4, 46) | bevel(all, 1.8, segs=1) | move(288, (i // 5 * 2 - 1) * 15, 34) | rot(0, 0, 90 + 72 * (i % 5)) for i in range(10)] | mat("MP_MedGrey")
+cart_axles = [cyl(12, 37, segs=20, axis=y) | move(290, 0, 31) | rot(0, 0, 90 + 72 * i) for i in range(5)] | mat("MP_Alu")
+cart_brakes = [box(34, 26, 6) | bevel(all, 2, segs=1) | rot(0, 14, 0) | move(326, 0, 56) | rot(0, 0, 90 + 72 * i) for i in [0, 2, 3]] | mat("MP_Rubber")
+cart_collars = [cyl(50, 16, segs=40) | bevel(all, 3, segs=2) | scale(1.35, 1, 1) | move(0, 0, z) for z in [136, 750]] | mat("MP_MedGrey")
+cart_column_seam = box(2, 1, 560) | move(0, 46, 440) | mat("MP_Speaker")
+cart_lever = [box(90, 14, 8) | bevel(all, 3, segs=2) | move(236, -170, 922), box(30, 18, 10) | bevel(all, 4, segs=2) | move(282, -170, 922)] | mat("MP_Alu")
+cart_cable = tube([(0, 150, 1262), (0, 168, 1200), (22, 172, 1080), (18, 168, 985), (18, 168, 962)], r=5) | mat("MP_Rubber")
+cart_cable_clip = [cyl(28, 12, segs=32) | move(0, 125, z) for z in [1040, 1190]] | mat("MP_MedGrey")
+cart_pole_flange = [cyl(46, 8, segs=40) | bevel(top_rim, 3, segs=2) | align_z0(959) | move(0, 125, 0)] | mat("MP_MedGrey")
+cart_pole_screws = [scz(35, 0, 966, 4) | rot(0, 0, 45 + 90 * i) | move(0, 125, 0) for i in range(4)] | mat("MP_Alu")
+cart_handle_mounts = [box(30, 26, 22) | bevel(all, 5, segs=2) | move(s * 230, -205, 945) for s in [-1, 1]] | mat("MP_MedGrey")
+cart_grip = cyl(15.5, 260, segs=24, axis=x) | move(0, -252, 945) | mat("MP_Rubber")
+cart_surface_mat = box(430, 190, 2) | bevel(vertical, 14, segs=3) | align_z0(959.5) | move(-20, -92, 0) | mat("MP_MedGrey")
+cart_keyboard = box(300, 122, 12) | bevel(vertical, 8, segs=3) | bevel(top_rim, 3, segs=2) | align_z0(961) | move(-70, -92, 0) | mat("MP_MedWhite")
+cart_keys = ([box(16, 16, 5) | bevel(top_rim, 1.6, segs=1) | align_z0(972) | move(-70 - 133 + 19 * (i % 15), -92 - 27 + 19 * (i // 15), 0) for i in range(60)] + [box(16, 16, 5) | bevel(top_rim, 1.6, segs=1) | align_z0(972) | move(-203 + 19 * i, -138, 0) for i in [0, 1, 2, 3, 10, 11, 12, 13, 14]] + [box(111, 16, 5) | bevel(top_rim, 1.6, segs=1) | align_z0(972) | move(-79.5, -138, 0)]) | mat("MP_MedGrey")
+cart_mouse = box(56, 96, 32) | bevel(all, 13, segs=5) | align_z0(961) | move(142, -92, 0) | mat("MP_MedWhite")
+cart_mouse_wheel = [cyl(7, 6, segs=20, axis=x) | move(142, -118, 988), box(1, 34, 2) | move(142, -108, 992.2)] | mat("MP_MedGrey")
+cart_scanner_detail = [box(12, 12, 34) | bevel(all, 4, segs=2) | rot(12, 0, 0) | move(312, -88, 958)] | mat("MP_Rubber")
+cart_scanner_cord = tube([(312, -34, 880), (312, -10, 850), (300, 20, 840), (276, 40, 862), (262, 60, 905), (250, 70, 929)], r=3.5) | mat("MP_Rubber")
+cart_drawer__pull = [box(112, 6, 7) | bevel(all, 2, segs=1) | move(0, -194, 902), box(84, 2, 16) | move(-130, -192.6, 868)] | mat("MP_Alu")
+cart_drawer__lock = [cyl(7, 3, segs=24, axis=y) | move(140, -193, 900)] | mat("MP_Alu")
+cart_drawer__key = [box(1.6, 1, 7) | move(140, -194.8, 900), box(60, 1, 3) | move(-136, -193.8, 870), box(40, 1, 2) | move(-146, -193.8, 864.5)] | mat("MP_Speaker")
+cart_drawer__dividers = ([box(3, 296, 27) | align_z0(882.5) | move(-60 + 120 * i, -10, 0) for i in range(2)] + [box(356, 3, 27) | align_z0(882.5) | move(0, y, 0) for y in [-85, 25]]) | mat("MP_MedGrey")
+cart_drawer__boxes = [box(44, 58, 22 + 2 * (i % 3)) | align_z0(883) | move(-150 + 48 * (i % 2) , -120 + 110 * (i // 2), 0) for i in range(4)] | mat("MP_Badge")
+cart_drawer__labels = [box(44.6, 14, 1) | align_z0(905 + 2 * (i % 3)) | move(-150 + 48 * (i % 2), -106 + 110 * (i // 2), 0) for i in range(4)] | mat("MP_Cable_Blue")
+cart_drawer__vials = [cyl(9, 22, segs=16) | align_z0(883) | move(-42 + 22 * (i % 5), -138 + 24 * (i // 5), 0) for i in range(10)] | mat("MP_Glass_Flap")
+cart_drawer__caps = [cyl(9.5, 6, segs=16) | align_z0(904) | move(-42 + 22 * (i % 5), -138 + 24 * (i // 5), 0) for i in range(10)] | mat("MP_LED_Accent")
+cart_panel__buttons = [cyl(3, 2, segs=16, axis=y) | move(120 + 16 * i, -27.8, -158) | rot(-10, 0, 0) | move(0, 67.5, 1300) for i in range(5)] | mat("MP_MedGrey")
+cart_panel__vents = ([box(320, 2, 4) | move(0, 27.4, 130 - 11 * i) | rot(-10, 0, 0) | move(0, 67.5, 1300) for i in range(6)] + [box(2, 24, 6) | move(270, 4, 60 - 14 * i) | rot(-10, 0, 0) | move(0, 67.5, 1300) for i in range(6)]) | mat("MP_Speaker")
+cart_panel__seam = framey(540, 340, 0.6, 1.5) | move(0, 8, 0) | rot(-10, 0, 0) | move(0, 67.5, 1300) | mat("MP_MedGrey")
+cart_tilt_bolts = [cyl(13, 122, segs=24, axis=x) | move(0, 122, 1300)] | mat("MP_Alu")

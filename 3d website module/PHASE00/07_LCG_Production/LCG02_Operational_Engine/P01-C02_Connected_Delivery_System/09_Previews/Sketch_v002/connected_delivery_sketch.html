@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Connected delivery system: moving sketch</title><style>
+body{margin:0;background:#05080f;overflow:hidden;font-family:Inter,"Segoe UI",sans-serif;color:#f1f5f9}canvas{position:absolute;inset:0}
+#c{position:absolute;left:50px;top:52px;width:250px}.e{color:#7dd3fc;font-size:11px;letter-spacing:.12em}h2{font-size:27px;line-height:1.12;letter-spacing:-.02em;margin:12px 0 0}
+.r{display:flex;align-items:center;gap:10px;margin-top:13px;color:#7c8aa0;font-size:16px;font-weight:600}.r i{width:8px;height:8px;border-radius:9px;background:#334155}.r.on{color:#fff}.r.on i{background:#7dd3fc;box-shadow:0 0 10px #38bdf8}.r.done{color:#a9b7ca}.r.done i{background:#3b82b6}
+.h{position:absolute;transform:translate(-50%,-50%);font-size:15px;font-weight:600;white-space:nowrap;text-shadow:0 0 8px #000,0 0 14px #000}.h small{display:block;font-size:10px;font-weight:500;color:#7dd3fc;letter-spacing:.1em}
+#end{position:absolute;left:50px;bottom:44px;font-size:17px;font-weight:600}#end b{display:block;margin-top:9px;font-size:13px;color:#7dd3fc;font-weight:500}#n{position:absolute;right:14px;bottom:10px;font-size:11px;color:#5d6b80}
+</style></head><body><canvas id="k" width="960" height="540"></canvas>
+<div id="c"><div class="e">DELIVERY SYSTEM / 01</div><h2>CONNECTED DELIVERY</h2><div class="e" style="margin-top:10px;color:#cbd5e1">ONE ACCOUNTABLE PARTNER</div><div id="rs" style="margin-top:22px"><div class="r"><i></i>Talent &middot; People</div><div class="r"><i></i>Build &middot; Products</div><div class="r"><i></i>Operate &middot; Platforms</div><div class="r"><i></i>Govern &middot; Programs</div></div></div>
+<div class="h" id="h0">Talent &middot; People</div><div class="h" id="h1">Build &middot; Products</div><div class="h" id="h2">Operate &middot; Platforms</div><div class="h" id="h3">Govern &middot; Programs</div><div class="h" id="hm" style="font-size:20px">MindPROS</div>
+<div id="end">People &middot; Products<br>Platforms &middot; Programs</div><div id="n">Moving sketch: shows the movement only, not the final look</div><script>
+const X=k.getContext('2d'),R=Math.PI/180,cl=v=>Math.min(1,Math.max(0,v)),E=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k
+let cam,OX=560
+// mm from the processor seat -> screen
+function setCam(aim,dist,az,el,f){const a=az*R,e=el*R,o=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)];cam={aim,o,r:[Math.cos(a),Math.sin(a),0],u:[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)],dist,f}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function P(p){const q=[p[0]-cam.aim[0],p[1]-cam.aim[1],p[2]-cam.aim[2]],z=cam.dist-dot(q,cam.o),s=cam.f/z;return[OX+dot(q,cam.r)*s,285-dot(q,cam.u)*s,s]}
+function poly(pts,fill,line,w=1,holes){X.beginPath();for(const L of [pts,...(holes||[])]){L.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.closePath()}if(fill){X.fillStyle=fill;X.fill('evenodd')}if(line){X.strokeStyle=line;X.lineWidth=w;X.stroke()}}
+const rect=(a,b,c,d,z)=>[[a,b,z],[c,b,z],[c,d,z],[a,d,z]]
+function box(a,b,c,d,z0,z1,m,top,s1,s2,line){const v=(x,y,z)=>m([x,y,z]);const f=[[[a,b],[c,b]],[[c,b],[c,d]],[[c,d],[a,d]],[[a,d],[a,b]]];
+ f.map(([p,q])=>({q:[v(...p,z0),v(...q,z0),v(...q,z1),v(...p,z1)],o:p})).filter(({q})=>{const s=q.map(P);let A=0;s.forEach((p,i)=>{const n=s[(i+1)%4];A+=p[0]*n[1]-n[0]*p[1]});return A<0}).forEach(({q},i)=>poly(q,i?s2:s1,line));poly([v(a,b,z1),v(c,b,z1),v(c,d,z1),v(a,d,z1)],top,line)}
+function glow(p,r,a){const q=P(p),s=r*q[2],g=X.createRadialGradient(q[0],q[1],0,q[0],q[1],s*3);g.addColorStop(0,`rgba(190,235,255,${a})`);g.addColorStop(.3,`rgba(70,160,255,${a*.7})`);g.addColorStop(1,'rgba(40,120,255,0)');X.fillStyle=g;X.beginPath();X.arc(q[0],q[1],s*3,0,7);X.fill()}
+function path(pts,frac,w,a){let L=0;const n=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j]));n.push(l);L+=l}let r=L*frac;if(r<=0)return;const out=[pts[0]];for(let i=0;i<n.length&&r>0;i++){const f=Math.min(1,r/n[i]);out.push(pts[i].map((v,j)=>mix(v,pts[i+1][j],f)));r-=n[i]}
+ for(const[c,m]of[[`rgba(50,140,255,${a*.35})`,4],[`rgba(150,220,255,${a})`,1]]){X.beginPath();out.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=c;X.lineWidth=w*m;X.lineJoin='round';X.stroke()}if(frac<1)glow(out.at(-1),2.2,a)}
+const $=i=>document.getElementById(i),I=p=>p,up=z=>p=>[p[0],p[1],p[2]+z]
+const lit=(v,b=[24,36,54])=>`rgb(${mix(b[0],80,v)},${mix(b[1],175,v)},${mix(b[2],255,v)})`
+const flash=(a,t)=>E(a-.004,a+.008,t)*(1-E(a+.012,a+.05,t))
+const CAPS=[...Array(8)].map((_,i)=>[47,-32+i*9.4]).concat([...Array(9)].map((_,i)=>[-44,-40+i*10]),[...Array(6)].map((_,i)=>[-30+i*13,-43]))
+const ring=(r,z,a0=0,a1=360,n=48)=>[...Array(n+1)].map((_,i)=>{const a=(a0+(a1-a0)*i/n)*R;return[r*Math.cos(a),r*Math.sin(a),z]})
+window.draw=t=>{
+ X.globalAlpha=1;X.fillStyle='#05080f';X.fillRect(0,0,960,540)
+ const go=E(0,.14,t),tour=E(.14,.9,t),out=E(.02,.115,t),end=E(.86,.94,t)
+ OX=mix(620,640,go);setCam([mix(26,20,go),mix(0,-14,go),mix(14,14,go)],mix(420,545,go)+end*20,mix(-18,-12,go)+tour*14,mix(33,50,go)+end*5,1000)
+ const s1=E(.18,.235,t),s2=E(.25,.305,t),gin=E(.37,.42,t),gdn=E(.43,.475,t),pd=E(.54,.605,t),scr=E(.615,.66,t),pl=E(.725,.785,t),on=E(.80,.845,t),beat=t>.88?.7+.3*Math.pow(Math.sin((t-.88)*62),2):1
+ const wake=i=>E(.80+i*.012,.83+i*.012,t)*beat
+ poly(rect(-109,-122,135,90,-3),'#080e18','#1c2a3e',1.4)
+ for(let i=0;i<26;i++)path([[-100+i*9,-116,.1],[-100+i*9,-100+(i*37%40),.1],[-92+i*9,-92+(i*37%40),.1]],1,.4,.07)
+ if(end>0)path([[134,-38,.3],[134,-121,.3],[-108,-121,.3],[-108,89,.3],[134,89,.3],[134,14,.3]],E(.86,.93,t),1.5,.8*beat)
+ // empty places that wait for their part
+ CAPS.forEach(([x,y])=>box(x-2.3,y-2.3,x+2.3,y+2.3,-3,5,I,'#2a3646','#141d2a','#101722'))
+ box(-36,-36,36,36,-3,3,I,'#1b2636','#111a27','#0d1520','#2f4259');box(-25,-25,25,25,3,6,I,'#8c98a8','#5b6675','#46505e','#c4ced9')
+ {const q=P([0,0,6]);X.fillStyle='#253040';X.font=`600 ${7*q[2]}px Segoe UI`;X.textAlign='center';X.fillText('MindPROS',q[0],q[1]+2)}
+ box(-54,-90,95,-83,-3,8,I,'#162231','#0d1520','#0a111b','#33475f');poly(rect(-50,-87.6,90,-85.4,8.1),'#04070c')
+ for(const x of[57,65.6,74.2,82.8]){box(x,-68,x+5,62,-3,4,I,'#142030','#0c141f','#0a111b','#2b3c52');poly(rect(x+1.7,-66,x+3.3,60,4.1),'#04070c')}
+ box(119,-36,133,15,-3,10,I,'#1a2636','#101926','#0c141f','#3a4d66');for(let i=0;i<12;i++)for(const x of[121.2,127.2])poly(rect(x,-34.5+i*4.05,x+4,-31.6+i*4.05,10.1),'#04070c')
+ // 01 people: two sticks go down into their slots, one after the other
+ const stick=(x,z,a,w)=>{if(a<=0)return;X.globalAlpha=a;const m=up(z);box(x,-66,x+5,60,.5,34,m,'#22303f','#18242f','#101a24','#4a607a');for(let k=0;k<8;k++)poly(rect(x+.6,-64+k*15.6,x+4.4,-64+k*15.6+13.4,34.2+z),lit(w));X.globalAlpha=1}
+ const was=1-E(0,.03,t)
+ ;[[57,s1,.235,0],[74.2,s2,.305,1]].forEach(([x,s,c,i])=>{const z=t<.15?130*out:120*(1-s),a=t<.15?1-E(.6,1,out):E(0,.25,s);stick(x,z,a,Math.max(was,flash(c,t),wake(1+i)));if(flash(c,t)>0)for(const y of[-68,62])glow([x+2.5,y,6],3,flash(c,t))})
+ // 03 platforms: the pump comes down onto the processor, four screws turn home
+ const pz=t<.15?130*out:130*(1-pd),pa=t<.15?1-E(.6,1,out):E(0,.25,pd)
+ if(pa>0){X.globalAlpha=pa;const pw=Math.max(was,flash(.605,t)*.7,wake(0)),b=7+pz
+  for(const[x,y]of[[-41,-41],[41,-41],[41,41],[-41,41]]){path([[x*.6,y*.6,b+3],[x,y,b+3]],1,0,0);X.strokeStyle='#33465d';X.lineWidth=9;const p=P([x*.55,y*.55,b+3]),q=P([x,y,b+3]);X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()}
+  const hull=(r,z0,z1,f)=>{const A=ring(r,z0),B=ring(r,z1);for(let i=0;i<48;i++){const m=[Math.cos((i+.5)*7.5*R),Math.sin((i+.5)*7.5*R),0];if(dot(m,cam.o)>0)poly([A[i],A[i+1],B[i+1],B[i]],f,f)}}
+  hull(34,b,b+27,'#121a26');hull(34.4,b+18,b+21,lit(pw*.9));poly(ring(34,b+27),'#1b2636','#52647c');poly(ring(25,b+27.2),'#070b12','#33455c');path(ring(34,b+27),1,1.8,Math.max(.06,pw))
+  const T=P([0,0,b+27.4]);X.fillStyle=`rgba(200,230,255,${pw})`;X.font=`600 ${11*T[2]}px Segoe UI`;X.textAlign='center';if(pw>.05)X.fillText('38°',T[0],T[1]+8)
+  for(const[x,y]of[[-41,-41],[41,-41],[41,41],[-41,41]]){const h=b+4+12*(1-(t<.15?1:scr)),a=(t<.15?0:scr)*900*R;hullAt(x,y,4.6,h,h+4);const c=P([x,y,h+4]),e=P([x+3.4*Math.cos(a),y+3.4*Math.sin(a),h+4]),f=P([x-3.4*Math.cos(a),y-3.4*Math.sin(a),h+4]);X.strokeStyle='#0a0f16';X.lineWidth=2;X.beginPath();X.moveTo(e[0],e[1]);X.lineTo(f[0],f[1]);X.stroke();if(flash(.66,t)>0)glow([x,y,h+4],2.5,flash(.66,t))}
+  X.globalAlpha=1}
+ // 04 programs: the power plug with its cable goes into the socket on the board edge
+ const pp=E(0,.2,pl);if(pp>0){X.globalAlpha=pp;const z=70*(1-E(.25,1,pl)),x=mix(170,126,E(0,.55,pl)),m=p=>[p[0]+x-126,p[1],p[2]+z+10]
+  for(let i=0;i<12;i++){const y=-33+i*4.05,q=[0,.2,.4,.6,.8,1].map(k=>P([x+90*k*k+4*k,y-26*k*k,z+22+30*Math.sin(k*2.2)-16*k]));X.beginPath();q.forEach((p,j)=>j?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.strokeStyle=i%3?'#2a3a4e':'#3b6ea0';X.lineWidth=5;X.lineJoin='round';X.stroke()}
+  box(120,-35,132,14,0,13,m,'#26354a','#1a2635','#121c29','#587292');X.globalAlpha=1;const f=flash(.785,t);if(f>0)for(let i=0;i<6;i++)glow([119,-32+i*8.6,11],2.8,f)}
+ // 02 products: the graphics card comes in over its slot and is pushed straight down
+ if(gin>0){X.globalAlpha=E(0,.3,gin);const z=8+70*(1-gdn),y=-150*(1-gin);box(-52,-112+y,100,-84+y,z+3,z+58,I,'#243245','#162130','#101926','#4d6582');box(-48,-87.2+y,88,-85.8+y,z-7,z+3,I,'#7a6334','#8f7640','#6b572c');for(let i=0;i<3;i++){const c=[-26+i*50,-112.3+y,z+30],g=[...Array(33)].map((_,j)=>[c[0]+21*Math.cos(j*11.25*R),c[1],c[2]+21*Math.sin(j*11.25*R)]);poly(g,'#0b121c','#3f556f',1.2);for(let b=0;b<7;b++){const a=b*51.4*R+wake(3)*t*160;const p=P(c),q=P([c[0]+19*Math.cos(a),c[1],c[2]+19*Math.sin(a)]);X.strokeStyle='#2b3c52';X.lineWidth=3;X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()}}
+  path([[-50,-112.4+y,z+56],[98,-112.4+y,z+56]],1,1.6,Math.max(flash(.475,t),wake(3)));X.globalAlpha=1;const f=flash(.475,t);if(f>0)for(let i=0;i<9;i++)glow([-46+i*17,-84,9],2.8,f)}
+ const g=X.createLinearGradient(0,0,430,0);g.addColorStop(0,'rgba(3,7,16,.95)');g.addColorStop(.6,'rgba(3,7,16,.75)');g.addColorStop(1,'rgba(3,7,16,0)');X.fillStyle=g;X.fillRect(0,0,430,540)
+ $('c').style.opacity=E(.05,.1,t);const now=t<.16?-1:t<.34?0:t<.52?1:t<.70?2:t<.88?3:4;document.querySelectorAll('.r').forEach((e,i)=>{e.style.opacity=E(.09+i*.01,.12+i*.01,t);e.className='r'+(i===now||now===4?' on':i<now?' done':'')})
+ const got=[E(.23,.25,t),E(.475,.495,t),E(.605,.625,t),E(.785,.805,t)],put=(id,p,o)=>{const q=P(p),e=$(id);e.style.left=q[0]+'px';e.style.top=q[1]+'px';e.style.opacity=o},see=i=>got[i]*(now===i||now===4?1:0)
+ put('h0',[70,84,40],see(0));put('h1',[24,-116,42],see(1));put('h2',[-30,56,40],see(2));put('h3',[118,-62,20],see(3));put('hm',[0,0,30],0);$('end').style.opacity=E(.90,.93,t)
+}
+function hullAt(x,y,r,z0,z1){const A=ring(r,z0,0,360,16).map(p=>[p[0]+x,p[1]+y,p[2]]),B=ring(r,z1,0,360,16).map(p=>[p[0]+x,p[1]+y,p[2]]);for(let i=0;i<16;i++)poly([A[i],A[i+1],B[i+1],B[i]],'#5b6878','#5b6878');poly(B,'#a9b6c4','#dbe4ec')}
+if(!location.hash){const s=performance.now();(function f(n){draw(((n-s)/24000)%1);requestAnimationFrame(f)})(s)}
+</script></body></html>

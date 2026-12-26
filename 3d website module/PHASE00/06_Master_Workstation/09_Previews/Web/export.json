@@ -1,0 +1,11 @@
+{
+ "scene": "PHASE00",
+ "camera": "CAM_WEB_INTRO",
+ "fps": 30,
+ "scroll_distance": "250vh",
+ "alt": "MindPROS master workstation: wall logo, two monitors, PC cabinet, keyboard, macropad and peripherals on a dark desk",
+ "source": "06_Master_Workstation/02_Assembly/MW_P00_WebIntro_v001.blend",
+ "render": "Blender 5.3.1 EEVEE (raytracing), 1280x720, 16 samples, AgX, 120 frames at 30 fps (L03 development preview). Eased push-in from a wider, higher view; frame 120 is the CAM_MASTER framing. Made by 05_Blender/02_Scripts/Cameras/web_intro_camera.py from MW_P00_Master_v022.blend (unchanged). Poster: frame 1 (so loading shows the same view the scroll starts on).",
+ "render_status": "PREVIEW",
+ "end_camera": "CAM_MASTER"
+}

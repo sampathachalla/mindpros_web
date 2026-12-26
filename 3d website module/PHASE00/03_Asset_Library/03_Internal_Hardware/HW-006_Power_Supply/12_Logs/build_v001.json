@@ -1,0 +1,113 @@
+{
+ "touching_parts": {
+  "case / panel": 311,
+  "case / back": 419,
+  "case / screws": 216,
+  "case / grille": 76,
+  "case / side_label": 65,
+  "panel / panel_print": 3337,
+  "modular_sockets / fan_frame": 971,
+  "back / switch": 12,
+  "back / screws": 196,
+  "screws / grille": 116
+ },
+ "asset": "HW-006",
+ "version": "v001",
+ "size_mm": [
+  150.3,
+  145.27,
+  88.62
+ ],
+ "min": [
+  -75.15,
+  -72.0,
+  -0.0
+ ],
+ "max": [
+  75.15,
+  73.27,
+  88.62
+ ],
+ "parts": [
+  "HW-006__back",
+  "HW-006__case",
+  "HW-006__fan_frame",
+  "HW-006__grille",
+  "HW-006__modular_sockets",
+  "HW-006__panel",
+  "HW-006__panel_print",
+  "HW-006__rotor",
+  "HW-006__screws",
+  "HW-006__side_label",
+  "HW-006__switch"
+ ],
+ "empty_parts": [],
+ "triangles": 125728,
+ "anchors": [
+  {
+   "name": "PSU_FAN",
+   "position_mm": [
+    0,
+    0,
+    89.0
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan centre"
+  },
+  {
+   "name": "PSU_PANEL",
+   "position_mm": [
+    0,
+    -70.0,
+    48
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "modular panel"
+  },
+  {
+   "name": "PSU_MAINS",
+   "position_mm": [
+    46.5,
+    70.0,
+    38
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "mains socket"
+  }
+ ],
+ "dimensions": {
+  "standard": "ATX power supply 150 x 86 mm, here 140 mm deep",
+  "estimates": [
+   "socket layout",
+   "fan grille",
+   "honeycomb",
+   "labels; 1000 W is a placeholder"
+  ]
+ },
+ "materials": [
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Label",
+  "HW_Plastic",
+  "HW_Powder",
+  "HW_Slash",
+  "HW_Steel_Dark",
+  "HW_Tin",
+  "HW_White",
+  "MP_Fan_Blade",
+  "MP_Fan_Cap",
+  "MP_Fan_Print"
+ ]
+}

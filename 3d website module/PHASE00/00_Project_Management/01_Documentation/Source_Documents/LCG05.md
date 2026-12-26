@@ -1,6 +1,8 @@
 # MindPROS · LCG05 — Products & Innovation
 Production guide • adapted to the project rules (2026-12-23)
 
+> **Rendered film (owner decision, 2026-12-25).** The five product showcase (P04-C02) is a Blender film, no longer live 3D: 198 pictures per product, 15 per second, from `07_Blender/Scripts/film05.py` (stories first, then the showroom, which shows them on its displays) and `render_film05.ps1`. The page plays it with `ProductFilm.jsx` on the shared `core/rendering/ScrollFilm.jsx`. Story, copy and product order are unchanged. Where this guide still says live 3D for P04-C02, this note wins. The live 3D files (`world/`) are kept but not loaded.
+
 > **Source and adaptation.** This is the owner's LCG05 production guide, adapted so it agrees with `F:\mindpros\CLAUDE.md` and the documents in `01_Documentation`. The original PDF text is kept unchanged in `LCG05_source_2026-12-23.md`. Story, scenes, copy, palettes and the prompt texts are unchanged; what changed is where files go, the IDs used, the tools, Flow credit use, approvals and testing. Where the guide and the project rules disagreed, the project rules win, and the open choices are listed under "Owner decisions" below.
 
 ## Project adaptation

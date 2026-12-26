@@ -1,0 +1,85 @@
+/* P09-C05 · office labels, each with a short line to its pin. */
+.label {
+  position: absolute;
+  min-height: 44px;
+  padding: 0 0 0 clamp(1.5rem, 3.4cqw, 4rem);
+  border: 0;
+  background: none;
+  color: #f4f7fb;
+  text-align: left;
+  text-shadow: 0 0 0.75rem #010203, 0 0 0.25rem #010203;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.label[data-side='left'] {
+  padding: 0 clamp(1.5rem, 3.4cqw, 4rem) 0 0;
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.label::before {
+  position: absolute;
+  top: 50%;
+  left: 0.5rem;
+  width: calc(clamp(1.5rem, 3.4cqw, 4rem) - 1rem);
+  height: 1px;
+  background: #7fc1ff;
+  content: '';
+}
+
+.label[data-side='left']::before {
+  right: 0.5rem;
+  left: auto;
+}
+
+.label:hover .name,
+.label[aria-pressed='true'] .name {
+  color: #7fc1ff;
+}
+
+.label:focus-visible {
+  outline: 2px solid #cfe6ff;
+  outline-offset: 3px;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.line {
+  color: #d3dcea;
+  font-size: clamp(0.8125rem, 1vw, 1rem);
+}
+
+.address {
+  margin-top: 1.25rem;
+  color: #d3dcea;
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.address > span {
+  display: block;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .label .line {
+    display: none;
+  }
+}

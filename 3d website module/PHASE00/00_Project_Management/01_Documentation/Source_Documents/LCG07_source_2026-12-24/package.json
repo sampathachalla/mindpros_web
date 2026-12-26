@@ -1,0 +1,7 @@
+{
+  "name": "lcg07-the-world-within",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "npx --yes serve -l 5173 ." },
+  "dependencies": { "three": "0.170.0" }
+}

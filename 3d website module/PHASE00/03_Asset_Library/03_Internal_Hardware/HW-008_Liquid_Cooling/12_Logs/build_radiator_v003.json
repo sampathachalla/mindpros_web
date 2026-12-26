@@ -1,0 +1,159 @@
+{
+ "asset": "HW-008 radiator",
+ "version": "v003",
+ "size_mm": [
+  129.0,
+  390.5,
+  34.699
+ ],
+ "min": [
+  -62.0,
+  -194.5,
+  -18.699
+ ],
+ "max": [
+  67.0,
+  196.0,
+  16.0
+ ],
+ "tubes": 12,
+ "fin_gaps": 13,
+ "fin_plates": 3627,
+ "fins_per_inch": 20.0,
+ "touching_parts": {
+  "rails / tank": 39,
+  "rails / end_cap": 22,
+  "tank / fittings": 211
+ },
+ "fan_hits": [
+  [
+   "PREVIEW_fan_0",
+   "HW-007__cable",
+   [
+    "rails"
+   ]
+  ],
+  [
+   "PREVIEW_fan_1",
+   "HW-007__cable",
+   [
+    "rails"
+   ]
+  ],
+  [
+   "PREVIEW_fan_2",
+   "HW-007__cable",
+   [
+    "rails"
+   ]
+  ]
+ ],
+ "objects": 12,
+ "triangles": 262128,
+ "anchors": [
+  {
+   "name": "RAD_INLET",
+   "position_mm": [
+    67,
+    185,
+    2
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "upper fitting, coolant in from the pump"
+  },
+  {
+   "name": "RAD_OUTLET",
+   "position_mm": [
+    67,
+    185,
+    -11.5
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "use": "lower fitting, coolant back to the pump"
+  },
+  {
+   "name": "RAD_FIN_ENTRY",
+   "position_mm": [
+    0,
+    -175,
+    16
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "start of a slide along the fin field (roof side)"
+  },
+  {
+   "name": "RAD_FIN_EXIT",
+   "position_mm": [
+    0,
+    165,
+    16
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "end of the slide, before the tank"
+  },
+  {
+   "name": "RAD_FAN_SIDE",
+   "position_mm": [
+    0,
+    8.5,
+    -60
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "use": "looks up at the fan side, middle fan"
+  }
+ ],
+ "parameters": {
+  "inner": 58.2,
+  "tubes": 12,
+  "tube_w": 1.8,
+  "core_z": 12.2,
+  "fin_z": 11.7,
+  "y0": -181.95,
+  "y1": 173.95,
+  "fin_pitch": 1.27,
+  "fin_bow": 0.35,
+  "fin_inset": 0.06,
+  "fin_t": 0.09,
+  "fin_arc": 6,
+  "fans_y": [
+   -113.5,
+   8.5,
+   130.5
+  ],
+  "fan_gap": 3.0,
+  "light_w": {
+   "KEY": 14.0,
+   "RIM": 2.5,
+   "FILL": 2.0,
+   "CYAN": 0.5
+  }
+ },
+ "materials": [
+  "MP_Rad_Fin",
+  "MP_Rad_Fitting",
+  "MP_Rad_Print",
+  "MP_Rad_Rail",
+  "MP_Rad_Tank",
+  "MP_Rad_Tube"
+ ]
+}

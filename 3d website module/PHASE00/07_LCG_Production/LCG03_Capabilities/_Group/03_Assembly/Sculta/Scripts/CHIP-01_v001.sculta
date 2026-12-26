@@ -1,0 +1,16 @@
+units("mm")
+# CHIP-01 AI processor for the LCG03/04 film, v001. Drawn 100 mm wide; Blender scales it to every size used.
+# Open carrier: board, metal frame, one large die with memory stacks on both sides. Face up, z = 0 is the underside. Our own design.
+_sub = box(100,100,2.2) | bevel(vertical,1.4,segs=4) | cut([cyl(1.6,5,segs=40) | move(46*(1-2*(i%2)),46*(1-2*(i//2)),0) for i in range(3)])
+ch_board = _sub | move(0,0,1.5) | mat("PCB")
+ch_edge = box(100.3,100.3,0.35) | cut(box(99.4,99.4,1)) | move(0,0,1.5) | mat("COPPER")
+_ring = box(88,88,2.4) | bevel(vertical,4,segs=8) | cut(box(76,68,5) | bevel(vertical,3,segs=6)) | bevel(top_rim,0.55,segs=3)
+ch_frame = _ring | cut([box(9,0.7,0.8) | move(0,-39+0*i,1.2) | rot(0,0,90*i) for i in range(4)]) | cut([cyl(1.5,1.4,segs=40) | move(39*(1-2*(i%2)),38*(1-2*(i//2)),1.2) for i in range(4)]) | move(0,0,3.8) | mat("STEEL")
+ch_frame_pins = [cyl(1.25,1.0,segs=40) | bevel(all,0.2) | cut(cyl(0.6,0.8,segs=6) | move(0,0,0.4)) | move(39*(1-2*(i%2)),38*(1-2*(i//2)),4.6) for i in range(4)] | mat("GOLD")
+ch_base = box(73,56,0.7) | bevel(vertical,0.6,segs=3) | move(0,0,2.95) | mat("SILICON_DARK")
+ch_die = box(45,47,1.7) | bevel(top_rim,0.12) | move(0,0,4.15) | mat("SILICON")
+ch_stack = box(10.6,11.4,1.7) | bevel(all,0.14) | cut([box(11.4,12,0.07) | move(0,0,-0.6+0.3*i) for i in range(5)]) | mat("SILICON_DARK")
+ch_glue = [box(46.4,48.4,0.5) | bevel(vertical,1.2,segs=4) | move(0,0,3.4)] | mat("BLACK")
+ch_cap = box(1.7,0.95,0.8) | bevel(all,0.1) | mat("CERAMIC")
+ch_cap_end = [box(0.42,1.0,0.86) | bevel(all,0.1) | move(-0.78,0,0), box(0.42,1.0,0.86) | bevel(all,0.1) | move(0.78,0,0)] | mat("STEEL")
+ch_pads = [cyl(0.9,0.5,segs=20) | move(-45+4.2857*(i%22),-45+4.2857*(i//22),0.25) for i in range(484)] | mat("GOLD")

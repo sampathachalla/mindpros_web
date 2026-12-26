@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Scene 03 moving sketch</title><style>
+body{margin:0;background:#05080f;overflow:hidden;font-family:Inter,"Segoe UI",sans-serif;color:#f1f5f9}canvas{position:absolute;inset:0}
+#c{position:absolute;left:62px;top:74px;width:345px}.e{color:#7dd3fc;font-size:11px;letter-spacing:.12em}h2{font-size:31px;line-height:1.1;letter-spacing:-.02em;margin:12px 0 0}
+p{margin:0;font-size:14px;line-height:1.5;color:#d5deea}.p{overflow:hidden}.p p{padding:10px 0 4px}.b{border-left:2px solid #293445;padding:6px 0 6px 16px}.b.on{border-color:#7dd3fc}
+.l{font-size:10px;letter-spacing:.1em;color:#94a3b8}.on .l{color:#7dd3fc}.t{font-size:17px;font-weight:600;color:#93a1b5}.on .t{color:#fff}#bs{margin-top:16px}#n{position:absolute;right:14px;bottom:10px;font-size:11px;color:#5d6b80}
+</style></head><body><canvas id="k" width="960" height="540"></canvas><div id="c"><div class="e">THE OPERATING IDEA</div><h2>Connect the people, system, and program.</h2>
+<div class="p"><p>Technology work often crosses organizational boundaries. MindPROS is structured to reduce the gaps between staffing, solution design, implementation, governance, and ongoing support.</p></div><div id="bs">
+<div class="b"><div class="l">01 / CLARITY</div><div class="t">Define the result</div><div class="p"><p>Translate the request into a shared outcome, an accountable owner, and visible measures of progress.</p></div></div>
+<div class="b"><div class="l">02 / FIT</div><div class="t">Use the right delivery model</div><div class="p"><p>Apply an individual specialist, an integrated team, or a managed program according to the need.</p></div></div>
+<div class="b"><div class="l">03 / CONTINUITY</div><div class="t">Stay through operation</div><div class="p"><p>Carry context from planning into implementation, knowledge transfer, support, and improvement.</p></div></div></div></div>
+<div id="n">Moving sketch: shows the movement only, not the final look</div><script>
+const X=k.getContext('2d'),R=Math.PI/180,cl=v=>Math.min(1,Math.max(0,v)),E=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k
+let cam
+// mm from the processor seat -> screen
+function setCam(aim,dist,az,el,f){const a=az*R,e=el*R,o=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)];cam={aim,o,r:[Math.cos(a),Math.sin(a),0],u:[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)],dist,f}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function P(p){const q=[p[0]-cam.aim[0],p[1]-cam.aim[1],p[2]-cam.aim[2]],z=cam.dist-dot(q,cam.o),s=cam.f/z;return[665+dot(q,cam.r)*s,285-dot(q,cam.u)*s,s]}
+function poly(pts,fill,line,w=1,holes){X.beginPath();for(const L of [pts,...(holes||[])]){L.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.closePath()}if(fill){X.fillStyle=fill;X.fill('evenodd')}if(line){X.strokeStyle=line;X.lineWidth=w;X.stroke()}}
+const rect=(a,b,c,d,z)=>[[a,b,z],[c,b,z],[c,d,z],[a,d,z]]
+function box(a,b,c,d,z0,z1,m,top,s1,s2,line){const v=(x,y,z)=>m([x,y,z]);const f=[[[a,b],[c,b]],[[c,b],[c,d]],[[c,d],[a,d]],[[a,d],[a,b]]];
+ f.map(([p,q])=>({q:[v(...p,z0),v(...q,z0),v(...q,z1),v(...p,z1)],o:p})).filter(({q})=>{const s=q.map(P);let A=0;s.forEach((p,i)=>{const n=s[(i+1)%4];A+=p[0]*n[1]-n[0]*p[1]});return A<0}).forEach(({q},i)=>poly(q,i?s2:s1,line));poly([v(a,b,z1),v(c,b,z1),v(c,d,z1),v(a,d,z1)],top,line)}
+function glow(p,r,a){const q=P(p),s=r*q[2],g=X.createRadialGradient(q[0],q[1],0,q[0],q[1],s*3);g.addColorStop(0,`rgba(190,235,255,${a})`);g.addColorStop(.3,`rgba(70,160,255,${a*.7})`);g.addColorStop(1,'rgba(40,120,255,0)');X.fillStyle=g;X.beginPath();X.arc(q[0],q[1],s*3,0,7);X.fill()}
+function path(pts,frac,w,a){let L=0;const n=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j]));n.push(l);L+=l}let r=L*frac;if(r<=0)return;const out=[pts[0]];for(let i=0;i<n.length&&r>0;i++){const f=Math.min(1,r/n[i]);out.push(pts[i].map((v,j)=>mix(v,pts[i+1][j],f)));r-=n[i]}
+ for(const[c,m]of[[`rgba(50,140,255,${a*.35})`,4],[`rgba(150,220,255,${a})`,1]]){X.beginPath();out.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=c;X.lineWidth=w*m;X.lineJoin='round';X.stroke()}if(frac<1)glow(out.at(-1),2.2,a)}
+const rnd=i=>{const v=Math.sin(i*127.1+3.7)*43758.5;return v-Math.floor(v)}
+const S=20, OUT=[[-S,-S,1],[S,-S,1],[S,S,1],[-S,S,1],[-S,-S,1]]
+const DOTS=[...Array(80)].map((_,i)=>{const s=i/80*4,e=Math.floor(s),f=(s-e)*2*S-S;return{to:[[f,-S],[S,f],[-f,S],[-S,-f]][e],row:[(i%10-4.5)*4,(Math.floor(i/10)-3.5)*4.6],from:[(rnd(i)-.5)*74,(rnd(i+90)-.5)*74],z:4+rnd(i+200)*22,ph:rnd(i+300)*6.3}})
+const TR=[...Array(9)].map((_,i)=>{const y=(i-4)*5;return[[20,y,.4],[42,y,.4],[56,y*1.9,.4],[88,y*1.9,.4]]})
+const VIEW=[0,.2,.42,.66]
+window.draw=t=>{
+ X.fillStyle='#05080f';X.fillRect(0,0,960,540)
+ const a=E(.12,.22,t),b=E(.66,.80,t),c=E(.90,1,t)
+ setCam([mix(mix(0,0,a),34,b),0,mix(mix(12,3,a),10,b)+c*4],mix(mix(330,262,a),365,b)+c*30,mix(mix(-32,-24,a),-20,b),mix(mix(24,40,a),36,b),1000)
+ const lev=E(.01,.07,t)*(1-E(.72,.77,t)),pl=E(.05,.12,t)*(1-E(.665,.72,t)),gone=E(.10,.20,t),I=p=>p
+ // board, lines, memory
+ poly(rect(-75,-75,135,75,-3),'#0a111c','#152132');TR.forEach(q=>path(q,1,.5,.09))
+ const run=E(.77,.86,t);TR.forEach((q,i)=>path(q,cl(run*1.35-Math.abs(i-4)*.08),1.1,.95))
+ for(let i=0;i<4;i++){const x=89+i*11,l=cl(run*6-4.6-i*.25)*(0.75+.25*Math.sin(t*160-i));box(x,-52,x+5,52,-3,15,I,`rgb(${mix(24,70,l)},${mix(36,165,l)},${mix(54,255,l)})`,`rgb(${mix(17,30,l)},${mix(27,84,l)},${mix(42,170,l)})`,'#0d1623','#223248')}
+ // frame, socket, contacts
+ box(-33,-36,33,36,-3,0,I,'#3b4757','#222c3a','#1b2431','#566579');box(-26,-26,26,26,0,2,I,'#1d2633','#161e2a','#121923','#35435a');poly(rect(-20.5,-20.5,20.5,20.5,2),'#0b1017','#2a3648')
+ poly([[-25,-25,2.1],[-20.8,-25,2.1],[-25,-20.8,2.1]],E(.565,.6,t)*(1-E(.66,.70,t))>.5?'#7dd3fc':'#9aa8ba')
+ const one=E(.43,.445,t),team=E(.455,.475,t),all=E(.485,.51,t)
+ for(let i=0;i<20;i++)for(let j=0;j<20;j++){const x=(i-9.5)*1.9,y=(j-9.5)*1.9;if(Math.abs(x)<4&&Math.abs(y)<4)continue
+  const on=(i===5&&j===6)?one:(i>=3&&i<=7&&j>=4&&j<=8)?team:all*cl(3*all-Math.hypot(i-5,j-6)/9),q=P([x,y,2]),v=on*(1-E(.63,.66,t));X.fillStyle=v>.02?`rgb(${mix(158,130,v)},${mix(116,215,v)},${mix(52,255,v)})`:'#9e7434';const s=.55*q[2]*(1+v*.35);X.fillRect(q[0]-s,q[1]-s*.8,2*s,1.6*s)
+  if(i===5&&j===6&&one>0&&all<1)glow([x,y,2],1.6*(1-team*.6),one*(1-all))}
+ // 01 Clarity: scattered -> rows -> one outline
+ if(t>.19&&t<.44)DOTS.forEach((d,i)=>{const r=E(.235,.275,t-.012*rnd(i+7)),o=E(.318,.36,t-.012*rnd(i+17)),f=E(.195,.22,t)*(1-E(.37,.40,t)),fl=mix(.35+.65*Math.abs(Math.sin(t*150+d.ph)),1,r)
+  glow([mix(mix(d.from[0],d.row[0],r),d.to[0],o),mix(mix(d.from[1],d.row[1],r),d.to[1],o),mix(mix(d.z,3,r),3,o)],.75,f*fl)})
+ const oL=E(.35,.385,t),oA=.95*(1-E(.66,.69,t));if(oL>0)path(OUT.map(p=>[p[0],p[1],2.6]),oL,1.6,oA)
+ // plate and lever
+ const pa=112*pl*R,PL=([x,y,z])=>{const Y=y-31,Z=z-.4;return[x,31+Y*Math.cos(-pa)-Z*Math.sin(-pa),.4+Y*Math.sin(-pa)+Z*Math.cos(-pa)]}
+ const plate=()=>poly([[-26,-26],[-7,-26],[-5,-33],[5,-33],[7,-26],[26,-26],[26,31],[-26,31]].map(p=>PL([...p,3])),'#8b98a9','#c4cfdd',1,[[[-17,-17],[17,-17],[17,17],[-17,17]].map(p=>PL([...p,3]))])
+ const la=118*lev*R,LV=y=>[31,26+(y-26)*Math.cos(la),1.5-(y-26)*Math.sin(la)],lever=()=>{for(const[w,cc]of[[4,'#2c3747'],[2.4,'#c4cfdd']]){X.beginPath();[LV(26),LV(-34)].forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=cc;X.lineWidth=w;X.lineCap='round';X.stroke()}}
+ // processor: leaves the picture, comes back turned, turns to match, drops in
+ const back=E(.50,.56,t),drop=E(.612,.65,t),z=t<.4?gone*230:mix(230,24,back)*(1-drop)+0,ang=t<.4?0:38*(1-E(.565,.605,t))*R
+ const M=([x,y,zz])=>[x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang),zz+z+2]
+ const lid=()=>{box(-16.5,-16.5,16.5,16.5,1.7,5.5,M,'#c9d2de','#8e9bad','#76849a','#e8eef6');const q=P(M([0,0,5.5]));X.save();const u=P(M([1,0,5.5])),w=P(M([0,1,5.5]));X.setTransform(u[0]-q[0],u[1]-q[1],-(w[0]-q[0]),-(w[1]-q[1]),q[0],q[1]);X.fillStyle='#465266';X.font='600 4.6px Segoe UI';X.textAlign='center';X.fillText('MindPROS',0,1.5);X.restore()}
+ const cpu=()=>{box(-S,-S,S,S,0,1.7,M,'#1f5a45','#17402f','#133528','#3f8f72');const m=E(.565,.6,t)*(1-E(.66,.70,t));poly([M([-19.4,-19.4,1.8]),M([-16.6,-19.4,1.8]),M([-19.4,-16.6,1.8])],m>.5?'#7dd3fc':'#e6c878');lid();if(m>.1&&drop<1){glow(M([-18.6,-18.6,2]),1.5,m);glow([-23.6,-23.6,2.2],1.5,m)}}
+ if(pl>.62){plate();lever();cpu()}else{cpu();plate();if(z<1&&pl<.04)lid();lever()}
+ const seat=E(.645,.655,t)*(1-E(.66,.70,t));if(seat>0)path(OUT.map(p=>[p[0]*1.03,p[1]*1.03,3]),1,2.4,seat)
+ const core=E(.75,.775,t);if(core>0){path([[-17,-17,8],[17,-17,8],[17,17,8],[-17,17,8],[-17,-17,8]],1,1.3,core*(1-E(.82,.86,t)))}
+ // pump
+ const pd=E(.80,.885,t);if(pd>0){const pz=mix(210,8,pd),on=E(.88,.90,t)*(.8+.2*Math.sin(t*220)),ring=(r,zz)=>[...Array(48)].map((_,i)=>[r*Math.cos(i*7.5*R),r*Math.sin(i*7.5*R),zz])
+  const hull=(r,z0,z1,f)=>{const A=ring(r,z0),B=ring(r,z1);for(let i=0;i<48;i++){const n=(i+1)%48;const m=[Math.cos((i+.5)*7.5*R),Math.sin((i+.5)*7.5*R),0];if(dot(m,cam.o)>0)poly([A[i],A[n],B[n],B[i]],f,f)}}
+  hull(27,pz,pz+22,'#18202c');hull(27.4,pz+17,pz+19,`rgb(${mix(40,110,on)},${mix(60,200,on)},${mix(85,255,on)})`);poly(ring(27,pz+22),'#222c3a','#6b7a90');poly(ring(21,pz+22.1),'#070b12','#3a4658')
+  if(on>.05)path([...ring(27.4,pz+22),ring(27.4,pz+22)[0]],1,1.4,on);const q=P([0,0,pz+22]);X.fillStyle=`rgba(225,240,255,${mix(.25,1,on)})`;X.font='600 21px Segoe UI';X.textAlign='center';X.fillText('38\u00b0C',q[0],q[1]+7)}
+ // text shade and text
+ const g=X.createLinearGradient(0,0,560,0);g.addColorStop(0,'rgba(3,7,16,.95)');g.addColorStop(.62,'rgba(3,7,16,.75)');g.addColorStop(1,'rgba(3,7,16,0)');X.fillStyle=g;X.fillRect(0,0,560,540)
+ const C=document.getElementById('c');C.style.opacity=E(.02,.05,t)*(1-E(.94,.98,t));const v=VIEW.findLastIndex(x=>t>=x);document.querySelectorAll('.p').forEach((p,i)=>{const o=E(VIEW[i],VIEW[i]+.018,t)*(1-(i<3?E(VIEW[i+1],VIEW[i+1]+.018,t):0));const o1=i?o:1-E(.2,.218,t);p.style.height=p.firstElementChild.offsetHeight*o1+'px';p.style.opacity=o1});document.querySelectorAll('.b').forEach((e,i)=>e.classList.toggle('on',v===i+1))
+}
+if(!location.hash){const s=performance.now();(function f(n){draw(((n-s)/22000)%1);requestAnimationFrame(f)})(s)}
+</script></body></html>

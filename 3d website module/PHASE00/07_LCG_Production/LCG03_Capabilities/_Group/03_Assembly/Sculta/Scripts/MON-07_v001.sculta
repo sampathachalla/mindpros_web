@@ -1,0 +1,13 @@
+units("mm")
+# MON-07 monitor stand for the LCG03/04 film, v001 (screen, bezel and back are sized in Blender for each picture).
+# x right, front faces -y, z up.
+_foot = box(150,110,4) | bevel(vertical,9,segs=8) | bevel(top_rim,1.1,segs=3)
+mn_foot = _foot | cut(box(128,2.4,1.4) | move(0,-42,2)) | move(0,0,2.8) | mat("ALU")
+mn_foot_pad = [box(26,5,0.9) | bevel(vertical,2,segs=4) | move(56*(1-2*(i%2)),44*(1-2*(i//2)),0.45) for i in range(4)] | mat("BLACK")
+mn_neck_seat = box(46,20,3) | bevel(vertical,6,segs=8) | bevel(top_rim,0.8,segs=2) | move(0,0,6.2) | mat("DARK_STEEL")
+# hinge between neck and screen: cheeks, barrel, screws
+mn_hinge = [box(5,17,24) | bevel(all,1.4,segs=3) | move(-13.5,0,0), box(5,17,24) | bevel(all,1.4,segs=3) | move(13.5,0,0)] | mat("DARK_STEEL")
+mn_barrel = cyl(6.4,21,segs=64,axis=x) | cut([pipe(7,5.9,0.6,segs=64) | rot(0,90,0) | move(-8+4*i,0,0) for i in range(5)]) | mat("ALU")
+mn_hinge_cap = [cyl(5,1.4,segs=48,axis=x) | bevel(all,0.3) | cut(cyl(2,3,segs=6,axis=x)) | move(16.4,0,0), cyl(5,1.4,segs=48,axis=x) | bevel(all,0.3) | cut(cyl(2,3,segs=6,axis=x)) | move(-16.4,0,0)] | mat("STEEL")
+mn_plate = box(78,2.4,78) | bevel(all,0.7,segs=2) | cut([cyl(2.2,5,segs=32,axis=y) | move(31*(1-2*(i%2)),0,31*(1-2*(i//2))) for i in range(4)]) | mat("DARK_STEEL")
+mn_cable_ring = pipe(11,8,7,segs=64) | bevel(all,0.8,segs=3) | rot(90,0,0) | mat("BLACK")

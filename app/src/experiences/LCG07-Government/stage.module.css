@@ -39,7 +39,7 @@
   object-fit: cover;
 }
 
-/* The live world lights up over the desk picture it starts from. */
+/* The film lights up over its own first picture. */
 .world {
   opacity: 0;
   transition: opacity 0.8s ease;
@@ -71,4 +71,11 @@
   padding: 6rem 7%;
   background: #020409;
   color: #f1f5f9;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
 }

@@ -1,0 +1,73 @@
+{
+  "fps": 15,
+  "dur": 23.8,
+  "stops": {
+    "Intro": 1.2,
+    "Government": 5.4,
+    "Healthcare": 8.4,
+    "Financial Services": 9.9,
+    "Enterprise": 14.6,
+    "All": 22.6
+  },
+  "signal": {
+    "Government": 3.0,
+    "Healthcare": 7.2,
+    "Financial Services": 8.9,
+    "Enterprise": 10.2,
+    "All": 18.4
+  },
+  "holds": {
+    "Intro": 70,
+    "Government": 70,
+    "Healthcare": 70,
+    "Financial Services": 70,
+    "Enterprise": 70,
+    "All": 130
+  },
+  "scenes": {
+    "P06-C01": [
+      0,
+      2.4
+    ],
+    "P06-C02": [
+      2.4,
+      18.4
+    ],
+    "P06-C04": [
+      18.4,
+      23.8
+    ]
+  },
+  "climb": [
+    [
+      1.6,
+      -4
+    ],
+    [
+      5.4,
+      10
+    ],
+    [
+      8.4,
+      18
+    ],
+    [
+      9.9,
+      21.5
+    ],
+    [
+      14.6,
+      35
+    ],
+    [
+      18.8,
+      47
+    ]
+  ],
+  "land": {
+    "Government": 20.0,
+    "Healthcare": 20.2,
+    "Financial Services": 20.4,
+    "Enterprise": 20.3
+  }
+}

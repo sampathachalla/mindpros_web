@@ -1,7 +1,7 @@
 // LCG05 · 3D product world layout (P04-C02). Real-world scale in metres; the
 // floor is y = 0. Each product has a showroom station 8 m apart: a large
-// display that plays its story, and the product's device at true size (on a
-// plinth when it is small), standing clear to the right of the display so it
+// display that plays its story, and the product's device at true size (GLB
+// models from Sculta + Blender, see devices.jsx), standing clear to the right of the display so it
 // never hides the story. The camera has two poses per station: story (the
 // display, readable, with a slow push-in) and device (a closer look at the
 // device, whose own screen plays the same story).
@@ -30,9 +30,9 @@ export const STATIONS = [0, 1, 2, 3, 4].map((i) => {
   const macro = [
     null,
     { look: [x + 1.6, 1.2, 0.2], r: 1.8, h: 0.2 }, // kiosk screen
-    { look: [x + 1.6, 1.12, 0.12], r: 1.0, h: 0.14 }, // tablet on its plinth
+    { look: [x + 1.6, 1.22, 0.05], r: 1.6, h: 0.12 }, // clinical cart: panel and drawer
     { look: [x + 1.6, 1.25, 0.57], r: 1.7, h: 0.1 }, // rack front
-    { look: [x + 1.6, 1.09, 0.11], r: 0.6, h: 0.08 }, // phone in its dock
+    { look: [x + 1.6, 0.84, 0.0], r: 1.05, h: 0.16 }, // classroom desk: laptop and phone
   ][i]
   return {
     display,

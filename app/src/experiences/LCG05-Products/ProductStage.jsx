@@ -3,7 +3,8 @@
 // SVG; only the active one is visible. A change to the next or previous
 // product morphs a shared stroke from one product's bridge shape into the
 // other's (TR01–TR04, TR06), a jump of several products uses a light sweep.
-// A product plays its animation once, then only its quiet idle loop.
+// A product plays its animation once, then only its quiet idle loop; in the
+// pinned carousel (scrub) the scroll plays it instead, forwards and back.
 // Reduced motion and pause show still end poses and swap directly.
 import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
@@ -14,7 +15,9 @@ import { getProductState, markPlayed } from './productState'
 const N = PRODUCTS.length
 const BRIDGE = 0.9 // seconds of shape morph between neighbours
 
-export default function ProductStage({ index, active = true, paused = false, reducedMotion = false, className }) {
+// scrub (optional): () => ({ k, p }). The story of product k is then driven by
+// the scroll (p from 0 to 1) instead of playing on a clock, and has no idle loop.
+export default function ProductStage({ index, active = true, paused = false, reducedMotion = false, scrub = null, className }) {
   const uid = `lcg05${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const svgRef = useRef(null)
   const run = useRef({ intros: [], idles: [], shown: -1, tl: null })
@@ -34,7 +37,22 @@ export default function ProductStage({ index, active = true, paused = false, red
         gsap.set(g, { autoAlpha: 0 })
       })
     }, svg)
+    // Warm each story's timeline while the browser is idle: the first play
+    // measures every path (draw and morph) and froze the product change for
+    // up to 0.4 s (measured in Chrome). Running it to the end and back once
+    // does that work early; a story already shown is left alone.
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200))
+    const cancelIdle = window.cancelIdleCallback ?? clearTimeout
+    let handle = 0
+    const warm = (i) => {
+      if (i >= r.intros.length) return
+      const tl = r.intros[i]
+      if (tl && r.shown !== i && tl.progress() === 0 && !tl.isActive()) tl.progress(1, true).progress(0, true).pause()
+      handle = idle(() => warm(i + 1), { timeout: 2000 })
+    }
+    handle = idle(() => warm(0), { timeout: 2000 })
     return () => {
+      cancelIdle(handle)
       ctx.revert()
       Object.assign(r, { intros: [], idles: [], shown: -1, tl: null })
     }
@@ -54,6 +72,12 @@ export default function ProductStage({ index, active = true, paused = false, red
     const still = paused || reducedMotion
 
     const play = (i) => {
+      if (scrub && !still) {
+        // The scroll drives it (ticker below); start from the scroll's place.
+        r.cur = null
+        markPlayed(i)
+        return
+      }
       const played = getProductState().played.includes(i)
       if (still || played) {
         r.intros[i].progress(1).pause()
@@ -76,11 +100,26 @@ export default function ProductStage({ index, active = true, paused = false, red
       r.idles[i]?.pause()
     }
 
+    // Scroll-driven story: follow the scroll with a light ease, so a wheel
+    // step glides instead of jumping.
+    const follow = (time, dt) => {
+      if (r.shown < 0) return
+      const { k, p } = scrub()
+      if (k !== r.shown) return
+      const tl = r.intros[k]
+      const cur = r.cur ?? p
+      const next = Math.abs(p - cur) < 0.0005 ? p : cur + (p - cur) * (1 - Math.exp(-dt / 1000 * 9))
+      r.cur = next
+      if (Math.abs(tl.progress() - next) > 1e-5) tl.progress(next).pause()
+    }
+    const driven = scrub && !still
+    if (driven) gsap.ticker.add(follow)
+
     const from = r.shown
     const to = index
     if (from === to) {
       // Resume after pause or after the stage was off screen.
-      if (!still) {
+      if (!still && !driven) {
         if (getProductState().played.includes(to)) r.idles[to].play()
         else r.intros[to].play()
       }
@@ -93,7 +132,9 @@ export default function ProductStage({ index, active = true, paused = false, red
       if (from < 0 || still) {
         if (from >= 0) tl.set(group(from), { autoAlpha: 0 })
         tl.call(show, [to])
-        if (from < 0 && !still) tl.from(group(to), { autoAlpha: 0, duration: 0.5 }, 0)
+        // fromTo, not from: the group was just hidden, so from() took
+        // "hidden" as its end value and the first product never appeared.
+        if (from < 0 && !still) tl.fromTo(group(to), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0)
       } else if (step === 1 || step === N - 1) {
         const forward = step === 1
         const a = PRODUCTS[from].art
@@ -114,13 +155,14 @@ export default function ProductStage({ index, active = true, paused = false, red
     }
 
     return () => {
+      if (driven) gsap.ticker.remove(follow)
       r.tl?.progress(1)
       r.tl?.kill()
       r.tl = null
       r.intros.forEach((t) => t.pause())
       r.idles.forEach((t) => t.pause())
     }
-  }, [index, active, paused, reducedMotion])
+  }, [index, active, paused, reducedMotion, scrub])
 
   const product = PRODUCTS[index]
   return (

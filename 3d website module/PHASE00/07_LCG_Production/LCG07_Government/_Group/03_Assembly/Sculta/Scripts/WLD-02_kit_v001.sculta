@@ -1,0 +1,59 @@
+units("m")
+# LCG07 WLD-02 single parts, each at the origin. Written by make_parts.py; do not edit by hand.
+k_column = cyl(0.56,8.0,segs=64) | cut(cyl(0.085,7.4,segs=12), at=[(0.59*cos(i*18),0.59*sin(i*18),0) for i in range(20)]) | move(0,0,4) | mat("SILVER") | group("LCG07/kit")
+k_base = [box(1.9,1.9,0.34)|bevel(all,0.05)|move(0,0,0.17),
+  cyl(0.78,0.16,segs=64)|move(0,0,0.42)] | mat("GRAPHITE") | group("LCG07/kit")
+k_capital = [cyl(0.7,0.2,segs=64)|move(0,0,0.1),
+  box(1.8,1.8,0.3)|bevel(all,0.05)|move(0,0,0.35)] | mat("GRAPHITE") | group("LCG07/kit")
+k_beam = [box(1.5,4.66,0.8)|bevel(all,0.06)|move(0,0,0.4)] | mat("GRAPHITE") | group("LCG07/kit")
+k_beam_line = [box(0.03,4.5,0.06)|move(-0.765,0,0.39),
+  box(0.03,4.5,0.06)|move(0.765,0,0.39)] | mat("RIM") | group("LCG07/kit")
+k_cross = [box(13.4,0.9,0.5)|bevel(all,0.06)|move(0,0,0.25)] | mat("GRAPHITE") | group("LCG07/kit")
+k_pilaster = [box(1.6,1.6,12.4)|bevel(all,0.08)|move(0,0,6.2),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(-0.82,-0.4,6.3),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(-0.82,0,6.3),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(-0.82,0.4,6.3),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(0.82,-0.4,6.3),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(0.82,0,6.3),
+  box(0.06,0.12,11)|bevel(all,0.02)|move(0.82,0.4,6.3)] | mat("GRAPHITE") | group("LCG07/kit")
+k_platform = [box(4,3.6,0.3)|bevel(all,0.06)|move(0,0,0.15),
+  box(3,2.6,0.86)|bevel(all,0.08)|move(0,0,0.77)] | mat("GRAPHITE") | group("LCG07/kit")
+k_platform_line = [(box(3.3,2.9,0.04)|cut(box(3.18,2.78,1))|move(0,0,0.32)),
+  (box(2.7,2.3,0.03)|cut(box(2.6,2.2,1))|move(0,0,1.215))] | mat("RIM") | group("LCG07/kit")
+k_doc_body = [box(2.1,.12,2.8)|bevel(all,.03)] | mat("SILVER_DARK") | group("LCG07/kit")
+k_doc_inlay = [box(1.2,.04,.09)|move(-0.15,-.075,0.95),
+  box(1.5,.04,.09)|move(0,-.075,0.62),
+  box(1.5,.04,.09)|move(0,-.075,0.29),
+  box(1.05,.04,.09)|move(-0.225,-.075,-0.04),
+  tube([(-.7,-.09,-.78),(-.52,-.09,-.6),(-.4,-.09,-.86),(-.24,-.09,-.62),(-.1,-.09,-.84),(.08,-.09,-.68),(.24,-.09,-.8),(.55,-.09,-.72)],r=.03)] | mat("INLAY") | group("LCG07/kit")
+k_hall_body = [box(2.9,1.7,.22)|bevel(all,.03)|move(0,0,-1.15),
+  box(2.6,1.5,.2)|bevel(all,.03)|move(0,0,-.94),
+  box(2,.7,1.35)|bevel(all,.03)|move(0,.2,-.17),
+  box(2.7,1.5,.2)|bevel(all,.03)|move(0,0,.6),
+  extrude2d([(-1.4,0),(1.4,0),(0,.72)],-.7,.7)|rot(90,0,0)|move(0,0,.72),
+  cyl(.14,1.35,segs=32)|move(-1,-.5,-.17),
+  cyl(.14,1.35,segs=32)|move(-0.5,-.5,-.17),
+  cyl(.14,1.35,segs=32)|move(0,-.5,-.17),
+  cyl(.14,1.35,segs=32)|move(0.5,-.5,-.17),
+  cyl(.14,1.35,segs=32)|move(1,-.5,-.17)] | mat("SILVER_DARK") | group("LCG07/kit")
+k_hall_inlay = [box(2.4,.04,.05)|move(0,-.77,.6),
+  box(1.7,.04,.06)|move(0,-.17,-.5)] | mat("INLAY") | group("LCG07/kit")
+k_card_body = [box(3.1,2,.14)|bevel(vertical,.16,segs=6)|bevel(all,.02)|rot(90,0,0)] | mat("SILVER_DARK") | group("LCG07/kit")
+k_card_inlay = [sphere(.27,segs=40)|scale(1,.3,1)|move(-.85,-.08,.28),
+  cyl(.46,.09,segs=48,axis=y)|cut(box(2,1,1)|move(0,0,-.5))|move(-.85,-.09,-.5),
+  box(1.25,.05,.1)|move(0.725,-.085,0.38),
+  box(1.25,.05,.1)|move(0.725,-.085,0.02),
+  box(0.8,.05,.1)|move(0.5,-.085,-0.34)] | mat("INLAY") | group("LCG07/kit")
+k_person = revolve([(0,0),(.46,0),(.48,.05),(.45,.1),(.3,.55),(.21,1.1),(.2,1.3),(.24,1.38),(.12,1.44),(.14,1.5),(.26,1.58),(.33,1.72),(.34,1.8),(.31,1.95),(.2,2.09),(0,2.14)],segs=48) | mat("SILVER_DARK") | group("LCG07/kit")
+k_block = [box(1,1,1)|bevel(all,.07,segs=2)] | mat("GRAPHITE") | group("LCG07/kit")
+k_plaza = [cyl(11,0.3,segs=128)|move(0,0,0.15),
+  cyl(9.4,0.3,segs=128)|move(0,0,0.45),
+  cyl(7.8,0.3,segs=128)|move(0,0,0.75)] | mat("SLAB") | group("LCG07/kit")
+k_plaza_line = [torus(10.95,.035,segs=96,rings=8)|move(0,0,0.3),
+  torus(9.35,.035,segs=96,rings=8)|move(0,0,0.6)] | mat("RIM") | group("LCG07/kit")
+k_plaza_gold = [torus(7.75,.035,segs=96,rings=8)|move(0,0,.9)] | mat("GOLDLINE") | group("LCG07/kit")
+k_table = [revolve([(63,0),(74,0),(74,-1.2),(70,-2),(62,-14),(60,-14),(60,-.4),(63,-.4),(63,0)],segs=128)] | mat("GRAPHITE") | group("LCG07/kit")
+k_table_line = [revolve([(63.1,.02),(63.35,.02),(63.35,.1),(63.1,.1),(63.1,.02)],segs=128)] | mat("RIM") | group("LCG07/kit")
+k_sheet = [box(4.5,.08,6)|bevel(all,.02)] | mat("SHEET") | group("LCG07/kit")
+k_sheet_line = [(box(4.36,.03,5.86)|cut(box(4.3,1,5.8))|move(0,-.05,0))] | mat("RIM") | group("LCG07/kit")
+k_sheet_mark = [box(.55,.03,.06)|move(-1.6,-.05,2.4)] | mat("GOLDLINE") | group("LCG07/kit")

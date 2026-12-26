@@ -1,0 +1,26 @@
+// P10-C03 · on-screen text, word for word from LCG0304.md section 8. *Stars* mark the highlight. Times are seconds of the shot.
+export const content = {
+  heading: { shot: '05A', from: 0.4, to: 3.2,
+    label: 'A DISCIPLINED PROCESS',
+    title: 'Less resume traffic. *Better delivery fit.*',
+    body: 'Four clear steps help your team make informed decisions while keeping the actual assignment in focus.',
+  },
+  cards: [
+    { shot: '05A', label: '01 DEFINE',
+      title: 'Clarify the role',
+      body: 'Document the mission, technical environment, responsibilities, location, timing, and success measures.',
+    },
+    { shot: '05B', label: '02 QUALIFY',
+      title: 'Evaluate the match',
+      body: 'Review relevant experience, problem-solving approach, communication, and availability against the real assignment.',
+    },
+    { shot: '05C', label: '03 PRESENT',
+      title: 'Share focused candidates',
+      body: 'Provide concise, decision-ready profiles with the context needed for an efficient client review.',
+    },
+    { shot: '05D', label: '04 SUPPORT',
+      title: 'Stay accountable',
+      body: 'Coordinate onboarding, expectations, feedback, and performance throughout the engagement.',
+    },
+  ],
+}

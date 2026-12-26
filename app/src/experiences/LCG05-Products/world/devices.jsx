@@ -1,44 +1,94 @@
-// LCG05 · the 3D devices of the product world (P04-C02), modelled in code at
-// true size: anodised aluminium, space-grey metal, matte powder coat and black
-// glass. Every screen is a real screen in the scene: when its product is on,
-// it shows that product's live story (the approved 2D animation, rendered into
-// a texture), centre-cropped to the screen's shape; otherwise it is dark glass
-// that only reflects the studio. No invented interfaces, no text.
-import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import { RoundedBox } from '@react-three/drei'
-import { CanvasTexture, PlaneGeometry, RepeatWrapping } from 'three'
+// LCG05 · the 3D devices of the product world (P04-C02). Each device is a real
+// product type at true size, built with Sculta (shapes, in millimetres) and
+// Blender (hinges, keyframes), exported as GLB from
+// 07_LCG_Production/LCG05_Products/P04-C02_Five_Product_Showcase/11_Exports/Web:
+//   OPS / 01 Partner Dashboard  commercial display on a dual-pole mobile stand
+//   FAC / 02 visitorPROS        check-in kiosk + speed-gate lane (badge prints, wings open)
+//   HLT / 03 eHealthPROS        clinical cart with a medical panel (drawer slides out)
+//   DAT / 04 eDataPROS          42U server cabinet (a server slides out on its rails)
+//   EDU / 05 eSchoolPROS        classroom desk, laptop (lid opens) and phone
+// Every screen is a real screen in the scene: when its product is on, it shows
+// that product's live story, centre-cropped to the screen's shape; otherwise it
+// is dark glass that only reflects the studio. No invented interfaces, no text.
+import { useEffect, useMemo, useRef } from 'react'
+import { createPortal, useFrame } from '@react-three/fiber'
+import { useAnimations, useGLTF } from '@react-three/drei'
+import { LoopOnce, LoopRepeat, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry } from 'three'
+import { Story3DScreen } from './stories3d'
 
 const STORY_ASPECT = 16 / 9
+const DEG = Math.PI / 180
 
-function Alu(props) {
-  return <meshPhysicalMaterial color="#c8cdd5" metalness={1} roughness={0.34} anisotropy={0.5} clearcoat={0.15} {...props} />
+const MODEL_DIR = `${import.meta.env.BASE_URL}cinematic/LCG05/P04-C02/draft_v002/model/`
+const GLB = {
+  displayOps: `${MODEL_DIR}display_ops.glb`,
+  displayStd: `${MODEL_DIR}display_std.glb`,
+  kiosk: `${MODEL_DIR}kiosk.glb`,
+  cart: `${MODEL_DIR}cart.glb`,
+  rack: `${MODEL_DIR}rack.glb`,
+  desk: `${MODEL_DIR}desk.glb`,
+}
+Object.values(GLB).forEach((url) => useGLTF.preload(url))
+
+// The studio look, by the material names Sculta gives each part.
+function studioMaterials(accent) {
+  const glass = { color: '#040507', metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 }
+  return {
+    MP_Alu: new MeshPhysicalMaterial({ color: '#c8cdd5', metalness: 1, roughness: 0.34, anisotropy: 0.5, clearcoat: 0.15 }),
+    MP_SpaceGrey: new MeshPhysicalMaterial({ color: '#3b3f46', metalness: 1, roughness: 0.38 }),
+    MP_Powder: new MeshPhysicalMaterial({ color: '#14171c', metalness: 0.15, roughness: 0.62 }),
+    MP_BlackGlass: new MeshPhysicalMaterial(glass),
+    MP_Screen: new MeshPhysicalMaterial(glass),
+    MP_Lens: new MeshPhysicalMaterial({ ...glass, color: '#05070d', roughness: 0.02 }),
+    MP_Speaker: new MeshPhysicalMaterial({ color: '#0a0b0e', metalness: 0, roughness: 0.9 }),
+    MP_Glass_Flap: new MeshPhysicalMaterial({ color: '#9fb4d6', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.22, clearcoat: 1 }),
+    MP_MedWhite: new MeshPhysicalMaterial({ color: '#e6e9ec', metalness: 0, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
+    MP_MedGrey: new MeshPhysicalMaterial({ color: '#8d939a', metalness: 0.3, roughness: 0.5 }),
+    MP_Rubber: new MeshPhysicalMaterial({ color: '#16181b', metalness: 0, roughness: 0.85 }),
+    MP_Badge: new MeshPhysicalMaterial({ color: '#f1f1ec', metalness: 0, roughness: 0.4 }),
+    MP_Oak: new MeshPhysicalMaterial({ color: '#b98c5e', metalness: 0, roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4 }),
+    MP_Cable_Blue: new MeshPhysicalMaterial({ color: '#2a5fd8', metalness: 0, roughness: 0.45 }),
+    MP_Cable_Yellow: new MeshPhysicalMaterial({ color: '#e5b622', metalness: 0, roughness: 0.45 }),
+    MP_Caddy: new MeshPhysicalMaterial({ color: '#2b2e33', metalness: 0.6, roughness: 0.45 }),
+    MP_Keys: new MeshPhysicalMaterial({ color: '#111214', metalness: 0, roughness: 0.6 }),
+    MP_Pad: new MeshPhysicalMaterial({ color: '#a9aeb5', metalness: 0.9, roughness: 0.25 }),
+    MP_PhoneTi: new MeshPhysicalMaterial({ color: '#8e9096', metalness: 1, roughness: 0.3 }),
+    MP_LED_Accent: new MeshBasicMaterial({ color: accent, toneMapped: false }),
+    MP_LED_Status: new MeshBasicMaterial({ color: '#7CF29A', toneMapped: false }),
+    MP_LED_Scan: new MeshBasicMaterial({ color: '#ff3b2f', toneMapped: false }),
+  }
 }
 
-function Grey(props) {
-  return <meshPhysicalMaterial color="#3b3f46" metalness={1} roughness={0.38} {...props} />
-}
-
-function Powder(props) {
-  return <meshPhysicalMaterial color="#14171c" metalness={0.15} roughness={0.62} {...props} />
-}
-
-function BlackGlass(props) {
-  return <meshPhysicalMaterial color="#040507" metalness={0} roughness={0.05} clearcoat={1} clearcoatRoughness={0.03} {...props} />
-}
-
-function Stone(props) {
-  return <meshPhysicalMaterial color="#1b202a" metalness={0} roughness={0.82} {...props} />
-}
-
-// A tiny light (status LED, light strip) that the bloom picks up.
-function Led({ color, args, ...props }) {
-  return (
-    <mesh {...props}>
-      <boxGeometry args={args} />
-      <meshBasicMaterial color={color} toneMapped={false} />
-    </mesh>
-  )
+// Loads a device GLB, gives every part its studio material, and plays the
+// Blender clips while the product is shown: on loop, or once and held (once).
+// Stopped clips return the parts to their rest pose (closed, tucked in).
+function useDeviceModel(url, accent, on, once = false) {
+  const { scene, animations } = useGLTF(url)
+  const model = useMemo(() => {
+    const copy = scene.clone(true)
+    const mats = studioMaterials(accent)
+    copy.traverse((o) => {
+      if (o.isMesh && mats[o.material?.name]) o.material = mats[o.material.name]
+    })
+    return copy
+  }, [scene, accent])
+  const { actions } = useAnimations(animations, model)
+  useEffect(() => {
+    if (!on) return undefined
+    const list = Object.values(actions)
+    list.forEach((a) => {
+      a.reset()
+      if (once) {
+        a.setLoop(LoopOnce, 1)
+        a.clampWhenFinished = true
+      } else {
+        a.setLoop(LoopRepeat, Infinity)
+      }
+      a.play()
+    })
+    return () => list.forEach((a) => a.stop())
+  }, [actions, on, once])
+  return model
 }
 
 // A plane whose UVs centre-crop the 16:9 story to the screen's own shape.
@@ -77,187 +127,75 @@ function StoryScreen({ w, h, texture, on, level = 1, ...props }) {
   )
 }
 
-// A large display on a slim aluminium floor stand (thin black-glass bezel,
-// space-grey back), as in a showroom or an operations room.
-export function Display({ w, centerY, texture, on }) {
-  const h = w / STORY_ASPECT
-  const legH = centerY - h / 2
+// A large commercial display on a dual-pole mobile floor stand (castors, media
+// shelf, cable cover). The GLB's origin is the panel centre; its black-glass
+// front sits at z = 0.015, where the live story layer lines up. With story3d
+// (stories3d.jsx) the glass shows that 3D story scene instead.
+export function Display({ w, texture, on, story3d = null }) {
+  const model = useDeviceModel(w > 2.2 ? GLB.displayOps : GLB.displayStd, '#ffffff', false)
   return (
     <group>
-      <RoundedBox args={[w + 0.028, h + 0.028, 0.03]} radius={0.008} smoothness={3}><BlackGlass /></RoundedBox>
-      <StoryScreen w={w} h={h} texture={texture} on={on} position={[0, 0, 0.0155]} />
-      <RoundedBox args={[w * 0.92, h * 0.88, 0.045]} radius={0.012} smoothness={3} position={[0, 0, -0.035]}><Grey /></RoundedBox>
-      {[-1, 1].map((s) => (
-        <group key={s} position={[s * w * 0.3, -h / 2 - legH / 2 + 0.02, -0.05]}>
-          <RoundedBox args={[0.05, legH + 0.04, 0.03]} radius={0.01}><Alu /></RoundedBox>
-          <RoundedBox args={[0.09, 0.012, 0.5]} radius={0.005} position={[0, -legH / 2 - 0.014, 0.05]}><Alu /></RoundedBox>
-        </group>
-      ))}
+      <primitive object={model} />
+      {story3d
+        ? <Story3DScreen {...story3d} on={on} w={w} h={w / STORY_ASPECT} position={[0, 0, 0.0155]} />
+        : <StoryScreen w={w} h={w / STORY_ASPECT} texture={texture} on={on} position={[0, 0, 0.0155]} />}
     </group>
   )
 }
 
-// A plinth for small devices: matte stone, 1 m high, with a fine metal top edge.
-function Plinth({ size = 0.45 }) {
-  return (
-    <group>
-      <RoundedBox args={[size, 0.996, size]} radius={0.006} position={[0, 0.498, 0]}><Stone /></RoundedBox>
-      <mesh position={[0, 0.997, 0]}>
-        <boxGeometry args={[size + 0.002, 0.004, size + 0.002]} />
-        <Alu roughness={0.25} />
-      </mesh>
-    </group>
-  )
-}
-
-// FAC / 02 · visitorPROS: a self check-in kiosk (21.5" tilted screen, scanner
-// window, speaker slots) beside a two-post entry gate with glass flaps.
+// FAC / 02 · visitorPROS: a self check-in kiosk (21.5" tilted screen, camera,
+// document scanner, NFC reader, badge printer) beside a speed-gate lane. The
+// badge prints out and the glass wings swing open toward the exit (4 s loop).
 export function Kiosk({ color, texture, on }) {
+  const model = useDeviceModel(GLB.kiosk, color.main, on)
   return (
     <group>
-      <RoundedBox args={[0.5, 0.02, 0.4]} radius={0.008} position={[0, 0.01, 0]}><Grey /></RoundedBox>
-      <RoundedBox args={[0.36, 1.02, 0.24]} radius={0.035} smoothness={4} position={[0, 0.53, 0]}><Alu /></RoundedBox>
-      <group position={[0, 1.2, 0.04]} rotation={[-0.32, 0, 0]}>
-        <RoundedBox args={[0.56, 0.36, 0.05]} radius={0.012} smoothness={3}><BlackGlass /></RoundedBox>
-        <StoryScreen w={0.52} h={0.3} texture={texture} on={on} position={[0, 0, 0.0255]} />
-        <RoundedBox args={[0.5, 0.3, 0.05]} radius={0.012} position={[0, 0, -0.04]}><Alu /></RoundedBox>
-      </group>
-      <group position={[0, 0.9, 0.121]}>
-        <RoundedBox args={[0.1, 0.1, 0.004]} radius={0.0019}><BlackGlass /></RoundedBox>
-        <Led color={color.main} args={[0.06, 0.003, 0.001]} position={[0, -0.035, 0.003]} />
-      </group>
-      {[0, 1, 2, 3, 4, 5].map((k) => (
-        <mesh key={k} position={[-0.05 + k * 0.02, 0.74, 0.1205]}>
-          <boxGeometry args={[0.008, 0.05, 0.002]} />
-          <meshStandardMaterial color="#0a0b0e" roughness={0.9} />
-        </mesh>
-      ))}
-      {[0.75, 1.35].map((gx, n) => (
-        <group key={gx} position={[gx, 0, -0.2]}>
-          <RoundedBox args={[0.14, 1.0, 0.36]} radius={0.02} smoothness={3} position={[0, 0.5, 0]}><Grey /></RoundedBox>
-          <Led color={color.main} args={[0.1, 0.004, 0.3]} position={[0, 1.002, 0]} />
-          <mesh position={[n === 0 ? 0.2 : -0.2, 0.62, 0]}>
-            <boxGeometry args={[0.26, 0.5, 0.012]} />
-            <meshPhysicalMaterial color="#9fb4d6" metalness={0} roughness={0.05} transparent opacity={0.22} clearcoat={1} />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  )
-}
-
-// HLT / 03 · eHealthPROS: a 12.9" clinical tablet on an aluminium stand, on a plinth.
-export function Tablet({ texture, on }) {
-  return (
-    <group>
-      <Plinth />
-      <group position={[0, 1, 0]}>
-        <RoundedBox args={[0.13, 0.01, 0.11]} radius={0.004} position={[0, 0.005, 0]}><Alu /></RoundedBox>
-        <RoundedBox args={[0.03, 0.12, 0.01]} radius={0.004} position={[0, 0.06, -0.025]} rotation={[0.35, 0, 0]}><Alu /></RoundedBox>
-        <group position={[0, 0.125, 0.01]} rotation={[-0.35, 0, 0]}>
-          <RoundedBox args={[0.281, 0.215, 0.0064]} radius={0.0028} smoothness={3}><Grey /></RoundedBox>
-          <mesh position={[0, 0, 0.0033]}>
-            <planeGeometry args={[0.279, 0.213]} />
-            <BlackGlass />
-          </mesh>
-          <StoryScreen w={0.264} h={0.198} texture={texture} on={on} position={[0, 0, 0.0035]} />
-          <mesh position={[0, 0.1025, 0.0034]}>
-            <circleGeometry args={[0.0018, 16]} />
-            <meshStandardMaterial color="#111318" roughness={0.3} />
-          </mesh>
-        </group>
+      <primitive object={model} />
+      <group position={[0, 1.2, 0.04]} rotation={[-18.3 * DEG, 0, 0]}>
+        <StoryScreen w={0.52} h={0.3} texture={texture} on={on} position={[0, 0, 0.0263]} />
       </group>
     </group>
   )
 }
 
-// Vent pattern for server faces (bump map), made once.
-let ventTexture = null
-function vents() {
-  if (ventTexture) return ventTexture
-  const c = document.createElement('canvas')
-  c.width = 64
-  c.height = 64
-  const g = c.getContext('2d')
-  g.fillStyle = '#ffffff'
-  g.fillRect(0, 0, 64, 64)
-  g.fillStyle = '#000000'
-  for (let y = 0; y < 4; y += 1) {
-    for (let x = 0; x < 4; x += 1) {
-      g.beginPath()
-      g.arc(8 + x * 16 + (y % 2) * 8, 8 + y * 16, 5, 0, Math.PI * 2)
-      g.fill()
-    }
-  }
-  ventTexture = new CanvasTexture(c)
-  ventTexture.wrapS = RepeatWrapping
-  ventTexture.wrapT = RepeatWrapping
-  ventTexture.repeat.set(24, 4)
-  return ventTexture
-}
-
-// DAT / 04 · eDataPROS: an open 42U server rack with 2U servers (vented
-// faces, drive bays, status LEDs).
-export function Rack({ color }) {
-  const vent = useMemo(() => vents(), [])
-  const servers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+// HLT / 03 · eHealthPROS: a clinical workstation on wheels with a 21.5" medical
+// panel, barcode scanner and a lockable medication drawer that slides out (4 s loop).
+export function MedicalCart({ color, texture, on }) {
+  const model = useDeviceModel(GLB.cart, color.main, on)
   return (
     <group>
-      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => (
-        <mesh key={`${sx}${sz}`} position={[sx * 0.28, 1.0, sz * 0.46]}>
-          <boxGeometry args={[0.04, 2.0, 0.04]} />
-          <Powder />
-        </mesh>
-      )))}
-      {[0.02, 1.98].map((y) => (
-        <mesh key={y} position={[0, y, 0]}>
-          <boxGeometry args={[0.6, 0.04, 0.96]} />
-          <Powder />
-        </mesh>
-      ))}
-      <mesh position={[0, 1.0, -0.47]}>
-        <boxGeometry args={[0.56, 1.94, 0.01]} />
-        <Powder roughness={0.8} />
-      </mesh>
-      {servers.map((k) => (
-        <group key={k} position={[0, 0.22 + k * 0.135, 0]}>
-          <mesh position={[0, 0, -0.02]}>
-            <boxGeometry args={[0.48, 0.087, 0.9]} />
-            <Grey roughness={0.45} />
-          </mesh>
-          <mesh position={[0, 0, 0.4305]}>
-            <planeGeometry args={[0.48, 0.087]} />
-            <meshStandardMaterial color="#2a2e35" metalness={0.9} roughness={0.5} bumpMap={vent} bumpScale={1.5} />
-          </mesh>
-          {[0, 1, 2, 3, 4, 5].map((b) => (
-            <mesh key={b} position={[-0.17 + b * 0.04, 0, 0.432]}>
-              <boxGeometry args={[0.034, 0.07, 0.004]} />
-              <meshStandardMaterial color="#121418" metalness={0.4} roughness={0.5} />
-            </mesh>
-          ))}
-          <Led color={k % 4 === 1 ? color.light : color.main} args={[0.004, 0.004, 0.002]} position={[0.2, 0.025, 0.433]} />
-          <Led color="#7CF29A" args={[0.004, 0.004, 0.002]} position={[0.212, 0.025, 0.433]} />
-        </group>
-      ))}
+      <primitive object={model} />
+      <group position={[0, 1.3, -0.0675]} rotation={[-10 * DEG, 0, 0]}>
+        <StoryScreen w={0.476} h={0.268} texture={texture} on={on} position={[0, 0.008, 0.0309]} />
+      </group>
     </group>
   )
 }
 
-// EDU / 05 · eSchoolPROS: a phone (147 mm) in an aluminium dock, on a plinth.
-export function Phone({ texture, on }) {
+// DAT / 04 · eDataPROS: a 42U server cabinet (patch panel and cables, switch,
+// servers with drive caddies, storage shelf, UPS). One server slides out (5 s loop).
+export function Rack({ color, on }) {
+  const model = useDeviceModel(GLB.rack, color.main, on)
+  return <primitive object={model} />
+}
+
+// EDU / 05 · eSchoolPROS: a classroom desk with a 13" laptop whose lid opens
+// once when the product arrives, and a phone on a stand. The laptop's screen
+// is attached to the lid, so the story rides up with it.
+export function ClassroomDesk({ color, texture, on }) {
+  const model = useDeviceModel(GLB.desk, color.main, on, true)
+  const lid = useMemo(() => model.getObjectByName('laptop_lid'), [model])
   return (
     <group>
-      <Plinth size={0.4} />
-      <group position={[0, 1, 0]}>
-        <RoundedBox args={[0.09, 0.012, 0.075]} radius={0.005} position={[0, 0.006, 0]}><Alu /></RoundedBox>
-        <RoundedBox args={[0.06, 0.06, 0.008]} radius={0.003} position={[0, 0.04, -0.018]} rotation={[0.22, 0, 0]}><Alu /></RoundedBox>
-        <group position={[0, 0.085, 0]} rotation={[-0.22, 0, 0]}>
-          <RoundedBox args={[0.0716, 0.147, 0.0078]} radius={0.0035} smoothness={4}><Alu color="#8e9096" roughness={0.3} /></RoundedBox>
-          <RoundedBox args={[0.07, 0.145, 0.002]} radius={0.0009} smoothness={3} position={[0, 0, 0.0035]}><BlackGlass /></RoundedBox>
-          <StoryScreen w={0.066} h={0.141} texture={texture} on={on} position={[0, 0, 0.0047]} />
-          <RoundedBox args={[0.02, 0.006, 0.001]} radius={0.0004} position={[0, 0.065, 0.0049]}><meshStandardMaterial color="#000000" /></RoundedBox>
-          <RoundedBox args={[0.03, 0.03, 0.002]} radius={0.0009} position={[-0.014, 0.05, -0.0045]}><Grey /></RoundedBox>
-        </group>
+      <primitive object={model} />
+      {lid && createPortal(
+        <group rotation={[-20 * DEG, 0, 0]}>
+          <StoryScreen w={0.286} h={0.179} texture={texture} on={on} position={[0, 0.112, 0.0012]} />
+        </group>,
+        lid,
+      )}
+      <group position={[0.19, 0.825, 0.05]} rotation={[-25 * DEG, 0, 0]}>
+        <StoryScreen w={0.066} h={0.141} texture={texture} on={on} position={[0, 0, 0.0049]} />
       </group>
     </group>
   )

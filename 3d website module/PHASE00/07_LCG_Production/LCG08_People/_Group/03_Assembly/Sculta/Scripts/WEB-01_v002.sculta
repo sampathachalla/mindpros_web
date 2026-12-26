@@ -1,0 +1,40 @@
+units("mm")
+# WEB-01 detailed webcam front for S00 and S07, real size. Outside sizes follow AST-008 of the approved desk (63.6 across, glass 18.6, rings 22 / 30 / 39.2).
+# Lens axis = Z, front = +Z. Every part is centred on the axis at its own z = 0; Blender spreads them along the axis. The inside is fictional.
+
+w1_shell = pipe(31.8,29.7,34,segs=128) | bevel(all,0.5,segs=2) | cut([pipe(33,31.25,0.55,segs=128) | move(0,0,-9.5+1.25*i) for i in range(16)]) | mat("SHELL")
+w1_lip = pipe(31.8,29.9,1.4,segs=128) | bevel(all,0.35,segs=2) | mat("ALU")
+w1_face = pipe(29.6,14.8,1.8,segs=128) | cut([box(4.6,0.62,1.2) | rot(0,0,18) | move(17.4,0,0.8) | rot(0,0,5*i) for i in range(72)]) | cut(cyl(1.0,6,segs=32) | move(-24.5,0,0)) | cut(cyl(0.6,6,segs=24) | move(0,25.6,0)) | cut(box(15,1.7,1) | bevel(all,0.3) | move(0,-25.6,0.9)) | mat("BLACK")
+w1_step_ring = pipe(14.7,13.2,5.2,segs=128) | add(pipe(13.5,12.0,4.2,segs=128) | move(0,0,-0.5)) | add(pipe(12.3,11.0,3.2,segs=128) | move(0,0,-1.0)) | bevel(all,0.12) | mat("GRAPHITE")
+w1_front_ring = pipe(11.6,9.35,4.2,segs=128) | bevel(all,0.3,segs=2) | cut([box(1.6,3,1.4) | move(10.6,0,2.1) | rot(0,0,90*i) for i in range(4)]) | cut([pipe(12.4,11.3,0.28,segs=128) | move(0,0,-1.6+0.55*i) for i in range(5)]) | mat("DARK_STEEL")
+w1_spacer_a = pipe(11.2,8.6,1.6,segs=128) | bevel(all,0.2,segs=2) | cut([box(1.2,3,3) | move(10.8,0,0) | rot(0,0,120*i) for i in range(3)]) | mat("ALU")
+w1_spacer_b = pipe(10.8,7.8,2.4,segs=128) | bevel(all,0.2,segs=2) | cut([cyl(0.45,5,segs=20) | move(9.3,0,0) | rot(0,0,30*i) for i in range(12)]) | mat("COPPER")
+w1_stop = pipe(10.8,4.6,0.9,segs=128) | cut([box(0.35,5,2) | move(7.4,0,0.75) | rot(0,0,12*i) for i in range(30)]) | mat("BLACK")
+w1_retainer = pipe(11.0,9.0,3.0,segs=128) | bevel(all,0.2,segs=2) | cut([box(0.5,1.6,1.6) | move(11.0,0,0) | rot(0,0,6*i) for i in range(60)]) | mat("STEEL")
+
+# focus carriage: lens holder with three ears that ride on polished rods, copper coil and magnets around it
+w1_carriage = pipe(12.2,8.8,7,segs=128) | bevel(all,0.3,segs=2) | add([cyl(3.0,7,segs=48) | move(14.8,0,0) | rot(0,0,120*i) for i in range(3)]) | cut([cyl(1.55,12,segs=40) | move(14.8,0,0) | rot(0,0,120*i) for i in range(3)]) | cut([box(4,3.4,3.4) | move(12.2,0,0) | rot(0,0,60+120*i) for i in range(3)]) | mat("ALU")
+w1_bushes = [pipe(2.1,1.35,7.6,segs=40) | move(14.8,0,0) | rot(0,0,120*i) for i in range(3)] | mat("GOLD")
+w1_rods = [cyl(1.25,46,segs=40) | bevel(all,0.25) | move(14.8,0,0) | rot(0,0,120*i) for i in range(3)] | mat("STEEL")
+w1_coil = [pipe(13.3,12.35,0.46,segs=128) | bevel(all,0.12) | move(0,0,-2.0+0.5*i) for i in range(9)] | cut([box(7,7.6,8) | move(14.6,0,0) | rot(0,0,120*i) for i in range(3)]) | mat("COPPER")
+w1_magnets = [box(2.4,10,8) | bevel(all,0.3) | move(17.6,0,0) | rot(0,0,60+120*i) for i in range(3)] | mat("STEEL")
+w1_frame = pipe(24,19.4,2.6,segs=128) | bevel(all,0.3,segs=2) | add([box(8,6,2.6) | bevel(all,0.3) | move(16.4,0,0) | rot(0,0,120*i) for i in range(3)]) | cut([cyl(1.3,5,segs=32) | move(14.8,0,0) | rot(0,0,120*i) for i in range(3)]) | cut([cyl(0.8,5,segs=24) | move(21.7,0,0) | rot(0,0,60*i+30) for i in range(6)]) | mat("DARK_STEEL")
+w1_frame_screws = [cyl(1.4,0.8,segs=32) | cut(box(2,0.35,0.5) | move(0,0,0.4)) | move(21.7,0,1.6) | rot(0,0,60*i+30) for i in range(6)] | mat("STEEL")
+
+# sensor on its board, on a swing plate so the camera has a way through
+w1_board = box(30,30,1.0) | bevel(vertical,2,segs=4) | cut([cyl(1.1,4,segs=28) | move(12.4,12.4,0) | rot(0,0,90*i) for i in range(4)]) | mat("PCB")
+w1_sensor_frame = box(17,14.5,1.7) | bevel(all,0.25) | cut(box(13.4,10.4,1.4) | move(0,0,0.6)) | move(0,0,1.35) | mat("BLACK")
+w1_sensor_pads = [box(0.35,0.8,0.25) | move(-6+0.6*i,5.7,2.3) for i in range(21)] + [box(0.35,0.8,0.25) | move(-6+0.6*i,-5.7,2.3) for i in range(21)] | mat("GOLD")
+w1_board_parts = [box(1.6,0.8,0.7) | move(-11.5,-8+2*i,0.85) for i in range(9)] + [box(1.6,0.8,0.7) | move(11.5,-8+2*i,0.85) for i in range(9)] + [box(4,4,1.0) | bevel(all,0.12) | move(0,11,1.0), box(3,3,0.9) | bevel(all,0.12) | move(-6,11.2,0.95), box(5,2.6,1.4) | bevel(all,0.12) | move(6,-11.2,1.2)] | mat("BLACK")
+
+# ==== added detail (v002) ====
+def hexz(x, y, z, r) = cyl(r, 0.7, segs=6) | bevel(all, 0.1) | move(x, y, z)
+def scz(x, y, z, r) = cyl(r, 0.5, segs=28) | cut(cyl(r * 0.45, 0.4, segs=6) | move(0, 0, 0.2)) | move(x, y, z)
+def scy(x, y, z, r) = cyl(r, 0.5, axis="y", segs=28) | cut(cyl(r * 0.45, 0.4, axis="y", segs=6) | move(0, -0.2, 0)) | move(x, y, z)
+w1_board__pins = [box(0.22,0.7,0.12) | move(-1.65+0.3*i,11-2.3,0.62) for i in range(12)] | mat("STEEL")
+w1_board__vias = [cyl(0.16,0.06,segs=14) | move(-9.6+1.0*(i%6)+13.6*(i//6%2),-9.2+1.15*(i//12),0.52) for i in range(144)] | mat("GOLD")
+w1_board__socket = [box(8,2.4,1.5) | bevel(all,0.15) | cut(box(7,1.2,1) | move(0,0,0.6)) | move(0,-13,1.2)] | mat("WHITE")
+w1_board__screws = [cyl(1.7,0.8,segs=36) | bevel(all,0.15) | cut(box(2.4,0.4,0.6) | move(0,0,0.4)) | move(12.4,12.4,0.9) | rot(0,0,90*i) for i in range(4)] | mat("STEEL")
+w1_carriage__marks = [box(0.25,1.2,0.12) | move(11.4,0,3.5) | rot(0,0,6*i) for i in range(60)] | mat("BLACK")
+w1_carriage__pins = [cyl(0.55,0.5,segs=24) | bevel(all,0.1) | move(10.4,0,3.6) | rot(0,0,30+60*i) for i in range(6)] | mat("GOLD")
+w1_magnets__caps = [box(2.8,10.4,0.8) | bevel(all,0.2) | move(17.6,0,4.2*(i//3*2-1)) | rot(0,0,60+120*(i%3)) for i in range(6)] | mat("COPPER")

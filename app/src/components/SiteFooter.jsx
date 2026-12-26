@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { headquarters, otherAddresses } from '../config/offices'
 
 const focusRing =
   'rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300'
@@ -15,15 +16,6 @@ const companyLinks = [
   { label: 'Technology' },
   { label: 'Certifications' },
   { label: 'Contact Us', section: 'section-9' },
-]
-
-const headquarters = ['21 Governors Ct, Suite 180,', 'Baltimore, MD 21244', 'USA']
-
-const otherAddresses = [
-  ['301 N Main St, Suite 2200,', 'Baton Rouge, LA 70825 USA'],
-  ['1501 Main St, Suite 501,', 'Columbia, SC 29201 USA'],
-  ['100 King Street West, Suite 6600,', 'Toronto, Canada'],
-  ['1020 Bouvier Street, Suite 400,', 'Quebec City, Canada'],
 ]
 
 function scrollToTop() {

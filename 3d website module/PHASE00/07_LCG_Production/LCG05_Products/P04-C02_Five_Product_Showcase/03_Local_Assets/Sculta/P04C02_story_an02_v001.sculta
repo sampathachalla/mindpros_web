@@ -1,0 +1,54 @@
+units("mm")
+# LCG05 P04-C02 · AN02 visitorPROS story scene, v001 (draft, live 3D).
+# "Seamless Visitor Management": an invitation arrives on a phone and a visitor
+# pass assembles in front of it; a reception kiosk rises from a hatch, the pass
+# is scanned and confirmed; the access gate opens while a host tablet is
+# notified; a floor plan lights up connecting phone, kiosk, gate and host.
+# Moving pieces are separate parts at their FINAL positions (see build_story_glb.py).
+# Origin: table top centre. Z up, front = -Y (glTF: front = +Z).
+
+story_table = box(3600, 2400, 40) | align_z0(-40) | move(0, 200, 0) | cut(box(330, 270, 60), at=(0, -25, -20)) | mat("MP_Desk")
+
+# --- phone on a stand (left) ----------------------------------------------------
+ph_stand = [box(240, 180, 14) | bevel(vertical, 20, segs=4) | align_z0(0) | move(-600, 90, 0), box(150, 14, 250) | rot(-15, 0, 0) | move(-600, 125, 135)] | mat("MP_Alu")
+ph_lip = box(210, 30, 40) | bevel(vertical, 6, segs=2) | align_z0(0) | move(-600, 15, 0) | mat("MP_Alu")
+ph_body = box(180, 14, 360) | bevel(all, 14, segs=3) | rot(-15, 0, 0) | move(-600, 70, 215) | mat("MP_SpaceGrey")
+ph_glass = box(166, 2, 344) | move(0, -7.5, 0) | rot(-15, 0, 0) | move(-600, 70, 215) | mat("MP_BlackGlass")
+ph_ui = [box(130, 1, 10) | move(0, -9, 140) | rot(-15, 0, 0) | move(-600, 70, 215), box(90, 1, 8) | move(-20, -9, 118) | rot(-15, 0, 0) | move(-600, 70, 215)] | mat("MP_Glow_A")
+ph_invite = box(120, 3, 80) | bevel(all, 1, segs=1) | move(0, -10, 10) | rot(-15, 0, 0) | move(-600, 70, 215) | mat("MP_Accent")
+
+# --- visitor pass (assembles on the table in front of the phone) -------------------
+pass_card = box(172, 108, 4) | bevel(vertical, 8, segs=3) | align_z0(0) | move(-600, -220, 0) | mat("MP_White")
+pass_photo = box(40, 48, 1.5) | align_z0(4) | move(-660, -210, 0) | mat("MP_Accent")
+pass_lines = [box(60, 8, 1) | align_z0(4) | move(-605, -200, 0), box(44, 6, 1) | align_z0(4) | move(-613, -218, 0)] | mat("MP_Ink")
+pass_strip = box(172, 14, 1) | align_z0(4) | move(-600, -267, 0) | mat("MP_Accent")
+
+# --- reception kiosk (rises from the hatch) ------------------------------------------
+kiosk_body = box(120, 120, 300) | bevel(vertical, 12, segs=3) | align_z0(-20) | move(0, 40, 0) | mat("MP_Alu")
+kiosk_shelf = box(220, 130, 14) | bevel(vertical, 10, segs=3) | align_z0(280) | move(0, -60, 0) | mat("MP_SpaceGrey")
+kiosk_reader = box(190, 110, 2) | align_z0(294) | move(0, -60, 0) | mat("MP_BlackGlass")
+kiosk_neck = box(60, 40, 120) | align_z0(294) | move(0, 60, 0) | mat("MP_SpaceGrey")
+kiosk_head = box(300, 24, 200) | bevel(all, 8, segs=3) | rot(-15, 0, 0) | move(0, 50, 470) | mat("MP_SpaceGrey")
+kiosk_screen = box(280, 2, 180) | move(0, -13, 0) | rot(-15, 0, 0) | move(0, 50, 470) | mat("MP_BlackGlass")
+kiosk_ui = box(200, 1, 12) | move(0, -14.5, 70) | rot(-15, 0, 0) | move(0, 50, 470) | mat("MP_Glow_B")
+kiosk_tick = extrude2d([(-40, 0), (-12, -28), (44, 28), (34, 38), (-12, -8), (-30, 10)], 0, 3) | rot(90, 0, 0) | move(0, -14, -5) | rot(-15, 0, 0) | move(0, 50, 470) | mat("MP_Accent")
+kiosk_scan = box(196, 4, 3) | move(0, -60, 302) | mat("MP_Scan")
+
+# --- access gate (right) ----------------------------------------------------------
+gate_cab = [box(90, 380, 300) | bevel(vertical, 16, segs=3) | align_z0(0) | move(x, 20, 0) for x in [520, 760]] | mat("MP_SpaceGrey")
+gate_tops = [box(96, 386, 14) | bevel(vertical, 16, segs=3) | bevel(top_rim, 4, segs=2) | align_z0(300) | move(x, 20, 0) for x in [520, 760]] | mat("MP_Alu")
+gate_lamps = [box(50, 40, 3) | align_z0(314) | move(x, -130, 0) for x in [520, 760]] | mat("MP_Alert")
+gate_reader = box(60, 70, 10) | align_z0(314) | move(520, -60, 0) | mat("MP_BlackGlass")
+gate_wing_a = box(72, 8, 200) | bevel(all, 3, segs=2) | move(601, 20, 170) | mat("MP_Glass")
+gate_wing_b = box(72, 8, 200) | bevel(all, 3, segs=2) | move(679, 20, 170) | mat("MP_Glass")
+
+# --- host tablet on a stand (back right) ----------------------------------------------
+host_stand = [box(220, 160, 14) | bevel(vertical, 20, segs=4) | align_z0(0) | move(420, 440, 0), box(40, 30, 120) | align_z0(14) | move(420, 470, 0)] | mat("MP_Alu")
+host_body = box(320, 16, 210) | bevel(all, 10, segs=3) | rot(-12, 0, 0) | move(420, 450, 230) | mat("MP_SpaceGrey")
+host_glass = box(304, 2, 194) | move(0, -8.5, 0) | rot(-12, 0, 0) | move(420, 450, 230) | mat("MP_BlackGlass")
+host_ui = [box(220, 1, 10) | move(0, -10, 70) | rot(-12, 0, 0) | move(420, 450, 230), box(160, 1, 8) | move(-30, -10, -60) | rot(-12, 0, 0) | move(420, 450, 230)] | mat("MP_Glow_D")
+host_note = box(240, 3, 50) | bevel(all, 2, segs=2) | move(0, -11, 20) | rot(-12, 0, 0) | move(420, 450, 230) | mat("MP_Accent")
+
+# --- floor plan (lights up at the end) -------------------------------------------------
+def rect(cx, cy, w, h) = [box(w, 4, 1.5) | align_z0(0) | move(cx, cy - h / 2, 0), box(w, 4, 1.5) | align_z0(0) | move(cx, cy + h / 2, 0), box(4, h, 1.5) | align_z0(0) | move(cx - w / 2, cy, 0), box(4, h, 1.5) | align_z0(0) | move(cx + w / 2, cy, 0)]
+plan = (rect(-600, -40, 420, 600) + rect(0, -20, 460, 520) + rect(640, 20, 420, 520) + rect(420, 440, 420, 240)) | mat("MP_Plan")

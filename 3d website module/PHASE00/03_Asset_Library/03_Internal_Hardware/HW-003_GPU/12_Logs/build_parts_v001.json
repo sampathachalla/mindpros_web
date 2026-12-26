@@ -1,0 +1,225 @@
+{
+ "touching_parts": {
+  "cover / cover_screws": 238,
+  "fins / heatpipes": 11406,
+  "heatpipes / cold_plate": 797,
+  "heatpipes / base_plate": 140,
+  "base_plate / thermal_pads": 104,
+  "thermal_pads / memory_chips": 10787,
+  "thermal_pads / power_chips": 712,
+  "board / slot_contacts": 2594,
+  "board / graphics_chip": 5918,
+  "board / memory_chips": 22385,
+  "board / coils": 349,
+  "board / power_chips": 3775,
+  "board / capacitors": 520,
+  "board / control_chips": 1296,
+  "board / fan_plugs": 129,
+  "board / data_lines": 1478,
+  "board / small_parts": 10177,
+  "board / power_socket": 10,
+  "board / display_sockets": 96,
+  "graphics_chip / graphics_chip_die": 148,
+  "data_lines / small_parts": 2430
+ },
+ "asset": "HW-003_parts",
+ "version": "v001",
+ "size_mm": [
+  314.5,
+  125.01,
+  65.5
+ ],
+ "min": [
+  -163.5,
+  -64.01,
+  -13.0
+ ],
+ "max": [
+  151.0,
+  61.0,
+  52.5
+ ],
+ "parts": [
+  "HW-003_parts__backplate",
+  "HW-003_parts__base_plate",
+  "HW-003_parts__board",
+  "HW-003_parts__capacitors",
+  "HW-003_parts__coils",
+  "HW-003_parts__cold_plate",
+  "HW-003_parts__control_chips",
+  "HW-003_parts__cover",
+  "HW-003_parts__cover_screws",
+  "HW-003_parts__data_lines",
+  "HW-003_parts__display_sockets",
+  "HW-003_parts__fan_1_frame",
+  "HW-003_parts__fan_1_rotor",
+  "HW-003_parts__fan_2_frame",
+  "HW-003_parts__fan_2_rotor",
+  "HW-003_parts__fan_3_frame",
+  "HW-003_parts__fan_3_rotor",
+  "HW-003_parts__fan_plugs",
+  "HW-003_parts__fins",
+  "HW-003_parts__graphics_chip",
+  "HW-003_parts__graphics_chip_die",
+  "HW-003_parts__graphics_chip_frame",
+  "HW-003_parts__heatpipes",
+  "HW-003_parts__memory_chips",
+  "HW-003_parts__power_chips",
+  "HW-003_parts__power_socket",
+  "HW-003_parts__slot_bracket",
+  "HW-003_parts__slot_contacts",
+  "HW-003_parts__small_parts",
+  "HW-003_parts__spring_plate",
+  "HW-003_parts__thermal_pads"
+ ],
+ "empty_parts": [],
+ "triangles": 2747374,
+ "anchors": [
+  {
+   "name": "CARD_CENTRE",
+   "position_mm": [
+    0,
+    0,
+    20
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "middle of the card"
+  },
+  {
+   "name": "CARD_CHIP",
+   "position_mm": [
+    -2.0,
+    0.0,
+    2.1
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "die of the graphics chip"
+  },
+  {
+   "name": "CARD_POWER_SOCKET",
+   "position_mm": [
+    47.5,
+    61.0,
+    25.5
+   ],
+   "forward": [
+    0,
+    -1,
+    0
+   ],
+   "use": "opening of the 16-pin socket"
+  },
+  {
+   "name": "CARD_FAN_1",
+   "position_mm": [
+    -100.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  },
+  {
+   "name": "CARD_FAN_2",
+   "position_mm": [
+    -2.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  },
+  {
+   "name": "CARD_FAN_3",
+   "position_mm": [
+    96.0,
+    -2.2,
+    47
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "fan hub"
+  }
+ ],
+ "dimensions": {
+  "standard": "12V-2x6 socket pitch 3.0 x 3.2 mm; slot contacts pitch 1.0 mm; 0.5, 0.8 and 1.27 mm chip pitches",
+  "estimates": [
+   "size, cover, fan places and blade count: approved PC",
+   "motor, frame, fins, pipes, plates",
+   "board layout, following the reference picture",
+   "slot contacts on the board (in the approved PC they sit 22.5 mm further forward, in the riser)"
+  ]
+ },
+ "materials": [
+  "HG_Backplate",
+  "HG_Base",
+  "HG_Blade",
+  "HG_Cable",
+  "HG_Contact",
+  "HG_Copper",
+  "HG_Data",
+  "HG_Fin",
+  "HG_Frame",
+  "HG_Gloss",
+  "HG_Hub",
+  "HG_Hub_Edge",
+  "HG_Lamination",
+  "HG_Magnet",
+  "HG_Pad",
+  "HG_Pipe",
+  "HG_Print",
+  "HG_Shell",
+  "HG_Shroud",
+  "HG_Steel",
+  "HG_Wire",
+  "HW_Ceramic",
+  "HW_Choke",
+  "HW_Copper",
+  "HW_Core",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC_Print",
+  "HW_Plastic",
+  "HW_Resistor",
+  "HW_Solder",
+  "HW_Tin",
+  "MC_Can",
+  "MC_Can_Top",
+  "MC_Ceramic",
+  "MC_Die",
+  "MC_Die_Mark",
+  "MC_Ink",
+  "MC_Laser",
+  "MC_Mask",
+  "MC_Mould",
+  "MC_Nickel",
+  "MC_Plastic",
+  "MC_Silk",
+  "MC_Solder",
+  "MC_Substrate",
+  "MC_Term",
+  "MC_Tin",
+  "MC_Trace",
+  "MC_Underfill",
+  "MC_White"
+ ]
+}

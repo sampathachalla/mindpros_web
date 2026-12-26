@@ -1,0 +1,290 @@
+{
+ "touching_parts": {
+  "tracks_cpu_to_memory / tracks_fill": 16,
+  "tracks_cpu_to_memory / vias": 2914,
+  "tracks_cpu_to_pcie / tracks_fill": 10,
+  "tracks_cpu_to_pcie / vias": 1341,
+  "tracks_cpu_to_chipset / vias": 406,
+  "tracks_chipset_to_slots / tracks_fill": 20,
+  "tracks_chipset_to_slots / vias": 754,
+  "tracks_chipset_to_edge / vias": 800,
+  "tracks_power_in / tracks_fill": 9,
+  "tracks_power_in / vias": 560,
+  "tracks_fill / vias": 30701
+ },
+ "asset": "HW-011",
+ "version": "v001",
+ "size_mm": [
+  240.69,
+  303.08,
+  0.09
+ ],
+ "min": [
+  -119.49,
+  -152.1,
+  0.0
+ ],
+ "max": [
+  121.2,
+  150.98,
+  0.09
+ ],
+ "parts": [
+  "HW-011__tracks_chipset_to_edge",
+  "HW-011__tracks_chipset_to_slots",
+  "HW-011__tracks_cpu_to_chipset",
+  "HW-011__tracks_cpu_to_memory",
+  "HW-011__tracks_cpu_to_pcie",
+  "HW-011__tracks_fill",
+  "HW-011__tracks_power_in",
+  "HW-011__vias"
+ ],
+ "empty_parts": [],
+ "triangles": 253838,
+ "anchors": [
+  {
+   "name": "SIG_CPU_TO_MEMORY_START",
+   "position_mm": [
+    22.0,
+    38.3,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_MEMORY_END",
+   "position_mm": [
+    41.5,
+    28.4,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_PCIE_START",
+   "position_mm": [
+    -45.26,
+    26.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_PCIE_END",
+   "position_mm": [
+    -51.26,
+    -22.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_CHIPSET_START",
+   "position_mm": [
+    23.11,
+    29.11,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CPU_TO_CHIPSET_END",
+   "position_mm": [
+    38.74,
+    -74.0,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_SLOTS_START",
+   "position_mm": [
+    24.0,
+    -82.38,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_SLOTS_END",
+   "position_mm": [
+    -64.0,
+    -78.38,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_EDGE_START",
+   "position_mm": [
+    90.0,
+    -85.08,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_CHIPSET_TO_EDGE_END",
+   "position_mm": [
+    106.0,
+    -88.08,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  },
+  {
+   "name": "SIG_POWER_IN_START",
+   "position_mm": [
+    110.0,
+    72.1,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "first point of a signal path"
+  },
+  {
+   "name": "SIG_POWER_IN_END",
+   "position_mm": [
+    82.0,
+    78.1,
+    0.07
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "last point of a signal path"
+  }
+ ],
+ "dimensions": {
+  "standard": "none",
+  "estimates": [
+   "track widths 0.13 to 0.7 mm",
+   "track plan (same as HW-010 and HW-002)",
+   "copper thickness enlarged to 0.07 mm so that it reads on camera"
+  ],
+  "signal_paths": {
+   "CPU_TO_MEMORY": [
+    [
+     22.0,
+     38.3
+    ],
+    [
+     41.5,
+     28.4
+    ]
+   ],
+   "CPU_TO_PCIE": [
+    [
+     -45.26,
+     26.0
+    ],
+    [
+     -51.26,
+     -22.0
+    ]
+   ],
+   "CPU_TO_CHIPSET": [
+    [
+     23.11,
+     29.11
+    ],
+    [
+     38.74,
+     -74.0
+    ]
+   ],
+   "CHIPSET_TO_SLOTS": [
+    [
+     24.0,
+     -82.38
+    ],
+    [
+     -64.0,
+     -78.38
+    ]
+   ],
+   "CHIPSET_TO_EDGE": [
+    [
+     90.0,
+     -85.08
+    ],
+    [
+     106.0,
+     -88.08
+    ]
+   ],
+   "POWER_IN": [
+    [
+     110.0,
+     72.1
+    ],
+    [
+     82.0,
+     78.1
+    ]
+   ]
+  },
+  "tracks": 2834,
+  "vias": 2544
+ },
+ "materials": [
+  "HW_Copper",
+  "HW_Mask"
+ ]
+}

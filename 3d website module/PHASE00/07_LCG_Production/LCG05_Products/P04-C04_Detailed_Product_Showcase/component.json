@@ -9,7 +9,9 @@
  ],
  "local_assets": [],
  "destinations": [],
- "scenes": [],
+ "scenes": [
+  "LCG05_P04-C04_S01"
+ ],
  "approved_version": null,
  "current_checkpoint": null,
  "master_workstation_version": null,

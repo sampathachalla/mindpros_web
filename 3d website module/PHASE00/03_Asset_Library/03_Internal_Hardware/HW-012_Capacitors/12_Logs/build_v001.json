@@ -1,0 +1,67 @@
+{
+ "touching_parts": {},
+ "asset": "HW-012",
+ "version": "v001",
+ "size_mm": [
+  35.24,
+  20.82,
+  10.5
+ ],
+ "min": [
+  -19.07,
+  -13.39,
+  0.0
+ ],
+ "max": [
+  16.17,
+  7.43,
+  10.5
+ ],
+ "parts": [
+  "HW-012__ceramic_0402",
+  "HW-012__ceramic_0805",
+  "HW-012__ceramic_1210",
+  "HW-012__polymer_can_10mm",
+  "HW-012__polymer_can_6mm",
+  "HW-012__polymer_can_8mm",
+  "HW-012__resistor_0805",
+  "HW-012__tantalum_block"
+ ],
+ "empty_parts": [],
+ "triangles": 15096,
+ "anchors": [
+  {
+   "name": "CAP_MAIN",
+   "position_mm": [
+    0,
+    0,
+    8
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "top of the 8 mm can"
+  }
+ ],
+ "dimensions": {
+  "standard": "SMD sizes 1210, 0805, 0402 (3.2x2.5, 2.0x1.25, 1.0x0.5 mm); cans 6.3, 8 and 10 mm; tantalum 7.3x4.3 mm",
+  "estimates": [
+   "heights",
+   "can groove",
+   "base shape"
+  ]
+ },
+ "materials": [
+  "HW_Can",
+  "HW_Can_Print",
+  "HW_Ceramic",
+  "HW_IC",
+  "HW_Plastic",
+  "HW_Resistor",
+  "HW_Solder",
+  "HW_Tantal",
+  "HW_Tin"
+ ]
+}

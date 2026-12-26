@@ -1,0 +1,181 @@
+{
+ "touching_parts": {
+  "pcb / signal_in": 3621,
+  "pcb / signal_out": 939,
+  "pcb / bank_1": 308,
+  "pcb / small_parts": 1604,
+  "pcb / bank_2": 2699,
+  "pcb / bank_3": 2810,
+  "pcb / bank_4": 2796,
+  "pcb / slot": 419,
+  "signal_in / bank_1": 1307,
+  "signal_in / bank_2": 1194,
+  "signal_in / bank_3": 1269,
+  "signal_in / bank_4": 1262,
+  "spreader_front / light_bar": 12,
+  "spreader_back / light_bar": 2
+ },
+ "asset": "HW-004_closeup",
+ "version": "v001",
+ "size_mm": [
+  154.0,
+  8.96,
+  42.23
+ ],
+ "min": [
+  -77.0,
+  -4.35,
+  0.0
+ ],
+ "max": [
+  77.0,
+  4.61,
+  42.23
+ ],
+ "parts": [
+  "HW-004_closeup__bank_1",
+  "HW-004_closeup__bank_2",
+  "HW-004_closeup__bank_3",
+  "HW-004_closeup__bank_4",
+  "HW-004_closeup__light_bar",
+  "HW-004_closeup__pcb",
+  "HW-004_closeup__signal_in",
+  "HW-004_closeup__signal_out",
+  "HW-004_closeup__slot",
+  "HW-004_closeup__small_parts",
+  "HW-004_closeup__spreader_back",
+  "HW-004_closeup__spreader_front"
+ ],
+ "empty_parts": [],
+ "triangles": 323308,
+ "anchors": [
+  {
+   "name": "RAM_INPUT",
+   "position_mm": [
+    0,
+    -4,
+    7
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "contacts: the signal arrives (P03-C03-S01)"
+  },
+  {
+   "name": "RAM_BANK_1",
+   "position_mm": [
+    -50.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_2",
+   "position_mm": [
+    -23.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_3",
+   "position_mm": [
+    23.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_BANK_4",
+   "position_mm": [
+    50.25,
+    -4,
+    22
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "two chips on each side (P03-C03-S02)"
+  },
+  {
+   "name": "RAM_OUTPUT",
+   "position_mm": [
+    8,
+    -4,
+    9
+   ],
+   "forward": [
+    0,
+    1,
+    0
+   ],
+   "use": "outgoing pulse (P03-C03-S03)"
+  },
+  {
+   "name": "RAM_LIGHT_BAR",
+   "position_mm": [
+    0,
+    0,
+    42.2
+   ],
+   "forward": [
+    0,
+    0,
+    -1
+   ],
+   "use": "light bar"
+  }
+ ],
+ "dimensions": {
+  "standard": "DDR5 module board 1.2 mm thick",
+  "estimates": [
+   "module 133 x 7 mm and slot as in the approved PC",
+   "chips 10 x 11 mm, contact pitch, tracks and spreaders",
+   "32 GB and 6400 are placeholders"
+  ]
+ },
+ "materials": [
+  "HW_Ceramic",
+  "HW_Choke",
+  "HW_Gold",
+  "HW_Hole",
+  "HW_IC",
+  "HW_IC_Print",
+  "HW_Mask",
+  "HW_Plastic",
+  "HW_Plastic_Grey",
+  "HW_RAM_Bank",
+  "HW_RAM_Body",
+  "HW_RAM_Edge",
+  "HW_RAM_LED",
+  "HW_RAM_Panel",
+  "HW_RAM_Print",
+  "HW_RAM_Trace",
+  "HW_Resistor",
+  "HW_Silk",
+  "HW_Solder",
+  "HW_Tin"
+ ]
+}

@@ -1,34 +1,19 @@
 {
- "task": "Phase 00 master workstation",
- "status": "APPROVED",
- "started": "2026-12-22",
- "notes": "00.06-00.12 run in one pass on owner instruction; all stages verified; Phase 00 validation (fresh process) requirements 1-9 PASS -> READY FOR REVIEW. Nothing approved; awaiting owner review. | Look match (owner request): v023 lighting, v024-v026 detailed PC (Blender only); v026 passes the Phase 00 validation. Nothing approved. | PC refinement (owner request): v027-v030, pump HW-008 v001 and GPU HW-003 v001 from Sculta, rest Blender; each version passes the Phase 00 validation. Nothing approved. | PC pass 02 (owner request): v031-v033, board group and the four signal anchors 71 mm lower, new front corner, new screen artwork. v031 failed one check (absolute texture path), fixed in v032. Nothing approved. | v034: memory HW-004 v001 from Sculta. Owner said the rest of the PC (v033) is satisfactory. | Owner approved the PC v034 as final on 2026-12-22 (PC only). | Desk items (owner request): v035, v036 matched to their references. Desk alignment pass 03: v037 (keyboard angle, Codex, mat, Spark and router position, logo, desk light, test camera); passes the Phase 00 validation, PC identical to v034. Desk not approved. | v038 (owner request): darker desk near the PC, soft blue pools on the desk, cooler wall light; passes the Phase 00 validation, PC identical to v034. Desk not approved. | Owner approved the desk v038 as final on 2026-12-22. | v039 (owner request): SSD HW-005 v001 under the M.2_1 cover, socket and screw HW-016 v001, cover lifts with AST_002_m2_1_cover_lift; passes the Phase 00 validation, all other objects identical to v038. v039 and the SSD are not approved; v038 stays the approved desk. | Owner approved the SSD HW-005 v001 on 2026-12-22 (SSD only; desk v039 awaits review). | Owner approved the desk v039 as final on 2026-12-22. | Internal hardware (owner request): HW-007 120 mm fan v002 built as a standalone asset (v001 superseded); approved PC v034 and desk v039 unchanged. Reference prompts written for HW-002 (2), HW-006, HW-007, HW-010, HW-014, HW-015. | Owner approved the fan HW-007 v002 on 2026-12-22. | LCG0102 (owner request): scene readiness checked; references filed and registered. HW-001 processor v004 and HW-008 360 radiator close-up v004 built, both REVIEW_PENDING (not approved). Next: bendable cooling tubes for scene 03.",
- "lcg_id": null,
- "component_id": null,
- "scene_id": null,
- "checkpoint": "MASTER_WORKSTATION MW10_Final_Approval/v003",
- "workflow_step": "Desk v051 approved as final by the owner",
- "tools_planned": [
-  "goal-planner/sculta",
-  "jolteon(cpu)",
-  "blender headless",
-  "blenderwright"
- ],
- "brief_path": "00_Project_Management/01_Documentation/Source_Documents/MindPROS_Phase00.md",
- "master": "06_Master_Workstation/02_Assembly/MW_P00_Master_v051.blend",
- "validation_report": "06_Master_Workstation/08_Validation/P00-12_phase00_validation_v051.json",
- "web_structure": {
-  "date": "2026-12-22",
-  "react_app": "app/",
-  "components": 42,
-  "groups": 9,
-  "pathways": 7,
-  "sequential_transitions": 8,
-  "active_scenes": [
-   "PHASE00"
+  "task": "LCG05 Products: pilot AN02 visitorPROS, then AN03 and TR02",
+  "status": "IN_PROGRESS",
+  "started": "2026-12-23",
+  "notes": "Owner set the phase PHASE_01_LCG05_PRODUCTS on 2026-12-23. Owner decisions: product motion as SVG + GSAP together with HyperFrames compositions (Flow clips are 360p references only); LCG05 code on branch phase00. Scenes registered for P04-C01, P04-C03, P04-C02, P04-C04, P04-C05 (S01 each); briefs saved as 01_Storyboard/production_brief_v001.md. AN02 prompt records saved and given to the owner. Open owner decisions: Nano Banana stills as references only (recommended), copy approval incl. the S03 line, walkthrough destination, FFmpeg install for HyperFrames renders. Previous task archived in current_task_phase00_2026-12-23.json. Owner 2026-12-23: no Nano Banana or Flow for LCG05; all art and motion in-house (SVG, GSAP, HyperFrames); AN02 prompt records withdrawn.",
+  "lcg_id": "LCG05",
+  "component_id": "P04-C02",
+  "scene_id": "LCG05_P04-C02_S01",
+  "checkpoint": null,
+  "workflow_step": "08 React draft built (ProductStage + P04-C02); owner review next",
+  "tools_planned": [
+    "react + gsap (app/src/core)",
+    "hyperframes (npx, preview; render needs FFmpeg)",
+    "blender headless (camera entry/exit transitions, later)"
   ],
-  "phase00_web_asset": "app/public/cinematic/phase00 (v002, from the P00-11 EEVEE still)",
-  "doc": "00_Project_Management/01_Documentation/React_Component_Architecture.md",
-  "browser_validation": "not run"
- }
+  "brief_path": "00_Project_Management/01_Documentation/Source_Documents/LCG05.md",
+  "master": "06_Master_Workstation/02_Assembly/MW_P00_Master_v051.blend",
+  "updated": "2026-12-23T12:20:59"
 }

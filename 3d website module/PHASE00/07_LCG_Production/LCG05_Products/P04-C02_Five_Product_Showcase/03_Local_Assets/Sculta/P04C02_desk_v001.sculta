@@ -1,0 +1,29 @@
+units("mm")
+# LCG05 P04-C02 · eSchoolPROS classroom desk with a 13" laptop (lid opens, Blender keyframes)
+# and a phone on a stand, v001 (draft). Replaces the phone-in-dock plinth.
+# Origin: floor, desk centre. Z up, front = -Y (glTF: front = +Z). Desk top at z 750.
+
+# --- desk ----------------------------------------------------------------
+desk_top = box(1100, 600, 25) | align_z0(725) | bevel(all, 3, segs=2) | mat("MP_Oak")
+desk_edge = box(1104, 604, 4) | align_z0(721) | bevel(vertical, 4, segs=2) | mat("MP_Powder")
+desk_frame = ([box(40, 40, 696) | align_z0(25) | move((i % 2 * 2 - 1) * 520, (i // 2 * 2 - 1) * 255, 0) for i in range(4)] + [box(40, 560, 25) | bevel(top_rim, 4, segs=1) | align_z0(0) | move(s * 520, 0, 0) for s in [-1, 1]] + [box(40, 550, 30) | align_z0(691) | move(s * 520, 0, 0) for s in [-1, 1]]) | mat("MP_MedGrey")
+desk_modesty = box(1000, 12, 300) | align_z0(400) | move(0, 270, 0) | mat("MP_MedGrey")
+desk_glides = [cyl(14, 6, segs=16) | align_z0(-1) | move((i % 2 * 2 - 1) * 520, (i // 2 * 2 - 1) * 250, 0) for i in range(4)] | mat("MP_Rubber")
+
+# --- laptop: base centred at (-150, -40), hinge at y = 66, z = 759 ----------
+_kw = box(276, 112, 2)
+laptop_base = box(304, 212, 9) | bevel(vertical, 7, segs=4) | bevel(bottom_rim, 2, segs=1) | align_z0(750) | move(-150, -40, 0) | cut(_kw, at=(-150, -8, 759)) | cut(box(120, 74, 1), at=(-150, -101, 759.2)) | cut(box(2, 9, 4), at=[(-302, -60 + 12 * i, 754) for i in range(3)]) | mat("MP_Alu")
+laptop_keys = [box(15.4, 15.4, 1.2) | bevel(vertical, 2, segs=2) | move(-150 - 120.5 + 18.5 * (i % 14), -8 - 37 + 18.5 * floor(i / 14), 758.6) for i in range(70)] | mat("MP_Keys")
+laptop_pad = box(118, 72, 0.6) | move(-150, -101, 758.9) | mat("MP_Pad")
+laptop_feet = [box(40, 6, 1.5) | align_z0(749) | move(-150 + s * 100, -100, 0) for s in [-1, 1]] | mat("MP_Rubber")
+# Lid modelled open (110 deg): built standing on the hinge line, tilted 20 deg back, moved onto the hinge.
+laptop_lid = box(304, 5.5, 212) | bevel(vertical, 7, segs=4) | move(0, 2.75, 106) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_Alu")
+laptop_glass = box(300, 1, 208) | move(0, -0.5, 108) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_BlackGlass")
+laptop_cam = cyl(1.6, 0.6, segs=16, axis=y) | move(0, -1.1, 206) | rot(-20, 0, 0) | move(-150, 66, 759) | mat("MP_Lens")
+
+# --- phone on a stand: phone centre (190, -50, 825), leaning 25 deg back ----
+phone_stand = [box(80, 74, 6) | bevel(vertical, 8, segs=3) | align_z0(750) | move(190, -50, 0), box(76, 10, 12) | align_z0(756) | move(190, -92, 0), box(64, 6, 96) | rot(-25, 0, 0) | move(190, -52.2, 804)] | mat("MP_Alu")
+phone_body = box(71.6, 7.8, 147) | bevel(all, 3.5, segs=4) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_PhoneTi")
+phone_glass = box(70, 1, 145) | bevel(vertical, 0.4, segs=1) | move(0, -4.2, 0) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_BlackGlass")
+phone_camera = box(28, 3, 28) | bevel(vertical, 6, segs=3) | move(-16, 4.8, 52) | rot(-25, 0, 0) | move(190, -50, 825) | mat("MP_BlackGlass")
+

@@ -1,0 +1,55 @@
+units("mm")
+# WEB-03 drawing desk, WEB-04 archive, WEB-07 feeder. Set size (ten times the webcam). Each part stands on z = 0 at its own origin unless noted.
+
+# ---- drawing desk 170 x 120
+w3_desk = box(172,122,7) | bevel(all,1.2,segs=3) | cut(box(152,2.2,2) | move(0,55.5,3.5)) | cut([cyl(1.4,4,segs=32) | move(-80+160*(i%2),-55+110*(i//2),3.5) for i in range(4)]) | move(0,0,6.5) | mat("GRAPHITE")
+w3_desk_edge = box(174,124,1.6) | bevel(all,0.5,segs=2) | cut(box(166,116,5)) | move(0,0,3.6) | mat("STEEL")
+w3_feet = [cyl(6,3,segs=56) | bevel(all,0.6,segs=2) | move(-72+144*(i%2),-48+96*(i//2),1.5) for i in range(4)] | mat("RUBBER")
+w3_clip = box(16,9,1.6) | bevel(all,0.4,segs=2) | cut(cyl(1.7,5,segs=32) | move(0,2,0)) | add(box(14,1.2,1.2) | bevel(all,0.3) | move(0,-4,-0.8)) | move(0,0,1.8) | mat("STEEL")
+w3_screw = cyl(2.6,1.6,segs=48) | bevel(all,0.35,segs=2) | cut(cyl(1.25,1.2,segs=6) | move(0,0,0.6)) | move(0,0,0.8) | mat("DARK_STEEL")
+w3_roll = cyl(5.2,126,axis=y,segs=72) | bevel(all,0.5) | cut(cyl(2.6,140,axis=y,segs=48)) | move(0,0,5.2) | mat("PAPER")
+
+# ---- jointed arm: links have their pivot at the origin and point along +X
+_eye = cyl(6.2,4.4,segs=64) | bevel(all,0.5,segs=2)
+w3_arm_base = cyl(13,5,segs=80) | bevel(all,0.8,segs=2) | move(0,0,2.5) | add(cyl(8.5,15,segs=72) | bevel(all,0.8,segs=2) | move(0,0,11)) | cut([cyl(1.3,4,segs=28) | move(10.7,0,5) | rot(0,0,60*i) for i in range(6)]) | cut([pipe(9.5,8.2,0.7,segs=96) | move(0,0,9+2*i) for i in range(4)]) | mat("DARK_STEEL")
+w3_arm_upper = _eye | add(_eye | move(74,0,0)) | add(box(66,7.6,3.6) | bevel(all,0.5,segs=2) | move(37,0,0)) | cut([box(11,3.8,9) | bevel(all,0.9) | move(15.5+14.3*i,0,0) for i in range(4)]) | cut(cyl(2.4,9,segs=40)) | cut(cyl(2.4,9,segs=40) | move(74,0,0)) | mat("ALU")
+w3_arm_fore = _eye | add(cyl(5.0,4.4,segs=56) | bevel(all,0.5,segs=2) | move(62,0,0)) | add(box(54,6.4,3.4) | bevel(all,0.5,segs=2) | move(31,0,0)) | cut([box(10,3.0,9) | bevel(all,0.8) | move(14+12.5*i,0,0) for i in range(3)]) | cut(cyl(2.4,9,segs=40)) | cut(cyl(2.3,9,segs=40) | move(62,0,0)) | mat("ALU")
+w3_arm_pin = cyl(2.3,13,segs=40) | add(cyl(4.0,1.6,segs=48) | bevel(all,0.35,segs=2) | move(0,0,6.6)) | cut(box(5,0.8,1) | move(0,0,7.3)) | mat("GOLD")
+w3_pen = cyl(2.2,22,segs=40) | bevel(all,0.4) | move(0,0,17) | add(cyl(2.9,5,segs=48) | cut([box(0.4,2,6) | move(2.9,0,0) | rot(0,0,20*i) for i in range(18)]) | move(0,0,20)) | add(cyl(1.4,3,segs=32) | move(0,0,5)) | add(cyl(0.45,3.8,segs=24) | move(0,0,1.9)) | mat("STEEL")
+
+# ---- stamp on a carriage: rods along X, stamp face at z = 0 when pressed
+w3_stamp_post = box(12,14,34) | bevel(all,1,segs=2) | cut([cyl(2.05,30,axis=x,segs=40) | move(0,-3.6+7.2*i,27) for i in range(2)]) | cut(box(20,6,12) | bevel(all,1.4) | move(0,0,12)) | move(0,0,17) | mat("DARK_STEEL")
+w3_stamp_carriage = box(20,18,13) | bevel(all,1.2,segs=2) | cut([cyl(2.05,30,axis=x,segs=40) | move(0,-3.6+7.2*i,0) for i in range(2)]) | cut(cyl(2.6,30,segs=40)) | cut([box(1.0,30,7) | move(-7+1.8*i,0,0) for i in range(3)]) | mat("ALU")
+w3_stamp_plunger = cyl(2.5,32,segs=48) | bevel(all,0.3) | move(0,0,27) | add(cyl(5.2,5,segs=64) | bevel(all,1.4,segs=3) | move(0,0,44)) | mat("STEEL")
+w3_stamp_head = box(25,11,6.5) | bevel(all,0.9,segs=3) | move(0,0,5.4) | add(cyl(4.4,4,segs=56) | bevel(all,0.5) | move(0,0,10)) | mat("BLACK")
+w3_stamp_pad = box(23,9.4,2.2) | bevel(all,0.3) | move(0,0,1.1) | mat("RUBBER")
+
+# ---- blank badge with holder and clip, standing up: X wide, Z tall
+w3_badge_card = box(33,0.9,50) | cut(box(9,3,2.2) | bevel(all,0.9) | move(0,0,21.6)) | move(0,0,29) | mat("WHITE")
+w3_badge_frame = box(37,2.4,54.5) | bevel(all,0.8,segs=3) | cut(box(29.6,6,40.5) | move(0,0,-2.6)) | cut(box(33.4,1.2,50.4)) | cut(box(10,6,2.6) | bevel(all,1) | move(0,0,21.6)) | move(0,0,29) | mat("BLACK")
+w3_badge_clip = box(8.4,0.8,9) | bevel(all,0.3) | move(0,0,55) | add(cyl(3.4,2.4,axis=y,segs=48) | bevel(all,0.3) | move(0,0,61)) | cut(cyl(1.5,8,axis=y,segs=36) | move(0,0,61)) | mat("STEEL")
+w3_badge_stand = box(44,16,4) | bevel(all,1,segs=2) | cut(box(37.6,2.9,6) | move(0,0,1.6)) | move(0,0,2) | mat("DARK_STEEL")
+
+# ============ WEB-04 archive ring: 30 folders, 12 degrees each
+w4_base = cyl(70,6,segs=128) | bevel(all,1,segs=2) | cut(pipe(64,60.5,3,segs=128) | move(0,0,3)) | move(0,0,3) | mat("GRAPHITE")
+w4_teeth = pipe(67.5,64.6,4,segs=128) | cut([box(5,1.5,9) | move(67.6,0,0) | rot(0,0,4*i) for i in range(90)]) | move(0,0,9) | mat("STEEL")
+w4_turntable = pipe(64.4,17,3.4,segs=128) | bevel(all,0.5,segs=2) | cut([box(38,1.7,3) | move(42,0,1.6) | rot(0,0,12*i) for i in range(30)]) | move(0,0,8.8) | mat("DARK_STEEL")
+w4_hub = cyl(16.5,30,segs=96) | bevel(all,1,segs=3) | cut([pipe(18,15.9,0.8,segs=96) | move(0,0,-10+2.6*i) for i in range(8)]) | move(0,0,22) | add(cyl(10,3,segs=80) | bevel(all,0.7,segs=2) | move(0,0,38)) | mat("ALU")
+w4_hub_cap = pipe(8,5.4,1.6,segs=80) | bevel(all,0.3) | move(0,0,40.2) | mat("COPPER")
+_paper = box(33.5,0.28,31) | move(40.5,0,25.5)
+w4_folder = extrude2d([(23,9.4),(59,9.4),(59.6,10),(59.6,41),(59,41.8),(23,41.8),(22.4,41),(22.4,10)],-0.62,0.62) | cut(extrude2d([(23.6,10.6),(58.4,10.6),(58.4,45),(23.6,45)],-0.36,0.36)) | rot(90,0,0) | mat("BLUE")
+w4_papers = _paper | move(0,-0.16,0) | add(_paper | move(-0.6,0.16,-0.7)) | mat("PAPER")
+w4_tab = box(9.6,0.5,5.0) | bevel(all,0.2) | mat("WHITE")
+w4_reader = box(34,30,40) | bevel(all,1.6,segs=3) | cut(box(26,40,3) | bevel(all,0.6) | move(0,0,9)) | cut([box(26,40,0.8) | move(0,0,-14+2.4*i) for i in range(5)]) | move(0,0,20) | mat("SHELL")
+w4_reader_lip = box(30,2.4,7) | bevel(all,0.8,segs=2) | cut(box(25,6,2.4) | bevel(all,0.5)) | move(0,-15.4,29) | mat("STEEL")
+w4_scan_arch = box(60,11,7) | bevel(all,1.2,segs=2) | cut(box(44,4.4,3) | move(0,0,-3)) | move(0,0,57) | add(box(9,11,58) | bevel(all,1.2,segs=2) | move(33,0,29)) | cut(box(4,20,30) | bevel(all,1) | move(33,0,30)) | mat("DARK_STEEL")
+w4_scan_light = box(42,2.2,1.2) | bevel(all,0.3) | move(0,0,54.6) | mat("LIGHT")
+w4_plate = box(24,31,1.8) | bevel(all,0.5,segs=2) | cut(box(20,20,1) | move(0,-3,1)) | cut(box(9,3,5) | bevel(all,0.8) | move(0,12.4,0)) | move(0,0,0.9) | mat("ALU")
+
+# ============ WEB-07 feeder: intake towards -Y
+w7_body = box(64,44,34) | bevel(all,2,segs=3) | cut(box(55,30,15) | bevel(all,1.2) | move(0,-12,5)) | cut([box(40,60,1) | move(0,0,-12+2.6*i) for i in range(4)]) | move(0,0,17) | mat("SHELL")
+w7_tray = box(50,38,2) | bevel(all,0.5,segs=2) | cut([box(1.2,30,2) | move(-18+7.2*i,0,1.2) for i in range(6)]) | move(0,-41.4,15.4) | mat("ALU")
+w7_rails = [box(2.2,40,5) | bevel(all,0.5,segs=2) | move(-24+48*i,-42.4,18.6) for i in range(2)] | mat("STEEL")
+w7_rollers = [cyl(2.6,46,axis=x,segs=56) | bevel(all,0.4) | move(0,-19.5,18.6+6.2*i) for i in range(2)] | mat("RUBBER")
+w7_roller_ends = [cyl(1.2,54,axis=x,segs=32) | move(0,-19.5,18.6+6.2*i) for i in range(2)] | mat("STEEL")
+w7_lamp = box(30,0.8,1.4) | bevel(all,0.3) | move(0,-22.1,30.4) | mat("LIGHT")

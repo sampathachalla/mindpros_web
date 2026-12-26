@@ -1,6 +1,6 @@
 {
  "project": "MindPROS-3D",
- "phase": "PHASE_00_MASTER_WORKSTATION",
+ "phase": "PHASE_01_LCG0304_CAPABILITIES_INTELLIGENCE",
  "phase_note": "Set on owner instruction",
  "next_phase": null,
  "total_lcgs": 9,
@@ -9,14 +9,14 @@
  "approved_components": 0,
  "asset_production": "NOT_STARTED",
  "master_workstation_approved": true,
- "component_production": "NOT_STARTED",
+ "component_production": "IN_PROGRESS",
  "animation_production_started": false,
  "final_rendering": "NOT_STARTED",
  "active_asset": null,
- "active_lcg": null,
- "active_component": null,
- "active_scene": null,
- "last_checkpoint": "MASTER_WORKSTATION:MW10_Final_Approval/v003",
- "next_action": "Owner chooses the next phase; desk v051 is the approved master; the website pictures (v011) come from it",
- "updated": "2026-12-22T14:15:52"
+ "active_lcg": "LCG05",
+ "active_component": "P04-C02",
+ "active_scene": "LCG05_P04-C02_S01",
+ "last_checkpoint": "LCG01_P02-C01_S01:CP06_Animation_Approved/v001",
+ "next_action": "LCG05 P04-C02: five product scenes rebuilt as detailed device-only scenes (no people, owner 2026-12-23); previews in 08_Previews/HyperFrames_v003_objects_only; owner review next, then P04-C04, P04-C01, P04-C03, P04-C05.",
+ "updated": "2026-12-24T21:52:02"
 }
