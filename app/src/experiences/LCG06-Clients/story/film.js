@@ -8,9 +8,8 @@ const BASE = `${import.meta.env.BASE_URL}cinematic/LCG06/`
 export const { fps } = story
 export const TOTAL = Math.round(story.dur * fps)
 export const SIZE = { width: 1280, height: 720 }
-// The dev server lists public/ only when it starts; by way of /public/ new pictures show without a restart.
-const FRAMES = import.meta.env.DEV ? `${import.meta.env.BASE_URL}public/cinematic/LCG06/` : BASE
-export const frameUrl = (i) => `${FRAMES}_group/draft_v005/f_${String(i).padStart(5, '0')}.webp`
+// The dev server lists public/ only when it starts: restart it after adding pictures.
+export const frameUrl = (i) => `${BASE}_group/draft_v005/f_${String(i).padStart(5, '0')}.webp`
 export const stillOf = (stop) => frameUrl(Math.round(story.stops[stop] * fps))
 export const logoUrl = (file) => `${BASE}P06-C04/v001/logos/${encodeURIComponent(file)}`
 

@@ -4,7 +4,7 @@
 import { cameraC, cameraB, clamp, CUT, mix, ss, story, warp } from './clock'
 
 // Set to true once film_v001 holds every picture. Until then the page draws the live 3D world.
-export const FILM_READY = false
+export const FILM_READY = true
 
 export const fps = 15
 export const TOTAL = Math.round(story.dur * fps)
