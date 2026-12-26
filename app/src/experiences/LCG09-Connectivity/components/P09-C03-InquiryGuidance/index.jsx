@@ -29,7 +29,7 @@ export function Overlay() {
         <h2 className={text.title}>{title}</h2>
         <p className={text.body}>{body}</p>
         <ol className={styles.list}>
-          {details.map(({ text: detail }, i) => <li key={detail} ref={(el) => { items.current[i] = el }}><span className={styles.number}>0{i + 1}</span>{detail}</li>)}
+          {details.map(({ text: detail }, i) => <li key={detail} ref={(el) => { items.current[i] = el }} data-own-motion=""><span className={styles.number}>0{i + 1}</span>{detail}</li>)}
         </ol>
       </Cue>
       <Cue from={50.1} to={52.1}>
