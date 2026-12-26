@@ -1,0 +1,65 @@
+{
+  "fps": 20,
+  "dur": 39.4,
+  "stops": {
+    "Intro": 1.2,
+    "Years": 3.6,
+    "Enterprises": 5.2,
+    "Organizations": 6.8,
+    "Figures": 8.4,
+    "Public": 10.8,
+    "Regulated": 12.8,
+    "Scaled": 14.8,
+    "Government": 17.2,
+    "Healthcare": 22.0,
+    "Financial Services": 23.6,
+    "Enterprise": 24.8,
+    "All": 38.2
+  },
+  "signal": {
+    "Figures": 2.3,
+    "Delivery": 9.3,
+    "Government": 16.4,
+    "Healthcare": 21.7,
+    "Financial Services": 23.3,
+    "Enterprise": 24.5,
+    "All": 34.6
+  },
+  "holds": {
+    "Intro": 60,
+    "Years": 40,
+    "Enterprises": 40,
+    "Organizations": 40,
+    "Figures": 60,
+    "Public": 60,
+    "Regulated": 60,
+    "Scaled": 60,
+    "Government": 40,
+    "Healthcare": 40,
+    "Financial Services": 40,
+    "Enterprise": 40,
+    "All": 120
+  },
+  "scenes": {
+    "P06-C01": [
+      0,
+      2.3
+    ],
+    "P02-C03": [
+      2.3,
+      9.3
+    ],
+    "P06-C03": [
+      9.3,
+      15.9
+    ],
+    "P06-C02": [
+      15.9,
+      34.6
+    ],
+    "P06-C04": [
+      34.6,
+      39.4
+    ]
+  }
+}

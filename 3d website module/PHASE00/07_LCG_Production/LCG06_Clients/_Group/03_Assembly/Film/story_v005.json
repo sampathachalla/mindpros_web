@@ -1,0 +1,79 @@
+{
+  "note": "LCG06 The World of Connectivity, seconds of the whole story. One source for Blender and React.",
+  "fps": 15,
+  "dur": 78,
+  "scenes": {
+    "00": [
+      0,
+      6
+    ],
+    "01": [
+      6,
+      13
+    ],
+    "02": [
+      13,
+      25
+    ],
+    "03": [
+      25,
+      27
+    ],
+    "03A": [
+      27,
+      31
+    ],
+    "03B": [
+      31,
+      35
+    ],
+    "03C": [
+      35,
+      41
+    ],
+    "04": [
+      41,
+      45
+    ],
+    "Government": [
+      45,
+      51
+    ],
+    "Healthcare": [
+      51,
+      56
+    ],
+    "Financial Services": [
+      56,
+      61
+    ],
+    "Enterprise": [
+      61,
+      67
+    ],
+    "06": [
+      67,
+      72
+    ],
+    "07": [
+      72,
+      78
+    ]
+  },
+  "stops": {
+    "Intro": 12.4,
+    "Years": 16.6,
+    "Enterprises": 20.0,
+    "Organizations": 22.6,
+    "Figures": 24.6,
+    "Public": 30.2,
+    "Regulated": 34.4,
+    "Scaled": 38.7,
+    "Industries": 44.6,
+    "Government": 49.0,
+    "Healthcare": 54.0,
+    "Financial Services": 59.0,
+    "Enterprise": 65.0,
+    "All": 70.4
+  }
+}

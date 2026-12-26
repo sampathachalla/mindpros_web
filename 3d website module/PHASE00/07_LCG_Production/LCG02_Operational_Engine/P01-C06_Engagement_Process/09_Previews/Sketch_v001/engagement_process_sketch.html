@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Engagement process: moving sketch</title><style>
+body{margin:0;background:#05080f;overflow:hidden;font-family:Inter,"Segoe UI",sans-serif;color:#f1f5f9}canvas{position:absolute;inset:0}
+#c{position:absolute;left:48px;top:56px;width:272px}.e{color:#7dd3fc;font-size:11px;letter-spacing:.12em}h2{font-size:26px;line-height:1.14;letter-spacing:-.02em;margin:12px 0 0}
+#in{position:absolute;top:104px;color:#cbd5e1;font-size:13.5px;line-height:1.5}#rs{position:absolute;top:104px;width:272px}
+.r{position:relative;padding:9px 0 0 20px;color:#7c8aa0;font-size:16px;font-weight:600}.r i{position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:9px;background:#334155}.r.on{color:#fff}.r.on i{background:#7dd3fc;box-shadow:0 0 10px #38bdf8}.r.done{color:#a9b7ca}.r.done i{background:#3b82b6}
+.r p{margin:3px 0 4px;font-size:13px;line-height:1.45;font-weight:400;color:#cbd5e1;overflow:hidden;max-height:0;opacity:0}.r.on p{max-height:60px;opacity:1}
+#n{position:absolute;right:14px;bottom:10px;font-size:11px;color:#5d6b80}
+
+#rs{top:0}.r.on p{max-height:84px}.r b{display:block;font-size:15px;color:#fff;margin-top:3px;font-weight:600;overflow:hidden;max-height:0}.r.on b{max-height:24px}h2{font-size:23px}#c{top:44px}
+</style></head><body><canvas id="k" width="960" height="540"></canvas>
+<div id="c"><div class="e">HOW WE ENGAGE</div><h2>A practical path from need to measurable delivery.</h2>
+<div style="position:relative;margin-top:14px"><div id="in" style="top:0">Every engagement is shaped around a defined result, a clear owner, and a delivery model that fits your organization.</div>
+<div id="rs"><div class="r"><i></i>01 / Discover<b>Frame the need</b><p>Align on the business outcome, operating context, constraints, stakeholders, and measures of success.</p></div><div class="r"><i></i>02 / Design<b>Build the right team</b><p>Select the people, technical approach, governance, and pace required for the work.</p></div><div class="r"><i></i>03 / Deliver<b>Work in visible increments</b><p>Move through defined milestones with transparent status, decisions, risks, and next actions.</p></div><div class="r"><i></i>04 / Improve<b>Strengthen what works</b><p>Measure the result, transfer knowledge, and scale the capabilities that create durable value.</p></div></div></div></div>
+<div id="n">Moving sketch: shows the movement only, not the final look</div><script>
+const X=k.getContext('2d'),R=Math.PI/180,cl=v=>Math.min(1,Math.max(0,v)),E=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k
+let cam,OX=560
+// mm from the processor seat -> screen
+function setCam(aim,dist,az,el,f){const a=az*R,e=el*R,o=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)];cam={aim,o,r:[Math.cos(a),Math.sin(a),0],u:[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)],dist,f}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function P(p){const q=[p[0]-cam.aim[0],p[1]-cam.aim[1],p[2]-cam.aim[2]],z=cam.dist-dot(q,cam.o),s=cam.f/z;return[OX+dot(q,cam.r)*s,285-dot(q,cam.u)*s,s]}
+function poly(pts,fill,line,w=1,holes){X.beginPath();for(const L of [pts,...(holes||[])]){L.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.closePath()}if(fill){X.fillStyle=fill;X.fill('evenodd')}if(line){X.strokeStyle=line;X.lineWidth=w;X.stroke()}}
+const rect=(a,b,c,d,z)=>[[a,b,z],[c,b,z],[c,d,z],[a,d,z]]
+function box(a,b,c,d,z0,z1,m,top,s1,s2,line){const v=(x,y,z)=>m([x,y,z]);const f=[[[a,b],[c,b]],[[c,b],[c,d]],[[c,d],[a,d]],[[a,d],[a,b]]];
+ f.map(([p,q])=>({q:[v(...p,z0),v(...q,z0),v(...q,z1),v(...p,z1)],o:p})).filter(({q})=>{const s=q.map(P);let A=0;s.forEach((p,i)=>{const n=s[(i+1)%4];A+=p[0]*n[1]-n[0]*p[1]});return A<0}).forEach(({q},i)=>poly(q,i?s2:s1,line));poly([v(a,b,z1),v(c,b,z1),v(c,d,z1),v(a,d,z1)],top,line)}
+function glow(p,r,a){const q=P(p),s=r*q[2],g=X.createRadialGradient(q[0],q[1],0,q[0],q[1],s*3);g.addColorStop(0,`rgba(190,235,255,${a})`);g.addColorStop(.3,`rgba(70,160,255,${a*.7})`);g.addColorStop(1,'rgba(40,120,255,0)');X.fillStyle=g;X.beginPath();X.arc(q[0],q[1],s*3,0,7);X.fill()}
+function path(pts,frac,w,a){let L=0;const n=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j]));n.push(l);L+=l}let r=L*frac;if(r<=0)return;const out=[pts[0]];for(let i=0;i<n.length&&r>0;i++){const f=Math.min(1,r/n[i]);out.push(pts[i].map((v,j)=>mix(v,pts[i+1][j],f)));r-=n[i]}
+ for(const[c,m]of[[`rgba(50,140,255,${a*.35})`,4],[`rgba(150,220,255,${a})`,1]]){X.beginPath();out.forEach((p,i)=>{const q=P(p);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=c;X.lineWidth=w*m;X.lineJoin='round';X.stroke()}if(frac<1)glow(out.at(-1),2.2,a)}
+const $=i=>document.getElementById(i),I=p=>p,up=z=>p=>[p[0],p[1],p[2]+z]
+const lit=(v,b=[24,36,54])=>`rgb(${mix(b[0],80,v)},${mix(b[1],175,v)},${mix(b[2],255,v)})`
+const flash=(a,t)=>E(a-.004,a+.008,t)*(1-E(a+.012,a+.05,t))
+
+// x to the right, y away from us, z up; mm. Pump in front, radiator (390 x 120 x 28) standing behind it.
+const PX=130,PY=-70,RX=40,RY=70,RZ=62,L=195,END=RX+L
+const bez=(p,t)=>{let q=p;while(q.length>1)q=q.slice(1).map((b,i)=>b.map((v,j)=>mix(q[i][j],v,t)));return q[0]}
+const H=[[[PX-17,PY+44,24],[PX-17,PY+150,20],[END+110,RY+70,30],[END+90,RY-10,104],[END+12,RY,104]],[[PX+17,PY+44,24],[PX+17,PY+96,20],[END+150,RY+20,50],[END+120,RY-20,150],[END+12,RY,150]]]
+const line=(p,w,c)=>{X.beginPath();p.forEach((a,i)=>{const q=P(a);i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1])});X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.stroke()}
+const circ=(c,r,n=40)=>[...Array(n)].map((_,i)=>{const a=i/n*2*Math.PI;return[c[0]+r*Math.cos(a),c[1],c[2]+r*Math.sin(a)]})
+const flat=(c,r,n=40)=>[...Array(n)].map((_,i)=>{const a=i/n*2*Math.PI;return[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a),c[2]]})
+const warm=(w,a)=>`rgba(${mix(90,255,w)},${mix(190,150,w)},${mix(255,70,w)},${a})`
+window.draw=t=>{
+ X.globalAlpha=1;X.fillStyle='#05080f';X.fillRect(0,0,960,540)
+ const go=E(0,.14,t),tour=E(.14,.9,t),cl2=E(.54,.62,t)*(1-E(.72,.80,t)),dk=1-E(.02,.11,t)
+ OX=mix(650,655,go);setCam([mix(100,72,go)+cl2*22,0,mix(20,84,go)],mix(420,820,go)-cl2*60,mix(34,-14,go)+tour*26,mix(34,20,go)+4*tour,1000)
+ // the board of the scene before goes dark
+ if(dk>0){X.globalAlpha=dk;poly(rect(PX-109,PY-120,PX+135,PY+90,-14),'#080e18','#1c2a3e',1.4);for(const x of[59,76])box(PX+x-4,PY-70,PX+x+4,PY+63,-10,32,I,lit(1),'#1d2a3a','#111b28','#51698a');X.globalAlpha=1}
+ const rad=E(.15,.25,t),lock=E(.25,.29,t),f=[[.355,.405],[.42,.47],[.485,.53]].map(([a,b])=>E(a,b,t)),h1=E(.55,.615,t),h2=E(.645,.705,t),cool=E(.77,.90,t),loop=E(.74,.80,t)
+ const beat=t>.94?.8+.2*Math.sin((t-.94)*80):1,heat=(1-cool)*E(.06,.13,t)
+ // 01 the radiator comes in and lines up with the pump
+ const rx=RX+520*(1-rad),ry=RY+40*(1-lock)
+ if(rad>0){box(rx-L,ry-14,rx+L,ry+14,RZ,RZ+120,I,'#26354a','#131d2a','#0f1722','#4d6582')
+  for(let i=0;i<13;i++){const z=RZ+8+i*8.8;line([[rx-L+14,ry-14.3,z],[rx+L-26,ry-14.3,z]],1.2,'#41566f');const g=cl(cool*14-i);if(g>0)line([[rx-L+14,ry-14.4,z],[mix(rx+L-26,rx-L+14,g),ry-14.4,z]],1.6,`rgba(120,205,255,${.75*beat})`)}
+  poly([[rx+L-24,ry-14.4,RZ],[rx+L,ry-14.4,RZ],[rx+L,ry-14.4,RZ+120],[rx+L-24,ry-14.4,RZ+120]],'#1b2838','#4d6582')
+  for(const z of[104,150]){line([[rx+L,ry,z],[rx+L+11,ry,z]],9*P([rx+L,ry,z])[2],'#7f8fa3')}}
+ // 02 three fans are picked one by one and screwed on
+ f.forEach((k,i)=>{if(k<=0)return;const x=RX-L+61+i*122,s=E(0,.7,k),y=mix(-260,RY-60,s)+34*E(.75,1,k),z=RZ+60+130*(1-s);X.globalAlpha=E(0,.25,k)
+  box(x-59,y-12,x+59,y+12,z-59,z+59,I,'#2a394e','rgba(17,26,38,.55)','#121b27','#5b7492');poly(circ([x,y-12.4,z],55),'rgba(8,13,21,.62)','#5b7492',1.4)
+  const a0=E(.77+i*.035,.95+i*.02,t)*(26+i*2);for(let b=0;b<9;b++){const a=b/9*2*Math.PI+a0,v=[.32,.7,.98].map((r,j)=>[x+53*r*Math.cos(a+j*.22),y-12.8,z+53*r*Math.sin(a+j*.22)]);line(v,9*P([x,y,z])[2]*.5,'rgba(75,98,126,.85)')}
+  poly(circ([x,y-13,z],15,24),'#17222f','#6f88a6');const c=flash([.405,.47,.53][i],t),on=E(.77+i*.035,.80+i*.035,t);if(c>0)for(const[dx,dz]of[[-52,-52],[52,-52],[52,52],[-52,52]])glow([x+dx,y-13,z+dz],3,c)
+  if(on>0)poly(circ([x,y-12.9,z],56),null,`rgba(110,200,255,${.75*on*beat})`,1.8);X.globalAlpha=1})
+ // 03 two hoses go on, one after the other; water runs behind each click
+ H.forEach((p,i)=>{const k=[h1,h2][i];if(k<=0)return;const off=1-E(0,.8,k),q=[...Array(41)].map((_,j)=>{const b=bez(p,j/40);return[b[0]+190*off,b[1]+30*off,b[2]+26*off]});X.globalAlpha=E(0,.25,k);const w=11*P(q[20])[2];line(q,w+2,'#5a7089');line(q,w,'#17212e');for(let j=0;j<40;j+=1)line([q[j],q[j+1]].map(a=>a),w*.35,j%2?'#223043':'#2f4056')
+  for(const e of[q[0],q[40]])glow(e,3.4,flash([.61,.70][i],t));X.globalAlpha=1
+  const run=i?E(.76,.82,t):E(.62,.68,t);if(run>0){const n=Math.round(run*40);const ord=i?q.slice().reverse():q;const w0=i?0:1-cool;line(ord.slice(0,Math.max(2,n)),w*.5,warm(w0,.8*beat));if(run<1)glow(ord[n],4,1)
+   if(t>.8)for(let m=0;m<4;m++)glow(ord[Math.floor(((t*9+m/4)%1)*40)],2.4,.8)}})
+ // the pump: warm while it stands alone, blue when the loop is closed
+ {const c=[PX,PY],W=v=>[c[0]+v[0],c[1]+v[1],v[2]];const A=flat([PX,PY,0],40),B=flat([PX,PY,34],40);for(let i=0;i<40;i++){const j=(i+1)%40;const m=(i+.5)/40*2*Math.PI;if(Math.cos(m)*cam.o[0]+Math.sin(m)*cam.o[1]>0)poly([A[i],A[j],B[j],B[i]],'#121b28','#121b28')}
+  for(const x of[-17,17])line([[PX+x,PY+36,24],[PX+x,PY+45,24]],9*P([PX,PY,34])[2],'#7f8fa3')
+  poly(B,'#1a2536','#52647c');poly(flat([PX,PY,34.3],30),'#070b12','#33455c');const g=Math.max(heat,cool,dk);line([...B,B[0]],3.2,warm(heat>.02?1-cool:0,.9*g*beat))
+  const q=P([PX,PY,34]);X.save();X.translate(q[0],q[1]);X.scale(1,.42);X.textAlign='center';X.fillStyle=warm((1-cool)*E(.06,.13,t),.95);X.font=`700 ${20*q[2]}px Segoe UI`;X.fillText('38\u00b0',0,7*q[2]);X.restore()
+  const open=E(.10,.14,t)*(1-E(.30,.34,t));if(open>0)for(const p of[[PX-17,PY+46,24],[PX+17,PY+46,24]])glow(p,3.2,open*.8*(.7+.3*Math.sin(t*170)))}
+ const g=X.createLinearGradient(0,0,450,0);g.addColorStop(0,'rgba(3,7,16,.97)');g.addColorStop(.66,'rgba(3,7,16,.86)');g.addColorStop(1,'rgba(3,7,16,0)');X.fillStyle=g;X.fillRect(0,0,450,540)
+ $('c').style.opacity=E(.04,.08,t);$('in').style.opacity=E(.07,.10,t)*(1-E(.125,.14,t));$('rs').style.opacity=E(.14,.155,t)
+ const now=t<.34?0:t<.54?1:t<.74?2:3;document.querySelectorAll('.r').forEach((e,i)=>{e.className='r'+(i===now?' on':i<now?' done':'')})
+}
+if(!location.hash){const s=performance.now();(function f(n){draw(((n-s)/24000)%1);requestAnimationFrame(f)})(s)}
+</script></body></html>

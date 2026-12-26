@@ -1,0 +1,8 @@
+{
+  "fps": 15,
+  "dur": 16.4,
+  "stops": { "Intro": 1.2, "Government": 4.4, "Healthcare": 7.0, "Financial Services": 9.4, "Enterprise": 12.2, "All": 15.2 },
+  "signal": { "Government": 2.4, "Healthcare": 5.2, "Financial Services": 7.6, "Enterprise": 10.1, "All": 13.4 },
+  "holds": { "Intro": 70, "Government": 130, "Healthcare": 90, "Financial Services": 90, "Enterprise": 160, "All": 130 },
+  "scenes": { "P06-C01": [0, 2.0], "P06-C02": [2.0, 12.8], "P06-C04": [12.8, 16.4] }
+}

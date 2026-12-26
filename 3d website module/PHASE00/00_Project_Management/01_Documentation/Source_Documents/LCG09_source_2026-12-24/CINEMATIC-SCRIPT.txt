@@ -1,0 +1,475 @@
+LCG09 — THE COMMUNICATION KEYBOARD
+Cinematic script
+
+
+======================================================================
+THE STORY
+======================================================================
+
+Logline
+Someone has a need they can't quite put into words. A single point of
+light carries it across a keyboard until it becomes a message.
+
+The hero: the Signal
+One small, warm point of light. It stands for the visitor's need.
+It is on screen in every scene, and the camera always follows it.
+Everything else on the keyboard is cool and dim until the Signal
+touches it.
+
+The question that holds the film together
+Will this need reach someone?
+
+The arc
+
+  Scene 00   A dark keyboard            Silence
+  Scene 01   The need finds words       Hesitation, then clarity
+  Scene 02   The words find a world     Wonder
+  Scene 03   The world opens a door     Welcome
+  Scene 04   The need finds direction   Focus
+  Scene 05   The visitor takes over     Stillness
+  Final      The keyboard wakes         Resolution
+
+The rule that makes the ending work
+The Enter key is never pressed during the film. We see it early, dark
+and waiting. Only the visitor can press it.
+
+
+======================================================================
+DIRECTION
+======================================================================
+
+Camera     Macro lens, shallow focus, slow and weighted. One continuous
+           move from Scene 00 to the end. No hard cuts.
+
+Light      Cool graphite keyboard. Warm Signal. Lit areas stay softly
+           lit after the Signal leaves, so the journey leaves a trail.
+
+Buttons    The globe, phone, mail, government and talent symbols are
+           real keys. They sit in the keyboard, press down like keys
+           and never float free of it. The keyboard stays in frame.
+
+Movement   Everything is mechanical: springs, hinges, stems, plates.
+           Nothing simply fades in. It rises, unfolds or locks in place.
+
+Sound      Key clicks, spring tension, a low electrical hum. One musical
+           note is added per scene; all five play together at the end.
+           Muted by default, with a visible sound control.
+
+Text       One idea on screen at a time. Text arrives just after the
+           image that explains it, then holds long enough to be read.
+
+Timing     Durations describe the film played straight through (about
+           two minutes). Scrolling scrubs the same timeline.
+
+Lines marked [NEW] are additions to the site copy and need approval.
+All other display text is carried over from the original script.
+
+
+======================================================================
+SCENE 00 — THE DARK KEYBOARD                                     10 sec
+Keyboard exploration
+======================================================================
+
+Story beat
+Before anything is said, there is a place waiting to hear it.
+
+SHOT 0.1   Extreme close-up                                       3 sec
+  Darkness. The edge of one keycap, barely visible.
+  A key presses down on its own. Click.
+  Under it, the Signal comes to life.
+
+SHOT 0.2   Low glide across the keyboard                          5 sec
+  The Signal runs beneath the keys. Its light passes under five
+  unusual areas, giving a glimpse of each:
+
+    P09-C01   Typing keycaps               letters stir
+    P09-C05   Globe key                    a tiny Earth glints
+    P09-C02   Four communication keycaps   phone, mail, building, person
+    P09-C03   Four directional arrow keys  each tilts its own way
+    P09-C04   Enter key                    stays dark
+
+SHOT 0.3   Wide, settling                                         2 sec
+  The whole keyboard in half-light. The Enter key is the one dark
+  shape in the frame. Hold on it for a beat.
+
+On screen
+  [NEW] Every connection starts with a key.
+
+Sound
+  Silence. One click. The hum begins.
+
+Interaction
+  All five areas can be clicked directly or reached by scrolling.
+
+Transition
+  The Signal turns back toward the alphabet keys. The camera follows.
+
+
+======================================================================
+SCENE 01 — THE NEED FINDS WORDS                                  20 sec
+P09-C01 · Contact introduction
+======================================================================
+
+Story beat
+The need is real, but it has no shape yet. It tries to speak.
+
+Message
+Start with the need, not the solution.
+
+SHOT 1.1   Macro, key height                                      3 sec
+  The camera sinks between the alphabet keycaps until they stand
+  like buildings. Keys press in sequence, with no hands.
+  The rhythm is uneven: type, pause, type. Someone is thinking.
+  Text: Start with the need
+
+SHOT 1.2   Tilt up                                                3 sec
+  Each key releases a small glowing character. They drift overhead,
+  scatter, form half-words, and break apart again.
+  Text: Not the solution
+
+  The Signal rises into the middle of them. The letters go still,
+  then begin to turn around it. Now they know what to say.
+
+SHOT 1.3   Close-up, one keycap                                   3 sec
+  Letters lock into the word SPECIALIST, then fold down into one
+  small illuminated figure standing alone on a keycap.
+  Text: One specialist
+
+SHOT 1.4   Slow pull back                                         3 sec
+  The figure looks to the side. On the neighboring keys, others
+  rise. Light links them, hand to hand. DELIVERY TEAM.
+  Text: A delivery team
+
+SHOT 1.5   Rise overhead                                          3 sec
+  From above, the people become points and the links become
+  pathways: a living neural network. AI USE CASE.
+  Text: An AI use case
+
+SHOT 1.6   Drop low, then wide                                    3 sec
+  The network sinks into the keys. The keycaps climb to different
+  heights and a miniature technological city stands up around the
+  camera. INFRASTRUCTURE.
+  Text: An infrastructure program
+
+  One person has become a city in four moves. Same need, any scale.
+
+SHOT 1.7   Transition                                             2 sec
+  City lights loosen back into characters and stream toward the
+  globe key on the horizon.
+
+Reading
+  The supporting paragraph stays fixed and readable beside the
+  animation from Shot 1.3 to Shot 1.6.
+
+Sound
+  Halting keystrokes that find a steady rhythm. First note.
+
+
+======================================================================
+SCENE 02 — THE WORDS FIND A WORLD                                20 sec
+P09-C05 · Our Global Presence
+======================================================================
+
+Story beat
+The need has words. Is anyone out there to hear them?
+
+Message
+MindPros operates across multiple geographical locations.
+
+SHOT 2.1   Slow approach                                          3 sec
+  The globe is a key. It sits among ordinary keys in place of the
+  OS key: a miniature Earth held in a metal collar, turning slowly.
+  Text: Our Global Presence
+
+SHOT 2.2   The press                                              2 sec
+  The Signal lands on the globe. The globe presses down like any
+  other key, clicks, and springs back lit.
+
+SHOT 2.3   Low push-in                                            4 sec
+  The camera drops to key height and moves in. The Earth grows
+  until it towers over the frame, but the keys on either side stay
+  visible. It is still a button on a keyboard.
+
+SHOT 2.4   Orbit                                                  7 sec
+  The Signal touches down. One by one, offices answer.
+
+    Baltimore HQ    The headquarters rises first, and tallest.
+    Baton Rouge     Light runs south. A second office stands up.
+    Columbia, SC    A third switches on, window by window.
+    Toronto         The line crosses into Canada.
+    Quebec City     The last light. The network closes.
+
+  Each office shows its location information as it activates.
+
+SHOT 2.5   Hold                                                   2 sec
+  Light passes between all five offices. The need is not alone.
+
+SHOT 2.6   Dive                                                   2 sec
+  The camera follows one connection down beneath the globe, through
+  the switch stem, and into the keyboard's electrical matrix.
+
+Sound
+  Near-silence as the camera closes in. One soft tone per office, building
+  to a chord. Second note.
+
+
+======================================================================
+SCENE 03 — THE WORLD OPENS A DOOR                                22 sec
+P09-C02 · The right conversation starts here
+======================================================================
+
+Story beat
+Someone is there. Now, how do you want to talk?
+
+Message
+Visitors have four different ways to communicate with MindPros.
+
+SHOT 3.1   Rise from below                                        2 sec
+  The camera comes up from the circuit board beside four custom
+  keys. Each key's face is its symbol: a phone, an envelope, a
+  building, a person. The Signal moves beneath them, one by one.
+  Text: The right conversation starts here
+
+SHOT 3.2   PHONE KEY. Close, from above                           4 sec
+  The phone key presses. Warm rings of sound spread from the button
+  across the keyboard. A pause. Cool rings travel back into it.
+  The pause is the point: someone is listening.
+
+    +1 (410) 775-5999
+    Speak with the MindPROS team.
+
+SHOT 3.3   MAIL KEY. Same angle, one key along                    4 sec
+  The envelope key presses. Its flap opens, a document slides up,
+  then slips back in and the flap seals. Light runs out from the
+  key along the row. The envelope never leaves the keyboard.
+
+    info@mind-pros.com
+    General inquiries and project discussions.
+
+SHOT 3.4   GOVERNMENT KEY. Lower angle, formal                    4 sec
+  The key presses. The building on it lifts apart into steps,
+  columns and roof, then locks back together. A document travels
+  in through a secure channel, which closes behind it.
+
+    Contract inquiry
+    Email the team about public-sector requirements.
+
+SHOT 3.5   TALENT KEY. Warm, eye level                            4 sec
+  One figure stands on the key, alone, as in Scene 01. The key
+  presses. Others rise around it and links of light join them.
+
+    hr@mind-pros.com
+    Career and talent network inquiries.
+
+SHOT 3.6   Pull back                                              2 sec
+  All four buttons together in their row above the number keys.
+  Each can be activated on its own.
+
+SHOT 3.7   Transition                                             2 sec
+  Pathways light beneath the switches. The four lights merge back
+  into one Signal and run toward the arrow keys.
+
+Sound
+  Each key has its own click. Third note.
+
+
+======================================================================
+SCENE 04 — THE NEED FINDS DIRECTION                              22 sec
+P09-C03 · Give the team enough to act
+======================================================================
+
+Story beat
+A conversation needs more than a hello. Four questions turn a need
+into something people can act on.
+
+Message
+Four important pieces of information help MindPros understand a
+visitor's requirements.
+
+                     ┌──────────────┐
+                     │      ↑       │
+                     │   OUTCOME    │
+                     └──────────────┘
+     ┌──────────────┐┌──────────────┐┌──────────────┐
+     │      ←       ││      ↓       ││      →       │
+     │  CAPABILITY  ││ CONSTRAINTS  ││    TIMING    │
+     └──────────────┘└──────────────┘└──────────────┘
+
+SHOT 4.1   Overhead                                               2 sec
+  Four arrow keys, seen from above like a compass. The Signal stops
+  at the center. For the first time, it doesn't know where to go.
+  Text: Give the team enough to act
+
+SHOT 4.2   UP — Business or mission outcome                       4 sec
+  The camera tilts up as the key rises. A small landscape unfolds:
+  a starting point, and far off, a flag. A path of light grows
+  toward it.
+  Question: What are you trying to achieve?
+
+SHOT 4.3   LEFT — Capability or role                              4 sec
+  The camera moves left. The key opens like a toolbox, full of
+  miniature professionals and tools. The right person and the
+  right tools find each other and move together.
+  Question: What expertise do you require?
+
+SHOT 4.4   RIGHT — Timing, location and engagement                4 sec
+  The camera swings right. A calendar unfolds. A clock turns above
+  it. A location marker drops in beside it, linking an office and
+  a remote workspace.
+  Question: When, where and how should the work happen?
+
+SHOT 4.5   DOWN — Constraints                                     4 sec
+  The camera sinks. A transparent enclosure closes around a small
+  technology system. Security locks, procurement documents and
+  technology boundaries click into place, one after another.
+  It should feel like protection, not a cage.
+  Question: What limitations must be considered?
+
+SHOT 4.6   Overhead, the four become one                          3 sec
+  All four keys press together, in one deep click.
+  Four streams of light meet under the keyboard and form a single
+  digital document. The Signal has a shape at last.
+
+    Tell us what you're working toward.
+    Use a guided email draft to share the essentials.
+    You can edit everything before sending.
+
+    Draft an inquiry →
+
+SHOT 4.7   Transition                                             1 sec
+  The document slides along the circuit board toward the Enter key.
+
+Sound
+  A tone from each direction, resolving on the shared click.
+  Fourth note.
+
+
+======================================================================
+SCENE 05 — THE VISITOR TAKES OVER                                10 sec
+P09-C04 · Tell us about your requirements                   then a hold
+======================================================================
+
+Story beat
+The story stops here, because the next line belongs to the visitor.
+
+Message
+The visitor can now prepare their own inquiry.
+
+SHOT 5.1   Slow approach                                          3 sec
+  The Enter key, the dark shape from the opening. The document
+  slips beneath it. Its outline lights for the first time.
+  Text: Tell us about your requirements
+
+SHOT 5.2   Exploded view                                          4 sec
+  The keycap separates into mechanical layers, hanging in the air.
+  A transparent digital document rises up between them.
+
+SHOT 5.3   Settle                                                 3 sec
+  The document opens out into the contact form. The camera stops
+  completely. The music thins to the hum from Scene 00.
+
+HOLD       No time limit
+  Nothing moves unless the visitor does. The keyboard now answers
+  them, using images they have already met:
+
+    Enters full name       The lone figure from Scene 01 lights up
+                           as an identity profile
+    Enters email           The envelope from Scene 03 activates
+    Enters phone number    The waveform from Scene 03 appears
+    Selects service        A matching service symbol illuminates
+    Types message          Alphabet keys pulse softly, as in Scene 01
+
+  These responses stay small and at the edge of the frame.
+  The form always comes first.
+
+SHOT 5.4   The press (visitor prepares the inquiry)               3 sec
+  The layers close. The Enter key goes down.
+  It is the deepest, most satisfying sound in the film.
+  An envelope folds shut on the key and becomes its face, ready.
+
+  The envelope does not fly away. The site prepares an email draft;
+  the visitor still sends it. The picture must not say "sent".
+
+Build note
+  The form remains a React component, so typing works normally.
+  The final action prepares an email draft, as the site does today.
+
+
+======================================================================
+FINAL SCENE — THE KEYBOARD WAKES                                 12 sec
+The completed connection
+======================================================================
+
+Story beat
+It began with one key in the dark. Now everything is lit.
+
+SHOT 6.1   Rise                                                   3 sec
+  The camera lifts straight up from the Enter key.
+
+SHOT 6.2   The journey, remembered                                5 sec
+  The five areas light in order, one note each:
+
+    Alphabet keys          Human intention
+    Globe key              Global presence
+    Four function keys     Communication channels
+    Four arrow keys        Inquiry guidance
+    Enter key              Prepare message
+
+  The trail of light between them forms one unbroken line.
+
+SHOT 6.3   Return to Phase 00                                     4 sec
+  The full workstation, complete and glowing. The same framing as
+  Shot 0.3, but nothing is dark now. Hold.
+
+On screen
+  [NEW] Your move.                       (visitor scrolled past the form)
+  [NEW] Your message is ready to send.   (visitor prepared a draft)
+
+Two endings
+  Draft prepared    All five areas light, including Enter.
+  Scrolled past     Four areas light. The Enter key pulses gently,
+                    still waiting, and links back to the form.
+
+Sound
+  Five notes become one chord. A last click. Silence.
+
+
+======================================================================
+PRODUCTION NOTES
+======================================================================
+
+Entering out of order
+  When a visitor clicks straight to an area, the Signal travels there
+  first (about 1 second), then the scene plays from its first shot.
+  Every scene must make sense alone.
+
+Reading and access
+  Phone number, email addresses and all copy are real page text and
+  links, not part of the 3D image.
+  With reduced motion turned on, each scene shows its final frame as
+  a still, with full text.
+  A "Skip to form" link is available from Scene 00 onward.
+
+Assets
+  P09-C01   Animated letters, miniature professionals, neural network,
+            infrastructure city
+  P09-C05   Globe key with collar, Earth, five miniature offices
+  P09-C02   Four custom keys: phone, envelope, government building,
+            human figures
+  P09-C03   Destination landscape, professionals, calendar, clock,
+            location marker, security enclosure
+  P09-C04   Layered Enter key, digital document, communication symbols
+  All       The Signal: light, trail and glow (new)
+
+Reuse
+  One set of human figures serves Scenes 01, 03, 04 and 05.
+  One document-and-envelope model serves Scenes 03, 04 and 05.
+  The repetition is deliberate: it is how the form feels familiar.
+
+If the build has to be cut down
+  Protect these five moments first:
+    0.1   The first key press in the dark
+    1.3 to 1.6   One person becoming a city
+    2.2   Pressing the globe key
+    4.6   Four keys pressing as one
+    5.4   The visitor pressing Enter

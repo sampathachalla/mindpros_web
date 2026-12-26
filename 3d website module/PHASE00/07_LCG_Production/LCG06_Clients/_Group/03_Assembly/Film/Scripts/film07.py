@@ -213,11 +213,11 @@ def build():
         tiles.append({"sector": name, "i": i, "n": n, "e": e})
     own = {o for q in tiles for o in (q["e"], *q["e"].children_recursive)}
     away([o for o in bpy.data.objects if o.type in ("MESH", "CURVE", "LIGHT") and o not in own], lambda t: t > 33.4)
-    column()
-    swarm()
-    sign(SIGN, 1.3)
-    sign(182, 1., True)
-    if A[1] != "map":
+    if A[1] != "map":                                                 # logo places need only the tiles and the camera
+        column()
+        swarm()
+        sign(SIGN, 1.3)
+        sign(182, 1., True)
         figures()
         stations()
     X.dust((-1300, 1500, -500, 1500, 90, 700), 300)
@@ -661,7 +661,7 @@ def views():
     V = [("Intro", (0, -1080, SIGN + 20), (0, 210, SIGN - 25), 27, 5.6, (0, 200, SIGN), -.15),
          ("Years", (-40, -1010, FIG + 60), (0, 210, FIG), 27, 6, (0, 60, FIG), -.15),
          ("Enterprises", (50, -1030, FIG - 20), (0, 210, FIG), 27, 6, (0, 60, FIG), -.15),
-         ("Organizations", (-20, -1140, FIG + 40), (0, 210, FIG), 27, 6, (0, 60, FIG), -.15),
+         ("Organizations", (-20, -1240, FIG + 40), (0, 210, FIG), 27, 6, (0, 60, FIG), -.13),
          ("Figures", (0, -1560, FIG + 20), (0, 210, FIG - 30), 27, 8, (0, 60, FIG), 0),
          ("Public", (0, -1130, P["Public"] + 90), (0, 20, P["Public"] - 5), 27, 7, (0, -10, P["Public"]), -.15),
          ("Regulated", (-40, -1120, P["Regulated"] + 190), (0, 20, P["Regulated"] + 40), 27, 7, (0, -40, P["Regulated"] + 60), -.15),
@@ -771,11 +771,6 @@ K.setup(*map(int, A[2:5]))
 X.bloom()
 S.cycles.transparent_max_bounces = 24
 S.render.use_persistent_data = True
-for o in list(bpy.data.objects):                                      # a mesh with two users stays an instance: moving it costs no new geometry
-    if o.type in ("MESH", "CURVE") and o.data.users == 1 and not o.modifiers and not getattr(o.data, "shape_keys", None):
-        q = bpy.data.objects.new("twin", o.data)
-        q.location, q.scale = (0, 0, -90), (1e-4,) * 3
-        S.collection.objects.link(q)
 OUT = Path(A[0])
 OUT.mkdir(parents=True, exist_ok=True)
 for n in range(COUNT) if A[1] == "all" else [round(float(v) * FPS) for v in A[1].split(",")]:

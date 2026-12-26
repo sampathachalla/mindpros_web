@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LCG07 The World Within</title>
+<meta name="claude:search" content="A scroll-driven 3D story for a government technology services page. The camera flies through a monitor into a glowing city, opens a Texas contract, passes through a rising colonnade to four company credentials, then watches a project get built on the one empty plot. Scroll to move through it, or press Play.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#eef4ff;--mute:#b4c5e4;--gold:#ffc56b;--sky:#93bcff}
+*{box-sizing:border-box;min-width:0}html{background:#03050b}
+body{margin:0;background:#03050b;color:var(--ink);font:400 17px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#track{height:2400vh}#stage{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(78deg,rgba(2,4,10,.92),rgba(2,4,10,.62) 32%,rgba(2,4,10,0) 56%);opacity:0}
+header{background:linear-gradient(rgba(2,4,10,.6),rgba(2,4,10,0));position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(18px,4.2vw,80px);z-index:3}
+header b{font-weight:600;font-size:17px}header a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0;border-bottom:1px solid rgba(255,197,107,.7);white-space:nowrap}
+.c{position:absolute;left:clamp(18px,4.2vw,80px);bottom:clamp(96px,15vh,170px);width:min(720px,88vw);opacity:0;visibility:hidden;text-shadow:0 1px 24px rgba(2,4,10,.7)}
+.c h1,.c h2{margin:0;font-weight:500;font-size:clamp(32px,3.55vw,68px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.c p{margin:16px 0 0;font-size:clamp(16px,1.15vw,22px);color:var(--mute);max-width:30em}.c p.k{margin:0 0 12px;color:var(--gold);font-weight:500}
+.c.mid{left:0;right:0;width:auto;text-align:center;bottom:auto;top:clamp(84px,10vh,120px)}.mid p{margin-inline:auto}
+.c em{font-style:normal;color:var(--sky)}.c h1,.c h2{font-weight:700}.c h2{font-size:clamp(30px,3.3vw,64px)}
+.c p.k{color:var(--sky);font-weight:700;font-size:clamp(12px,.86vw,17px);letter-spacing:.13em;text-transform:uppercase}
+.go a{color:inherit;text-decoration:none}.wide{width:min(46vw,900px)}.c p.go{color:var(--ink);font-weight:600;display:inline-block;border-bottom:1px solid var(--sky);padding-bottom:8px;margin-top:24px}
+.step{padding-left:clamp(58px,6vw,116px);width:min(48vw,860px)}.step b{position:absolute;left:0;top:-.12em;font-weight:700;font-size:clamp(38px,3.9vw,76px);line-height:1;color:var(--gold)}
+.panel{left:auto;right:clamp(18px,4.2vw,80px);bottom:auto;top:50%;width:min(52vw,1000px);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:.8fr 1.2fr;text-shadow:none;background:rgba(9,18,40,.90);box-shadow:0 0 0 1px rgba(147,188,255,.28),0 30px 90px rgba(0,0,0,.55);transform-origin:50% 50%}
+.panel>div{padding:clamp(20px,2.2vw,42px)}.panel>div:first-child{background:linear-gradient(150deg,#13234a,#27447f)}
+.panel h2{font-size:clamp(24px,1.95vw,38px);white-space:nowrap}.panel h3{margin:0;font-weight:600;font-size:clamp(19px,1.65vw,32px);line-height:1.2;letter-spacing:-.01em}.panel p{font-size:clamp(14px,1.16vw,22.5px);margin-top:14px}.panel p.k{font-size:clamp(11px,.7vw,13.5px);margin:0 0 clamp(18px,4vw,76px)}.panel p.s{color:var(--ink)}
+.panel p.ok{color:#c5dcff}.panel p.ok::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--sky);margin-right:.6em}
+.panel a{display:inline-block;margin-top:22px;padding:12px 20px;border-radius:7px;background:#3d72de;color:#fff;text-decoration:none;font-weight:600;font-size:clamp(14px,1vw,19px)}
+.c.mid p,.c.mid p.k{margin-left:auto;margin-right:auto;max-width:none}.end{width:min(27vw,520px)}.c.mid h2{font-size:clamp(28px,2.9vw,56px)}
+.l{position:absolute;transform:translate(-50%,0);text-align:center;opacity:0;width:min(20.5vw,390px);text-shadow:0 0 14px #02040a,0 0 5px #02040a}
+.l h3{margin:0;font-weight:500;font-size:clamp(14px,1.05vw,20px);color:var(--mute)}.l strong{display:block;font-weight:700;font-size:clamp(17px,1.42vw,27px);line-height:1.2;margin-top:4px}.l p{margin:6px 0 10px;font-size:clamp(13px,.92vw,17.5px);line-height:1.4;color:var(--mute)}
+.l i{font-style:normal;font-weight:600;font-size:clamp(12px,.78vw,15px);padding:4px 12px;border-radius:20px;background:rgba(255,197,107,.16);color:#ffd999;text-shadow:none}.l i.v{background:rgba(147,188,255,.22);color:#cfe1ff}
+#shade2{position:absolute;inset:0;opacity:0;background:linear-gradient(rgba(2,4,10,.72),rgba(2,4,10,0) 38%,rgba(2,4,10,0) 52%,rgba(2,4,10,.86) 78%)}
+footer{background:linear-gradient(0deg,rgba(2,4,10,.85),rgba(2,4,10,0));padding-top:40px!important;position:absolute;inset:auto 0 0;z-index:3;display:flex;align-items:center;gap:18px;padding:0 clamp(18px,4.2vw,80px) 20px}
+button{font:500 15px Inter,Arial,sans-serif;color:#0a0f1c;background:var(--ink);border:0;border-radius:6px;height:44px;padding:0 18px;min-width:84px;cursor:pointer}
+nav{display:flex;flex:1;gap:4px}nav a{flex:1;color:var(--mute);text-decoration:none;font-size:13px;padding:14px 0 8px;position:relative}nav a::before{content:"";position:absolute;inset:8px 0 auto;height:2px;background:rgba(180,197,228,.28)}
+nav a i{position:absolute;left:0;top:8px;height:2px;background:var(--gold);width:100%;transform-origin:0 0;transform:scaleX(0)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:760px){.c,.wide,.step,.end{width:88vw}.c.panel{grid-template-columns:1fr;width:auto;left:16px;right:16px;top:auto;bottom:84px;background:rgba(9,18,40,.94)}.panel>div{padding:16px 18px}.panel p.k{margin-bottom:8px}.panel p{margin-top:8px}.panel a{margin-top:12px}.l{width:86vw;left:50%!important;top:auto!important;bottom:104px}nav a{font-size:0}header b span{display:none}.c{bottom:92px}#shade{background:linear-gradient(0deg,rgba(2,4,10,.9),rgba(2,4,10,0) 62%)}}
+.film header a,.film footer{display:none}.film .c:not(.mid):not(.panel){bottom:110px}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--mute)}
+</style></head><body>
+<div id="track"></div>
+<div id="stage"><canvas id="gl" aria-label="3D animation of a digital government district inside a monitor"></canvas><div id="shade"></div><div id="msg">Loading the scene</div>
+<header><b>MindPROS <span>Government</span></b><a href="https://dir.texas.gov/contracts/dir-cpo-5652" target="_blank" rel="noopener">View contract DIR-CPO-5652</a></header>
+<div id="shade2"></div>
+<section class="c" data-a="0.5" data-b="3.3"><h1>Government<br><em>Technology Services</em></h1></section>
+<section class="c wide" data-a="9.3" data-b="17.3"><p class="k">Government technology services</p><h2>Mission delivery with a <em>procurement path.</em></h2><p>MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management.</p><p class="go"><a href="#" id="go">Explore our contract <span aria-hidden="true">&darr;</span></a></p></section>
+<section class="c" data-a="22.2" data-b="26.3"><p class="k">Featured contract</p><h2>Texas DIR / <em>ITSAC</em></h2><p>An established route to IT talent.</p></section>
+<section class="c panel" data-a="27.6" data-b="36.2"><div><p class="k">Texas Department of Information Resources</p><h2>DIR-CPO-5652</h2><p class="s">Information Technology Staff Augmentation</p><p class="ok">Active on official DIR listing</p></div>
+<div><h3>Contract-backed staffing for public-sector needs.</h3><p>The State of Texas Department of Information Resources lists MindPROS, Inc. as an ITSAC vendor under contract DIR-CPO-5652.</p><p>The vehicle supports worker-based solicitations, requests for resumes, and statements of work, subject to the contract terms and customer requirements.</p><a href="https://dir.texas.gov/contracts/dir-cpo-5652" target="_blank" rel="noopener">View official contract</a></div></section>
+<section class="c mid" data-a="42.9" data-b="53"><p class="k">Company credentials</p><h2>Procurement details, <em>clearly identified.</em></h2><p>Published identifiers are separated from details awaiting owner approval.</p></section>
+<section class="c" data-a="54.4" data-b="59.6"><p class="k">From requirement to performance</p><h2>Structured for <em>public-sector accountability.</em></h2><p>Contracting officers and program leaders receive a clear view of scope, procurement path, accountable team, reporting cadence, and performance controls before work begins.</p></section>
+<section class="c step" data-a="59.8" data-b="63.7"><b>01</b><p class="k">Align</p><h2>Understand the requirement</h2><p>Clarify scope, environment, labor category, deliverables, security needs, and success measures.</p></section>
+<section class="c step" data-a="63.8" data-b="67.7"><b>02</b><p class="k">Respond</p><h2>Assemble the response</h2><p>Map qualified people and delivery plans to the solicitation or statement of work.</p></section>
+<section class="c step" data-a="67.8" data-b="71.7"><b>03</b><p class="k">Mobilize</p><h2>Launch with control</h2><p>Coordinate onboarding, reporting, risk, communication, and contract obligations.</p></section>
+<section class="c step" data-a="71.8" data-b="75.9"><b>04</b><p class="k">Manage</p><h2>Track performance</h2><p>Maintain delivery visibility, resolve issues early, and document outcomes.</p></section>
+<section class="c end" data-a="82.8" data-b="85.6"><h2>Mission delivery with a <em>procurement path.</em></h2></section>
+<div class="l"><h3>State contract</h3><strong>Texas DIR-CPO-5652</strong><p>Official Texas DIR ITSAC listing.</p><i class="v">Verified</i></div>
+<div class="l"><h3>GSA Schedule</h3><strong>47QTCA21D006N</strong><p>SIN 54151S. Supplied company reference.</p><i>Owner review</i></div>
+<div class="l"><h3>DUNS</h3><strong>080027467</strong><p>Company-provided identifier.</p><i>Owner review</i></div>
+<div class="l"><h3>Business classification</h3><strong>Minority-owned small business</strong><p>Company-provided description.</p><i>Owner review</i></div>
+<footer><button id="play">Play</button><nav id="nav"></nav></footer></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+const $=s=>document.querySelector(s),all=[...document.querySelectorAll('.c')],labs=[...document.querySelectorAll('.l')];
+window.FILM=location.hash==='#film';
+const cl=x=>Math.min(1,Math.max(0,x)),sm=x=>(x=cl(x),x*x*(3-2*x));
+try{
+ const{create,DUR}=await import('./scene.js');
+ let W=innerWidth,H=innerHeight;const q=()=>Math.min(devicePixelRatio||1,1.5,1920/W);const e=create($('#gl'),W,H,FILM?1:q());$('#msg').remove();
+ const S=[['Monitor',1.1],['District',7.6],['Contract',20.6],['Credentials',37],['Delivery',53.8],['Reveal',76]];
+ $('#nav').innerHTML=S.map(s=>`<a href="#" data-t="${s[1]}" aria-label="${s[0]}">${s[0]}<i></i></a>`).join('');const bars=[...document.querySelectorAll('nav i')];
+ const LT=[44,45.9,47.8,49.7];
+ const show=t=>{const p=e.render(t);let sh=0,s2=0;const phone=innerWidth<=760;for(const c of all){const a=+c.dataset.a,b=+c.dataset.b,i=sm((t-a)/.6),o=i*(1-sm((t-b+.45)/.45));c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';
+   if(c.classList.contains('panel')){const g=sm((t-a)/.9);c.style.transform=phone?`translateY(${(1-g)*24}px)`:`translateY(-50%) perspective(1600px) rotateY(${(1-g)*-38}deg) scale(${.45+.55*g})`}
+   else c.style.transform=`translateY(${(1-sm((t-a)/.9))*20}px)`;
+   if(c.classList.contains('mid'))s2=o;else if(!c.classList.contains('panel')||phone)sh=Math.max(sh,o)}
+  $('#shade').style.opacity=t<5||t>81?sh*.4:sh;$('#shade2').style.opacity=s2;
+  labs.forEach((l,i)=>{let o=sm((t-LT[i])/.7)*(1-sm((t-52.55)/.45));if(phone&&i<3)o*=1-sm((t-LT[i+1]+.4)/.4);l.style.opacity=o;l.style.visibility=o>.01?'visible':'hidden';if(p){l.style.left=p[i][0]*100+'%';l.style.top=p[i][1]*100+'%'}});
+  bars.forEach((b,i)=>b.style.transform=`scaleX(${cl((t-S[i][1])/((S[i+1]?.[1]??DUR)-S[i][1]))})`)};
+ if(FILM){document.documentElement.classList.add('film');await document.fonts.ready;window.show=show;window.ready=1}
+ else{
+  const track=$('#track'),room=()=>track.offsetHeight-innerHeight;const T0=1.1,at=()=>T0+scrollY/room()*(DUR-T0);let cur=T0,play=false,last=0,drawn=-1;
+  const goto=t=>scrollTo(0,(t-T0)/(DUR-T0)*room());
+  const set=p=>{play=p;$('#play').textContent=p?'Pause':'Play'};
+  $('#play').onclick=()=>{if(!play&&cur>DUR-.2){cur=T0;goto(T0)}set(!play)};
+  $('#nav').onclick=v=>{const a=v.target.closest('a');if(a){v.preventDefault();set(false);cur=+a.dataset.t+.01;goto(cur)}};
+  $('#go').onclick=v=>{v.preventDefault();set(false);cur=23;goto(cur)};
+  for(const n of['wheel','touchmove'])addEventListener(n,()=>set(false),{passive:true});
+  addEventListener('keydown',k=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(k.key))set(false)});
+  addEventListener('resize',()=>{W=innerWidth;H=innerHeight;e.size(W,H,q());drawn=-1});
+  const loop=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;if(play){cur+=dt;if(cur>=DUR){cur=DUR;set(false)}goto(cur)}else{const g=at();cur+=(g-cur)*(1-Math.exp(-dt*7));if(Math.abs(g-cur)<.002)cur=g}
+   if(Math.abs(cur-drawn)>.0005){show(cur);drawn=cur}requestAnimationFrame(loop)};
+  cur=at();requestAnimationFrame(loop)}
+}catch(x){console.error(x);const m=$('#msg');if(m)m.textContent='This animation needs WebGL. Open it in a current browser with hardware graphics on.'}
+</script></body></html>
