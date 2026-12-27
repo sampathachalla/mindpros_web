@@ -2,6 +2,8 @@
 Production guide • adapted to the project rules (2026-12-23)
 
 > **Rendered film (owner decision, 2026-12-25).** The five product showcase (P04-C02) is a Blender film, no longer live 3D: 198 pictures per product, 15 per second, from `07_Blender/Scripts/film05.py` (stories first, then the showroom, which shows them on its displays) and `render_film05.ps1`. The page plays it with `ProductFilm.jsx` on the shared `core/rendering/ScrollFilm.jsx`. Story, copy and product order are unchanged. Where this guide still says live 3D for P04-C02, this note wins. The live 3D files (`world/`) are kept but not loaded.
+>
+> **Drawn graphics replaced (owner decision, 2026-12-26).** The SVG art of the solution categories (P04-C03: `sol01`–`sol03`), the AI network and the four AI capabilities (P04-C05: `net`, `ai01`–`ai04`) is now eight short Blender films that follow the scroll, with parts built in Sculta. Production: `07_LCG_Production/LCG05_Products/_Group/03_Assembly/Film/Scripts/film05b.py` (parts: `make_parts.py`). Site: `cinematic/LCG05/_group/film_v001/`, played by `SectionFilm.jsx`. Where this file still says SVG for these scenes, the films apply.
 
 > **Source and adaptation.** This is the owner's LCG05 production guide, adapted so it agrees with `F:\mindpros\CLAUDE.md` and the documents in `01_Documentation`. The original PDF text is kept unchanged in `LCG05_source_2026-12-23.md`. Story, scenes, copy, palettes and the prompt texts are unchanged; what changed is where files go, the IDs used, the tools, Flow credit use, approvals and testing. Where the guide and the project rules disagreed, the project rules win, and the open choices are listed under "Owner decisions" below.
 

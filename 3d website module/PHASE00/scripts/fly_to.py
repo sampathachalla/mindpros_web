@@ -1,7 +1,8 @@
 """Phase 00: camera moves from CAM_MASTER to one desk item (click to zoom in).
 
 Played forward to zoom in and backward to zoom out. The .blend is never saved.
-Usage: blender -b <scene.blend> -P fly_to.py -- OUT_DIR WIDTH HEIGHT SAMPLES COUNT [items|all] [frame,frame,...] [cycles] [live]
+Usage: blender -b <scene.blend> -P fly_to.py -- OUT_DIR WIDTH HEIGHT SAMPLES COUNT [items|all] [frame,frame,...] [cycles] [live] [corners]
+corners (with live): only writes where the screens lie, no pictures.
 Writes OUT_DIR/<item>/frame_0001.webp to frame_<COUNT>.webp, plus OUT_DIR/anchors.json:
 each item's box on the CAM_MASTER picture (0 to 1, from the top left). Frame 0 would be
 the CAM_MASTER view itself, which push_in.py already renders. Existing frames are kept.
@@ -35,7 +36,8 @@ ITEMS = {
 a = sys.argv[sys.argv.index("--") + 1:]
 cycles = "cycles" in a  # high quality; EEVEE (quick, darker) without it
 live = "live" in a  # monitors dark for live website content, plus their corners per frame
-a = [v for v in a if v not in ("cycles", "live")]
+only_corners = "corners" in a
+a = [v for v in a if v not in ("cycles", "live", "corners")]
 out, w, h, samples, count = a[0], int(a[1]), int(a[2]), int(a[3]), int(a[4])
 names = list(ITEMS) if len(a) < 6 or a[5] == "all" else a[5].split(",")
 frames = [int(v) for v in a[6].split(",")] if len(a) > 6 else range(1, count + 1)
@@ -137,7 +139,7 @@ for name in names:
         pos = start.lerp(end, e)
         pose(pos, rot0.slerp(rot1, e), lens0 + (lens - lens0) * e, shift0 * (1 - e))
         quads[f] = live_screens.corners(s, cam) if live else None
-        if os.path.exists(path):
+        if only_corners or os.path.exists(path):
             continue
         cam.data.dof.focus_distance = max(0.05, (centre - pos).length)
         cam.data.dof.aperture_fstop = 22 * (fstop / 22) ** e

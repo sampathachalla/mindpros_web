@@ -52,6 +52,8 @@ The guide's six sections fit the registered components and transitions one to on
 - Each scene's last picture is the next scene's first picture (`JoinedSection`), and each `exit_state.json` is the next `entry_state.json`.
 - Pictures are spaced evenly in **scene** time. The manifest's `pace` list carries the holds: for story time `T`, the pair is `[(T-T0)/(T1-T0), (scene(T)-s0)/(s1-s0)]`, one pair every 0.5 s. This way an 8-second reading stop costs only a few pictures.
 
+> **Scene0000, the upright monitor on the desk (owner, 2026-12-26).** While the desk is in view the monitor plays the contract and the credentials in an endless round, as the main monitor plays the products: Texas builds itself, then the document, the building, the card and the people each turn into their light, 5 s each. Pictures: `Film/Scripts/scene0000.py` (world of `film07.py`, 300 pictures, 432 x 768), served from `_group/scene0000_v001/`. Page: `LCG07-Government/Scene0000.jsx`, words from the P05-C02 and P05-C03 content files. Unconfirmed credentials are left out for visitors. A click fades it to the city picture, with which the film starts.
+
 ### What happens
 
 1. **Monitor.** From the desk, the camera pushes into the left screen until its pixels show as three-part tiles in the picture's own blue, white and gold. It flies between enormous glowing pixel blocks and comes out above the city, in the same framing as the picture on the screen. The gold light sits at the exact centre, so we enter through it.

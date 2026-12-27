@@ -10,7 +10,7 @@ A signal enters the desk router. Inside, at microscopic scale, it wakes a landsc
 
 **Precedence.** Where this file and `F:\mindpros\CLAUDE.md` disagree, `CLAUDE.md` wins. Lines marked **proposal** are not from the owner.
 
-**Status, 2026-12-26.** The inside of the router (scenes 00 from 3.4 s, to 07 at 3.4 s) is built and animated, and was checked in grey Workbench previews only. **On the homepage since 2026-12-26** *(owner: keep the animation, no 3D models)*: these grey pictures, 1080 at 15 per second, played by scroll with live texts and logos. The desk parts of 00 and 07 and the film light are not built. No film picture is rendered. **Owner: do not start any LCG06 render until told to.** No checkpoint is approved.
+**Status, 2026-12-26.** The inside of the router (scenes 00 from 3.4 s, to 07 at 3.4 s) is built and animated, and was checked in grey Workbench previews only. **On the homepage since 2026-12-26** *(owner: keep the animation, no 3D models)*: these grey pictures, 1080 at 15 per second, played by scroll with live texts and logos. **The way in is built too** *(owner, 2026-12-26: open the router like the webcam)*: 3.6 s before these, 108 pictures at 30 per second, rendered in the real desk scene and one camera move with the click (section 9, row "The router opens"). The desk part of 07 and the film light are not built. No film picture is rendered. **Owner: do not start any LCG06 render until told to.** No checkpoint is approved.
 
 ## 1. How it is made
 
@@ -151,7 +151,7 @@ Times are seconds inside each scene. **Hold** means the story waits for the visi
 | 3–4 | Closer, through the outer casing, after the signal, onto the circuit board |
 | 4–6 | The scale changes: copper traces become huge pathways, capacitors rise like metal towers, antenna structures stretch across a vast landscape |
 
-- **Second start:** a click on the desk router begins at second 2, on the last picture of the site's router zoom (`phase00/v011/zoom/router`, frame 30).
+- **Second start:** a click on the desk router runs on into scene `LCG06-ENTER` as one camera move, without a stop.
 - **The port is on the back.** The signal is seen running along the cable and behind the router; the camera itself goes in through the casing at the front.
 - **Depends on LCG05:** the first two seconds need the final last view of the Products monitor.
 
@@ -358,6 +358,7 @@ Search the libraries first; make each shape once and place linked copies. New Sc
 | The animated set | `Film/Scripts/world06.py`; modes `land`, `look`, `movie`, `save` are explained at its top. `land` must run again after a change of the board or of a pathway |
 | Made by the script | `Film/World/land_v001.blend` (board), `parts_v001.blend` (cleaned parts, renewed by itself), `world_v001.blend` (everything with keyframes, to look at; changes belong in the script) |
 | Grey pictures on the homepage | `Film/Draft/v005/` (`world06.py film`), places in `Film/map_v005.json` (`world06.py map`); `python Film/Scripts/pack08.py` puts pictures, times and places into the site. Then restart `npm run dev` once |
+| The router opens (`LCG06-ENTER`, 3.6 s) | `PHASE00/scripts/router_open.py`, then `router_open_pack.py` (website repository, `3d website module`); pictures in the site's `LCG06/_group/enter_v002`. Run both again when the first picture of the inside (T = 3.4 in `world06.py`) changes. Parts, distances and times come from `Film/Scripts/enter06.py`, whose grey first version (`Film/Draft/enter_v001`) the site no longer uses |
 | Grey moving preview | `Film/Preview/LCG06_v005_grey.mp4` |
 | Times, holds, scenes | `Film/story_v005.json`, for Blender and React |
 | Places of receivers and figures | `Film/map_v005.json` |
@@ -377,7 +378,7 @@ Search the libraries first; make each shape once and place linked copies. New Sc
 
 - **Place on the site:** the Clients section (`section-5`, `/clients`), before Government. The menu keeps its own order.
 - One pinned stage. Scroll chooses the picture. Holds are extra scroll distance on one picture, never a locked page.
-- **From the desk:** the router opens the Clients section (`DeskZoom.jsx`), a direct cut until scene 00 exists.
+- **From the desk:** the router opens the Clients section (`DeskZoom.jsx`), through `LCG06-ENTER`: the parts slide apart, the camera goes through the gold ring onto the board. The first text comes once the camera is inside.
 
 | Action | Result |
 |---|---|

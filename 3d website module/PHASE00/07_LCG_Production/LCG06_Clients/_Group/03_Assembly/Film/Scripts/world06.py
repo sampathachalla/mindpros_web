@@ -5,6 +5,8 @@ blender -b --factory-startup --python-exit-code 3 -P world06.py -- movie OUT.mp4
 blender -b --factory-startup --python-exit-code 3 -P world06.py -- save OUT.blend             everything with keyframes, to open in Blender
 blender -b --factory-startup --python-exit-code 3 -P world06.py -- film OUTDIR FIRST LAST       grey WebP pictures for the homepage; picture i shows T = i / 15 + 3.4 (WEB0)
 blender -b --factory-startup --python-exit-code 3 -P world06.py -- map OUT.json                where the client panels, sector names and figures stand in every one of these pictures
+blender -b --factory-startup --python-exit-code 3 -P world06.py -- enter OUTDIR 0,12,.. [W H]        pictures of the router that opens (enter06.py); writes also OUTDIR/cams.json
+blender -b --factory-startup --python-exit-code 3 -P world06.py -- through OUTDIR 48,49,..         the set seen by the cameras of these pictures, for the melt in pack08.py
 Lengths in mm at set size, z = 0 top of the board, front = -Y, the way goes to +Y. The desk parts of scenes 00 and 07 are not here."""
 import json
 import math
@@ -896,6 +898,7 @@ def views():
         go(t)
         K.S.camera.data.shift_x = key(t, *shift)
     MOVES.append(pose)
+    return pose
 
 
 # ---------------------------------------------------------------- all together
@@ -1062,6 +1065,46 @@ if A[0] == "land":
     K.studio(floor=False)
     land()
     sys.exit(0)
+def pictures(out, frames, size, draw):
+    out.mkdir(parents=True, exist_ok=True)
+    preview(*size)
+    K.S.display.render_aa = "8"
+    im = K.S.render.image_settings
+    im.file_format, im.color_mode = "PNG", "RGB"
+    for f in frames:
+        K.S.render.filepath = str(out / f"{draw(f)}_{f:04d}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+if A[0] == "enter":
+    import enter06
+    K.studio(floor=False)
+    library()
+    here = sys.modules["__main__"]
+    here.set_camera = views()
+    go = enter06.build(here)
+    tones = {o: tuple(o.color) for o in bpy.data.objects}
+    out, cams = Path(A[1]), {}
+    size = tuple(map(int, A[3:5])) if len(A) > 4 else (1280, 720)
+    for f in range(round(enter06.LONG * enter06.FPS)):
+        c = go(f / enter06.FPS)
+        cams[f] = [*c.location, *c.rotation_euler, c.data.angle, c.data.shift_y]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "cams.json").write_text(json.dumps(cams))
+    keep = preview
+
+    def preview(w, h):
+        keep(w, h)
+        K.S.world.color = (.007, .008, .010)                          # past the wall: dark, not blue
+        for o, c in tones.items():
+            o.color = c
+
+    def draw(f):
+        go(f / enter06.FPS)
+        return "r"
+    pictures(out, [int(v) for v in A[2].split(",")], size, draw)
+    print("DONE", round(time.time() - T0), "s")
+    sys.exit(0)
 build()
 print("BUILT", len(bpy.data.objects), "objects", len(MOVES), "moves", round(time.time() - T0), "s", flush=True)
 if A[0] == "save":
@@ -1077,6 +1120,15 @@ elif A[0] == "look":
         K.S.render.filepath = str(out / f"t_{float(v):06.2f}.png")
         bpy.ops.render.render(write_still=True)
         print(f"LOOK {v} {time.time() - t:.1f}s", flush=True)
+elif A[0] == "through":
+    cams = json.loads((Path(A[1]) / "cams.json").read_text())
+    pose(WEB0)
+
+    def draw(f):
+        c, v = K.S.camera, cams[str(f)]
+        c.location, c.rotation_euler, c.data.angle, c.data.shift_y = v[0:3], v[3:6], v[6], v[7]
+        return "w"
+    pictures(Path(A[1]), [int(v) for v in A[2].split(",")], (1280, 720), draw)
 elif A[0] == "map":
     place_map(A[1])
 elif A[0] == "film":
