@@ -7,7 +7,7 @@ import AIProductCapabilities from './components/P04-C05-AIProductCapabilities'
 
 export default function LCG05Products() {
   return (
-    <div data-lcg-id="LCG05" style={{ background: '#071329' }}>
+    <div data-lcg-id="LCG05" style={{ background: 'var(--page-dark)' }}>
       <ProductsIntroduction />
       <SolutionCategories />
       <FiveProductShowcase />

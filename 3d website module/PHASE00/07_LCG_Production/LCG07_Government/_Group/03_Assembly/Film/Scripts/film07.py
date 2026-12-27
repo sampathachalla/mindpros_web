@@ -404,6 +404,7 @@ def point(rgb, pos, size=.4):
     return o
 
 
+SIGN = 1.2       # glow of the MindPROS sign; much more washes out its blue
 WATT = 9.        # the live version's lamp strength (candela) in Blender's watts, by eye
 
 
@@ -713,14 +714,15 @@ def build_city():
 
     def pose(T, t):
         end = t >= CUT["table"]
-        air = HAZE if t < 18 or end else BG
+        dusk = 1 if end else 1 - ss(17.1, 18.9, t)      # the water and its evening light fade out, never in one step
+        air = [mix(b, h, dusk) for b, h in zip(BG, HAZE)]
         for e in AIR:
             e.inputs[0].default_value = (*air, 1)
         in_city = t < 18 or end
-        S.world.node_tree.nodes["sheds"].outputs[0].default_value = 9 if in_city else 2
+        S.world.node_tree.nodes["sheds"].outputs[0].default_value = mix(2, 9, dusk)
         show(city, in_city)
-        show([water], in_city and not (end and t < 41.4))
-        water.data.materials[0].node_tree.nodes["solid"].outputs[0].default_value = ss(41.4, 43.2, t) if end else 1
+        show([water], dusk > .002 and not (end and t < 41.4))
+        water.data.materials[0].node_tree.nodes["solid"].outputs[0].default_value = ss(41.4, 43.2, t) if end else dusk
         water.data.materials[0].node_tree.nodes["FLOW"].inputs["Location"].default_value = (T * .1, T * .22, T * .12)
         wave, lit = (ss(40.2, 43.2, t) * 150, mix(.35, 1, ss(40.3, 43, t))) if end else (0, .95)
         set_light(windows, wave=wave, gain=4.2 * lit)
@@ -732,7 +734,7 @@ def build_city():
         for o in sign:
             place(o, (PX, .05 - gone * .6, PZ))
         for P in smats:
-            P.inputs["Emission Strength"].default_value = on * 5
+            P.inputs["Emission Strength"].default_value = on * SIGN
         power(sign_lamp, 26 * on if in_city else 0)
 
         # the gold light
@@ -1039,6 +1041,7 @@ def main():
         field = pixel_field(out / "light" / "wall_in.exr")
     K.setup(int(w), int(h), int(samples))
     S.cycles.transparent_max_bounces = 24
+    S.cycles.adaptive_threshold = 1.6 / int(samples)
     print(f"BUILT {what} in {time.time() - a:.0f} s, {len(todo)} pictures, {len(S.objects)} objects", flush=True)
     for i in todo:
         a = time.time()

@@ -6,25 +6,14 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import FrameCache from '../../core/loading/FrameCache'
 import FramePreloader from '../../core/loading/PreloadManager'
 import { frameCacheBudgetBytes } from '../../core/responsive/DeviceProfile'
-import { cappedDPR, fitRect } from '../../core/responsive/ViewportManager'
-import { clamp, clock, FORM_AT, ss, story } from './story/clock'
+import { cappedDPR } from '../../core/responsive/ViewportManager'
+import { clock, FORM_AT, story } from './story/clock'
 import FIELDS from './story/fields.json'
-import { CLIP, clipUrl, FIELD, fieldUrl, fps, frameUrl, SIZE, SKIP, skipUrl } from './story/film'
+import { CLIP, clipUrl, FIELD, fieldUrl, fps, frameUrl, MAP, OPENING, openingLight, placeOf, RING, ringUrl, SIZE, SKIP, skipUrl } from './story/film'
 import { form } from './story/form'
 import { film, setPicture } from './story/picture'
 
 const TOTAL = Math.round(story.dur * fps)
-const INSIDE = [[11.4, 24.3], [25.6, 38.3], [39.5, 52.4], [53.5, 60.4]] // phones: closer than the whole keyboard
-
-// Wide screens: the whole picture. Upright ones: a part of it, above the text.
-const placeOf = (box, phone, T) => {
-  if (!phone) return fitRect(box.width, box.height, SIZE.width, SIZE.height, { fit: 'cover', focal: { x: T > 54 && T < 60 ? 0 : 0.6, y: 0.6 } })
-  const near = Math.max(...INSIDE.map(([a, b]) => ss(a, a + 0.7, T) * (1 - ss(b - 0.4, b + 0.3, T))))
-  const width = box.width * (1.2 + 0.55 * near)
-  const height = (width * SIZE.height) / SIZE.width
-  const focus = T > 53 && T < 61 ? 0.3 : T > 12 && T < 23.5 ? 0.52 : 0.7
-  return { x: clamp(box.width / 2 - width * (0.5 + (focus - 0.5) * near), box.width - width, 0), y: Math.max(0, box.height * 0.27 - height / 2), width, height }
-}
 
 const load = (url) => {
   const image = new Image()
@@ -48,6 +37,8 @@ export default function Film({ phone, onReady }) {
     let dirty = true
     let shown = false
     let at = -1
+    let lit = null // how far the keys are lit in the opening, null outside it
+    let ring = 0 // how far the last ring on the map has run out, 0 to 1
     let way = 1
     let box = null
     let rect = null
@@ -152,7 +143,14 @@ export default function Film({ phone, onReady }) {
 
     const off = subscribeFrame((_, passed) => {
       const ms = Math.min(100, passed)
-      const exact = Math.min(TOTAL - 1, clock.T * fps)
+      // A hold stands on one whole picture: a mix of two would look double.
+      const hold = story.holds.find(([T]) => Math.abs(T - clock.T) < 0.01)
+      let exact = Math.min(TOTAL - 1, hold ? Math.round(hold[0] * fps) : clock.T * fps)
+      const light = exact > OPENING[0] && exact < OPENING[1] ? openingLight(clock.T) : null
+      if (light !== null) exact = OPENING[light < 1 ? 0 : 1]
+      if (light !== lit) dirty = true
+      lit = light
+      if (clock.T > 0 && clock.T < 12) want('opening', 2, (i) => frameUrl(OPENING[i]))
       const base = Math.floor(exact)
       if (exact !== at) {
         if (at >= 0) way = exact > at ? 1 : -1
@@ -162,13 +160,22 @@ export default function Film({ phone, onReady }) {
         place()
         if (shown && clock.T > 2) wantClips()
       }
+      if (Math.abs(clock.T - MAP) < 4) want('ring', RING, ringUrl)
+      const onMap = base === MAP * fps && extra.ring.every(isReady)
+      if (clock.T < MAP && !hold) ring = 0
+      else if (clock.T > MAP && !hold) ring = 1 // on the way back it is over already
+      else if (onMap && ring < 1) {
+        ring = Math.min(1, ring + (ms / 1000) * (fps / RING))
+        dirty = true
+      }
       if (clip && !clip.done) stepClip(ms)
       if (clock.T > 55 && clock.T < 59) stepAnswers(ms)
       if (!dirty && !clip) return
       dirty = false
       const near = cache.nearest(base)
+      const opening = lit !== null && !clip && extra.opening.every(isReady)
       // After a jump the old picture stays until the new one has arrived.
-      if (!clip && (near < 0 || Math.abs(near - base) > 24)) return
+      if (!clip && !opening && (near < 0 || Math.abs(near - base) > 24)) return
       ctx.fillStyle = '#010203'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (clip) {
@@ -177,9 +184,18 @@ export default function Film({ phone, onReady }) {
         return
       }
       const left = !form.drafted && clock.T > FORM_AT + 0.02 && base < SKIP[1] && extra.skip?.[Math.max(0, base - SKIP[0])]
-      if (isReady(left)) paint(left)
+      if (opening) {
+        paint(extra.opening[0])
+        if (lit > 0) paint(extra.opening[1], lit)
+      } else if (isReady(left)) paint(left)
       else {
         paint(cache.get(near).image)
+        if (onMap) {
+          const i = ring * RING - 1 // -1 is the film's own picture
+          const low = Math.floor(i)
+          if (low >= 0) paint(extra.ring[low])
+          if (i > low) paint(extra.ring[low + 1], i - low)
+        }
         if (near === base && cache.has(base + 1) && exact > base) paint(cache.get(base + 1).image, exact - base)
       }
       if (clock.T > 56.8 && clock.T < 57.4) {

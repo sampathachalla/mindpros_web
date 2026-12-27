@@ -1,0 +1,74 @@
+/* A rendered film inside a section: the still first, the moving picture over it.
+   Behind it a pool of the page's blue light, under it a floor line that draws out
+   from the middle as the film begins, and a faint reflection of the devices. */
+.film {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.film::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8% -4%;
+  background: radial-gradient(ellipse 55% 50% at 50% 62%, rgb(66 155 255 / 0.16), rgb(66 155 255 / 0.05) 55%, transparent 75%);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.film::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(125 211 252 / 0.55) 30%, rgb(207 228 255 / 0.8) 50%, rgb(125 211 252 / 0.55) 70%, transparent);
+  box-shadow: 0 0 18px 2px rgb(66 155 255 / 0.25);
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film[data-lit='true']::before {
+  opacity: 1;
+}
+
+.film[data-lit='true']::after {
+  transform: scaleX(1);
+}
+
+/* The devices, a little larger than the column, standing on the floor line. */
+.picture {
+  position: absolute;
+  inset: 0;
+  scale: var(--film-scale, 1.18);
+  /* The shadow floor of film_v004 darkens the whole picture a little: its edges run into the page. */
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 8%, #000 86%, transparent);
+  mask-composite: intersect;
+  -webkit-box-reflect: below -14% linear-gradient(transparent 82%, rgb(255 255 255 / 0.08));
+}
+
+.picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.moving {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.moving[data-ready='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film::before,
+  .film::after {
+    transition: none;
+  }
+}

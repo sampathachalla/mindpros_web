@@ -1,5 +1,6 @@
 """Site files of the LCG06 film: WebP pictures, logos, map.json (clients) and shots.json (places of the tiles in every picture) for React. Version 5, The World of Connectivity:
-grey pictures without film light, from world06.py (modes film and map). The page starts at second 3.4 of the story, where the inside begins.
+grey pictures without film light, from world06.py (modes film and map). The page starts with the way in, the desk router that opens (enter06.py, pack_enter06.py: 3.6 s, 54 pictures),
+and goes on at second 3.4 of the story, where the inside begins.
 python pack08.py            everything that is new; safe to run again"""
 import json
 import shutil
@@ -15,14 +16,16 @@ APP = Path(r"F:\3Dassetgenerator\mindpros_web\app")
 PUB, REACT = APP / "public/cinematic/LCG06", APP / "src/experiences/LCG06-Clients/story"
 W, H = 488, 292                                                       # a tile face in CSS pixels
 full = json.loads((FILM / "story_v005.json").read_text())
-START, END = 3.4, 75.4                                                # as WEB0 and WEB1 in world06.py
+ENTER, EMPTY = 3.6, 54                                                # seconds and pictures of the way in
+START, END = 3.4 - ENTER, 75.4                                                # as WEB0 and WEB1 in world06.py
 s, st = full["scenes"], full["stops"]
 web = lambda t: round(t - START, 2)
 story = {"fps": full["fps"], "dur": web(END), "stops": {k: web(v) for k, v in st.items()},
          "signal": {"Figures": web(s["02"][0]), "Delivery": web(s["03"][0]), "Industries": web(s["04"][0] + 1.6), **{k: web(s[k][0]) for k in ("Government", "Healthcare", "Financial Services", "Enterprise")}, "All": web(s["06"][0])},
-         "holds": {k: {"All": 120, "Government": 80, "Healthcare": 80, "Financial Services": 80, "Enterprise": 80}.get(k, 60) for k in st},
-         "scenes": {"P06-C01": [0, web(s["02"][0])], "P02-C03": [web(s["02"][0]), web(s["03"][0])], "P06-C03": [web(s["03"][0]), web(s["04"][0])], "P06-C02": [web(s["04"][0]), web(s["06"][0])], "P06-C04": [web(s["06"][0]), web(END)]}}
+         "holds": {k: {"Intro": 60, "All": 120, "Government": 80, "Healthcare": 80, "Financial Services": 80, "Enterprise": 80}.get(k, 90) for k in st},
+         "scenes": {"LCG06-ENTER": [0, ENTER], "P06-C01": [ENTER, web(s["02"][0])], "P02-C03": [web(s["02"][0]), web(s["03"][0])], "P06-C03": [web(s["03"][0]), web(s["04"][0])], "P06-C02": [web(s["04"][0]), web(s["06"][0])], "P06-C04": [web(s["06"][0]), web(END)]}}
 m = json.loads((FILM / "map_v005.json").read_text())
+m.update(shots=[[]] * EMPTY + m["shots"], signs=[None] * EMPTY + m["signs"], focus=[.5] * EMPTY + m["focus"])
 clients = json.loads((LOGO / "logos.json").read_text(encoding="utf-8"))["logos"]
 font = ImageFont.truetype(str(FILM / "Art/Inter-Bold.ttf"), 100)
 
@@ -61,11 +64,12 @@ REACT.mkdir(parents=True, exist_ok=True)
 (REACT / "map.json").write_text(json.dumps({"tiles": m["tiles"], "focus": m["focus"]}, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 (REACT / "shots.json").write_text(json.dumps({"signs": m["signs"], "shots": m["shots"]}, separators=(",", ":")), encoding="utf-8")
 (REACT / "story.json").write_text(json.dumps({k: story[k] for k in ("fps", "dur", "stops", "signal", "holds", "scenes")}, indent=2), encoding="utf-8")
-out = PUB / "_group/draft_v005"
+out, way = PUB / "_group/draft_v005", PUB / "_group/enter_v001"
 out.mkdir(parents=True, exist_ok=True)
+way.mkdir(exist_ok=True)
 
 
-def one(p):
+def one(p, out=out):
     q = out / f"{p.stem}.webp"
     if not (q.exists() and q.stat().st_mtime >= p.stat().st_mtime):
         shutil.copy2(p, q)
@@ -73,8 +77,10 @@ def one(p):
 
 with ThreadPoolExecutor(3) as pool:
     list(pool.map(one, [p for p in sorted((FILM / "Draft/v005").glob("f_*.webp")) if time.time() - p.stat().st_mtime > 3]))      # not one that is being written
+for p in sorted((FILM / "Draft/enter_v001").glob("f_*.webp")):
+    one(p, way)
 have = {int(p.stem[2:]) for p in out.glob("*.webp")}
-total = round(story["dur"] * story["fps"])
+total = round(story["dur"] * story["fps"]) - EMPTY
 print(len(have), "pictures of", total, "| missing", [i for i in range(total) if i not in have][:5], "|",
       round(sum(p.stat().st_size for p in out.glob("*.webp")) / 1e6, 1), "MB |", len(list(dst.iterdir())), "logos")
 print("smallest names:", sorted((round(t["size"] * tile_width(t) / W, 1), t["name"]) for t in m["tiles"])[:3])

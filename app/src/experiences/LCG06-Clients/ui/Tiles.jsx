@@ -1,7 +1,7 @@
-// LCG06 · the live logos and names on the client panels of the film. The film holds
+// LCG06 · the live logos on the client panels of the film. The film holds
 // only blank panels, so changing a logo never needs a new render. shots.json says
 // for every picture which tiles can be read, how clearly, and where they stand:
-// [tile, logo %, name %, upper left x y, upper right x y w, lower left x y w],
+// [tile, logo %, name % (not shown), upper left x y, upper right x y w, lower left x y w],
 // in ten-thousandths of the picture, x and y multiplied by the depth w.
 import { useEffect, useRef } from 'react'
 import { COLORS, labelOf, logoUrl, SECTORS, tiles } from '../story/film'
@@ -21,8 +21,9 @@ export default function Tiles() {
     let off = null
     let left = false
     const draw = (shots, signs, { index, x, y, width, height }) => {
+      if (!faces.current[0]) return // a jump has just taken the section off the page
       const open = new Set()
-      for (const [i, logo, name, ...at] of shots[index]) {
+      for (const [i, logo, , ...at] of shots[index]) {
         const [ax, ay, bx, by, bw, dx, dy, dw] = at.map((v) => v / 1e4)
         const o = [x + ax * width, y + ay * height]
         // One CSS pixel along an edge of the tile.
@@ -33,7 +34,6 @@ export default function Tiles() {
         el.style.transform = `matrix3d(${r[0]},${r[1]},0,${r[2]},${d[0]},${d[1]},0,${d[2]},0,0,1,0,${o[0]},${o[1]},0,1)`
         el.style.visibility = 'visible'
         el.firstElementChild.style.opacity = logo / 100
-        el.lastElementChild.style.opacity = name / 100
         open.add(i)
       }
       faces.current.forEach((el, i) => { if (!open.has(i)) el.style.visibility = 'hidden' })
@@ -62,10 +62,9 @@ export default function Tiles() {
 
   return (
     <div className={styles.tiles}>
-      {tiles.map(({ id, file, logo, lines, size }, i) => (
+      {tiles.map(({ id, name, file, logo }, i) => (
         <div key={id} ref={(el) => { faces.current[i] = el }} className={styles.face} style={{ width: W, height: H }}>
-          <img src={logoUrl(file)} width={logo[0]} height={logo[1]} alt="" decoding="async" />
-          <p style={{ fontSize: size }}>{lines.map((line) => <span key={line}>{line}</span>)}</p>
+          <img src={logoUrl(file)} width={logo[0]} height={logo[1]} alt={name} decoding="async" />
         </div>
       ))}
       {SECTORS.map((name) => <p key={name} ref={(el) => { names.current[name] = el }} className={styles.sign} style={{ color: COLORS[name] }}>{labelOf(name)}</p>)}

@@ -2,6 +2,7 @@
 Two passes. The stories come first; the showroom then shows them on its displays, so that the dive ends in the same picture.
   blender -b --factory-startup -P film05.py -- story K OUT all|24,60 W H SAMPLES
   blender -b --factory-startup -P film05.py -- room  K OUT all|0,30  W H SAMPLES
+  blender -b --factory-startup -P film05.py -- bare  K OUT all|60    W H SAMPLES   (the stories alone on a transparent background, for the page itself)
 K: product 0 to 4 (several: 0,1). Writes OUT/f_00000.png and, for stories, OUT/light/f_00000.exr (the light itself, for the displays).
 Finished pictures are kept. Approved files and version files are only read."""
 import math
@@ -228,7 +229,26 @@ def story_pose(k, t):
 STORY_WIDE, STORY_SHIFT = 4.5, -.145       # a little wider and to the right: the page's text stands on the left
 
 
-def build_story(k):
+HDRI = Path(r"F:\mindpros\04_Material_Library\08_HDRI\studio_small_09_2k.exr")   # Poly Haven, CC0
+
+
+def studio_reflections(w, k=.45, turn=110):
+    """A real photo studio around the parts, for what metal, glass and screens reflect. The background stays transparent."""
+    N, L = w.node_tree.nodes, w.node_tree.links
+    env, co, mp = N.new("ShaderNodeTexEnvironment"), N.new("ShaderNodeTexCoord"), N.new("ShaderNodeMapping")
+    env.image = bpy.data.images.load(str(HDRI), check_existing=True)
+    mp.inputs["Rotation"].default_value[2] = math.radians(turn)
+    L.new(co.outputs["Generated"], mp.inputs["Vector"]), L.new(mp.outputs[0], env.inputs["Vector"])
+    L.new(env.outputs["Color"], N["Background"].inputs["Color"])
+    N["Background"].inputs["Strength"].default_value = k
+
+
+BARE_HIDE = ("path_dim", "slot_trim", "slot_screws", "plan")     # tracks, trims and the floor plan on the table
+
+
+def build_story(k, bare=False):
+    """bare: the parts alone, for the page itself. No studio, no table: the table stays as a
+    holdout, so that what rises from under it still comes out of nothing; the background is transparent."""
     K.MATS.clear()
     bpy.ops.wm.open_mainfile(filepath=str(BLEND / f"P04C02_story_an0{k + 1}_v002.blend"))
     K.S = S = bpy.context.scene
@@ -242,12 +262,20 @@ def build_story(k):
     lens()
     A = hexa(PRODUCTS[k]["main"])
     soft = tuple(mix(1, c, .55) for c in A)
-    # The studio behind the table, out of focus.
-    wall = K.obj("wall", K.box_me(9000, 40, 4200, pbr("wall", (.014, .016, .021), .6, 0, .1, .2), 0), None, None, (0, 2500, -1200))
-    ribs = pbr("ribs", (.02, .022, .028), .45, .3, .1, .1)
-    for i in range(46):
-        K.obj("rib", K.box_me(70, 45, 4200, ribs, 4), None, None, ((i - 22.5) * 170, 2462, -1200))
-    wall.name = "story_wall"
+    if bare:
+        for o in S.objects:
+            if o.name == "story_table":
+                o.is_shadow_catcher = True      # shows only the shadows on it; hides what is under it
+            elif o.name.split(".")[0] in BARE_HIDE:
+                o.hide_render = True
+        studio_reflections(w)
+    else:
+        # The studio behind the table, out of focus.
+        wall = K.obj("wall", K.box_me(9000, 40, 4200, pbr("wall", (.014, .016, .021), .6, 0, .1, .2), 0), None, None, (0, 2500, -1200))
+        ribs = pbr("ribs", (.02, .022, .028), .45, .3, .1, .1)
+        for i in range(46):
+            K.obj("rib", K.box_me(70, 45, 4200, ribs, 4), None, None, ((i - 22.5) * 170, 2462, -1200))
+        wall.name = "story_wall"
     key = K.card((-1300, -1250, 1850), (0, 0, 60), (900, 700), 1, (1, .96, .9), "key")
     K.card((250, 1500, 1350), (0, 0, 80), (2400, 260), 34, (.75, .87, 1), "rim")
     K.card((1900, -300, 700), (0, 0, 100), (200, 1300), 24, (.8, .9, 1), "side")
@@ -466,14 +494,14 @@ def room_player(k, show, screens, small, src):
 
 
 # ---------------------------------------------------------------- pictures
-def save(out, name, light):
+def save(out, name, light, alpha=False):
     r = bpy.data.images["Render Result"]
     st = K.S.render.image_settings
     if light:
         (out / "light").mkdir(exist_ok=True)
         st.file_format, st.color_mode, st.color_depth, st.exr_codec = "OPEN_EXR", "RGB", "16", "DWAA"
         r.save_render(str(out / "light" / f"{name}.exr"), scene=K.S)
-    st.file_format, st.color_mode, st.color_depth, st.compression = "PNG", "RGB", "8", 20
+    st.file_format, st.color_mode, st.color_depth, st.compression = "PNG", "RGBA" if alpha else "RGB", "8", 20
     tmp = out / f"{name}.part.png"
     r.save_render(str(tmp), scene=K.S)
     tmp.replace(out / f"{name}.png")
@@ -486,24 +514,25 @@ def main():
     colours()
     for k in map(int, ks.split(",")):
         if times == "all":
-            want = range(N0, FULL1 + 1) if what == "story" else [*range(FULL0), *range(FULL1 + 1, PER)]
+            want = range(N0, FULL1 + 1) if what in ("story", "bare") else [*range(FULL0), *range(FULL1 + 1, PER)]
         else:
             want = [int(v) for v in times.split(",")]
         want = [n for n in want if not (out / f"f_{k * PER + n:05}.png").exists()]
         if not want:
             continue
         a = time.time()
-        pose = build_story(k) if what == "story" else room_player(k, *build_room([k]), out)
+        pose = build_story(k, what == "bare") if what in ("story", "bare") else room_player(k, *build_room([k]), out)
         K.setup(int(w), int(h), int(samples))
-        K.S.render.film_transparent = False
+        K.S.render.film_transparent = what == "bare"
         print(f"BUILT {what} {k} in {time.time() - a:.0f} s, {len(want)} pictures", flush=True)
         for n in want:
             a = time.time()
             pose(n)
             bpy.ops.render.render()
-            save(out, f"f_{k * PER + n:05}", what == "story")
+            save(out, f"f_{k * PER + n:05}", what == "story", what == "bare")
             print(f"PICTURE {k} {n} {time.time() - a:.1f} s", flush=True)
     print("DONE", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

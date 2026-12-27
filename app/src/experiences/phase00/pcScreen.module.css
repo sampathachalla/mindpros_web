@@ -1,0 +1,125 @@
+/* PHASE00 · The PC's own screen (PcScreen.jsx), in the pixels of the real panel:
+   682 x 2560. The colours are those the rendered pictures give the same text. */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0f131b;
+  color: #c0c6de;
+  font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
+.date,
+.caption {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.date {
+  top: 43px;
+  font-size: 38px;
+}
+
+.caption {
+  top: 1622px;
+  font-size: 42px;
+}
+
+.block {
+  position: absolute;
+  width: 206px;
+  height: 206px;
+  overflow: hidden;
+}
+
+.number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 14px;
+  font-size: 104px;
+  font-variant-numeric: tabular-nums;
+  animation: drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.label {
+  position: absolute;
+  inset: auto 0 16px;
+  color: #a9c6e6;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+}
+
+.label[data-corner] {
+  right: 14px;
+  text-align: right;
+  letter-spacing: 0;
+}
+
+/* Covers the film's temperature card (same place, same colour) with the company figures. */
+.figures {
+  position: absolute;
+  left: 29px;
+  top: 1736px;
+  width: 624px;
+  height: 381px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  border-radius: 18px;
+  background: #0f172b;
+}
+
+.stat {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.figure {
+  color: #e6ecff;
+  font-size: 112px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.statCaption {
+  max-width: 260px;
+  color: #a9c6e6;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+/* Hides the film's page dots and icon bar at the foot of the screen; the streaks fade out. */
+.foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2190px;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgb(17 18 25 / 0) 0, #111219 70px);
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-34px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number { animation: none; }
+}

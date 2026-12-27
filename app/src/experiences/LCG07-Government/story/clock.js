@@ -9,7 +9,7 @@ import { getScrollState } from '../../../core/scrolling/ScrollManager'
 import story from './story.json'
 
 export { story }
-export const VH_PER_SECOND = 26 // scroll length: share of the screen height per story second
+export const VH_PER_SECOND = 40 // scroll length: share of the screen height per story second
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const ss = (a, b, x) => {
@@ -58,6 +58,28 @@ export const CUT = { pixels: 5.55, city: 6.8, table: 29.8, desk: 44.3 }
 
 export const SCENES = Object.entries(story.scenes).map(([id, [from, to]]) => ({ id, from, to }))
 
+// [story time, scroll length in vh]: the world waits on one picture while a
+// short text is read: contract, credentials, delivery, its four steps, ending.
+const HOLDS = [[24, 60], [28.6, 0], [36.2, 0], [45.2, 75], [47.1, 75], [49, 75], [51.8, 70], [57.6, 60], [62.2, 70], [66.2, 70], [70.2, 70], [74.3, 70], [84, 60]]
+// The camera stands almost still beside the chip here, the contract has been read already: a short way for these seconds.
+const QUICK = { from: 28.6, vhPerSecond: 5 }
+// [story time, scroll length in vh from the start], straight lines in between.
+const MARKS = [[0, 0]]
+for (const [T, hold] of [...HOLDS, [story.dur, 0]]) {
+  const [from, length] = MARKS.at(-1)
+  const here = length + (T - from) * (from === QUICK.from ? QUICK.vhPerSecond : VH_PER_SECOND)
+  MARKS.push([T, here])
+  if (hold) MARKS.push([T, here + hold])
+}
+const lookUp = (v, a, b) => {
+  const i = MARKS.findIndex((m, n) => n > 0 && m[a] >= v)
+  const [p, q] = [MARKS.at(i < 0 ? -2 : i - 1), MARKS.at(i)]
+  return q[a] === p[a] ? q[b] : mix(p[b], q[b], clamp((v - p[a]) / (q[a] - p[a])))
+}
+export const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
+export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
+export const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
+
 // The one source of truth. T follows the scroll with a little weight.
 export const clock = { T: 0, t: 0 }
 const listeners = new Set()
@@ -66,9 +88,9 @@ let off = null
 
 function target() {
   let T = 0
-  for (const { id, from, to } of SCENES) {
-    const { progress } = getScrollState(id)
-    if (progress > 0) T = mix(from, to, progress)
+  for (const scene of SCENES) {
+    const { progress } = getScrollState(scene.id)
+    if (progress > 0) T = timeAt(scene, progress)
   }
   return T
 }
@@ -106,7 +128,7 @@ export function onStory(fn) {
 export function goTo(T, options) {
   const scene = SCENES.find((s) => T <= s.to) ?? SCENES.at(-1)
   const trigger = getGSAP().ScrollTrigger.getById(`scene:${scene.id}`)
-  if (trigger) scrollToY(mix(trigger.start, trigger.end, clamp((T - scene.from) / (scene.to - scene.from))), options)
+  if (trigger) scrollToY(mix(trigger.start, trigger.end, clamp((lengthTo(T) - lengthTo(scene.from)) / sceneLength(scene))), options)
 }
 
 // The guide's seeded generator: same seed, same layout.

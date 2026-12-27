@@ -14,6 +14,7 @@ import { closeDetails, openDetails } from './animation.gsap'
 import { content } from './content'
 import { sceneConfig } from './scene.config'
 import styles from './styles.module.css'
+import Arrow from '../../../../components/Arrow'
 
 const showCopy = content.approved || import.meta.env.DEV
 
@@ -37,8 +38,8 @@ export default function DetailsPanel() {
   useLayoutEffect(() => {
     if (!open || !stageEl || !panelRef.current) return undefined
     const { gsap } = getGSAP()
-    // In the 3D world the story is a hidden texture source: nothing to shrink.
-    const art = stageEl.querySelector('[data-world-host]') ? null : stageEl.querySelector('svg')
+    // The product film (its host fills the stage) moves aside for the longer text.
+    const art = stageEl.querySelector('[data-world-host]') ?? stageEl.querySelector('svg')
     returnY.current = window.scrollY
     const tl = openDetails({ gsap, art, stage: stageEl, panel: panelRef.current, reducedMotion })
     headingRef.current?.focus({ preventScroll: true })
@@ -63,9 +64,8 @@ export default function DetailsPanel() {
   return (
     <section id={sceneConfig.panelId} ref={panelRef} className={styles.panel} aria-labelledby="p04-c04-name" data-lenis-prevent>
       <button type="button" className={styles.close} onClick={close}>
-        {content.close} <span aria-hidden="true">×</span>
+        {content.close} <Arrow to="close" />
       </button>
-      {!content.approved && <p className={styles.draft}>Draft copy · not approved for visitors</p>}
       <p className={styles.code} data-line>{product.code}</p>
       <h3 id="p04-c04-name" ref={headingRef} tabIndex={-1} className={styles.name} data-line>{product.name}</h3>
       <p className={styles.tagline} data-line>{product.tagline}</p>
@@ -77,7 +77,7 @@ export default function DetailsPanel() {
       ))}
       <div className={styles.actions} data-line>
         <button type="button" className={styles.primary} onClick={() => requestWalkthrough(product)}>
-          {content.walkthrough} <span aria-hidden="true">→</span>
+          {content.walkthrough} <Arrow />
         </button>
       </div>
     </section>

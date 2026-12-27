@@ -52,6 +52,8 @@ The guide's six sections fit the registered components and transitions one to on
 - Each scene's last picture is the next scene's first picture (`JoinedSection`), and each `exit_state.json` is the next `entry_state.json`.
 - Pictures are spaced evenly in **scene** time. The manifest's `pace` list carries the holds: for story time `T`, the pair is `[(T-T0)/(T1-T0), (scene(T)-s0)/(s1-s0)]`, one pair every 0.5 s. This way an 8-second reading stop costs only a few pictures.
 
+> **Scene0000, the upright monitor on the desk (owner, 2026-12-26).** While the desk is in view the monitor plays the contract and the credentials in an endless round, as the main monitor plays the products: Texas builds itself, then the document, the building, the card and the people each turn into their light, 5 s each. Pictures: `Film/Scripts/scene0000.py` (world of `film07.py`, 300 pictures, 432 x 768), served from `_group/scene0000_v001/`. Page: `LCG07-Government/Scene0000.jsx`, words from the P05-C02 and P05-C03 content files. Unconfirmed credentials are left out for visitors. A click fades it to the city picture, with which the film starts.
+
 ### What happens
 
 1. **Monitor.** From the desk, the camera pushes into the left screen until its pixels show as three-part tiles in the picture's own blue, white and gold. It flies between enormous glowing pixel blocks and comes out above the city, in the same framing as the picture on the screen. The gold light sits at the exact centre, so we enter through it.
@@ -185,7 +187,7 @@ Use word for word. Times are story seconds. *Italic* marks the light blue highli
 | Time | Scene | Text |
 |---|---|---|
 | 0.5 to 3.3 | Monitor | Government *Technology Services* |
-| 9.3 to 17.3 | P05-C01 | **Government technology services** / Mission delivery with a *procurement path.* / MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management. / Link: Explore our contract ↓ (goes to 23 s) |
+| 9.3 to 17.3 | P05-C01 | **Government technology services** / Mission delivery with a *procurement path.* / MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management. (The link "Explore our contract" was removed by the owner, 2026-12-26.) |
 | 22.2 to 26.3 | P05-C02 | **Featured contract** / Texas DIR / *ITSAC* / An established route to IT talent. |
 | 27.6 to 36.2 | P05-C02 panel, left | **Texas Department of Information Resources** / DIR-CPO-5652 / Information Technology Staff Augmentation / Active on official DIR listing |
 | 27.6 to 36.2 | P05-C02 panel, right | Contract-backed staffing for public-sector needs. / The State of Texas Department of Information Resources lists MindPROS, Inc. as an ITSAC vendor under contract DIR-CPO-5652. / The vehicle supports worker-based solicitations, requests for resumes, and statements of work, subject to the contract terms and customer requirements. / Button: View official contract |

@@ -16,6 +16,6 @@ export const transitions = {
 // the request with the return context, for the P11 branch to pick up later.
 export function exploreAIUseCase() {
   window.dispatchEvent(new CustomEvent('mindpros:ai-use-case', {
-    detail: { linkId: 'P04-C05-I01', from: 'P04-C05', transitionId: 'TR_P04-C05_to_P11', returnScrollY: window.scrollY },
+    detail: { linkId: 'P04-C05-I01', from: 'P04-C05', transitionId: 'TR_P04-C05_to_P11' },
   }))
 }

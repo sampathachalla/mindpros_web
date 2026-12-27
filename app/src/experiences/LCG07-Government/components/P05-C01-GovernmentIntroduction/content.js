@@ -5,5 +5,4 @@ export const content = {
   eyebrow: 'Government technology services',
   headline: ['Mission delivery with a ', 'procurement path.'],
   body: 'MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management.',
-  action: { label: 'Explore our contract', to: 23 },
 }

@@ -4,7 +4,7 @@
 .root {
   position: relative;
   width: 100%;
-  background: #060d1c;
+  background: var(--page-dark);
 }
 
 .stage {
@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(3rem, 10vh, 7rem);
+  gap: clamp(2rem, 5vh, 7rem); /* the index ends above the section buttons in the corners */
 }
 
 /* Fine column lines, far behind everything (data-speed in Scene.jsx). */
@@ -36,8 +36,8 @@
   position: relative;
 }
 
-.draft {
-  margin-top: 1rem;
+.copy h2 {
+  margin-top: clamp(1.5rem, 4vh, 5rem);
 }
 
 .split {
@@ -65,7 +65,7 @@
   padding: 1.25rem 1.25rem 0.5rem 0;
   border: 0;
   background: none;
-  color: #e9eef8;
+  color: var(--text-strong);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -95,15 +95,15 @@
 }
 
 .code {
-  color: #8d9bb6;
-  font-size: 0.75rem;
+  color: var(--text-quiet);
+  font-size: var(--type-label);
   font-variant-numeric: tabular-nums;
 }
 
 .name {
   font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-  font-weight: 500;
+  font-size: var(--type-block);
+  font-weight: 600;
   letter-spacing: -0.02em;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -114,8 +114,8 @@
 }
 
 .tagline {
-  color: #8d9bb6;
-  font-size: 0.875rem;
+  color: var(--text-body);
+  font-size: var(--type-ui);
   line-height: 1.4;
 }
 

@@ -6,6 +6,7 @@ import { useDeviceProfile } from '../../../../hooks/cinematic/useCinematic'
 import Cue from '../../ui/Cue'
 import text from '../../ui/text.module.css'
 import { credentials, intro } from './content'
+import Icon from './Icon'
 import { labels } from './labels'
 import styles from './styles.module.css'
 
@@ -21,8 +22,9 @@ export function Overlay() {
         <h2 className={text.headline}>{intro.headline[0]}<em>{intro.headline[1]}</em></h2>
         <p className={text.body}>{intro.body}</p>
       </Cue>
-      {credentials.map(({ title, value, note, tag, confirmed, checked }, i) => (confirmed || SHOW_UNCONFIRMED) && (
+      {credentials.map(({ object, title, value, note, tag, confirmed, checked }, i) => (confirmed || SHOW_UNCONFIRMED) && (
         <Cue key={title} ref={labels[i]} place="label" from={story.ht[i]} to={mobile && i < 3 ? story.ht[i + 1] : intro.to}>
+          <Icon name={object} className={styles.icon} />
           <h3 className={styles.title}>{title}</h3>
           <strong className={styles.value}>{value}</strong>
           <p className={styles.note}>{note}</p>

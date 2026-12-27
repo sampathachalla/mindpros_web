@@ -2,7 +2,7 @@
 .root {
   position: relative;
   background: #020304;
-  color: #f4f7fb;
+  color: var(--text-strong);
 }
 
 .stage {
@@ -57,5 +57,5 @@
   gap: 4rem;
   padding: 6rem 6%;
   background: #020304;
-  color: #f4f7fb;
+  color: var(--text-strong);
 }

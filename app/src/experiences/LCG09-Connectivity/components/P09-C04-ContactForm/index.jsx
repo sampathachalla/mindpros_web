@@ -9,6 +9,7 @@ import { StillContext } from '../../ui/still'
 import text from '../../ui/text.module.css'
 import { draftLink, eyebrow, fields, how, INQUIRY_EMAIL, intro, note, phone, review, submit, title } from './content'
 import styles from './styles.module.css'
+import Arrow from '../../../../components/Arrow'
 
 export const id = 'P09-C04'
 export const name = title
@@ -74,7 +75,7 @@ export function Overlay() {
         <form className={styles.form} onSubmit={onSubmit} aria-labelledby="lcg09-form-title">
           <div className={styles.fields}>{fields.map((field) => <Field key={field.id} field={field} />)}</div>
           <p className={styles.small}>{how}</p>
-          <button type="submit" className={`${text.action} ${styles.submit}`}>{submit}</button>
+          <button type="submit" className={`${text.action} ${styles.submit}`}>{submit} <Arrow /></button>
           <p className={styles.small}>{note}</p>
           {still && drafted && <p className={text.body} role="status">{review}</p>}
         </form>

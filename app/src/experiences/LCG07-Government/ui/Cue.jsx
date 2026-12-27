@@ -1,5 +1,5 @@
-// LCG07 · a block of text on screen between two story times. It fades and rises
-// in, fades out, and is hidden (also from the keyboard) in between. Its lines
+// LCG07 · a block of text on screen between two story times. It fades out
+// with the scroll and is hidden (also from the keyboard) in between. Its lines
 // come in one by one (core/animation/TextMotion), so the block itself no longer
 // rises; with reduced motion it fades and rises as one. A panel keeps its own
 // entrance (enter).
@@ -18,16 +18,19 @@ export default function Cue({ from, to, place = 'left', shade = true, enter, chi
 
   useEffect(() => {
     if (still) return undefined
-    const motion = textMotion(own.current, from, to)
+    const motion = textMotion(own.current, from, to, back.current)
     const off = onStory((T) => {
       const el = own.current
-      const opacity = ss(from, from + 0.6, T) * (1 - ss(to - 0.45, to, T))
-      el.style.opacity = opacity
-      el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
-      if (back.current) back.current.style.opacity = opacity
+      if (!el) return // a jump has just taken the section off the page
+      if (motion) motion.update(T)
+      else {
+        const opacity = ss(from, from + 0.6, T) * (1 - ss(to - 0.45, to, T))
+        el.style.opacity = opacity
+        el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
+        if (back.current) back.current.style.opacity = opacity
+      }
       const k = ss(from, from + 0.9, T)
       el.style.setProperty('--rise', motion ? '0px' : `${(1 - k) * 20}px`)
-      motion?.update(T)
       enter?.(el, k)
     })
     return () => {

@@ -15,5 +15,5 @@ const GROUPS = [
 ]
 
 export default function LCG03Capabilities() {
-  return <InteriorStage groups={GROUPS} next='[data-lcg-id="LCG05"]' />
+  return <InteriorStage groups={GROUPS} />
 }

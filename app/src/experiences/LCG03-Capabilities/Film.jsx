@@ -7,21 +7,14 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import FilmLoader from '../../core/loading/FilmLoader'
 import FrameCache from '../../core/loading/FrameCache'
 import { frameCacheBudgetBytes } from '../../core/responsive/DeviceProfile'
-import { cappedDPR, fitRect } from '../../core/responsive/ViewportManager'
+import { cappedDPR } from '../../core/responsive/ViewportManager'
 import { clock, story } from './story/clock'
-import { fps, frameUrl, sameShot } from './story/film'
-import { placeChoices } from './ui/choices'
+import { fps, frameUrl, placeOf, sameShot, SIZE } from './story/film'
+import { KEYS } from './story/keys'
+import { drawKeys, keyAt, moveKeys, pointAt } from './ui/keyLift'
+import { visit } from './ui/travel'
 
-const SIZE = { width: 1280, height: 720 }
 const TOTAL = Math.round(story.dur * fps)
-
-// Wide screens: the whole picture, the free side cut first. Upright ones: the right part of it, above the text.
-const placeOf = (box, phone) => {
-  if (!phone) return fitRect(box.width, box.height, SIZE.width, SIZE.height, { fit: 'cover', focal: { x: 0.9, y: 0.5 } })
-  const width = box.width / 0.68
-  const height = (width * SIZE.height) / SIZE.width
-  return { x: box.width - width, y: Math.max(0, box.height * 0.3 - height / 2), width, height }
-}
 
 export default function Film({ phone, onReady }) {
   const ref = useRef(null)
@@ -54,12 +47,43 @@ export default function Film({ phone, onReady }) {
       canvas.width = Math.max(1, Math.round(box.width * dpr))
       canvas.height = Math.max(1, Math.round(box.height * dpr))
       rect = placeOf(box, phone)
-      placeChoices(Math.max(0, at), rect)
       dirty = true
     }
     const observer = new ResizeObserver(resize)
     observer.observe(canvas.parentElement)
     resize()
+
+    // The keys of the Codex answer to the mouse as their names do; a click or tap opens one.
+    let picture = -1 // on screen now
+    let mouse = null
+    const place = () => ({ x: rect.x * dpr, y: rect.y * dpr, width: rect.width * dpr, height: rect.height * dpr })
+    const under = ({ clientX, clientY }) => {
+      const box = canvas.getBoundingClientRect()
+      return keyAt(ctx, picture, place(), (clientX - box.left) * dpr, (clientY - box.top) * dpr)
+    }
+    const point = () => {
+      const key = mouse ? under(mouse) : -1
+      canvas.style.cursor = key < 0 ? '' : 'pointer'
+      pointAt(key)
+    }
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return
+      mouse = e
+      point()
+    }
+    const onLeave = () => {
+      mouse = null
+      point()
+    }
+    const onClick = (e) => {
+      const key = under(e)
+      if (key < 0) return
+      onLeave()
+      visit(`CHOICE_${KEYS[key].shot}`)
+    }
+    canvas.addEventListener('pointermove', onMove)
+    canvas.addEventListener('pointerleave', onLeave)
+    canvas.addEventListener('click', onClick)
 
     const paint = (entry, alpha) => {
       ctx.globalAlpha = alpha
@@ -85,8 +109,8 @@ export default function Film({ phone, onReady }) {
       if (moved) {
         at = exact
         dirty = true
-        placeChoices(exact, rect)
       }
+      if (moveKeys(ms)) dirty = true
       if (!dirty) return
       dirty = false
       // A picture of another shot would tell the wrong story: stay dark until the right one is here.
@@ -104,8 +128,14 @@ export default function Film({ phone, onReady }) {
       ctx.fillStyle = '#020304'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (near < 0) return
-      paint(cache.get(near), 1)
-      if (blend && exact > before) paint(cache.get(after), (exact - before) / (after - before))
+      const again = () => {
+        paint(cache.get(near), 1)
+        if (blend && exact > before) paint(cache.get(after), (exact - before) / (after - before))
+      }
+      again()
+      picture = blend ? exact : near
+      if (mouse) point() // the picture moves under a mouse that stands still
+      drawKeys(ctx, picture, place(), again)
       if (phone) {
         fade(rect.y - 1, rect.height * 0.12, 1, 0)
         fade(rect.y + rect.height * 0.8, rect.height * 0.2 + 1, 0, 1)
@@ -118,6 +148,10 @@ export default function Film({ phone, onReady }) {
 
     return () => {
       off()
+      canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointerleave', onLeave)
+      canvas.removeEventListener('click', onClick)
+      pointAt(-1)
       observer.disconnect()
       loader.dispose()
       cache.dispose()

@@ -75,7 +75,7 @@ export default function ClientsStage({ scenes }) {
   if (still) {
     return (
       <div className={styles.still}>
-        {scenes.map(({ id, name, Still }) => <section key={id} id={id} aria-label={name}><Still /></section>)}
+        {scenes.filter(({ Still }) => Still).map(({ id, name, Still }) => <section key={id} id={id} aria-label={name}><Still /></section>)}
       </div>
     )
   }
@@ -87,7 +87,7 @@ export default function ClientsStage({ scenes }) {
           {(near || seen) && <Film phone={mobile} onReady={onReady} />}
           {(near || seen) && <Tiles />}
         </div>
-        {scenes.map(({ id, name, Overlay }) => <section key={id} className={styles.scene} aria-label={name}><Overlay onAll={openAll} /></section>)}
+        {scenes.filter(({ Overlay }) => Overlay).map(({ id, name, Overlay }) => <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay onAll={openAll} /></section>)}
         <div ref={black} className={styles.black} />
         <AllClients open={all} onClose={closeAll} />
       </div>

@@ -1,6 +1,5 @@
-// P04-C02 · Five Product Showcase (LCG05). Live text over the stage: Back to
-// workstation top left, 01 / 05 top right, the product summary in the left 40%
-// with Explore details → and Request walkthrough →, and a pause control.
+// P04-C02 · Five Product Showcase (LCG05). Live text over the stage: 01 / 05
+// top right, the product summary in the left 40% with Explore details → and Request walkthrough →, and a pause control.
 import { useLayoutEffect, useRef } from 'react'
 import { getGSAP } from '../../../../core/animation/GSAPController'
 import { useDeviceProfile } from '../../../../hooks/cinematic/useCinematic'
@@ -10,6 +9,7 @@ import { setProductState, useProductState } from '../../productState'
 import { animateCopy } from './animation.gsap'
 import { content } from './content'
 import styles from './styles.module.css'
+import Arrow from '../../../../components/Arrow'
 
 const showCopy = content.approved || import.meta.env.DEV
 
@@ -28,17 +28,13 @@ export default function Overlay() {
   }, [index, reducedMotion])
 
   return (
-    <div className={styles.overlay}>
-      <a className={styles.back} href={`${import.meta.env.BASE_URL}#phase00`}>
-        <span aria-hidden="true">←</span> {content.back}
-      </a>
+    <div className={styles.overlay} data-story-text>
       <p className={styles.counter} aria-live="polite">
         <span>{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
         <span className="sr-only">: {product.name}</span>
       </p>
       {showCopy && details === null && (
         <div ref={ref} className={styles.copy}>
-          {!content.approved && <p className={styles.draft}>Draft copy · not approved for visitors</p>}
           <header className={styles.section}>
             <p className={styles.eyebrow}>{content.section.eyebrow}</p>
             <h2 className={styles.headline}>{content.section.headline}</h2>
@@ -58,10 +54,10 @@ export default function Overlay() {
                 data-explore
                 onClick={() => setProductState({ details: index })}
               >
-                {content.explore} <span aria-hidden="true">→</span>
+                {content.explore} <Arrow />
               </button>
               <button type="button" className={styles.secondary} onClick={() => requestWalkthrough(product)}>
-                {content.walkthrough} <span aria-hidden="true">→</span>
+                {content.walkthrough} <Arrow />
               </button>
             </div>
           </article>

@@ -1,13 +1,12 @@
 // P04-C03 · Solution Categories (LCG05). Public copy, word for word from
 // LCG05.md S03. Not approved yet (owner decision 3): development shows it as
-// a draft and visitors see none of it. The lead line is kept as supplied but
-// flagged for editorial review, because it reads like an instruction.
+// a draft and visitors see none of it. The lead line is kept as supplied,
+// although it reads like an instruction.
 export const content = {
   approved: false,
   eyebrow: 'HOW WE SHAPE SOLUTIONS',
   headline: 'More than a product screen.',
   lead: 'Keep the original solution themes, but connect them to scoped delivery rather than assuming every capability is available out of the box.',
-  leadFlag: 'Editorial review: this line reads like an instruction (owner decision 3).',
   categories: [
     {
       id: 'SOL01',

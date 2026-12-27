@@ -12,5 +12,5 @@ export const draft = {
   eyebrow: 'READY WHEN YOU ARE',
   title: 'Tell us what you’re working toward.',
   body: 'Use a guided email draft to share the essentials. You can edit everything before sending.',
-  action: 'Draft an inquiry →',
+  action: 'Draft an inquiry',
 }

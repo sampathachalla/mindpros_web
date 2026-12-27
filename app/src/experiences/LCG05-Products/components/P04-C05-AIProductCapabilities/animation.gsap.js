@@ -100,6 +100,21 @@ function ai04(gsap, q, tl, idle, at) {
 
 const CARDS = [ai01, ai02, ai03, ai04]
 
+// Only the four capability drawings (the network above them is a rendered film,
+// SectionFilm). root: the row of capabilities. Plays once when it comes on screen.
+export function buildCards({ gsap, root, reducedMotion }) {
+  if (reducedMotion) return {}
+  const q = gsap.utils.selector(root)
+  const cards = q('[data-cap]')
+  const intro = gsap.timeline({ paused: true })
+  const idle = gsap.timeline({ paused: true })
+  intro.from(cards.map((c) => c.querySelector('svg')), { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out', stagger: 0.15 }, 0)
+  const cardIdle = gsap.timeline()
+  cards.forEach((card, i) => CARDS[i](gsap, gsap.utils.selector(card), intro, cardIdle, 0.2 + i * 0.25))
+  idle.add(cardIdle, 0)
+  return { intro, idle }
+}
+
 export function buildMotion({ gsap, root, reducedMotion }) {
   const q = gsap.utils.selector(root)
   const net = q('[data-p="net"]')

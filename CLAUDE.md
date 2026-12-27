@@ -25,6 +25,7 @@ Never read all 9 LCGs or all 42 component folders (use the registries in `00_Pro
 | `Production_Workflow.md`, `Naming_Conventions.md`, `Asset_Standards.md`, `Coordinate_System.md`, `Quality_Standards.md` | creating or changing assets, files or names |
 | `Tool_Responsibilities.md` and `docs/pipeline/setup-report.md` | checking what is installed or verified, or engine limitations |
 | `React_Component_Architecture.md` | any React, web export, sync or website task |
+| `text_style.md` | changing the style, size, colour or animation of any website text |
 | `Source_Documents/LCG0102.md` | scenes 00–13 (Phase 00 → PC → LCG01 and LCG02 components → Codex Micro): shot timing, public copy, navigation |
 | `Source_Documents/LCG06.md` | any LCG06 Clients task (desk router, statistics, sectors, client logos): scenes, tools, copy, logo rules, open owner decisions |
 

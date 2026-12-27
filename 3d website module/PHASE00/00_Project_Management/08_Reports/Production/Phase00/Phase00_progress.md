@@ -668,3 +668,8 @@ The validator itself was corrected twice during the run. Both were measurement e
 - Stage 5 (v033): positions measured again, cooler display corrected. READY FOR REVIEW. Nothing approved.
 - v034 (owner request): memory, slots and latches rebuilt from Sculta (HW-004 v001), light bars measured from the photo, GPU cable slightly lower so the slots stay visible. READY FOR REVIEW. Nothing approved.
 - PC v034 (CAB-001) APPROVED as final by the owner on 2026-12-22. PC only; the master workstation is not approved.
+
+## 2026-12-26: live PC corner screen (website)
+- The corner screen now shows the visitor's date and time, and years and months of experience (counted from January 2013), over an 8 s Blender loop. NOT approved, not checked in a browser.
+- Film: `05_Blender/02_Scripts/Assets/phase00_pc_screen_layer.py` and `phase00_pc_screen_film.py`. Screen positions: `pc_screen_corners.py` and `fly_to.py ... live corners` (repo, PHASE00/scripts). Master v051 unchanged.
+- Site: `PcScreen.jsx`, `DeskScreens.jsx`, `public/cinematic/phase00/pc-screen/v001`. The start date is `SINCE` in `PcScreen.jsx`.

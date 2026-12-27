@@ -30,9 +30,9 @@ const lookUp = (v, a, b) => {
   const [p, q] = [MARKS.at(i < 0 ? -2 : i - 1), MARKS.at(i)]
   return q[a] === p[a] ? q[b] : mix(p[b], q[b], clamp((v - p[a]) / (q[a] - p[a])))
 }
-const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
+export const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
 export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
-const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
+export const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
 
 // The one source of truth. T follows the scroll with a little weight.
 export const clock = { T: 0 }

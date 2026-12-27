@@ -1,6 +1,7 @@
 // Drives a scene's HTML text with the same scroll progress as its pictures.
 // createTimeline({ gsap, scope }) returns a paused timeline one unit long, so a
-// position on it is a scroll position. Reduced motion shows all text at once.
+// position on it is a scroll position. Its data may hold a reveal (TextMotion.js):
+// the way the text comes in, which plays in real time. Reduced motion shows all text at once.
 import { useLayoutEffect, useRef } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
 import { isPublishable } from '../../core/navigation/SceneManager'
@@ -20,10 +21,14 @@ export function useSceneText(createTimeline) {
     if (!visible || reducedMotion) return undefined
     const { gsap } = getGSAP()
     let off
+    let reveal
     const ctx = gsap.context(() => {
       const timeline = createTimeline({ gsap, scope: ref.current })
+      reveal = timeline.data
       timeline.progress(getScrollState(config.sceneId).progress)
+      reveal?.update(timeline.progress())
       off = onProgress(config.sceneId, (p) => {
+        reveal?.update(p)
         if (Math.abs(p - timeline.progress()) > JUMP) {
           gsap.killTweensOf(timeline)
           timeline.progress(p)
@@ -34,6 +39,7 @@ export function useSceneText(createTimeline) {
     }, ref)
     return () => {
       off?.()
+      reveal?.revert()
       ctx.revert()
     }
   }, [visible, reducedMotion, config.sceneId, createTimeline])

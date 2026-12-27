@@ -142,6 +142,8 @@ LCG08 has no brief yet, so the default start is the Phase 00 desk (`CAM_MASTER`)
 
 ### S01 Energy becomes language · P09-C01 · 8 s · camera stays at K-CAM-00
 
+> **Changed on the website (owner, 2026-12-26):** S01 no longer types its text and shows no particles. The keyboard stands still, its keys light up in one melt (pictures 39 and 164 of the film), and the text comes in like every other section (`text_style.md`, section 5). The names beside the keys and the button "Find the right contact" are gone too: a key shows its name when it is pointed at. The rest of this scene description is kept as history.
+
 | Time | Picture |
 |---|---|
 | 0–1 | The first letter, C, is pressed. A fine blue-white burst escapes the seam between stem and housing; the first particles draw the letter beside the cursor |
@@ -154,6 +156,8 @@ LCG08 has no brief yet, so the default start is the Phase 00 desk (`CAM_MASTER`)
 - **Click:** "Find the right contact" opens S03. Scrolling goes to S02. The letter area replays the introduction.
 
 ### S02 A map beneath the spacebar · P09-C05 · 14 s
+
+> **Changed on the website (owner, 2026-12-26):** the office names stand as a list on the left, not beside the pins. Each comes as its pin rises. Pointing at an office raises its pin, pointing at a pin lights up its office, and a click on either shows the full address in the list. At the hold the last ring first runs out, then the five pins stand alone: `Film/Scripts/ring_end.py` draws these pictures (`ring_01` to `ring_10`) and the way out without the ring (`f_00331` to `f_00335`). Raw pictures: `Film/Ring_v001`. **A new render of the map must draw them again.**
 
 | Time | Picture |
 |---|---|
@@ -168,6 +172,8 @@ LCG08 has no brief yet, so the default start is the Phase 00 desk (`CAM_MASTER`)
 - **Click:** a marker shows its address. Return to the five-office view before leaving.
 
 ### S03 Four ways to connect · P09-C02 · 14 s · the camera stays above the keyboard
+
+> **Changed on the website (owner, 2026-12-26):** the header link "Contact channels" and the F1 key play all four channels one after the other, stop 1.5 seconds at each to read it, and end on the list of all four. F2, F3 and F4 start at their own channel and play on to the same list. A scroll, click or key stops it. The header links "Global presence" and "Contact form" work the same way: each starts at the first picture of its own scene and plays to its last text. "Inquiry guidance" plays only about 1.5 seconds, the board coming together, and ends on "Tell us what you're working toward." (owner, 2026-12-26). At the list of all four channels, pointing at a text or at its key makes the key rise and the text light up (no blue light on the key); there the key is the same link as the text.
 
 Each function key builds one small object on its own surface. Earlier objects stay in place.
 

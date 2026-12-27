@@ -1,5 +1,6 @@
-// PHASE00 · PC overview. The camera rests inside the PC: text on the left, a
-// marker on each part. A part or a button goes straight to its chapter; going
+// PHASE00 · PC overview. The camera rests inside the PC: text on the left, the
+// topics at the top (PcNav.jsx). Pointing at a topic lights the dot on its part.
+// A topic or a part goes straight to its chapter; going
 // on scrolling moves the camera to the pump, where the Hero starts.
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -9,27 +10,40 @@ import { SceneProvider, useScene } from '../../core/rendering/SceneContext'
 import { projectAnchor } from '../../core/responsive/ViewportManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { useSceneText } from '../../hooks/cinematic/useSceneText'
+import { overviewReveal, takeText, useArriving } from './arrival'
+import DeskScreens from './DeskScreens'
 import { jumpTo } from './jump'
-import { CHAPTERS, forPhone, overviewConfig, PARTS, pinned, still } from './pcScenes.config'
+import PcNav from './PcNav'
+import PcOverviewText from './PcOverviewText'
+import { CHAPTERS, forPhone, overviewConfig, PARTS, pinned, still, topicOf } from './pcScenes.config'
 import styles from './pcScenes.module.css'
 
+const LIVE = ['pc'] // the PC's own screen, at the edge of the picture
 const HOLD = { from: 0.03, to: 0.5 } // the camera rests until here
+const SCROLL = { ...pinned, distance: '400vh' } // longer than the pictures need: time to read
 
 function createText({ gsap, scope }) {
-  const q = gsap.utils.selector(scope)
-  return gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
+  // After the zoom the text goes on where it was, and the dots fade in.
+  const carry = () => {
+    const text = takeText()
+    scope.toggleAttribute('data-arrived', Boolean(text))
+    return text
+  }
+  return gsap.timeline({
+    paused: true,
+    data: overviewReveal(scope, { from: 0.04, to: HOLD.to + 0.09, carry }),
+    defaults: { ease: 'power2.out' },
+  })
     .fromTo(scope, { '--shade': 0, visibility: 'hidden' }, { '--shade': 1, visibility: 'visible', duration: 0.08, ease: 'none' }, HOLD.from)
-    .fromTo(q('[data-eyebrow]'), { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.06)
-    .fromTo(q('[data-line]'), { yPercent: 110 }, { yPercent: 0, duration: 0.07, stagger: 0.03, ease: 'power3.out' }, 0.08)
-    .fromTo(q('[data-late]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.05, stagger: 0.03 }, 0.16)
-    .fromTo(q('[data-marker]'), { opacity: 0 }, { opacity: 1, duration: 0.04, stagger: 0.012 }, 0.2)
     .to(scope, { opacity: 0, '--shade': 0, duration: 0.09, ease: 'none' }, HOLD.to)
     .set(scope, { visibility: 'hidden' }, HOLD.to + 0.09)
     // The empty call keeps the timeline exactly one unit long.
     .set({}, {}, 1)
 }
 
-function Overlay() {
+const WIDE = window.matchMedia('(min-width: 1280px)') // as in pcNav.module.css: the topics stand at the top
+
+function Overlay({ lit, onLit, onMenu }) {
   const { ref, visible, stageEl } = useSceneText(createText)
   const { layout } = useScene()
   const { mobile } = useDeviceProfile()
@@ -39,28 +53,19 @@ function Overlay() {
   const choose = (id) => {
     const own = CHAPTERS.filter(({ part }) => part === id)
     if (own.length === 1) jumpTo(own[0].scene)
+    else if (WIDE.matches) onMenu(true)
     else setOpen(open === id ? null : id)
   }
   return createPortal(
-    <div ref={ref} className={styles.overlay}>
+    <div ref={ref} className={styles.overlay} data-story-text>
       <div className={styles.shade} />
-      <div className={styles.copy} data-open={open !== null}>
-        <p className={styles.eyebrow} data-eyebrow>INSIDE MINDPROS</p>
-        <h2 className={styles.headline}>
-          {['Explore MindPROS', 'from within.'].map((line) => (
-            <span key={line} className={styles.mask}><span data-line>{line}</span></span>
-          ))}
-        </h2>
-        <p className={styles.lead} data-late>Follow the story or select a component to explore how we work.</p>
-        <button type="button" className={styles.toggle} data-late aria-expanded={open === 'all'} aria-controls="pc-chapters" onClick={() => setOpen(open === 'all' ? null : 'all')}>
-          Explore all 8 <span aria-hidden="true">{open === 'all' ? '−' : '+'}</span>
-        </button>
+      <PcOverviewText open={open} onToggle={() => setOpen(open === 'all' ? null : 'all')}>
         <ul id="pc-chapters" className={styles.chapters} data-open={open !== null}>
           {listed.map(({ scene, label }) => (
             <li key={scene}><button type="button" className={styles.chapter} onClick={() => jumpTo(scene)}>{label}</button></li>
           ))}
         </ul>
-      </div>
+      </PcOverviewText>
       {layout && PARTS.map(({ id, name, ...at }) => (
         <button
           key={id}
@@ -68,10 +73,15 @@ function Overlay() {
           className={styles.marker}
           style={projectAnchor(...at[mobile ? 'mobile' : 'desktop'], layout.rect)}
           data-marker
+          data-lit={lit === id}
+          onPointerEnter={() => onLit(id)}
+          onPointerLeave={() => onLit(null)}
+          onFocus={() => onLit(id)}
+          onBlur={() => onLit(null)}
           aria-label={`${name}: ${CHAPTERS.filter(({ part }) => part === id).map(({ label }) => label).join(', ')}`}
           onClick={() => choose(id)}
         >
-          <span className={styles.name} aria-hidden="true">{CHAPTERS.filter(({ part }) => part === id).length > 1 ? 'Who we are' : CHAPTERS.find(({ part }) => part === id).label}</span>
+          <span className={styles.name} aria-hidden="true">{topicOf(id)}</span>
         </button>
       ))}
     </div>,
@@ -81,12 +91,17 @@ function Overlay() {
 
 export default function PcOverview() {
   const { mobile, reducedMotion } = useDeviceProfile()
+  const [lit, setLit] = useState(null) // the part whose topic is pointed at, or the part itself
+  const arriving = useArriving()
+  const [menu, setMenu] = useState(false) // the three topics of "Who we are"
   return (
     <SceneProvider config={mobile ? forPhone(overviewConfig) : overviewConfig}>
       <section id={overviewConfig.anchorId} className={styles.root} aria-label={overviewConfig.name}>
-        <SceneStage scroll={reducedMotion ? still : pinned} />
+        <SceneStage scroll={reducedMotion ? still : SCROLL} />
         <IdleLoop until={0.5} />
-        <Overlay />
+        <DeskScreens ids={LIVE} awake={arriving} />
+        <Overlay lit={lit} onLit={setLit} onMenu={setMenu} />
+        <PcNav arriving={arriving} lit={lit} onLit={setLit} menu={menu} onMenu={setMenu} />
       </section>
     </SceneProvider>
   )

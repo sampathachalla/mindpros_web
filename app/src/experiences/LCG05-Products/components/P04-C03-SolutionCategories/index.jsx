@@ -17,12 +17,8 @@ export default function SolutionCategories() {
         aria-label={sceneConfig.name}
       >
         <Scene>
-          {(motion) => (
-            <>
-              <Overlay />
-              <Interactions motion={motion} />
-            </>
-          )}
+          <Overlay />
+          <Interactions />
         </Scene>
       </section>
     </SceneProvider>

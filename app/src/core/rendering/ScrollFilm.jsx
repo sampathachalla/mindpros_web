@@ -5,7 +5,9 @@
 //   placeOf(box, i)      { x, y, width, height } of the picture in the stage
 //   sameShot(a, b)       false where the film cuts: pictures of two shots are never mixed
 //   fade                 the picture's upper and lower edges run into the background (phones)
+//   memory               share (0 to 1) of the picture memory, where several films stand on one page
 //   onPlace(rect)        where the picture stands, for text that stands on it
+//   transparent          pictures with transparency, drawn straight on the page (no background)
 // The functions must keep their identity between renders.
 import { useEffect, useRef } from 'react'
 import { subscribeFrame } from '../animation/AnimationManager'
@@ -16,13 +18,13 @@ import { cappedDPR } from '../responsive/ViewportManager'
 
 const always = () => true
 
-export default function ScrollFilm({ label, size, total, urlFor, frameAt, placeOf, sameShot = always, background = '#020304', fade = false, finest = 1, onPlace, onReady }) {
+export default function ScrollFilm({ label, size, total, urlFor, frameAt, placeOf, sameShot = always, background = '#020304', fade = false, finest = 1, memory = 1, transparent = false, onPlace, onReady }) {
   const ref = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const ctx = canvas.getContext('2d', { alpha: false })
-    const budget = frameCacheBudgetBytes()
+    const ctx = canvas.getContext('2d', { alpha: transparent })
+    const budget = frameCacheBudgetBytes() * memory
     const room = Math.max(12, Math.floor(budget / (size.width * size.height * 4)))
     const cache = new FrameCache({ label, maxBytes: budget, maxFrames: room })
     let dirty = true
@@ -96,11 +98,23 @@ export default function ScrollFilm({ label, size, total, urlFor, frameAt, placeO
       let near = before
       if (before < 0 || (after >= 0 && !blend && after - exact < exact - before)) near = after
       if (near < 0 && last >= 0 && sameShot(last, base)) near = last
-      ctx.fillStyle = background
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      if (transparent) ctx.clearRect(0, 0, canvas.width, canvas.height)
+      else {
+        ctx.fillStyle = background
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+      }
       if (near < 0) return
-      paint(cache.get(near), 1)
-      if (blend && exact > before) paint(cache.get(after), (exact - before) / (after - before))
+      const mixAt = blend && exact > before ? (exact - before) / (after - before) : 0
+      if (transparent && mixAt) {
+        // Added together, the two weighted pictures give an exact blend, see-through parts included.
+        ctx.globalCompositeOperation = 'lighter'
+        paint(cache.get(near), 1 - mixAt)
+        paint(cache.get(after), mixAt)
+        ctx.globalCompositeOperation = 'source-over'
+      } else {
+        paint(cache.get(near), 1)
+        if (mixAt) paint(cache.get(after), mixAt)
+      }
       if (fade) {
         edge(rect.y - 1, rect.height * 0.12, 0, 1)
         edge(rect.y + rect.height * 0.8, rect.height * 0.2 + 1, 1, 0)
@@ -117,7 +131,7 @@ export default function ScrollFilm({ label, size, total, urlFor, frameAt, placeO
       loader.dispose()
       cache.dispose()
     }
-  }, [label, size, total, urlFor, frameAt, placeOf, sameShot, background, fade, finest, onPlace, onReady])
+  }, [label, size, total, urlFor, frameAt, placeOf, sameShot, background, fade, finest, memory, transparent, onPlace, onReady])
 
   return <canvas ref={ref} style={{ display: 'block', width: '100%', height: '100%' }} />
 }

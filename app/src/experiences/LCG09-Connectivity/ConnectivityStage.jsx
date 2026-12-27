@@ -94,7 +94,7 @@ export default function ConnectivityStage({ scenes }) {
           {(near || seen) && <Film phone={mobile} onReady={onReady} />}
         </div>
         <div ref={black} className={styles.black} />
-        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} aria-label={name}><Overlay /></section>)}
+        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay /></section>)}
         <Keys />
         <Controls />
       </div>

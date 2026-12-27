@@ -8,6 +8,7 @@ import { StillContext } from '../../ui/still'
 import text from '../../ui/text.module.css'
 import { body, details, draft, eyebrow, title } from './content'
 import styles from './styles.module.css'
+import Arrow from '../../../../components/Arrow'
 
 export const id = 'P09-C03'
 export const name = title
@@ -36,7 +37,7 @@ export function Overlay() {
         <p className={text.eyebrow}>{draft.eyebrow}</p>
         <h3 className={text.title}>{draft.title}</h3>
         <p className={text.body}>{draft.body}</p>
-        <button type="button" className={text.action} onClick={openForm}>{draft.action}</button>
+        <button type="button" className={text.action} onClick={openForm}>{draft.action} <Arrow /></button>
       </Cue>
     </>
   )

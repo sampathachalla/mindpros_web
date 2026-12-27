@@ -8,7 +8,6 @@ export const content = {
   approved: false,
   section: SECTION,
   products: PRODUCTS,
-  back: 'Back to workstation',
   explore: 'Explore details',
   walkthrough: 'Request walkthrough',
   pause: 'Pause animation',

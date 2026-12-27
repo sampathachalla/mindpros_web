@@ -9,7 +9,7 @@ export default function Overlay() {
   const { ref, visible, stageEl } = useSceneText(createAnimation)
   if (!visible) return null
   return createPortal(
-    <div ref={ref} className={styles.overlay}>
+    <div ref={ref} className={styles.overlay} data-story-text>
       <div className={styles.shade} />
       <div className={styles.copy} data-copy>
         <p className={styles.eyebrow} data-eyebrow>{content.eyebrow}</p>

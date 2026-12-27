@@ -4,15 +4,11 @@
 .root {
   position: relative;
   width: 100%;
-  background: #060d1c;
+  background: var(--page-dark);
 }
 
 .header {
   position: relative;
-}
-
-.draft {
-  margin-top: 1rem;
 }
 
 .intro {
@@ -20,14 +16,6 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: end;
   gap: clamp(2rem, 5vw, 5rem);
-}
-
-.flag {
-  max-width: 46ch;
-  margin: 0.75rem 0 0;
-  color: #c89b4a;
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
 .rows {
@@ -57,30 +45,23 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-size: var(--type-section-narrow);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 .body {
   max-width: 40ch;
   margin: 0;
-  color: #b9c4d8;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.6;
+  color: var(--text-body);
+  font-size: var(--type-body);
+  line-height: 1.5;
 }
 
+/* No frame: the film's parts stand straight on the page. */
 .figure {
   margin: 0;
-  border: 1px solid rgb(233 238 248 / 0.1);
-  border-radius: 2px;
-}
-
-.figure > svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 @media (max-width: 900px) {

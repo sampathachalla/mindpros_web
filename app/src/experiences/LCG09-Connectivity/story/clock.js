@@ -9,6 +9,7 @@ import story from './story.json'
 
 export { story }
 const VH_PER_SECOND = 40 // scroll length: share of the screen height per story second
+const OPENING = [3, 10.95, 12] // the opening text on the still keyboard: from, to, and its shorter scroll length
 export const FORM_AT = 57 // the form is open and the story waits
 export const REST = 61.5 // the whole keyboard, before the way back to the desk
 
@@ -23,9 +24,9 @@ export const SCENES = Object.entries(story.scenes).map(([id, [from, to]]) => ({ 
 
 // [story time, scroll length in vh from the start], straight lines in between.
 const MARKS = [[0, 0]]
-for (const [T, hold] of [...story.holds, [story.dur, 0]]) {
+for (const [T, hold] of [[OPENING[0], 0], ...story.holds, [story.dur, 0]]) {
   const [from, length] = MARKS.at(-1)
-  const here = length + (T - from) * VH_PER_SECOND
+  const here = length + (T - from) * (T === OPENING[1] ? OPENING[2] : VH_PER_SECOND)
   MARKS.push([T, here])
   if (hold) MARKS.push([T, here + hold])
 }
@@ -36,9 +37,9 @@ const lookUp = (v, a, b) => {
 }
 
 // Scroll length in vh from the start of the story to time T; a hold is entered a little way in.
-const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1) + (story.holds.some(([at]) => at === T) ? 6 : 0)
+export const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1) + (story.holds.some(([at]) => at === T) ? 6 : 0)
 export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
-const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
+export const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
 
 // The one source of truth. T follows the scroll with a little weight.
 export const clock = { T: 0 }
@@ -97,20 +98,24 @@ export function goTo(T) {
   return jump(T)
 }
 
-// Plays the page itself, forwards or backwards. Any wheel, touch or arrow key
+// Plays the page itself, forwards or backwards. Any wheel, touch, click or scroll key
 // stops it, so the visitor always has the scroll. onEnd(done): done is false when it was stopped.
-const KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End']
-export function play(from, to, onEnd, speed = 1) {
+// pause: seconds to stand still at every hold on the way (forwards only), to read its text.
+const KEYS = ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End']
+export function play(from, to, onEnd, speed = 1, pause = 0) {
   stopPlay()
   let T = from
   let unsubscribe = null
   const way = Math.sign(to - from) || 1
+  const stops = pause ? story.holds.map(([at]) => at).filter((at) => at > from && at < to) : []
+  let rest = 0
   const finish = (done) => {
     if (!unsubscribe) return
     unsubscribe()
     unsubscribe = null
     stopPlaying = null
     window.removeEventListener('wheel', stop)
+    window.removeEventListener('pointerdown', stop, true)
     window.removeEventListener('touchmove', stop)
     window.removeEventListener('keydown', onKey)
     onEnd?.(done)
@@ -122,12 +127,22 @@ export function play(from, to, onEnd, speed = 1) {
     if (KEYS.includes(e.key)) stop()
   }
   unsubscribe = subscribeFrame((_, ms) => {
-    T += way * speed * (Math.min(100, ms) / 1000)
+    const seconds = Math.min(100, ms) / 1000
+    if (rest > 0) {
+      rest -= seconds
+      return
+    }
+    T += way * speed * seconds
+    if (T >= stops[0]) {
+      T = stops.shift()
+      rest = pause
+    }
     if ((to - T) * way <= 0) T = to
     jump(T)
     if (T === to) finish(true)
   })
   window.addEventListener('wheel', stop, { passive: true })
+  window.addEventListener('pointerdown', stop, true)
   window.addEventListener('touchmove', stop, { passive: true })
   window.addEventListener('keydown', onKey)
   stopPlaying = stop

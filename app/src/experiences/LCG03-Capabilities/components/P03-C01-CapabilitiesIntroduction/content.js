@@ -4,6 +4,6 @@ export const content = {
     label: 'MINDPROS CAPABILITIES',
     title: 'One partner from *talent to operations.*',
     body: 'Six connected capabilities give clients a simpler route from urgent need to durable result. Every engagement can stand alone or combine into a managed delivery program.',
-    link: { text: 'Explore our capabilities', shot: '02A' },
+    capabilities: true, // the six names with their symbols, below the text
   },
 }

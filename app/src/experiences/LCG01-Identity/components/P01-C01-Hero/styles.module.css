@@ -17,31 +17,31 @@
   position: absolute;
   inset: 0;
   opacity: var(--shade);
-  background: linear-gradient(90deg, rgb(3 7 16 / 0.94) 0%, rgb(3 7 16 / 0.86) 30%, rgb(3 7 16 / 0.45) 44%, transparent 58%);
+  background: linear-gradient(90deg, var(--shade-text));
 }
 
 .copy {
   position: absolute;
   top: 50%;
-  left: 7%;
+  left: var(--text-left);
   width: 36%;
-  color: #f1f5f9;
+  color: var(--text-strong);
   transform: translateY(-50%);
 }
 
 .eyebrow {
   margin: 0;
-  color: #7dd3fc;
-  font-size: 0.8125rem;
+  color: var(--text-accent);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1.5;
 }
 
 .headline {
   margin: 1.25rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, min(4.6vw, 10.5vh), 5.5rem);
+  font-size: var(--type-hero);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.04;
@@ -61,22 +61,24 @@
 }
 
 .accent {
-  color: #7dd3fc;
+  color: var(--text-accent);
 }
 
 .lead {
-  max-width: 32rem;
+  max-width: 34rem;
   margin: 1.75rem 0 0;
-  font-size: clamp(1rem, min(1.4vw, 2.6vh), 1.25rem);
+  font-size: var(--type-lead);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .paragraph {
-  max-width: 32rem;
+  max-width: 34rem;
   margin: 1rem 0 0;
-  color: #b6c3d4;
-  font-size: clamp(1rem, min(1.2vw, 2.2vh), 1.0625rem);
+  color: var(--text-body);
+  font-size: var(--type-body);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .actions {
@@ -87,49 +89,18 @@
   pointer-events: auto;
 }
 
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 1.25rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
 .primary {
-  background: #7dd3fc;
-  color: #04101f;
-}
-
-.primary:hover {
-  background: #bae6fd;
+  composes: mp-btn mp-btn-primary from global;
 }
 
 .secondary {
-  border-color: rgb(125 211 252 / 0.4);
-  color: #e0f2fe;
-}
-
-.secondary:hover {
-  border-color: #7dd3fc;
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid #7dd3fc;
-  outline-offset: 3px;
+  composes: mp-btn mp-btn-secondary from global;
 }
 
 /* Same rule as the phone pictures (DeviceProfile.js): hardware above, text below. */
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   .shade {
-    background: linear-gradient(0deg, rgb(3 7 16 / 0.96) 0%, rgb(3 7 16 / 0.92) 42%, rgb(3 7 16 / 0.6) 54%, transparent 66%);
+    background: linear-gradient(0deg, var(--shade-text-phone));
   }
 
   .copy {
@@ -141,14 +112,9 @@
     transform: none;
   }
 
-  .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-  }
 
   .headline {
     margin-top: 0.625rem;
-    font-size: clamp(2rem, 10vw, 2.5rem);
   }
 
   .lead {
@@ -167,6 +133,5 @@
   .primary,
   .secondary {
     padding: 0 0.875rem;
-    font-size: 0.9375rem;
   }
 }
