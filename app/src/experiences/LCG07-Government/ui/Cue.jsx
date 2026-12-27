@@ -21,6 +21,7 @@ export default function Cue({ from, to, place = 'left', shade = true, enter, chi
     const motion = textMotion(own.current, from, to, back.current)
     const off = onStory((T) => {
       const el = own.current
+      if (!el) return // a jump has just taken the section off the page
       if (motion) motion.update(T)
       else {
         const opacity = ss(from, from + 0.6, T) * (1 - ss(to - 0.45, to, T))

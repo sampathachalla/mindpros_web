@@ -1,4 +1,4 @@
-// LCG03 + LCG04 · the way back after a link or an overview button. It stays on
+// LCG03 + LCG04 · the way back after a link. It stays on
 // screen while the visitor is in the part they opened, and goes when they leave it.
 import { useEffect, useRef, useState } from 'react'
 import { subscribeFrame } from '../../../core/animation/AnimationManager'

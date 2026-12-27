@@ -126,25 +126,6 @@
   line-height: 1.5;
 }
 
-.label {
-  position: absolute;
-  padding: 0.4em 0.9em;
-  border: 1px solid rgb(233 238 248 / 0.2);
-  border-radius: 0.5rem;
-  background: rgb(9 16 30 / 0.88);
-  color: #fff;
-  font-size: clamp(0.9375rem, 1.4vw, 1.375rem);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
-
-.centre {
-  composes: label;
-  font-size: clamp(1rem, 1.6vw, 1.5rem);
-}
-
 /* Phones: hardware above, text below (same rule as DeviceProfile.js). */
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
 

@@ -76,6 +76,11 @@
   composes: mp-btn mp-btn-nav from global;
 }
 
+/* Products is an ordinary page: its text scrolls by behind the buttons. */
+.steps[data-solid='true'] .step {
+  background: rgb(5 11 24 / 0.96);
+}
+
 .steps .item[data-way='Next'] {
   margin-left: auto;
 }

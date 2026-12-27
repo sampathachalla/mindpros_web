@@ -19,6 +19,7 @@ export default function MainScreen({ rectRef }) {
   const [on, setOn] = useState(false)
 
   useEffect(() => subscribeFrame(() => {
+    if (!ref.current) return // a jump has just taken the section off the page
     const at = clock.T * fps
     const i = Math.floor(at)
     const a = corners[i]

@@ -15,7 +15,8 @@ import SectionSteps from './SectionSteps'
 import styles from './pcNav.module.css'
 
 // topics: [name, scene, share of its scroll at which its text can be read, what plays by itself from there,
-// story seconds played on the way there if not the usual ones]. LCG05 is an
+// story seconds played on the way there if not the usual ones].
+// Name null: the start of the section, without a link of its own. LCG05 is an
 // ordinary page (share null): its parts are found by where they stand on the page.
 // until: the scene, and the share of it, with which the way out begins. link: [name, address] of a page elsewhere, after the topics.
 // way: how the scenes between two topics are played on the way from one to the other.
@@ -35,19 +36,19 @@ const SECTIONS = [
   {
     name: 'Products',
     way: pageWay,
-    topics: [['Introduction', 'P04-C01', null], ['Solutions', 'P04-C03', null], ['Our products', 'P04-C02', null], ['AI capability', 'P04-C05', null]],
+    topics: [[null, 'P04-C01', null], ['Solutions', 'P04-C03', null], ['Our products', 'P04-C02', null], ['AI capability', 'P04-C05', null]],
     until: ['LCG06-ENTER', 0],
   },
   {
     name: 'Clients',
     way: storyWay(clients),
-    topics: [['Introduction', 'P06-C01', 0.845], ['Company figures', 'P02-C03', 0.198], ['Delivery', 'P06-C03', 0.253], ['Industries', 'P06-C02', 0.115], ['Our clients', 'P06-C04', 0.364]],
+    topics: [[null, 'P06-C01', 0.845], ['Company figures', 'P02-C03', 0.198], ['Delivery', 'P06-C03', 0.253], ['Industries', 'P06-C02', 0.115], ['Our clients', 'P06-C04', 0.364]],
     until: ['TR_LCG06_to_LCG07', 0],
   },
   {
     name: 'Government',
     way: storyWay(government),
-    topics: [['Introduction', 'P05-C01', 0.415], ['Contract', 'P05-C02', 0.278], ['Credentials', 'P05-C03', 0.351], ['Delivery', 'P05-C04', 0.122]],
+    topics: [[null, 'P05-C01', 0.415], ['Contract', 'P05-C02', 0.278], ['Credentials', 'P05-C03', 0.351], ['Delivery', 'P05-C04', 0.122]],
     link: [CONTRACT_LABEL, CONTRACT_URL],
     until: ['TR_LCG07_to_LCG08', 0],
   },
@@ -94,7 +95,7 @@ export default function SectionNav() {
       <header key={name} className={styles.header} data-shown={topics.some(([, scene]) => scene === now)}>
         <nav aria-label={`Inside ${name}`}>
           <ul className={styles.list}>
-            {topics.map(([label, scene, share, then, last], i) => (
+            {topics.map(([label, scene, share, then, last], i) => label && (
               <li key={scene} className={styles.item} style={{ '--i': i }}>
                 <button type="button" className={styles.link} data-lit={scene === now} aria-current={scene === now ? 'true' : undefined} onClick={() => travelTo(way, scene, share, then, last)}>
                   {label}

@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(3rem, 10vh, 7rem);
+  gap: clamp(2rem, 5vh, 7rem); /* the index ends above the section buttons in the corners */
 }
 
 /* Fine column lines, far behind everything (data-speed in Scene.jsx). */
@@ -34,6 +34,10 @@
 
 .copy {
   position: relative;
+}
+
+.copy h2 {
+  margin-top: clamp(1.5rem, 4vh, 5rem);
 }
 
 .split {

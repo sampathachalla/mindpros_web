@@ -20,18 +20,6 @@
   composes: lead from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
 }
 
-.actions {
-  composes: actions from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
-}
-
-.primary {
-  composes: primary from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
-}
-
-.secondary {
-  composes: secondary from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
-}
-
 .eyebrow {
   composes: eyebrow from '../LCG01-Identity/components/P01-C01-Hero/styles.module.css';
 }

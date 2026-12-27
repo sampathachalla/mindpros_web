@@ -11,7 +11,6 @@ import { cappedDPR } from '../../core/responsive/ViewportManager'
 import { clock, story } from './story/clock'
 import { fps, frameUrl, placeOf, sameShot, SIZE } from './story/film'
 import { KEYS } from './story/keys'
-import { placeChoices } from './ui/choices'
 import { drawKeys, keyAt, moveKeys, pointAt } from './ui/keyLift'
 import { visit } from './ui/travel'
 
@@ -48,7 +47,6 @@ export default function Film({ phone, onReady }) {
       canvas.width = Math.max(1, Math.round(box.width * dpr))
       canvas.height = Math.max(1, Math.round(box.height * dpr))
       rect = placeOf(box, phone)
-      placeChoices(Math.max(0, at), rect)
       dirty = true
     }
     const observer = new ResizeObserver(resize)
@@ -111,7 +109,6 @@ export default function Film({ phone, onReady }) {
       if (moved) {
         at = exact
         dirty = true
-        placeChoices(exact, rect)
       }
       if (moveKeys(ms)) dirty = true
       if (!dirty) return

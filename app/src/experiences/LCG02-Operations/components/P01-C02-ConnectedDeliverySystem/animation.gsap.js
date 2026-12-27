@@ -18,23 +18,13 @@ export const routeAt = (p) => (p >= ENDING ? ROUTES.length : ROUTES.findLastInde
 
 export function createAnimation({ gsap, scope }) {
   const q = gsap.utils.selector(scope)
-  const timeline = gsap.timeline({
+  return gsap.timeline({
     paused: true,
     data: sceneReveal(scope, { from: 0.05, to: HOLD.to + 0.025, label: '[data-section]', rest: ['[data-subtitle]', '[data-route]'] }),
     defaults: { ease: 'power2.out' },
   })
     .fromTo(scope, { '--shade': 0 }, { '--shade': 1, duration: 0.05, ease: 'none' }, 0.02)
     .fromTo(q('[data-copy]'), { pointerEvents: 'none' }, { pointerEvents: 'auto', duration: 0.01 }, 0.06)
-    .fromTo(q('[data-label="centre"]'), { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0.115)
-  // Each pair of words appears when its part is in place, leaves with the next route and returns for the ending.
-  const arrive = [0.23, 0.475, 0.605, 0.785]
-  q('[data-label]:not([data-label="centre"])').forEach((label, i) => {
-    timeline.fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.025 }, arrive[i])
-    if (i < arrive.length - 1) {
-      timeline.to(label, { opacity: 0, duration: 0.02 }, ROUTES[i + 1].from).to(label, { opacity: 1, duration: 0.01 }, ENDING)
-    }
-  })
-  return timeline
     .fromTo(q('[data-closing]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.03 }, ENDING + 0.01)
     .to(q('[data-fade]'), { opacity: 0, duration: 0.025, ease: 'none' }, HOLD.to)
     .to(scope, { '--shade': 0, duration: 0.025, ease: 'none' }, HOLD.to)

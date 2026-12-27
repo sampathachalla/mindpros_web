@@ -3,8 +3,6 @@ export const content = {
   section: 'DELIVERY SYSTEM / 01',
   title: 'CONNECTED DELIVERY',
   subtitle: 'ONE ACCOUNTABLE PARTNER',
-  centre: 'MindPROS',
-  // 'anchor' names the point in labels.json that the label follows.
   routes: [
     { anchor: 'people', text: 'Talent · People' },
     { anchor: 'products', text: 'Build · Products' },

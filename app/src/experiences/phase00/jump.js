@@ -3,8 +3,11 @@
 import { getGSAP, prefersReducedMotion } from '../../core/animation/GSAPController'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
 import { onTravelEnd, travel } from '../../core/scrolling/Travel'
+import { sceneStats } from '../../devtools/runtimeStats'
+import { filmIsDrawn, rollIn } from './rollIn'
 
 const DARK = 0.35 // seconds of black in which the pictures of the new place load
+const LOADING = 4 // seconds: longest wait in black for the first picture of a section
 const LAST = 2.5 // story seconds of the way to a topic that are played
 
 // Share of each scene's scroll at which its introduction is on screen.
@@ -55,6 +58,44 @@ export function jumpTo(sceneId, share = ARRIVE[sceneId]) {
     return
   }
   behindBlack(() => scrollToY(startOf(sceneId, share), { immediate: true }))
+}
+
+// Goes to another section and plays its opening from the start, with its text, until the
+// visitor touches anything. start and end: [scene, share of its scroll], seconds: of the
+// opening. Without an end the section is an ordinary page, whose own entrance plays again.
+export function enterSection({ start, end, seconds }) {
+  const [id, share] = start
+  if (prefersReducedMotion()) {
+    jumpTo(id === 'PHASE00' ? end[0] : id)
+    return
+  }
+  const { gsap, ScrollTrigger } = getGSAP()
+  behindBlack(() => {
+    const mine = dimming
+    if (!end) {
+      scrollToY(startOf(id, null), { immediate: true })
+      gsap.delayedCall(DARK, () => document.getElementById(id)?.querySelector('[data-scene-stage]')?.dispatchEvent(new Event('mindpros:enter')))
+      return
+    }
+    // Black until the first picture is there. The PC's opening is the way in from the desk.
+    mine.pause()
+    const { travel: roll, listen } = rollIn({ seconds }, ScrollTrigger.getById(`scene:${id}`), startOf(id, share), { y: startOf(...end), delay: DARK, paused: true })
+    listen()
+    const drawn = id === 'PHASE00' ? () => sceneStats(id).frame < 12 : filmIsDrawn
+    const until = performance.now() + LOADING * 1000
+    const look = () => {
+      const taken = dimming !== mine // another click
+      if (!taken && !drawn() && performance.now() < until) return
+      gsap.ticker.remove(look)
+      if (taken) {
+        roll.kill()
+        return
+      }
+      roll.play()
+      mine.resume()
+    }
+    gsap.ticker.add(look)
+  })
 }
 
 const mix = (a, b, k) => a + (b - a) * k

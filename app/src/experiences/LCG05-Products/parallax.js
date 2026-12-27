@@ -6,6 +6,7 @@
 //   data-lines         a headline whose [data-line] > span children rise
 //                      out of a mask, one line after another, on entry.
 //   data-fade          fades and rises once on entry.
+// The event 'mindpros:enter' on the section plays its reveals again (phase00/jump.js).
 // Reduced motion: nothing moves and everything is shown as is.
 import { useLayoutEffect } from 'react'
 import { getGSAP } from '../../core/animation/GSAPController'
@@ -15,6 +16,9 @@ export function useParallax(ref, { enabled = true } = {}) {
     const root = ref.current
     if (!enabled || !root) return undefined
     const { gsap, ScrollTrigger } = getGSAP()
+    const reveals = []
+    const replay = () => reveals.forEach((reveal) => reveal.restart())
+    root.addEventListener('mindpros:enter', replay)
     const ctx = gsap.context(() => {
       const range = () => window.innerHeight * 0.5
       root.querySelectorAll('[data-speed]').forEach((el) => {
@@ -26,25 +30,28 @@ export function useParallax(ref, { enabled = true } = {}) {
         })
       })
       root.querySelectorAll('[data-lines]').forEach((el) => {
-        gsap.from(el.querySelectorAll('[data-line] > span'), {
+        reveals.push(gsap.from(el.querySelectorAll('[data-line] > span'), {
           yPercent: 120,
           duration: 1.15,
           ease: 'power4.out',
           stagger: 0.09,
           scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-        })
+        }))
       })
       root.querySelectorAll('[data-fade]').forEach((el) => {
-        gsap.from(el, {
+        reveals.push(gsap.from(el, {
           opacity: 0,
           y: 28,
           duration: 0.9,
           ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        })
+        }))
       })
     }, root)
     ScrollTrigger.refresh()
-    return () => ctx.revert()
+    return () => {
+      root.removeEventListener('mindpros:enter', replay)
+      ctx.revert()
+    }
   }, [ref, enabled])
 }

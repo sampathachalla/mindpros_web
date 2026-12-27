@@ -22,6 +22,7 @@ import DeskScreens from './DeskScreens'
 import { titleOf } from './deskLinks'
 import PcArrival from './PcArrival'
 import { productsPlace } from './productsPlace'
+import { filmIsDrawn, rollIn } from './rollIn'
 import { placeOf as capabilitiesPlace } from '../LCG03-Capabilities/story/film'
 import { placeOf as clientsPlace } from '../LCG06-Clients/story/film'
 import { upright as governmentUpright, wide as governmentWide } from '../LCG07-Government/story/film'
@@ -120,41 +121,6 @@ function releaseSlowly(frames) {
     if (!frames.length) gsap.ticker.remove(next)
   }
   gsap.ticker.add(next)
-}
-
-// Whether a section's film is drawn in the middle of the screen.
-function filmIsDrawn() {
-  const middle = window.innerHeight / 2
-  return [...document.querySelectorAll('[data-ready="true"]')].some((film) => {
-    const { top, bottom } = film.getBoundingClientRect()
-    if (top >= middle || bottom <= middle) return false
-    film.style.transition = 'none' // its own fade-in would only be a wait here
-    return true
-  })
-}
-
-// Scrolls on through the scene for the visitor, from y, until they touch anything (`listen`).
-function rollIn(inside, trigger, y, options) {
-  const { gsap } = getGSAP()
-  const stop = new AbortController()
-  const at = { y }
-  const step = () => scrollToY(at.y, { immediate: true })
-  step()
-  const travel = gsap.to(at, {
-    y: trigger.start + (trigger.end - trigger.start) * inside.rest,
-    duration: inside.seconds,
-    delay: 0.3,
-    ease: 'none',
-    onUpdate: step,
-    onComplete: () => stop.abort(),
-    ...options,
-  })
-  const listen = () => {
-    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
-      window.addEventListener(type, () => { travel.kill(); stop.abort() }, { passive: true, signal: stop.signal })
-    }
-  }
-  return { travel, stop, listen }
 }
 
 // Keeps the last picture of the move on the screen until the section's film is drawn

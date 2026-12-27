@@ -1,12 +1,12 @@
 // LCG03 + LCG04 · direct ways through the story: the links between components
-// and the buttons on the overviews. Each one remembers where the visitor came
+// and the capabilities on the overviews. A link remembers where the visitor came
 // from (core/navigation), and the way back is offered while they are there.
 import { getGSAP, prefersReducedMotion } from '../../../core/animation/GSAPController'
 import { peekOrigin, popOrigin, pushOrigin } from '../../../core/navigation/NavigationHistory'
 import { scrollToY } from '../../../core/scrolling/LenisProvider'
 import { getScrollState } from '../../../core/scrolling/ScrollManager'
 import { clock, goTo, play, SCENES, story } from '../story/clock'
-import { CHOICES, HOLD, HOPS, KEYS } from '../story/keys'
+import { HOLD, HOPS, KEYS } from '../story/keys'
 
 const { shots } = story
 const at = (shot, seconds) => shots[shot].from + seconds
@@ -21,22 +21,18 @@ const WAYS = {
   'TR_P07-C02_to_P05': { scene: 'P05-C01', back: 'insights' },
   'TR_P04-C05_to_P11': { shot: '08', until: '10D', back: 'products' },
 }
-for (const { items } of CHOICES) for (const { shot } of items) WAYS[`CHOICE_${shot}`] = { shot, until: shot, back: 'overview' }
+for (const { shot } of KEYS) WAYS[`CHOICE_${shot}`] = { shot }
 
 // Story time at which the text of a shot can be read. First shots open with their component heading.
 const HEADED = new Set(['02A', '04A', '05A', '07A', '09A', '10A'])
 const reads = (shot, choice) => at(shot, (shots[shot].enter ?? 0) + (choice && HEADED.has(shot) ? 4 : 1.3))
 
-// The six keys: the camera flies in from the overview, and out to it again.
+// The six keys: the camera flies in from the overview.
 const keyOf = (way) => KEYS.findIndex(({ shot }) => way === `CHOICE_${shot}`)
 function flyIn(i) {
   const over = i ? HOPS[i - 1].from + HOLD : 8.8
   if (goTo(over)) play(over, reads(KEYS[i].shot, true))
   else open(KEYS[i].shot, true) // still pages: go to the text
-}
-function flyOut(i) {
-  const leave = shots[KEYS[i].shot].to - shots[KEYS[i].shot].exit
-  if (goTo(leave)) play(leave, HOPS[i].from + 2.2)
 }
 
 let cover = null
@@ -67,10 +63,10 @@ const open = (shot, choice) => {
 export const goShot = (shot) => dimmed(() => open(shot, false))
 
 export function visit(way, scrollY = window.scrollY) {
-  const { shot, scene } = WAYS[way]
+  const { shot, scene, back } = WAYS[way]
   const from = SCENES.find(({ to }) => clock.T < to) ?? SCENES.at(-1)
   const outside = way === 'TR_P04-C05_to_P11'
-  pushOrigin({ sceneId: outside ? 'P04-C05' : from.id, componentId: outside ? 'P04-C05' : from.id, groupId: outside ? 'LCG05' : from.from < shots.IN.from ? 'LCG03' : 'LCG04', pathwayId: way, scrollY })
+  if (back) pushOrigin({ sceneId: outside ? 'P04-C05' : from.id, componentId: outside ? 'P04-C05' : from.id, groupId: outside ? 'LCG05' : from.from < shots.IN.from ? 'LCG03' : 'LCG04', pathwayId: way, scrollY })
   if (keyOf(way) >= 0) {
     flyIn(keyOf(way))
     return
@@ -100,8 +96,7 @@ export function currentVisit(onStage) {
 export function goBack() {
   const origin = popOrigin()
   if (!origin) return
-  if (keyOf(origin.pathwayId) >= 0) flyOut(keyOf(origin.pathwayId))
-  else dimmed(() => scrollToY(origin.scrollY, { immediate: true }))
+  dimmed(() => scrollToY(origin.scrollY, { immediate: true }))
 }
 
 // Forgets a visit the visitor has scrolled out of.

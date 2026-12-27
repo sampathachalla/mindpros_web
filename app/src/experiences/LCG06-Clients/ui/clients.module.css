@@ -16,24 +16,10 @@
 
 .face img {
   position: absolute;
-  top: 37%;
+  top: 50%;
   left: 50%;
   max-width: none;
   transform: translate(-50%, -50%);
-}
-
-.face p {
-  position: absolute;
-  inset: 74% 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  color: #0c1626;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
 }
 
 .sign {
@@ -252,15 +238,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--type-small);
-  text-align: center;
 }
 
 .card {
   display: grid;
   place-items: center;
   height: 6.5rem;
-  margin-bottom: 0.5rem;
   padding: 0.75rem;
   border-radius: 0.625rem;
   background: #dfe5ee;
@@ -288,13 +271,6 @@
 .flow .body {
   max-width: 44rem;
   margin-bottom: 1.5rem;
-}
-
-/* Names are too small to read on narrow screens; the list has them. */
-@container (max-width: 1000px) {
-  .face p {
-    display: none;
-  }
 }
 
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
