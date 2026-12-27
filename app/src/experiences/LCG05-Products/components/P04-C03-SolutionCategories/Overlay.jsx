@@ -17,7 +17,6 @@ export default function Overlay() {
         </h2>
         <div data-fade>
           <p className={editorial.lede}>{content.lead}</p>
-          {!content.approved && <p className={styles.flag}>{content.leadFlag}</p>}
         </div>
       </div>
     </header>

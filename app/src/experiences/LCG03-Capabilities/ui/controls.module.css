@@ -1,12 +1,4 @@
-/* LCG03 + LCG04 · controls along the edge of the stage, and the overviews. */
-.back {
-  composes: mp-btn mp-btn-secondary from global;
-  position: fixed;
-  top: clamp(1rem, 2vw, 1.5rem);
-  left: 6%;
-  z-index: 20;
-}
-
+/* LCG03 + LCG04 · the overviews. */
 .overview {
   position: absolute;
   inset: 0;

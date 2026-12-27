@@ -9,7 +9,6 @@ import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import Film from './Film'
 import { onStory, runClock, sceneLength, SCENES, ss, story, veilAt } from './story/clock'
-import Back from './ui/Back'
 import Overview from './ui/Overview'
 import { StillContext } from './ui/still'
 import { visit } from './ui/travel'
@@ -83,9 +82,9 @@ export default function InteriorStage({ groups }) {
     })
   }, [still, ready])
 
-  // LCG05 asks for the AI use cases and says where to come back to.
+  // LCG05 asks for the AI use cases.
   useEffect(() => {
-    const open = ({ detail }) => visit('TR_P04-C05_to_P11', Number.isFinite(detail?.returnScrollY) ? detail.returnScrollY : undefined)
+    const open = () => visit('TR_P04-C05_to_P11')
     window.addEventListener('mindpros:ai-use-case', open)
     return () => window.removeEventListener('mindpros:ai-use-case', open)
   }, [])
@@ -124,7 +123,6 @@ export default function InteriorStage({ groups }) {
         ))}
         <div className={styles.end} />
       </div>
-      <Back onStage={seen} />
     </div>
   )
 }

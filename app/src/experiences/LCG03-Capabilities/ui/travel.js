@@ -1,25 +1,22 @@
 // LCG03 + LCG04 · direct ways through the story: the links between components
-// and the capabilities on the overviews. A link remembers where the visitor came
-// from (core/navigation), and the way back is offered while they are there.
+// and the capabilities on the overviews.
 import { getGSAP, prefersReducedMotion } from '../../../core/animation/GSAPController'
-import { peekOrigin, popOrigin, pushOrigin } from '../../../core/navigation/NavigationHistory'
 import { scrollToY } from '../../../core/scrolling/LenisProvider'
-import { getScrollState } from '../../../core/scrolling/ScrollManager'
-import { clock, goTo, play, SCENES, story } from '../story/clock'
+import { goTo, play, story } from '../story/clock'
 import { HOLD, HOPS, KEYS } from '../story/keys'
 
 const { shots } = story
 const at = (shot, seconds) => shots[shot].from + seconds
 
-// way id -> shot it opens, where the visit ends, and the name of the place to go back to.
+// way id -> the shot or scene it opens.
 const WAYS = {
-  'TR_P03-C02_to_P10': { shot: '03', until: '05D', back: 'capabilities' },
-  'TR_P03-C02_to_P11': { shot: '08', until: '10D', back: 'capabilities' },
-  'TR_P07-C02_to_P11': { shot: '08', until: '10D', back: 'insights' },
-  'TR_P07-C02_to_P10': { shot: '03', until: '05D', back: 'insights' },
-  'TR_P07-C02_to_P03': { shot: '01', until: '02F', back: 'insights' },
-  'TR_P07-C02_to_P05': { scene: 'P05-C01', back: 'insights' },
-  'TR_P04-C05_to_P11': { shot: '08', until: '10D', back: 'products' },
+  'TR_P03-C02_to_P10': { shot: '03' },
+  'TR_P03-C02_to_P11': { shot: '08' },
+  'TR_P07-C02_to_P11': { shot: '08' },
+  'TR_P07-C02_to_P10': { shot: '03' },
+  'TR_P07-C02_to_P03': { shot: '01' },
+  'TR_P07-C02_to_P05': { scene: 'P05-C01' },
+  'TR_P04-C05_to_P11': { shot: '08' },
 }
 for (const { shot } of KEYS) WAYS[`CHOICE_${shot}`] = { shot }
 
@@ -62,11 +59,8 @@ const open = (shot, choice) => {
 
 export const goShot = (shot) => dimmed(() => open(shot, false))
 
-export function visit(way, scrollY = window.scrollY) {
-  const { shot, scene, back } = WAYS[way]
-  const from = SCENES.find(({ to }) => clock.T < to) ?? SCENES.at(-1)
-  const outside = way === 'TR_P04-C05_to_P11'
-  if (back) pushOrigin({ sceneId: outside ? 'P04-C05' : from.id, componentId: outside ? 'P04-C05' : from.id, groupId: outside ? 'LCG05' : from.from < shots.IN.from ? 'LCG03' : 'LCG04', pathwayId: way, scrollY })
+export function visit(way) {
+  const { shot, scene } = WAYS[way]
   if (keyOf(way) >= 0) {
     flyIn(keyOf(way))
     return
@@ -80,26 +74,4 @@ export function visit(way, scrollY = window.scrollY) {
     if (trigger) scrollToY(trigger.start + (trigger.end - trigger.start) * 0.15, { immediate: true })
     else document.getElementById(scene)?.scrollIntoView({ behavior: 'instant' })
   })
-}
-
-// The visit that is going on, if any: { back } while the visitor is still in the part they opened.
-export function currentVisit(onStage) {
-  const way = WAYS[peekOrigin()?.pathwayId]
-  if (!way) return null
-  if (way.scene) {
-    const { progress } = getScrollState(way.scene)
-    return progress > 0 && progress < 1 ? way : null
-  }
-  return onStage && clock.T >= shots[way.shot].from && clock.T <= shots[way.until].to ? way : null
-}
-
-export function goBack() {
-  const origin = popOrigin()
-  if (!origin) return
-  dimmed(() => scrollToY(origin.scrollY, { immediate: true }))
-}
-
-// Forgets a visit the visitor has scrolled out of.
-export function forgetVisit() {
-  if (WAYS[peekOrigin()?.pathwayId]) popOrigin()
 }
