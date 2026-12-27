@@ -60,12 +60,14 @@ export const SCENES = Object.entries(story.scenes).map(([id, [from, to]]) => ({ 
 
 // [story time, scroll length in vh]: the world waits on one picture while a
 // short text is read: contract, credentials, delivery, its four steps, ending.
-const HOLDS = [[25.2, 50], [45.2, 75], [47.1, 75], [49, 75], [51.8, 70], [57.6, 60], [62.2, 70], [66.2, 70], [70.2, 70], [74.3, 70], [84, 60]]
+const HOLDS = [[24, 60], [28.6, 0], [36.2, 0], [45.2, 75], [47.1, 75], [49, 75], [51.8, 70], [57.6, 60], [62.2, 70], [66.2, 70], [70.2, 70], [74.3, 70], [84, 60]]
+// The camera stands almost still beside the chip here, the contract has been read already: a short way for these seconds.
+const QUICK = { from: 28.6, vhPerSecond: 5 }
 // [story time, scroll length in vh from the start], straight lines in between.
 const MARKS = [[0, 0]]
 for (const [T, hold] of [...HOLDS, [story.dur, 0]]) {
   const [from, length] = MARKS.at(-1)
-  const here = length + (T - from) * VH_PER_SECOND
+  const here = length + (T - from) * (from === QUICK.from ? QUICK.vhPerSecond : VH_PER_SECOND)
   MARKS.push([T, here])
   if (hold) MARKS.push([T, here + hold])
 }

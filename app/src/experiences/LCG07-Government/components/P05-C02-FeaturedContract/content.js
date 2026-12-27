@@ -1,15 +1,14 @@
 // P05-C02 · Featured contract (LCG07). Public copy, from LCG07.md, section 8.
+// The title stands above the panel; both come together (owner, 2026-12-27).
 export const intro = {
-  from: 22.2,
-  to: 26.3,
   eyebrow: 'Featured contract',
   headline: ['Texas DIR / ', 'ITSAC'],
   body: 'An established route to IT talent.',
 }
 
 export const panel = {
-  from: 27.6,
-  to: 36.2,
+  from: 21.3, // the light is drawing the map of Texas, right of the text
+  to: 26.8,
   agency: 'Texas Department of Information Resources',
   number: 'DIR-CPO-5652',
   subject: 'Information Technology Staff Augmentation',

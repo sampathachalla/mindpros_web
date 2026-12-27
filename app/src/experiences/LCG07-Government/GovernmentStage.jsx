@@ -9,7 +9,7 @@ import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { onStory, runClock, sceneLength, SCENES } from './story/clock'
 import Film from './Film'
-import { FILM_READY, stillOf } from './story/film'
+import { FILM_READY, INSIDE_MONITOR, stillOf } from './story/film'
 import { asked, worldReady } from './story/ready'
 import Controls from './ui/Controls'
 import { StillContext } from './ui/still'
@@ -48,7 +48,7 @@ const hasWebGL = () => {
 }
 
 // What each scene is about, in one picture (story seconds), for pages without motion.
-const PICTURES = { TR_LCG06_to_LCG07: 2, 'P05-C01': 14, 'P05-C02': 31, 'P05-C03': 52.5, 'P05-C04': 72, TR_LCG07_to_LCG08: 84.5 }
+const PICTURES = { TR_LCG06_to_LCG07: 2, 'P05-C01': 14, 'P05-C02': 24, 'P05-C03': 52.5, 'P05-C04': 72, TR_LCG07_to_LCG08: 84.5 }
 
 function Track({ id }) {
   const ref = useRef(null)
@@ -114,7 +114,7 @@ export default function GovernmentStage({ scenes }) {
   useEffect(() => {
     if (still) return undefined
     return onStory((_, t) => {
-      flash.current.style.opacity = flashAt(t)
+      flash.current.style.opacity = INSIDE_MONITOR ? 0 : flashAt(t) // the flash belongs to the way through the pixels
       black.current.style.opacity = blackAt(t)
     })
   }, [still])

@@ -1,27 +1,29 @@
 // LCG07 · Scene0000, the contract and the company credentials on the upright desk
 // monitor, on whenever that monitor is in the picture: one after another in an endless
-// round, as the products on the main monitor (LCG05 Scene00000). Texas builds itself,
-// then each credential turns into its light.
-// Pictures: Film/Scripts/scene0000.py, five shots. A credential the owner has not
+// round, as the products on the main monitor (LCG05 Scene00000). On a dark floor
+// a light builds one metal sign after another, for each text its own.
+// Pictures: Film/Scripts/monitor_loop_v002.py, five shots that start and end with the empty floor. A credential the owner has not
 // confirmed is left out for visitors, with its pictures.
-// It lies over the picture of the city: it plays on while a click moves the
-// camera in, and slowly fades into that city (phase00/DeskScreens.jsx).
+// It lies over the dark glass: it plays on while the camera moves in, and slowly
+// fades; behind the glass the board then builds itself (phase00/DeskScreens.jsx, LeftScreen.jsx).
 import { useEffect, useRef, useState } from 'react'
 import { loadImage, releaseImage } from '../../core/loading/AssetLoader'
 import { prefersReducedMotion } from '../../core/animation/GSAPController'
 import { intro as contract } from './components/P05-C02-FeaturedContract/content'
 import { credentials, intro } from './components/P05-C03-ProcurementCredentials/content'
 import { SHOW_UNCONFIRMED } from './group.config'
+import { INSIDE_MONITOR } from './story/film'
 import styles from './scene0000.module.css'
 
 const W = 576
 const H = 1024
-const FRAMES = 60 // pictures per shot
+const FRAMES = INSIDE_MONITOR ? 75 : 60 // pictures per shot
+const REST = INSIDE_MONITOR ? 40 : 59 // the picture of a shot for visitors without motion
 const FPS = 15
-const SLOT = 5 // seconds per shot: it rests on its last picture
+const SLOT = 5 // seconds per shot
 const FADE = 0.6 // seconds in which a shot melts into the next, at the end of a slot
 const AHEAD = 16 // pictures kept ready, about one second
-const frameUrl = (n) => `${import.meta.env.BASE_URL}cinematic/LCG07/_group/scene0000_v001/f_${String(n).padStart(5, '0')}.webp`
+const frameUrl = (n) => `${import.meta.env.BASE_URL}cinematic/LCG07/_group/${INSIDE_MONITOR ? 'monitor_loop_v002' : 'scene0000_v001'}/f_${String(n).padStart(5, '0')}.webp`
 
 // `shot`: its place in the film.
 const ITEMS = [
@@ -67,7 +69,7 @@ export default function Scene0000({ on = false }) {
       ctx.drawImage(frames.get(n), 0, 0, W, H)
       ctx.globalAlpha = 1
     }
-    const opening = still ? FRAMES - 1 : 0
+    const opening = still ? REST : 0
     let start = 0
     let last = -1 // the picture on the screen
     let shown = 0
@@ -88,12 +90,14 @@ export default function Scene0000({ on = false }) {
         shown = k
         setIndex(k)
       }
-      const p = k * FRAMES + (still ? FRAMES - 1 : Math.min(FRAMES - 1, Math.floor(local * FPS)))
+      const at = still ? REST : Math.min(FRAMES - 1, local * FPS)
+      const p = k * FRAMES + Math.floor(at)
       const next = film((((k + 1) % ITEMS.length) * FRAMES) + opening)
       if (frames.get(film(p))) last = film(p)
       keep(still ? [film(p), next] : Array.from({ length: AHEAD }, (_, i) => film((p + i) % total)), last)
       ctx.clearRect(0, 0, W, H)
       draw(last, 1)
+      if (last === film(p) && at % 1) draw(last + 1, at % 1) // the next picture comes in little by little: no steps
       if (local > SLOT - FADE) draw(next, ease((local - SLOT + FADE) / FADE))
     }
     raf = requestAnimationFrame(tick)

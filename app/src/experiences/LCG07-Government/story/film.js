@@ -3,6 +3,7 @@
 // cuts, and where a point of the world stands in a picture.
 import { fitRect } from '../../../core/responsive/ViewportManager'
 import { cameraC, cameraB, clamp, CUT, mix, ss, story, warp } from './clock'
+import ports from './ports.json'
 
 // Set to true once film_v001 holds every picture. Until then the page draws the live 3D world.
 export const FILM_READY = true
@@ -17,11 +18,29 @@ const BASE = `${import.meta.env.BASE_URL}cinematic/LCG07/_group/film_v001/`
 const onDesk = (i) => i < 84 || i >= 1206
 const DESK = `${import.meta.env.BASE_URL}cinematic/LCG07/_group/desk_v001/`
 
-export const frameUrl = (i) => `${onDesk(i) ? DESK : BASE}f_${String(i).padStart(5, '0')}.webp`
+// The new film (owner, 2026-12-27): the world inside is the monitor's own parts, no city. A draft with
+// every second picture, desk included (production: Film/Scripts/monitor_film_v002.py and v003). false = the city film.
+export const INSIDE_MONITOR = true
+export const STEP = INSIDE_MONITOR ? 2 : 1
+const DRAFT = `${import.meta.env.BASE_URL}cinematic/LCG07/_group/monitor_draft_v004/`
+
+// The way into the monitor is one slow zoom (Film/Scripts/monitor_zoom.py): from ZOOM.from on the desk is seen
+// as it was at an earlier second, and at ZOOM.to the camera is inside.
+const ZOOM = { from: 2.7, to: 5, end: 3.6367, slope: 0.0428 }
+export function deskTime(T) {
+  if (!INSIDE_MONITOR || T <= ZOOM.from || T > ZOOM.to + 1) return T
+  const h = ZOOM.to - ZOOM.from
+  const s = clamp((T - ZOOM.from) / h)
+  return (2 * s ** 3 - 3 * s * s + 1) * ZOOM.from + (s ** 3 - 2 * s * s + s) * h + (3 * s * s - 2 * s ** 3) * ZOOM.end + (s ** 3 - s * s) * h * ZOOM.slope
+}
+
+export const frameUrl = (i) => (INSIDE_MONITOR
+  ? `${DRAFT}f_${String(i - (i % STEP)).padStart(5, '0')}.webp`
+  : `${onDesk(i) ? DESK : BASE}f_${String(i).padStart(5, '0')}.webp`)
 export const stillOf = (T) => frameUrl(Math.min(TOTAL - 1, Math.round(T * fps)))
 
-// Monitor, pixels, world, table, monitor again.
-const cuts = Object.values(CUT)
+// Monitor, pixels, world, table, monitor again. The way inside the monitor has no cuts.
+const cuts = INSIDE_MONITOR ? [CUT.table, CUT.desk] : Object.values(CUT)
 const shots = Array.from({ length: TOTAL }, (_, i) => cuts.filter((t) => warp(i / fps) >= t).length)
 export const sameShot = (a, b) => shots[a] === shots[b]
 
@@ -44,6 +63,16 @@ export const upright = (box, i) => {
   const width = box.width / share
   const height = (width * SIZE.height) / SIZE.width
   return { x: Math.min(0, Math.max(box.width - width, box.width / 2 - width * middle)), y: Math.max(0, box.height * mix(0.32, 0.3, ss(85, 88, i / fps)) - height / 2), width, height }
+}
+
+// Where the four ports stand in the picture at story time T (credentials 0 to 3, left to right).
+export function portInPicture(T, n) {
+  const i = Math.floor(T * fps)
+  const a = ports[i]
+  if (!a) return null
+  const b = ports[i + 1] ?? a
+  const k = T * fps - i
+  return { x: mix(a[2 * n], b[2 * n], k), y: mix(a[2 * n + 1], b[2 * n + 1], k) }
 }
 
 // A point of the world in the picture, as shares of its width and height.

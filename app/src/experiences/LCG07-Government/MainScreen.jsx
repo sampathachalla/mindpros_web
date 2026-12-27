@@ -6,7 +6,7 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import Scene00000 from '../LCG05-Products/Scene00000'
 import { cornersToMatrix3d, placeCorners } from '../phase00/screenGeometry'
 import { clock, ss } from './story/clock'
-import { fps } from './story/film'
+import { deskTime, fps } from './story/film'
 import corners from './story/mainScreen.json'
 
 const WIDTH = 1024
@@ -20,7 +20,7 @@ export default function MainScreen({ rectRef }) {
 
   useEffect(() => subscribeFrame(() => {
     if (!ref.current) return // a jump has just taken the section off the page
-    const at = clock.T * fps
+    const at = deskTime(clock.T) * fps
     const i = Math.floor(at)
     const a = corners[i]
     const light = 1 - ss(...DIM, clock.T)
