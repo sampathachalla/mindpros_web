@@ -187,7 +187,7 @@ Use word for word. Times are story seconds. *Italic* marks the light blue highli
 | Time | Scene | Text |
 |---|---|---|
 | 0.5 to 3.3 | Monitor | Government *Technology Services* |
-| 9.3 to 17.3 | P05-C01 | **Government technology services** / Mission delivery with a *procurement path.* / MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management. / Link: Explore our contract ↓ (goes to 23 s) |
+| 9.3 to 17.3 | P05-C01 | **Government technology services** / Mission delivery with a *procurement path.* / MindPROS supports state and federal government technology programs as a vendor with IT talent, project leadership, software and AI engineering, infrastructure services, capture support, compliant delivery, subcontractor coordination, and contract performance management. (The link "Explore our contract" was removed by the owner, 2026-12-26.) |
 | 22.2 to 26.3 | P05-C02 | **Featured contract** / Texas DIR / *ITSAC* / An established route to IT talent. |
 | 27.6 to 36.2 | P05-C02 panel, left | **Texas Department of Information Resources** / DIR-CPO-5652 / Information Technology Staff Augmentation / Active on official DIR listing |
 | 27.6 to 36.2 | P05-C02 panel, right | Contract-backed staffing for public-sector needs. / The State of Texas Department of Information Resources lists MindPROS, Inc. as an ITSAC vendor under contract DIR-CPO-5652. / The vehicle supports worker-based solicitations, requests for resumes, and statements of work, subject to the contract terms and customer requirements. / Button: View official contract |
