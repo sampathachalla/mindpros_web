@@ -8,20 +8,25 @@ import { onStory, ss } from '../story/clock'
 import { StillContext } from './still'
 import styles from './text.module.css'
 
-export default function Cue({ from, to, top = false, children }) {
+// narrow: a dark area for short lines only.
+// center: in the middle above the keyboard, inside OnPicture (the opening).
+export default function Cue({ from, to, top = false, center = false, narrow = false, children }) {
   const still = useContext(StillContext)
   const text = useRef(null)
   const shade = useRef(null)
 
   useEffect(() => {
     if (still) return undefined
-    const motion = textMotion(text.current, from, to)
+    const motion = textMotion(text.current, from, to, shade.current)
     const off = onStory((T) => {
+      if (motion) {
+        motion.update(T)
+        return
+      }
       const opacity = ss(from, from + 0.35, T) * (1 - ss(to - 0.3, to, T))
       text.current.style.opacity = opacity
       text.current.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
-      if (motion) motion.update(T)
-      else text.current.style.transform = `translateY(${(1 - ss(from, from + 0.5, T)) * 14}px)`
+      text.current.style.transform = `translateY(${(1 - ss(from, from + 0.5, T)) * 14}px)`
       shade.current.style.opacity = opacity
     })
     return () => {
@@ -33,8 +38,8 @@ export default function Cue({ from, to, top = false, children }) {
   if (still) return <div className={styles.flow}>{children}</div>
   return (
     <>
-      <div ref={shade} className={styles.shade} data-top={top} />
-      <div ref={text} className={styles.cue} data-top={top}>{children}</div>
+      <div ref={shade} className={styles.shade} data-top={top} data-center={center} data-narrow={narrow} />
+      <div ref={text} className={styles.cue} data-top={top} data-center={center}>{children}</div>
     </>
   )
 }

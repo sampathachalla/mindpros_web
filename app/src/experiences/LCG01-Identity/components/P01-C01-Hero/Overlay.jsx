@@ -9,6 +9,7 @@ import { createAnimation, HOLD } from './animation.gsap'
 import { content } from './content'
 import { sceneConfig } from './scene.config'
 import styles from './styles.module.css'
+import Arrow from '../../../../components/Arrow'
 
 export default function Overlay() {
   const { ref, visible, stageEl } = useSceneText(createAnimation)
@@ -23,7 +24,7 @@ export default function Overlay() {
 
   if (!visible) return null
   return createPortal(
-    <div ref={ref} className={styles.overlay}>
+    <div ref={ref} className={styles.overlay} data-story-text>
       <div className={styles.shade} />
       <div className={styles.copy} data-copy>
         <p className={styles.eyebrow} data-eyebrow>{content.eyebrow}</p>
@@ -39,7 +40,7 @@ export default function Overlay() {
         <div className={styles.actions} data-actions onFocus={showActions}>
           {content.actions.map(({ label, arrow, section, primary }) => (
             <a key={label} href={`${import.meta.env.BASE_URL}#${section}`} className={primary ? styles.primary : styles.secondary}>
-              {label} <span aria-hidden="true">{arrow}</span>
+              {label} <Arrow to={arrow} />
             </a>
           ))}
         </div>

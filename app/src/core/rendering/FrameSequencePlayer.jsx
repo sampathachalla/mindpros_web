@@ -127,12 +127,12 @@ export default function FrameSequencePlayer({
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       const at = arrive ? clamp01((index / (total - 1) - arrive.from) / (1 - arrive.from)) : 0
       const slide = at * at * (3 - 2 * at)
-      const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => (rect[k] + (slide ? (endRect[k] - rect[k]) * slide : 0)) * dpr)
-      ctx.drawImage(entry.image, x, y, w, h)
+      const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((k) => rect[k] + (slide ? (endRect[k] - rect[k]) * slide : 0))
+      ctx.drawImage(entry.image, x * dpr, y * dpr, width * dpr, height * dpr)
       drawn = index
       dirty = index !== target
       recordDraw(sceneId, performance.now() - t0)
-      Object.assign(stats, { frame: start + index, loadedAssets: cache.stats().frames, decodedBytes: cache.stats().bytes })
+      Object.assign(stats, { frame: start + index, place: { x, y, width, height }, loadedAssets: cache.stats().frames, decodedBytes: cache.stats().bytes })
       if (!posterHidden) {
         posterHidden = true
         setPosterVisible(false)

@@ -90,7 +90,7 @@ export default function PeopleStage({ scenes }) {
         <div className={styles.world} data-ready={ready} aria-hidden="true">
           {(near || seen) && <Film phone={mobile} onReady={onReady} />}
         </div>
-        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} aria-label={name}><Overlay /></section>)}
+        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay /></section>)}
         <div ref={black} className={styles.black} />
       </div>
       <div className={styles.track}>

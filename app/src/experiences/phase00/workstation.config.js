@@ -14,7 +14,8 @@ export const workstationConfig = {
   // Cover the viewport unless that crops more than 12% of the render on an
   // axis; then letterbox, so no workstation device is cut off.
   fit: 'smart',
-  focal: { x: 0.5, y: 0.5 },
+  // Wide windows lose more of the desk edge than of the wall: the sign stays below the navigation.
+  focal: { x: 0.5, y: 0.15 },
   maxCrop: 0.12,
   // The move into the PC ends with the framing of the scenes inside.
   arrive: { from: 0.75, fit: 'cover', focal: { x: 0.8, y: 0.5 } },

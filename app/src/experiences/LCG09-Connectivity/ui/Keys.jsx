@@ -4,7 +4,7 @@
 import { useEffect, useRef } from 'react'
 import { useDeviceProfile } from '../../../hooks/cinematic/useCinematic'
 import anchors from '../story/anchors.json'
-import { onStory, ss } from '../story/clock'
+import { onStory } from '../story/clock'
 import { ITEMS, resting } from '../story/ways'
 import OnPicture from './OnPicture'
 import styles from './keys.module.css'
@@ -28,12 +28,9 @@ const SECTIONS = [
 export default function Keys() {
   const { mobile } = useDeviceProfile()
   const layer = useRef(null)
-  const tags = useRef(null)
 
   useEffect(() => onStory((T) => {
-    const on = resting(T)
-    layer.current.style.visibility = on ? 'visible' : 'hidden'
-    tags.current.style.opacity = !on || T > 62 ? 0 : T < 12 ? ss(10.3, 10.7, T) : 1
+    layer.current.style.visibility = resting(T) ? 'visible' : 'hidden'
   }), [])
 
   return (
@@ -42,12 +39,9 @@ export default function Keys() {
         ? SECTIONS.map(([name, key, box]) => <button key={key} type="button" className={styles.zone} style={place(box)} aria-label={name} onClick={ITEMS[key].open} />)
         : Object.entries(ITEMS).map(([key, { name, open }]) => (
           <button key={key} type="button" className={styles.key} style={place(anchors.keys[key])} aria-label={name} onClick={open}>
-            {key !== 'LETTERS' && <span className={styles.name} aria-hidden="true">{name}</span>}
+            <span className={styles.name} aria-hidden="true">{name}</span>
           </button>
         ))}
-      <div ref={tags} className={styles.tags} aria-hidden="true">
-        {SECTIONS.map(([name, key, [x, y, w, h]]) => <span key={key} data-section={key} style={{ left: `${(x + w / 2) * 100}%`, top: `${(key === 'SPACE' ? y + h : y) * 100}%` }}>{name}</span>)}
-      </div>
     </OnPicture>
   )
 }

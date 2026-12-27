@@ -76,5 +76,9 @@
   "distance": "620vh"
  },
  "alt": "The camera leaves the computer through its window and crosses the desk to the Codex Micro keypad",
- "source": "3d website module/PHASE00/scripts/enter_pc.py and crossing_s01.py, quick test pictures"
+ "source": "3d website module/PHASE00/scripts/enter_pc.py and crossing_s01.py, quick test pictures",
+ "screens": {
+  "src": "../pc-screen/v001/exit.json",
+  "mobile": "../pc-screen/v001/exit_phone.json"
+ }
 }

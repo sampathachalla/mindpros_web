@@ -26,6 +26,33 @@
   "start": 0,
   "pattern": "v012/desktop/frames/frame_{index:04}.webp",
   "poster": "v012/desktop/frames/frame_0000.webp",
+  "settle": {
+   "from": 84,
+   "pattern": "settle_v001/desktop/settle_{index:02}.webp",
+   "at": [
+    85.0453,
+    86.0458,
+    87.0009,
+    87.91,
+    88.7728,
+    89.5887,
+    90.3574,
+    91.0784,
+    91.7513,
+    92.3758,
+    92.9516,
+    93.4783,
+    93.9557,
+    94.3836,
+    94.7616,
+    95.0896,
+    95.3675,
+    95.595,
+    95.7721,
+    95.8987,
+    95.9747
+   ]
+  },
   "pace": [
    [
     0,
@@ -68,6 +95,33 @@
   "start": 0,
   "pattern": "v012/mobile/frames/frame_{index:04}.webp",
   "poster": "v012/mobile/frames/frame_0000.webp",
+  "settle": {
+   "from": 84,
+   "pattern": "settle_v001/mobile/settle_{index:02}.webp",
+   "at": [
+    85.0453,
+    86.0458,
+    87.0009,
+    87.91,
+    88.7728,
+    89.5887,
+    90.3574,
+    91.0784,
+    91.7513,
+    92.3758,
+    92.9516,
+    93.4783,
+    93.9557,
+    94.3836,
+    94.7616,
+    95.0896,
+    95.3675,
+    95.595,
+    95.7721,
+    95.8987,
+    95.9747
+   ]
+  },
   "pace": [
    [
     0,
@@ -132,8 +186,12 @@
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/monitor-left/frame_{index:04}.webp"
+    "count": 64,
+    "pattern": "v014/zoom/monitor-left/frame_{index:04}.webp",
+    "melt": [
+     28,
+     54
+    ]
    },
    "monitor-main": {
     "width": 1920,
@@ -146,22 +204,22 @@
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/keyboard/frame_{index:04}.webp"
+    "count": 44,
+    "pattern": "v013/zoom/keyboard/frame_{index:04}.webp"
    },
    "codex": {
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/codex/frame_{index:04}.webp"
+    "count": 44,
+    "pattern": "v013/zoom/codex/frame_{index:04}.webp"
    },
    "spark": {
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/spark/frame_{index:04}.webp"
+    "count": 78,
+    "pattern": "v016/zoom/spark/frame_{index:04}.webp"
    },
    "mouse": {
     "width": 1920,
@@ -174,15 +232,19 @@
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/router/frame_{index:04}.webp"
+    "count": 60,
+    "pattern": "v015/zoom/router/frame_{index:04}.webp"
    },
    "webcam": {
     "width": 1920,
     "height": 1080,
     "start": 1,
-    "count": 30,
-    "pattern": "v011/zoom/webcam/frame_{index:04}.webp"
+    "count": 84,
+    "pattern": "v016/zoom/webcam/frame_{index:04}.webp",
+    "melt": [
+     44,
+     58
+    ]
    }
   },
   "mobile": {
@@ -192,7 +254,206 @@
     "start": 0,
     "count": 63,
     "pattern": "v012/mobile/frames/frame_{index:04}.webp"
+   },
+   "codex": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 44,
+    "pattern": "v013/zoom-mobile/codex/frame_{index:04}.webp"
+   },
+   "keyboard": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 44,
+    "pattern": "v013/zoom-mobile/keyboard/frame_{index:04}.webp"
+   },
+   "spark": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 78,
+    "pattern": "v016/zoom-mobile/spark/frame_{index:04}.webp"
+   },
+   "router": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 60,
+    "pattern": "v015/zoom-mobile/router/frame_{index:04}.webp"
+   },
+   "monitor-left": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 64,
+    "pattern": "v014/zoom-mobile/monitor-left/frame_{index:04}.webp",
+    "melt": [
+     28,
+     54
+    ]
+   },
+   "webcam": {
+    "width": 1280,
+    "height": 720,
+    "start": 1,
+    "count": 84,
+    "pattern": "v016/zoom-mobile/webcam/frame_{index:04}.webp",
+    "melt": [
+     44,
+     58
+    ]
    }
+  },
+  "steps": {
+   "monitor-main": [
+    [
+     0.00262,
+     -0.0,
+     -0.00018
+    ],
+    [
+     0.00662,
+     -2e-05,
+     -0.00044
+    ],
+    [
+     0.012,
+     -3e-05,
+     -0.00079
+    ],
+    [
+     0.01835,
+     -5e-05,
+     -0.00117
+    ],
+    [
+     0.02514,
+     -7e-05,
+     -0.00153
+    ],
+    [
+     0.03215,
+     -0.0001,
+     -0.00183
+    ],
+    [
+     0.03898,
+     -0.00012,
+     -0.00203
+    ],
+    [
+     0.04537,
+     -0.00015,
+     -0.0021
+    ],
+    [
+     0.05102,
+     -0.00018,
+     -0.00201
+    ],
+    [
+     0.05593,
+     -0.0002,
+     -0.00174
+    ],
+    [
+     0.05981,
+     -0.00024,
+     -0.00132
+    ],
+    [
+     0.06272,
+     -0.00026,
+     -0.00075
+    ],
+    [
+     0.06451,
+     -0.0003,
+     -7e-05
+    ],
+    [
+     0.0653,
+     -0.00032,
+     0.00069
+    ],
+    [
+     0.06498,
+     -0.00034,
+     0.00147
+    ],
+    [
+     0.06361,
+     -0.00035,
+     0.00224
+    ],
+    [
+     0.06122,
+     -0.00036,
+     0.00292
+    ],
+    [
+     0.05786,
+     -0.00036,
+     0.00346
+    ],
+    [
+     0.05364,
+     -0.00036,
+     0.00385
+    ],
+    [
+     0.04859,
+     -0.00033,
+     0.00402
+    ],
+    [
+     0.04285,
+     -0.00031,
+     0.00398
+    ],
+    [
+     0.03659,
+     -0.00027,
+     0.00374
+    ],
+    [
+     0.03002,
+     -0.00023,
+     0.00328
+    ],
+    [
+     0.02338,
+     -0.00019,
+     0.00271
+    ],
+    [
+     0.01699,
+     -0.00013,
+     0.00205
+    ],
+    [
+     0.01111,
+     -9e-05,
+     0.00138
+    ],
+    [
+     0.00613,
+     -5e-05,
+     0.00077
+    ],
+    [
+     0.00241,
+     -2e-05,
+     0.00031
+    ],
+    [
+     0.00037,
+     0.0,
+     4e-05
+    ]
+   ]
   }
  },
  "model": {
@@ -204,6 +465,6 @@
   "shift_y": 0.03907
  },
  "screens": {
-  "src": "v012/screens.json"
+  "src": "pc-screen/v001/desk.json"
  }
 }

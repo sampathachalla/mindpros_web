@@ -10,7 +10,6 @@ import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import Film from './Film'
 import { onStory, runClock, sceneLength, SCENES, ss, story, veilAt } from './story/clock'
 import Back from './ui/Back'
-import Controls from './ui/Controls'
 import Overview from './ui/Overview'
 import { StillContext } from './ui/still'
 import { visit } from './ui/travel'
@@ -43,7 +42,7 @@ function Track({ id }) {
 }
 
 // groups: [{ id, anchor, name, land, scenes }]. `anchor` is the id the site menu goes to, `land` its story time in the group.
-export default function InteriorStage({ groups, next }) {
+export default function InteriorStage({ groups }) {
   const { reducedMotion, mobile } = useDeviceProfile()
   const [near, setNear] = useState(false) // close enough to load pictures; far away they are released
   const [seen, setSeen] = useState(false) // on screen: run the clock
@@ -92,7 +91,6 @@ export default function InteriorStage({ groups, next }) {
   }, [])
 
   const onReady = useCallback(() => setReady(true), [])
-  const onSkip = () => document.querySelector(next)?.scrollIntoView({ behavior: 'instant' })
 
   if (still) {
     return (
@@ -114,9 +112,8 @@ export default function InteriorStage({ groups, next }) {
         </div>
         <div ref={black} className={styles.black} />
         <img ref={poster} className={styles.poster} data-phone={mobile} src={`${POSTER}${mobile ? 'mobile' : 'desktop'}/frames/frame_0154.webp`} alt="" loading="lazy" />
-        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} aria-label={name}><Overlay /></section>)}
+        {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay /></section>)}
         <Overview />
-        <Controls onSkip={onSkip} />
       </div>
       <div className={styles.track}>
         {groups.map(({ id, anchor, land, scenes: own }) => (

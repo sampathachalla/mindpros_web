@@ -1,0 +1,97 @@
+/* LCG05 · Scene00000, the products' carousel on the main desk monitor
+   (Scene00000.jsx). The box is the screen itself, 1024 × 576. */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 70% 45%, #142033 0%, #070b14 60%, #04060b 100%);
+  animation: power 0.6s ease-out both;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  left: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--text-accent);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.copy {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  left: 0;
+  text-align: center;
+  color: #eef2fb;
+  animation: copy 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.name {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tagline {
+  margin: 8px 0 0;
+  font-size: 21px;
+  color: #becce2;
+}
+
+.dots {
+  position: absolute;
+  right: 0;
+  top: 158px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(238 242 251 / 0.22);
+  transition: background 0.4s, width 0.4s;
+}
+
+.dots li.active {
+  width: 56px;
+  background: #eef2fb;
+}
+
+@keyframes power {
+  from { opacity: 0; filter: brightness(2.2); }
+  to { opacity: 1; filter: none; }
+}
+
+@keyframes copy {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .copy { animation: none; }
+}

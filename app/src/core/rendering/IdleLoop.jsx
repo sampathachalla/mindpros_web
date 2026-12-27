@@ -28,6 +28,7 @@ export default function IdleLoop({ until }) {
     let resting = false
     let near = false
     let drawn = -1
+    let began = 0 // the loop starts on its first picture, the resting one
     const update = (p) => {
       resting = p <= until
       canvas.style.opacity = resting && pictures ? 1 : 0
@@ -37,11 +38,13 @@ export default function IdleLoop({ until }) {
     const io = new IntersectionObserver((entries) => {
       const wasNear = near
       near = entries.at(-1).isIntersecting
+      if (near && !wasNear) began = performance.now()
       if (!near || wasNear || pictures) return
       Promise.all(Array.from({ length: idle.count }, (_, i) => loadImage(`${variant.baseUrl}${frameName(idle.pattern, i)}`, { signal: controller.signal })))
         .then((list) => {
           if (controller.signal.aborted) return
           pictures = list
+          began = performance.now()
           canvas.width = list[0].image.width
           canvas.height = list[0].image.height
           update(getScrollState(config.sceneId).progress)
@@ -51,7 +54,7 @@ export default function IdleLoop({ until }) {
     io.observe(stageEl)
     const offFrame = subscribeFrame(() => {
       if (!pictures || !near || !resting) return
-      const index = Math.floor((performance.now() / 1000) * idle.fps) % idle.count
+      const index = Math.floor(((performance.now() - began) / 1000) * idle.fps) % idle.count
       if (index === drawn) return
       drawn = index
       canvas.getContext('2d').drawImage(pictures[index].image, 0, 0)

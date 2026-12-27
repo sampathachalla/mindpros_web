@@ -11,11 +11,11 @@
  ],
  "desktop": {
   "type": "frames",
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "count": 25,
-  "start": 0,
-  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "start": 96,
+  "pattern": "../v012/desktop/frames/frame_{index:04}.webp",
   "still": "v002/desktop/frames/frame_0000.webp",
   "pace": [
    [
@@ -108,5 +108,9 @@
   "distance": "240vh"
  },
  "alt": "Inside the MindPROS computer: pump, memory, motherboard, cables and graphics card",
- "source": "3d website module/PHASE00/scripts/enter_pc.py, quick test pictures"
+ "source": "3d website module/PHASE00/scripts/enter_pc.py, quick test pictures",
+ "screens": {
+  "src": "../pc-screen/v001/overview.json",
+  "mobile": "../pc-screen/v001/overview_phone.json"
+ }
 }

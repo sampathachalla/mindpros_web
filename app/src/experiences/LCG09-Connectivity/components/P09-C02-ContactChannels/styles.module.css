@@ -9,19 +9,64 @@
 
 .kind {
   margin-bottom: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: var(--type-label);
 }
 
 .channel {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(1.125rem, min(1.9vw, 3.6vh), 1.875rem);
+  font-size: var(--type-block);
   font-weight: 600;
   line-height: 1.3;
 }
 
 .line {
   margin: 0.125rem 0 0;
-  color: #d3dcea;
-  font-size: clamp(0.875rem, 1.05vw, 1.0625rem);
+  color: var(--text-body);
+  font-size: var(--type-body);
+}
+
+/* A channel is pointed at, on its text or on its key: the key rises, the text lights up, the others step back. */
+.list > li {
+  justify-self: start;
+  pointer-events: auto;
+}
+
+.list > li > * {
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.list[data-lit='true'] > li:not([data-lit='true']) > * {
+  opacity: 0.45;
+}
+
+.list > li[data-lit='true'] .channel {
+  color: var(--text-accent);
+}
+
+.list > li[data-lit='true'] .line {
+  color: var(--text-strong);
+}
+
+.keys {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.rising {
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0s 0.35s; /* seen until it is down again */
+}
+
+.rising[data-lit='true'] {
+  opacity: 1;
+  transform: translateY(-18px) scale(1.03);
+  transition-delay: 0s;
 }

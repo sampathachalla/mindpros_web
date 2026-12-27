@@ -6,7 +6,7 @@ export const content = {
   paragraph: 'MindPROS brings talent, product engineering, AI, program delivery, and data-center operations together under one accountable partner.',
   actions: [
     // Goes to the Codex Micro scene (LCG03) once that is built.
-    { label: 'Explore capabilities', arrow: '↗', section: 'section-2', primary: true },
-    { label: 'Discuss a project', arrow: '→', section: 'section-9' },
+    { label: 'Explore capabilities', arrow: 'upright', section: 'section-2', primary: true },
+    { label: 'Discuss a project', arrow: 'right', section: 'section-9' },
   ],
 }

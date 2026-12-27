@@ -23,7 +23,26 @@ export const ss = (a, b, x) => {
 export const veilAt = (T) => Math.max(0, ...CUTS.map((from) => 1 - ss(0.05, 0.4, Math.abs(T - from))))
 
 export const SCENES = Object.entries(story.scenes).map(([id, [from, to]]) => ({ id, from, to }))
-export const sceneLength = ({ from, to }) => (to - from) * VH_PER_SECOND
+
+// [story time, scroll length in vh]: the film waits on one picture while the
+// heading that opens a component is read; its first card follows.
+const HOLDS = ['02A', '04A', '05A', '07A', '09A', '10A'].map((shot) => [story.shots[shot].from + 2.4, 130])
+// [story time, scroll length in vh from the start], straight lines in between.
+const MARKS = [[0, 0]]
+for (const [T, hold] of [...HOLDS, [story.dur, 0]]) {
+  const [from, length] = MARKS.at(-1)
+  const here = length + (T - from) * VH_PER_SECOND
+  MARKS.push([T, here])
+  if (hold) MARKS.push([T, here + hold])
+}
+const lookUp = (v, a, b) => {
+  const i = MARKS.findIndex((m, n) => n > 0 && m[a] >= v)
+  const [p, q] = [MARKS.at(i < 0 ? -2 : i - 1), MARKS.at(i)]
+  return q[a] === p[a] ? q[b] : mix(p[b], q[b], clamp((v - p[a]) / (q[a] - p[a])))
+}
+export const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
+export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
+export const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
 
 // The one source of truth. T follows the scroll with a little weight.
 export const clock = { T: 0 }
@@ -33,9 +52,9 @@ let off = null
 
 function tick(_, ms) {
   let goal = 0
-  for (const { id, from, to } of SCENES) {
-    const { progress } = getScrollState(id)
-    if (progress > 0) goal = mix(from, to, progress)
+  for (const scene of SCENES) {
+    const { progress } = getScrollState(scene.id)
+    if (progress > 0) goal = timeAt(scene, progress)
   }
   // A jump to another scene cuts; it does not fly through the story.
   const gap = Math.abs(goal - clock.T)
@@ -68,7 +87,7 @@ function jump(T) {
   const scene = SCENES.find((s) => T < s.to) ?? SCENES.at(-1)
   const trigger = getGSAP().ScrollTrigger.getById(`scene:${scene.id}`)
   if (!trigger) return false
-  scrollToY(mix(trigger.start, trigger.end, clamp((T - scene.from) / (scene.to - scene.from), 0.0005, 1)), { immediate: true })
+  scrollToY(mix(trigger.start, trigger.end, clamp((lengthTo(T) - lengthTo(scene.from)) / sceneLength(scene), 0.0005, 1)), { immediate: true })
   return true
 }
 

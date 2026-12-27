@@ -8,7 +8,7 @@ export const intro = ['Share a few details and we’ll help route your inquiry t
 export const phone = { text: '+1 (410) 775-5999', href: 'tel:+14107755999' }
 export const how = 'Submitting this form opens your email app with the details filled in. Review the draft and press Send to deliver your message.'
 export const review = 'Review the draft and press Send to deliver your message.'
-export const submit = 'Prepare email inquiry →'
+export const submit = 'Prepare email inquiry'
 export const note = 'Your message is not sent automatically.'
 
 // The list of services has not been supplied. The field appears as soon as it has entries.

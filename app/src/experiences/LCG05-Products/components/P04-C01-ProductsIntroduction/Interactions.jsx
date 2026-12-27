@@ -14,7 +14,6 @@ export default function Interactions() {
           key={p.id}
           type="button"
           className={styles.entry}
-          data-speed={(0.04 + i * 0.035).toFixed(3)}
           data-fade
           style={{ '--mini': p.art.color.main }}
           aria-label={`Open ${p.name}`}

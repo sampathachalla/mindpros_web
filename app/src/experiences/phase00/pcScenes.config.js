@@ -11,17 +11,24 @@ export const forPhone = (config) => ({ ...config, focal: { x: 0.5, y: 0.5 } })
 export const pinned = { pin: true, scrub: true } // the distance is in the manifest
 export const still = { distance: 0, pin: false, scrub: true }
 
-// The story, in page order. 'part' is the hardware that stands for it.
+// The story, in page order. 'part' is the hardware that stands for it, 'seconds'
+// the length of its pictures at their own speed (30 a second).
 export const CHAPTERS = [
-  { scene: 'P01-C01', label: 'Identity', part: 'pump' },
-  { scene: 'P02-C01', label: 'About MindPROS', part: 'pump' },
-  { scene: 'P02-C02', label: 'Operating Philosophy', part: 'pump' },
-  { scene: 'P01-C02', label: 'Connected Delivery', part: 'board' },
-  { scene: 'P03-C03', label: 'Engagement Model', part: 'memory' },
-  { scene: 'P01-C06', label: 'Engagement Process', part: 'tube' },
-  { scene: 'P06-C05', label: 'Delivery Capabilities', part: 'card' },
-  { scene: 'P06-C06', label: 'Working Relationship', part: 'power' },
+  { scene: 'P01-C01', seconds: 5, label: 'Identity', part: 'pump' },
+  { scene: 'P02-C01', seconds: 5, label: 'About MindPROS', part: 'pump' },
+  { scene: 'P02-C02', seconds: 7, label: 'Operating Philosophy', part: 'pump' },
+  { scene: 'P01-C02', seconds: 8, label: 'Connected Delivery', part: 'board' },
+  { scene: 'P03-C03', seconds: 8, label: 'Engagement Model', part: 'memory' },
+  { scene: 'P01-C06', seconds: 8, label: 'Engagement Process', part: 'tube' },
+  { scene: 'P06-C05', seconds: 8, label: 'Delivery Capabilities', part: 'card' },
+  { scene: 'P06-C06', seconds: 8, label: 'Working Relationship', part: 'power' },
 ]
+
+// One name for each part: the pump stands for three chapters.
+export const topicOf = (part) => {
+  const own = CHAPTERS.filter((chapter) => chapter.part === part)
+  return own.length > 1 ? 'Who we are' : own[0].label
+}
 
 // Where each part is in the overview picture (0..1), computer and phone.
 export const PARTS = [

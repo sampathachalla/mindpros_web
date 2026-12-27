@@ -15,13 +15,16 @@ export default function Cue({ from, to, children }) {
 
   useEffect(() => {
     if (still) return undefined
-    const motion = textMotion(text.current, from, to)
+    const motion = textMotion(text.current, from, to, shade.current)
     const off = onStory((T) => {
+      if (motion) {
+        motion.update(T)
+        return
+      }
       const opacity = ss(from, from + 0.35, T) * (1 - ss(to - 0.3, to, T))
       text.current.style.opacity = opacity
       text.current.style.visibility = opacity > 0.01 ? 'visible' : 'hidden'
-      if (motion) motion.update(T)
-      else text.current.style.transform = `translateY(${(1 - ss(from, from + 0.5, T)) * 14}px)`
+      text.current.style.transform = `translateY(${(1 - ss(from, from + 0.5, T)) * 14}px)`
       shade.current.style.opacity = opacity
     })
     return () => {

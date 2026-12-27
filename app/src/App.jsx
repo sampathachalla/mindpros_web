@@ -63,7 +63,7 @@ export default function App() {
               : section === 'section-3'
                 ? <div key={section} id={section} className="-mx-6 lg:-mx-12 2xl:-mx-20"><LCG07Government /></div>
                 : section === 'section-7'
-                  ? <div key={section} id={section} className="-mx-6 lg:-mx-12 2xl:-mx-20"><LCG08People /></div>
+                  ? <div key={section} id={section} className="-mx-6 lg:-mx-12 2xl:-mx-20"><Follow sceneId="LCG08-ENTER"><LCG08People /></Follow></div>
                   : section === 'section-9'
                     ? <div key={section} id={section} className="-mx-6 -mb-12 lg:-mx-12 2xl:-mx-20"><LCG09Connectivity /></div>
                     : <section key={section} id={section} />

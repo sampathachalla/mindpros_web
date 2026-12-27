@@ -69,7 +69,7 @@ export default function Overlay() {
     return i < active ? 'done' : 'waiting'
   }
   return createPortal(
-    <div ref={ref} className={styles.overlay}>
+    <div ref={ref} className={styles.overlay} data-story-text>
       <div className={styles.shade} />
       <div aria-hidden="true" data-fade>
         <span className={styles.centre} data-label="centre">{content.centre}</span>

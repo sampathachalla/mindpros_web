@@ -33,9 +33,9 @@ export default function Scene({ children }) {
       </div>
       <ol className={styles.caps}>
         {content.capabilities.map((c, i) => (
-          <li key={c.id} className={styles.cap} data-speed={(0.03 + i * 0.03).toFixed(2)}>
-            <span className={editorial.number}>{String(i + 1).padStart(2, '0')}</span>
-            <p className={styles.label}>{c.label}</p>
+          <li key={c.id} className={styles.cap}>
+            <span className={editorial.number} data-story-text>{String(i + 1).padStart(2, '0')}</span>
+            <p className={styles.label} data-story-text>{c.label}</p>
             <SectionFilm name={FILMS[i]} className={styles.capFilm} />
           </li>
         ))}

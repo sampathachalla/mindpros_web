@@ -4,6 +4,7 @@ import editorial from '../../editorial.module.css'
 import { content } from './content'
 import styles from './styles.module.css'
 import { exploreAIUseCase } from './transitions'
+import Arrow from '../../../../components/Arrow'
 
 // The headline (word for word from content.js) set on two lines.
 const words = content.headline.split(' ')
@@ -12,20 +13,19 @@ const LINES = [words.slice(0, half).join(' '), words.slice(half).join(' ')]
 
 export default function Overlay() {
   return (
-    <div className={styles.copy}>
+    <div className={styles.copy} data-story-text>
       <div className={editorial.runhead} data-fade>
         <span>04.3</span>
         <span>{content.eyebrow}</span>
         <span />
       </div>
-      {!content.approved && <p className={`${editorial.draft} ${styles.draft}`}>Draft copy · not approved for visitors</p>}
       <h2 className={editorial.displaySmall} data-lines>
         <span className={editorial.line} data-line><span>{LINES[0]}</span></span>
         <span className={`${editorial.line} ${editorial.muted}`} data-line><span>{LINES[1]}</span></span>
       </h2>
       <p className={`${editorial.lede} ${styles.lede}`} data-fade>{content.lead}</p>
       <button type="button" className={editorial.link} data-fade onClick={exploreAIUseCase}>
-        {content.cta} <span aria-hidden="true">→</span>
+        {content.cta} <Arrow />
       </button>
     </div>
   )

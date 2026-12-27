@@ -30,7 +30,7 @@
 .copy .headline {
   margin: 1.25rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, min(3.4vw, 7.5vh), 3.5rem);
+  font-size: var(--type-section);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.08;
@@ -41,15 +41,16 @@
 }
 
 .paragraph {
-  max-width: 30rem;
+  max-width: 34rem;
   margin: 1.75rem 0 0;
-  color: #d5deea;
-  font-size: clamp(1rem, min(1.4vw, 2.6vh), 1.25rem);
+  color: var(--text-body);
+  font-size: var(--type-lead);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .mark {
-  background: linear-gradient(#7dd3fc, #7dd3fc) 0 100% / 100% 1px no-repeat;
+  background: linear-gradient(var(--text-accent), var(--text-accent)) 0 100% / 100% 1px no-repeat;
 }
 
 /* Phones: hardware above, text below (same rule as DeviceProfile.js). */

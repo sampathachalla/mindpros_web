@@ -16,8 +16,8 @@ const Text = () => (
   </>
 )
 
-// Already on screen when the section arrives.
-export const Overlay = () => <Cue from={-1.5} to={story.signal.Figures}><Text /></Cue>
+// Comes in once the camera is inside the router.
+export const Overlay = () => <Cue from={story.scenes[id][0] + 0.8} to={story.signal.Figures}><Text /></Cue>
 
 export const Still = () => (
   <>

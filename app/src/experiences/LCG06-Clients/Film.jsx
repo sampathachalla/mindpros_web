@@ -5,20 +5,10 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import FilmLoader from '../../core/loading/FilmLoader'
 import FrameCache from '../../core/loading/FrameCache'
 import { frameCacheBudgetBytes } from '../../core/responsive/DeviceProfile'
-import { cappedDPR, fitRect } from '../../core/responsive/ViewportManager'
-import { clock, mix } from './story/clock'
-import { focusAt, fps, frameUrl, SIZE, TOTAL, wideAt } from './story/film'
+import { cappedDPR } from '../../core/responsive/ViewportManager'
+import { clock } from './story/clock'
+import { frameUrl, pictureAt, placeOf, SIZE, storyIndex, TOTAL } from './story/film'
 import { setPicture } from './story/picture'
-
-// Wide screens: the whole picture; what does not fit is cut on the side of the
-// text. Upright ones: the part with the clients, above the text.
-const placeOf = (box, phone, T) => {
-  const focus = focusAt(T)
-  if (!phone) return fitRect(box.width, box.height, SIZE.width, SIZE.height, { fit: 'cover', focal: { x: 0.5 + (focus - 0.5) * 2.6, y: 0.5 } })
-  const width = box.width / mix(0.66, 1, wideAt(T))
-  const height = (width * SIZE.height) / SIZE.width
-  return { x: box.width / 2 - width * focus, y: Math.max(0, box.height * 0.27 - height / 2), width, height }
-}
 
 export default function Film({ phone, onReady }) {
   const ref = useRef(null)
@@ -74,7 +64,7 @@ export default function Film({ phone, onReady }) {
     }
 
     const off = subscribeFrame((_, ms) => {
-      const exact = Math.min(TOTAL - 1, clock.T * fps)
+      const exact = Math.min(TOTAL - 1, pictureAt(clock.T))
       const base = Math.round(exact)
       const moved = exact - at
       const jumped = at < 0 || Math.abs(moved) > 60
@@ -91,7 +81,7 @@ export default function Film({ phone, onReady }) {
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (!cache.has(near)) return
       paint(cache.get(near))
-      setPicture({ ...rect, index: near })
+      setPicture({ ...rect, index: storyIndex(near) })
       if (phone) {
         fade(rect.y - 1, rect.height * 0.12, 1, 0)
         fade(rect.y + rect.height * 0.8, rect.height * 0.2 + 1, 0, 1)

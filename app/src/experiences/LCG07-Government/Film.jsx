@@ -1,19 +1,13 @@
 // LCG07 · the rendered film behind the text. The clock says which picture. In
 // the hall it also keeps the credentials' text under their platforms.
+import { useCallback, useRef } from 'react'
 import ScrollFilm from '../../core/rendering/ScrollFilm'
-import { fitRect } from '../../core/responsive/ViewportManager'
 import { labels } from './components/P05-C03-ProcurementCredentials/labels'
+import MainScreen from './MainScreen'
 import { clock, CUT, story } from './story/clock'
-import { fps, frameUrl, phonePart, pointInPicture, sameShot, SIZE, TOTAL } from './story/film'
+import { fps, frameUrl, pointInPicture, sameShot, SIZE, TOTAL, upright, wide } from './story/film'
 
 const frameAt = () => clock.T * fps
-const wide = (box) => fitRect(box.width, box.height, SIZE.width, SIZE.height, { fit: 'cover' })
-const upright = (box, i) => {
-  const { middle, share } = phonePart(i / fps)
-  const width = box.width / share
-  const height = (width * SIZE.height) / SIZE.width
-  return { x: Math.min(0, Math.max(box.width - width, box.width / 2 - width * middle)), y: Math.max(0, box.height * 0.32 - height / 2), width, height }
-}
 
 function placeLabels(rect) {
   if (clock.t < 26 || clock.t > CUT.table) return
@@ -27,7 +21,13 @@ function placeLabels(rect) {
 }
 
 export default function Film({ phone, onReady }) {
+  const rectRef = useRef(null)
+  const onPlace = useCallback((rect) => {
+    rectRef.current = rect
+    placeLabels(rect)
+  }, [])
   return (
+    <>
     <ScrollFilm
       label="LCG07 film"
       size={SIZE}
@@ -39,8 +39,10 @@ export default function Film({ phone, onReady }) {
       background="#020409"
       fade={phone}
       finest={phone ? 2 : 1}
-      onPlace={placeLabels}
+      onPlace={onPlace}
       onReady={onReady}
     />
+    <MainScreen rectRef={rectRef} />
+    </>
   )
 }

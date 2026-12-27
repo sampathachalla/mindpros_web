@@ -3,7 +3,49 @@
 @theme {
   --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter Tight", "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Chakra Petch", "Inter", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* One set of text sizes, colours and shades for the whole site (text_style.md).
+   Style files use these and never a size of their own. */
+:root {
+  --type-hero: clamp(2.5rem, min(4.8vw, 10.5vh), 5.5rem);
+  --type-section: clamp(2.125rem, min(3.6vw, 7.2vh), 4rem);
+  --type-section-narrow: clamp(1.875rem, min(2.8vw, 5.8vh), 3.25rem);
+  --type-block: clamp(1.1875rem, min(1.6vw, 3vh), 1.75rem);
+  --type-lead: clamp(1.125rem, min(1.45vw, 2.7vh), 1.5rem);
+  --type-body: clamp(1.0625rem, min(1.3vw, 2.4vh), 1.375rem);
+  --type-ui: clamp(1rem, 1.15vw, 1.125rem);
+  --type-small: clamp(0.9375rem, 1vw, 1rem);
+  --type-label: clamp(0.875rem, 1vw, 1rem);
+
+  --text-strong: #f4f7fb;
+  --text-body: #d3dcea;
+  --text-quiet: #9fb0c8;
+  --text-accent: #7dd3fc;
+  --page-dark: #071329;
+
+  /* Where the text starts, and the dark side behind it. */
+  --text-left: 6%;
+  --shade-text: rgb(3 7 16 / 0.94) 0%, rgb(3 7 16 / 0.88) 28%, rgb(3 7 16 / 0.6) 41%, transparent 58%;
+  --shade-text-narrow: rgb(3 7 16 / 0.94) 0%, rgb(3 7 16 / 0.86) 23%, rgb(3 7 16 / 0.42) 33%, transparent 42%;
+  --shade-text-phone: rgb(3 7 16 / 0.97) 0%, rgb(3 7 16 / 0.94) 44%, rgb(3 7 16 / 0.6) 55%, transparent 68%;
+}
+
+/* Phones and upright tablets: same rule as DeviceProfile.js. */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  :root {
+    --type-hero: clamp(2.125rem, 10vw, 3.5rem);
+    --type-section: clamp(1.75rem, 7.8vw, 3rem);
+    --type-section-narrow: clamp(1.625rem, 7.2vw, 2.75rem);
+    --type-block: 1.125rem;
+    --type-lead: 1.0625rem;
+    --type-body: 1rem;
+    --type-ui: 1rem;
+    --type-small: 0.875rem;
+    --type-label: 0.8125rem;
+  }
 }
 
 @layer base {
@@ -14,3 +56,97 @@
   }
 }
 
+/* Short phones (iPhone SE size): less room under the picture. */
+@media (max-width: 767px) and (max-height: 740px) {
+  :root {
+    --type-hero: 1.875rem;
+    --type-section: 1.5rem;
+    --type-section-narrow: 1.4375rem;
+    --type-block: 1.0625rem;
+    --type-lead: 1rem;
+    --type-body: 0.9375rem;
+    --shade-text-phone: rgb(3 7 16 / 0.97) 0%, rgb(3 7 16 / 0.94) 54%, rgb(3 7 16 / 0.6) 66%, transparent 80%;
+  }
+}
+
+/* One button for the whole site (text_style.md, "Buttons"). Style files take it with
+   "composes: mp-btn mp-btn-primary from global" and add only their place on the page. */
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: var(--type-ui);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* The one main action of a scene. A section with its own colour sets --btn-fill. */
+.mp-btn-primary {
+  background: var(--btn-fill, var(--text-accent));
+  color: #04101f;
+}
+
+.mp-btn-primary:hover {
+  background: var(--btn-fill-hover, #bae6fd);
+}
+
+/* Every other button: readable on any picture. */
+.mp-btn-secondary {
+  border-color: rgb(233 238 248 / 0.2);
+  background: rgb(9 16 30 / 0.82);
+  color: var(--text-strong);
+}
+
+.mp-btn-secondary:hover {
+  border-color: rgb(125 211 252 / 0.7);
+  background: rgb(20 33 57 / 0.94);
+}
+
+/* The way back to the desk ("Back"): no box, but a font
+   and a blue arrow that the content does not have. A soft shade that fades out before the
+   edges keeps the words readable on a bright picture. */
+.mp-btn-plain {
+  background: radial-gradient(closest-side, rgb(3 5 10 / 0.75) 60%, transparent);
+  color: var(--text-strong);
+  font-family: var(--font-nav);
+  font-weight: 600;
+}
+
+.mp-btn-plain svg {
+  color: var(--text-accent);
+}
+
+.mp-btn-plain:hover {
+  color: var(--text-accent);
+}
+
+/* The sections before and after, at the bottom: see-through, with a thin blue border
+   (owner's request). The dark shadow helps the letters on a bright picture. */
+.mp-btn-nav {
+  border-color: rgb(125 211 252 / 0.6);
+  background: transparent;
+  color: var(--text-accent);
+  font-family: var(--font-nav);
+  font-weight: 600;
+  text-shadow: 0 0 0.5rem rgb(1 2 3 / 0.7);
+}
+
+.mp-btn-nav:hover {
+  border-color: #bae6fd;
+  color: #bae6fd;
+}
+
+.mp-btn:focus-visible {
+  outline: 2px solid var(--btn-fill-hover, var(--text-accent));
+  outline-offset: 3px;
+}

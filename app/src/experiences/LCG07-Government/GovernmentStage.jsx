@@ -7,7 +7,7 @@ import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } f
 import { getGSAP } from '../../core/animation/GSAPController'
 import { setActive, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
-import { onStory, runClock, SCENES, VH_PER_SECOND } from './story/clock'
+import { onStory, runClock, sceneLength, SCENES } from './story/clock'
 import Film from './Film'
 import { FILM_READY, stillOf } from './story/film'
 import { asked, worldReady } from './story/ready'
@@ -52,7 +52,6 @@ const PICTURES = { TR_LCG06_to_LCG07: 2, 'P05-C01': 14, 'P05-C02': 31, 'P05-C03'
 
 function Track({ id }) {
   const ref = useRef(null)
-  const { from, to } = SCENES.find((s) => s.id === id)
   useEffect(() => {
     const { ScrollTrigger } = getGSAP()
     const trigger = ScrollTrigger.create({
@@ -72,7 +71,7 @@ function Track({ id }) {
       setProgress(id, 0, 1)
     }
   }, [id])
-  return <div ref={ref} id={id} data-scene-id={id} style={{ height: `${(to - from) * VH_PER_SECOND}vh` }} />
+  return <div ref={ref} id={id} data-scene-id={id} style={{ height: `${sceneLength(SCENES.find((s) => s.id === id))}vh` }} />
 }
 
 export default function GovernmentStage({ scenes }) {
@@ -156,7 +155,7 @@ export default function GovernmentStage({ scenes }) {
         </div>
         <div ref={flash} className={styles.flash} />
         <div ref={black} className={styles.black} />
-        {scenes.map(({ id, name, Overlay }) => <section key={id} className={styles.scene} aria-label={name}><Overlay /></section>)}
+        {scenes.map(({ id, name, Overlay }) => <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay /></section>)}
         <Controls />
       </div>
       <div className={styles.track}>

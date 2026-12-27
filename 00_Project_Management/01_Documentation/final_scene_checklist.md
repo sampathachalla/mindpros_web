@@ -380,3 +380,6 @@ Scenes 00, 01 and 03 to 07 already have full-quality computer pictures. Changing
 | 2026-12-26 | 05 to 10 | The six small points fixed in test pictures (look_test_v002.py), 11 pictures remade | Sent to the owner in a PDF; waiting for the owner's answer. Blender files and website unchanged |
 | 2026-12-26 | All | Method per scene written down with the owner: check 77, fix, 10 random pictures, same 10 again, then 10 new ones, 3 to 5 rounds | Starts with Engagement process. Its look was agreed before this method, so it still needs Set A and Set B |
 | 2026-12-26 | All | Rules for several chats, scene records (scene_check.py), only small picture sets while refining | No scene taken yet |
+| 2026-12-26 | LCG07, 6 scenes | First check of the government film (Set A from film v001, 77 techniques per scene), results in Scene_Checks | Mistakes found in every scene, nothing fixed yet; waits for the owner |
+| 2026-12-26 | LCG07, 6 scenes | Mistakes corrected in film07_v002.py and Set A made again, before and after pictures in LCG07 Film/Test/set_a_v002 | 22 of 24 corrected; waits for the owner, then Set B |
+| 2026-12-26 | LCG07, 6 scenes | Set B made and checked with film07_v002.py | 2 new mistakes in P05-C03, both corrected; waits for the owner before the full film |

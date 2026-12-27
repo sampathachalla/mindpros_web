@@ -1,9 +1,10 @@
 /* LCG08 · text over the film: white on a darkened left side, blue for the accents. */
 .cue {
   position: absolute;
-  bottom: clamp(5rem, 14vh, 10rem);
-  left: 6%;
-  width: min(36%, 36rem);
+  top: 48%;
+  left: var(--text-left);
+  translate: 0 -50%;
+  width: min(37%, 40rem);
   opacity: 0;
   visibility: hidden;
   pointer-events: auto;
@@ -13,7 +14,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: radial-gradient(90% 100% at 0% 80%, rgb(2 3 6 / 0.86) 0%, rgb(2 3 6 / 0.56) 45%, transparent 75%);
+  background: linear-gradient(90deg, var(--shade-text));
 }
 
 .flow {
@@ -23,15 +24,17 @@
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: #7fc1ff;
-  font-size: clamp(0.8125rem, 1.1vw, 1rem);
-  font-weight: 600;
+  color: var(--text-accent);
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, min(3.4vw, 7vh), 3.5rem);
+  font-size: var(--type-section);
   font-weight: 600;
   letter-spacing: -0.026em;
   line-height: 1.08;
@@ -45,9 +48,10 @@
 .body {
   max-width: 34rem;
   margin: 0.875rem 0 0;
-  color: #d3dcea;
-  font-size: clamp(1rem, min(1.25vw, 2.5vh), 1.25rem);
-  line-height: 1.45;
+  color: var(--text-body);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* The names of the two sides stand on the picture itself. */
@@ -62,7 +66,7 @@
   margin: 0;
   transform: translate(-50%, -100%);
   font-family: var(--font-display);
-  font-size: clamp(0.875rem, 1.7vw, 1.75rem);
+  font-size: clamp(0.9375rem, 1.7vw, 1.75rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -70,12 +74,18 @@
 
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   .cue {
+    top: auto;
+    translate: none;
     right: 6%;
     bottom: 3.5rem;
     width: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(48% - 3.5rem);
   }
 
   .shade {
-    background: linear-gradient(0deg, rgb(2 3 6 / 0.92) 0%, rgb(2 3 6 / 0.7) 36%, transparent 60%);
+    background: linear-gradient(0deg, var(--shade-text-phone));
   }
 }

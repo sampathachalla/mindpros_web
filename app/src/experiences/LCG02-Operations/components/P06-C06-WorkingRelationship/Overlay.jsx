@@ -44,7 +44,7 @@ export default function Overlay() {
     onFocus: () => !reducedMotion && showView(index),
   })
   return createPortal(
-    <div ref={ref} className={styles.overlay}>
+    <div ref={ref} className={styles.overlay} data-story-text>
       <div className={styles.shade} />
       <div className={styles.copy} data-copy>
         <button {...button(0, `${id}-0`)} className={styles.section} data-eyebrow>{content.eyebrow}</button>

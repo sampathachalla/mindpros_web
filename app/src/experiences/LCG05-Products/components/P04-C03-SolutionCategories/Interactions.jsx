@@ -13,7 +13,7 @@ export default function Interactions() {
     <div className={styles.rows} data-rows>
       {content.categories.map((category, i) => (
         <article key={category.id} className={styles.row} aria-labelledby={`p04-c03-${category.id}`}>
-          <div className={styles.text} data-fade>
+          <div className={styles.text} data-fade data-story-text>
             <span className={editorial.number}>{String(i + 1).padStart(2, '0')}</span>
             <h3 id={`p04-c03-${category.id}`} className={styles.title}>{category.title}</h3>
             <p className={styles.body}>{category.text}</p>

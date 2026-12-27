@@ -1,7 +1,8 @@
 // LCG06 · One clock in story seconds. Scrolling sets it and everything on screen
 // is worked out from it, so scrolling back shows the same pictures. A hold is
 // extra scroll length on one picture. The times are shared with Blender: story.json
-// is a copy of LCG06 _Group/03_Assembly/Film/story_v005.json from its second 3.4 on, made by pack08.py.
+// is a copy of LCG06 _Group/03_Assembly/Film/story_v005.json from its second 3.4 on, after the way in
+// from the desk (3.6 seconds), made by pack08.py.
 import { subscribeFrame } from '../../../core/animation/AnimationManager'
 import { scrollToY } from '../../../core/scrolling/LenisProvider'
 import { getScrollState } from '../../../core/scrolling/ScrollManager'
@@ -33,9 +34,9 @@ const lookUp = (v, a, b) => {
   const [p, q] = [MARKS.at(i < 0 ? -2 : i - 1), MARKS.at(i)]
   return q[a] === p[a] ? q[b] : mix(p[b], q[b], clamp((v - p[a]) / (q[a] - p[a])))
 }
-const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
+export const lengthTo = (T) => lookUp(clamp(T, 0, story.dur), 0, 1)
 export const sceneLength = ({ from, to }) => lengthTo(to) - lengthTo(from)
-const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
+export const timeAt = (scene, progress) => lookUp(lengthTo(scene.from) + progress * sceneLength(scene), 1, 0)
 
 // The one source of truth. T follows the scroll with a little weight.
 export const clock = { T: 0 }

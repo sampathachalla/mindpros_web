@@ -3,8 +3,6 @@
 //   data-speed="0.2"   the element drifts against the scroll: positive values
 //                      lag behind (feel further away), negative run ahead.
 //                      The value is the share of half a viewport it travels.
-//   data-shift="-1"    a headline line slides sideways as the section passes
-//                      (-1 to the left, 1 to the right), for kinetic type.
 //   data-lines         a headline whose [data-line] > span children rise
 //                      out of a mask, one line after another, on entry.
 //   data-fade          fades and rises once on entry.
@@ -27,19 +25,9 @@ export function useParallax(ref, { enabled = true } = {}) {
           scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
         })
       })
-      root.querySelectorAll('[data-shift]').forEach((el) => {
-        const dir = Number(el.dataset.shift) || 0
-        gsap.fromTo(el, { xPercent: -dir * 4 }, {
-          xPercent: dir * 4,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
-        })
-      })
       root.querySelectorAll('[data-lines]').forEach((el) => {
         gsap.from(el.querySelectorAll('[data-line] > span'), {
-          yPercent: 112,
-          rotate: 2,
-          transformOrigin: '0% 100%',
+          yPercent: 120,
           duration: 1.15,
           ease: 'power4.out',
           stagger: 0.09,

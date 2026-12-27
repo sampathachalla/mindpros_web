@@ -2,24 +2,30 @@
 // camera goes back out through the window and across the desk to the Codex
 // Micro, where the capabilities start.
 import { createPortal } from 'react-dom'
+import { sceneReveal } from '../../core/animation/TextMotion'
 import SceneStage from '../../core/rendering/SceneStage'
 import { SceneProvider } from '../../core/rendering/SceneContext'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { useSceneText } from '../../hooks/cinematic/useSceneText'
 import { getGSAP } from '../../core/animation/GSAPController'
+import DeskScreens from './DeskScreens'
 import { jumpTo } from './jump'
 import { exitConfig, forPhone, pinned, still } from './pcScenes.config'
 import styles from './pcScenes.module.css'
+import Arrow from '../../components/Arrow'
 
+const LIVE = ['pc'] // the PC's own screen, once the camera is outside again
 const LEAVE = 0.27 // the camera starts to move out shortly after
 
 function createText({ gsap, scope }) {
   const q = gsap.utils.selector(scope)
-  return gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
+  return gsap.timeline({
+    paused: true,
+    data: sceneReveal(scope, { from: 0.04, to: LEAVE + 0.05, rest: ['[data-late]'] }),
+    defaults: { ease: 'power2.out' },
+  })
     .fromTo(scope, { '--shade': 0 }, { '--shade': 1, duration: 0.05, ease: 'none' }, 0.02)
-    .fromTo(q('[data-line]'), { yPercent: 110 }, { yPercent: 0, duration: 0.04, stagger: 0.02, ease: 'power3.out' }, 0.04)
-    .fromTo(q('[data-late]'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.03, stagger: 0.02 }, 0.1)
     .fromTo(q('[data-closing]'), { visibility: 'hidden' }, { visibility: 'visible', duration: 0.01 }, 0.03)
     .to(q('[data-closing]'), { opacity: 0, duration: 0.05, ease: 'none' }, LEAVE)
     .to(scope, { '--shade': 0, duration: 0.05, ease: 'none' }, LEAVE)
@@ -55,7 +61,7 @@ function Overlay() {
         </h2>
         <p className={styles.lead} data-late>Explore the capabilities that bring this system to life.</p>
         <div className={styles.actions} data-late>
-          <button type="button" className={styles.primary} onClick={leave}>Explore capabilities <span aria-hidden="true">→</span></button>
+          <button type="button" className={styles.primary} onClick={leave}>Explore capabilities <Arrow /></button>
           <button type="button" className={styles.secondary} onClick={() => jumpTo('PC-OVERVIEW')}>Revisit the PC</button>
           <button type="button" className={styles.secondary} onClick={() => scrollToY(0, { immediate: true })}>Return to workstation</button>
         </div>
@@ -72,6 +78,7 @@ export default function PcExit() {
     <SceneProvider config={mobile ? forPhone(exitConfig) : exitConfig}>
       <section id={exitConfig.anchorId} className={styles.root} aria-label={exitConfig.name}>
         <SceneStage scroll={reducedMotion ? still : pinned} />
+        <DeskScreens ids={LIVE} fadeIn={10} />
         <Overlay />
       </section>
     </SceneProvider>

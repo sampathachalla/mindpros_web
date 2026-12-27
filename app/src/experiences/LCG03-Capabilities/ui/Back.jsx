@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { subscribeFrame } from '../../../core/animation/AnimationManager'
 import { currentVisit, forgetVisit, goBack } from './travel'
 import styles from './controls.module.css'
+import Arrow from '../../../components/Arrow'
 
 const AWAY = 1500 // ms outside the opened part before the visit is over
 
@@ -29,5 +30,5 @@ export default function Back({ onStage }) {
     })
   }, [onStage])
   if (!name) return null
-  return <button type="button" className={styles.back} onClick={goBack}><span aria-hidden="true">← </span>Back to {name}</button>
+  return <button type="button" className={styles.back} onClick={goBack}><Arrow to="left" /> Back to {name}</button>
 }

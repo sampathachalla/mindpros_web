@@ -5,20 +5,10 @@ import { subscribeFrame } from '../../core/animation/AnimationManager'
 import FrameCache from '../../core/loading/FrameCache'
 import FramePreloader from '../../core/loading/PreloadManager'
 import { frameCacheBudgetBytes } from '../../core/responsive/DeviceProfile'
-import { cappedDPR, fitRect } from '../../core/responsive/ViewportManager'
-import { clock, mix, ss } from './story/clock'
-import { fps, frameUrl, SIZE, TOTAL } from './story/film'
+import { cappedDPR } from '../../core/responsive/ViewportManager'
+import { clock } from './story/clock'
+import { fps, frameUrl, placeOf, SIZE, TOTAL } from './story/film'
 import { setPicture } from './story/picture'
-
-// Wide screens: the whole picture; what does not fit is cut on the free left
-// side, and on both sides in the overview. Upright ones: the picture above the text.
-const placeOf = (box, phone, T) => {
-  const overview = ss(15, 17, T)
-  if (!phone) return fitRect(box.width, box.height, SIZE.width, SIZE.height, { fit: 'cover', focal: { x: mix(0.9, 0.5, overview), y: 0.5 } })
-  const width = box.width / mix(0.68, 1, overview)
-  const height = (width * SIZE.height) / SIZE.width
-  return { x: box.width - width, y: Math.max(0, box.height * 0.3 - height / 2), width, height }
-}
 
 export default function Film({ phone, onReady }) {
   const ref = useRef(null)

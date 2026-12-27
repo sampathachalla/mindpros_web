@@ -32,6 +32,7 @@ const keyOf = (way) => KEYS.findIndex(({ shot }) => way === `CHOICE_${shot}`)
 function flyIn(i) {
   const over = i ? HOPS[i - 1].from + HOLD : 8.8
   if (goTo(over)) play(over, reads(KEYS[i].shot, true))
+  else open(KEYS[i].shot, true) // still pages: go to the text
 }
 function flyOut(i) {
   const leave = shots[KEYS[i].shot].to - shots[KEYS[i].shot].exit
