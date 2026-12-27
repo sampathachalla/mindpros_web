@@ -48,7 +48,7 @@ const SECTIONS = [
   {
     name: 'Government',
     way: storyWay(government),
-    topics: [[null, 'P05-C01', 0.415], ['Contract', 'P05-C02', 0.278], ['Credentials', 'P05-C03', 0.351], ['Delivery', 'P05-C04', 0.122]],
+    topics: [[null, 'P05-C01', 0.415], ['Contract', 'P05-C02', 0.213], ['Credentials', 'P05-C03', 0.351], ['Delivery', 'P05-C04', 0.122]],
     link: [CONTRACT_LABEL, CONTRACT_URL],
     until: ['TR_LCG07_to_LCG08', 0],
   },

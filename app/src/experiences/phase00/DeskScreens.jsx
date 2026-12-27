@@ -11,6 +11,7 @@ import { recordError, sceneStats } from '../../devtools/runtimeStats'
 import { assetUrl } from '../../services/manifestService'
 import Scene00000 from '../LCG05-Products/Scene00000'
 import Scene0000 from '../LCG07-Government/Scene0000'
+import { INSIDE_MONITOR } from '../LCG07-Government/story/film'
 import PcScreen from './PcScreen'
 import ProductsArrival from './ProductsArrival'
 import { cornersToMatrix3d, placeCorners } from './screenGeometry'
@@ -19,9 +20,10 @@ const picture = (file) => <img src={`${import.meta.env.BASE_URL}cinematic/phase0
 
 // Back to front: the main monitor stands in front of the left one.
 // The main screen plays the products' carousel (LCG05 Scene00000) whenever it is in the picture.
-// The left one plays the credentials (LCG07 Scene0000) over the city with which its film starts.
+// The left one plays its endless government scene (LCG07 Scene0000); behind it lies dark glass,
+// the first picture of its film: the board inside builds itself once the camera is there.
 const SCREENS = [
-  { id: 'left', width: 576, height: 1024, content: ({ leftOn, credentialsRef }) => <>{picture('left-government.webp')}<div ref={credentialsRef} className="absolute inset-0"><Scene0000 on={leftOn} /></div></> },
+  { id: 'left', width: 576, height: 1024, content: ({ leftOn, credentialsRef }) => <>{picture(INSIDE_MONITOR ? 'left-monitor-dark.webp' : 'left-government.webp')}<div ref={credentialsRef} className="absolute inset-0"><Scene0000 on={leftOn} /></div></> },
   { id: 'main', width: 1024, height: 576, content: ({ mainOn }) => <Scene00000 on={mainOn} /> },
   // During the move in to the main monitor the products opening takes the carousel's place.
   { id: 'products', on: 'main', width: 1024, height: 576, solid: true, content: ({ products, ...arrival }) => products && <ProductsArrival {...arrival} monitor={{ width: 1024, height: 576 }} /> },
@@ -32,11 +34,11 @@ const noZoom = () => null
 const SLEEP_BY = 0.35 // share of a zoom to another object after which the monitors are dark
 
 // `melt`: the pictures between which a move melts into its film, which shows the monitors
-// itself (manifest, fly_to_section_pack.py). The products stay on beside the left monitor:
-// its film goes on with them (LCG07 MainScreen.jsx). Beside the router both stay on: the
+// itself (manifest, fly_to_section_pack.py). Beside the left monitor the products stay on, and it
+// keeps its own signs: its film goes on with both (LCG07 MainScreen.jsx, LeftScreen.jsx). Beside the router both stay on: the
 // film of LCG06 shows them too.
-function awakeAt(zoom, id) {
-  if (!zoom || zoom.item === 'monitor-main' || zoom.item === 'router' || (zoom.item === 'monitor-left' && id === 'main')) return 1
+function awakeAt(zoom) {
+  if (!zoom || zoom.item === 'monitor-main' || zoom.item === 'router' || zoom.item === 'monitor-left') return 1
   if (!zoom.melt) return Math.max(0, 1 - zoom.progress / SLEEP_BY)
   const [from, to] = zoom.melt
   const x = Math.min(1, Math.max(0, (zoom.frame - from) / (to - from)))
@@ -45,9 +47,9 @@ function awakeAt(zoom, id) {
 
 const PRODUCTS_FADE = [0.12, 0.5] // shares of that move between which the carousel fades away
 
-// The credentials play on while the camera comes closer and slowly give way to the city:
-// the films behind the left monitor and the router both show the city.
-const CREDENTIALS_FADE = [0.25, 0.8]
+// The credentials play on while the camera comes closer and slowly give way to the
+// picture behind them, with which the films of the left monitor and of the router begin.
+const CREDENTIALS_FADE = [0.3, 0.92]
 function credentialsAt(zoom) {
   if (zoom?.item !== 'monitor-left' && zoom?.item !== 'router') return 1
   const [from, to] = CREDENTIALS_FADE
@@ -128,7 +130,7 @@ export default function DeskScreens({ getZoom = noZoom, ids, fadeIn = 0, awake: 
       for (const { id, on = id, width, height } of SCREENS) {
         const el = refs.current[id]
         if (!el) continue
-        let opacity = corners[on] ? awakeAt(zoom, id) * (id === 'left' ? leftVisibility(corners) : 1) : 0
+        let opacity = corners[on] ? awakeAt(zoom) * (id === 'left' ? leftVisibility(corners) : 1) : 0
         if (id === 'pc') {
           opacity = corners.pc && inPicture(corners.pc) ? Math.min(1, fadeIn ? frame / fadeIn : 1) : 0
           setPcSeen(opacity > 0)

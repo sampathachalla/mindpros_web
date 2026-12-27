@@ -63,6 +63,9 @@ const STEPS = [
   [0.0251, 0.0042, 0.0011], [0.0265, 0.0045, 0.0013], [0.0276, 0.0048, 0.0015], [0.0286, 0.005, 0.0016],
 ]
 
+// These moves have only 20 pictures a second: each also melts into the next while it grows.
+const BLENDS = ['monitor-left']
+
 // Objects that lead on into a section, by themselves after the zoom: the page then
 // plays the section's opening, from `trigger` on for `rest` of its length, up to where
 // its text can be read. On the main monitor the products' carousel (LCG05 Scene00000)
@@ -208,14 +211,22 @@ export default function DeskZoom({ leaveRef }) {
     ctx.fillRect(0, 0, width, height)
     const { picture, past } = frames.length < 2 ? { picture: 0, past: 0 } : pictureAt(spots, at, steps)
     const [grow, dx, dy] = (past && steps.list[Math.floor(at) - steps.from]) || [0, 0, 0]
-    const size = 1 + grow * past
-    ctx.drawImage(
-      frames[picture].image,
-      (place.x + place.width * (dx * past + (1 - size) / 2)) * dpr,
-      (place.y + place.height * (dy * past + (1 - size) / 2)) * dpr,
+    const paint = (image, size, right, down) => ctx.drawImage(
+      image,
+      (place.x + place.width * (right + (1 - size) / 2)) * dpr,
+      (place.y + place.height * (down + (1 - size) / 2)) * dpr,
       place.width * size * dpr,
       place.height * size * dpr,
     )
+    const size = 1 + grow * past
+    paint(frames[picture].image, size, dx * past, dy * past)
+    if (past && BLENDS.includes(active)) {
+      // The next picture, made smaller to lie on this one, comes in over it.
+      const small = size / (1 + grow)
+      ctx.globalAlpha = past
+      paint(frames[picture + 1].image, small, dx * (past - small), dy * (past - small))
+      ctx.globalAlpha = 1
+    }
   }, [active, mobile, move, steps, config.arrive])
 
   useLayoutEffect(() => {
