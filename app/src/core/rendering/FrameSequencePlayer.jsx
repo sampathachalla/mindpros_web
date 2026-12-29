@@ -9,7 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { subscribeFrame } from '../animation/AnimationManager'
 import FrameCache from '../loading/FrameCache'
 import FramePreloader from '../loading/PreloadManager'
-import VideoPreloader, { pickCodec } from '../loading/VideoPreloader'
+import VideoPreloader, { loadEarly, pickCodec } from '../loading/VideoPreloader'
 import { frameCacheBudgetBytes } from '../responsive/DeviceProfile'
 import { cappedDPR, fitRect } from '../responsive/ViewportManager'
 import { clamp01, getScrollState, onProgress } from '../scrolling/ScrollManager'
@@ -19,6 +19,16 @@ import { recordDraw, recordError, sceneStats } from '../../devtools/runtimeStats
 // "frames/frame_{index:04}.webp" -> "frames/frame_0012.webp"
 export function frameName(pattern, index) {
   return pattern.replace(/\{index(?::(\d+))?\}/, (_, pad) => String(index).padStart(Number(pad ?? 0), '0'))
+}
+
+const fileUrl = (variant, pattern, i) => `${variant.baseUrl}${frameName(pattern, i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`
+const videoOf = (variant) => (new URLSearchParams(window.location.search).get('media') === 'pictures' ? null : variant.video)
+
+// Loads the start of a scene's video before the scene opens; nothing is decoded yet.
+export async function loadStart(variant, files = 2) {
+  const video = videoOf(variant)
+  const codec = video && await pickCodec(video, variant)
+  if (codec) loadEarly(Array.from({ length: files }, (_, i) => fileUrl(variant, codec.pattern, i)))
 }
 
 // 'pace' (optional, in the manifest) lists [scroll progress, share of the pictures] pairs, so a move can slow down.
@@ -69,7 +79,7 @@ export default function FrameSequencePlayer({
 
     const frameBytes = variant.width * variant.height * 4
     const budget = frameCacheBudgetBytes()
-    const video = new URLSearchParams(window.location.search).get('media') === 'pictures' ? null : variant.video
+    const video = videoOf(variant)
     // Video needs room for two of its files; with little memory its pictures are kept smaller.
     const least = video ? video.chunk * 2 : 8
     const small = video ? Math.min(1, Math.sqrt(budget / (frameBytes * least))) : 1
@@ -85,7 +95,6 @@ export default function FrameSequencePlayer({
     let cssSize = { width: 0, height: 0 }
     let posterHidden = false
 
-    const urlFor = (pattern, i) => `${variant.baseUrl}${frameName(pattern, i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`
     const onLoaded = (i) => {
       if (i === target || drawn !== target) dirty = true
     }
@@ -93,7 +102,7 @@ export default function FrameSequencePlayer({
     let disposed = false
     const playPictures = () => {
       preloader = new FramePreloader({
-        urlFor: (i) => urlFor(variant.pattern, start + i),
+        urlFor: (i) => fileUrl(variant, variant.pattern, start + i),
         cache,
         total,
         onLoaded,
@@ -105,7 +114,7 @@ export default function FrameSequencePlayer({
       preloader = new VideoPreloader({
         codec,
         chunk: video.chunk,
-        urlFor: (file) => urlFor(codec.pattern, file),
+        urlFor: (file) => fileUrl(variant, codec.pattern, file),
         cache,
         total,
         first: firstFrame,

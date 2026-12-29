@@ -7,7 +7,8 @@ import { getGSAP } from '../../core/animation/GSAPController'
 import { textMotion } from '../../core/animation/TextMotion'
 import { releaseScene } from '../../core/navigation/SceneManager'
 import CinematicRenderer from '../../core/rendering/CinematicRenderer'
-import { targetFrameFor } from '../../core/rendering/FrameSequencePlayer'
+import { loadStart, targetFrameFor } from '../../core/rendering/FrameSequencePlayer'
+import { pickVariant } from '../../core/responsive/DeviceProfile'
 import { clamp01, getScrollState, onProgress, setProgress } from '../../core/scrolling/ScrollManager'
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { loadManifest } from '../../services/manifestService'
@@ -80,6 +81,18 @@ export default function BuildScene({ scene, first = false, children }) {
     watcher.observe(section.current)
     return () => watcher.disconnect()
   }, [id])
+
+  // The start of its video is downloaded earlier still, while the scene is below the screen.
+  useEffect(() => {
+    if (!film || first || reducedMotion) return undefined
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      watcher.disconnect()
+      if (entry.boundingClientRect.top > 0) loadStart(pickVariant(film))
+    }, { rootMargin: '0px 0px 300% 0px' })
+    watcher.observe(section.current)
+    return () => watcher.disconnect()
+  }, [film, first, reducedMotion])
 
   useLayoutEffect(() => {
     if (reducedMotion) return undefined

@@ -25,8 +25,8 @@
    "codecs": [
     {
      "name": "av1",
-     "codec": "av01.0.08M.08",
-     "pattern": "ffmpeg_v001/desktop/av1/c_{index:03}.ivf"
+     "codec": "av01.0.08M.10",
+     "pattern": "ffmpeg_v002/desktop/av1/c_{index:03}.ivf"
     },
     {
      "name": "h264",
@@ -49,8 +49,8 @@
    "codecs": [
     {
      "name": "av1",
-     "codec": "av01.0.04M.08",
-     "pattern": "ffmpeg_v001/mobile/av1/c_{index:03}.ivf"
+     "codec": "av01.0.04M.10",
+     "pattern": "ffmpeg_v002/mobile/av1/c_{index:03}.ivf"
     },
     {
      "name": "h264",

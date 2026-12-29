@@ -1,7 +1,7 @@
 """Puts the opening film (parts_apart.py) or the closing film (parts_together.py) on the website as WebP pictures with a manifest.
 
 python pack_parts.py apart|together PNG_FOLDER      with desktop/f_0000.png ... and mobile/f_0000.png ... in it
-Then make the scroll video:  python ../../PHASE00/scripts/encode_scroll_video.py v001 LCG01/P01-C01-PARTS   or LCG02/PARTS-TOGETHER
+Then make the scroll video:  python ../../SCROLL_VIDEO/encode_scroll_video.py v001 LCG01/P01-C01-PARTS   or LCG02/PARTS-TOGETHER
 """
 import json
 import sys
