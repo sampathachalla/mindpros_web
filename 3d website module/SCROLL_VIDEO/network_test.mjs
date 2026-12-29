@@ -1,6 +1,6 @@
-// Network test of the LCG01/LCG02 page: finished build, empty cache, limited speed.
+// Network test of the whole page (LCG01 to LCG04): finished build, empty cache, limited speed.
 //
-// node network_test.mjs [numbers of RUNS, e.g. 2,3,6]     without numbers: all, about 15 minutes
+// node network_test.mjs [numbers of RUNS, e.g. 2,3,6]     without numbers: all, about 35 minutes
 // Needs Chrome and "npm install" in app/. Builds the page into the temp folder; app/dist is not touched.
 // totalMB is what the visitor downloads; latePercent is how often the film is 6 or more pictures
 // behind the scroll; blankPercent is how often a scene shows nothing.
@@ -27,7 +27,11 @@ await build({ root: APP, logLevel: 'error', build: { outDir: DIST, emptyOutDir: 
 const { rolldown } = await load(createRequire(pathToFileURL(VITE)).resolve('rolldown'))
 const story = join(here, 'story.mjs')
 await (await rolldown({ input: join(APP, 'src/experiences/build/story.js') })).write({ file: story, format: 'esm' })
-const { SCENES, paceOf, screensOf } = await load(story)
+const { SCENES: COMPUTER, paceOf, screensOf } = await load(story)
+const stops = join(here, 'stops.mjs')
+await (await rolldown({ input: join(APP, 'src/experiences/devices/stops.js') })).write({ file: stops, format: 'esm' })
+const { GROUPS } = await load(stops)
+const SCENES = [...COMPUTER, ...GROUPS.flatMap((group) => group.sections.flatMap((section) => section.scenes))]
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.ico': 'image/x-icon' }
@@ -92,7 +96,7 @@ const HOOK = `(() => {
 })()`
 
 const RUNS = [
-  // name, Mbit/s (0 = no limit), round trip ms, seconds for the whole page, phone, address
+  // name, Mbit/s (0 = no limit), round trip ms, seconds for LCG01 and LCG02 (the page takes longer, at the same speed), phone, address
   ['Computer, no limit', 0, 0, 85, false, ''],
   ['Computer, home Wi-Fi 50 Mbit/s', 50, 20, 85, false, ''],
   ['Computer, 9 Mbit/s', 9, 165, 85, false, ''],
@@ -108,7 +112,9 @@ const pick = process.argv[2] ? process.argv[2].split(',').map(Number) : RUNS.map
 const results = []
 
 for (const index of pick) {
-  const [name, mbit, rtt, seconds, phone, search, back = false] = RUNS[index]
+  const [name, mbit, rtt, pace, phone, search, back = false] = RUNS[index]
+  const length = (scenes) => scenes.reduce((sum, scene) => sum + screensOf(scene), 0)
+  const seconds = Math.round((pace * length(SCENES)) / length(COMPUTER))
   const PORT = 9340 + index
   const profile = join(here, `profile_net${index}`)
   rmSync(profile, { recursive: true, force: true })

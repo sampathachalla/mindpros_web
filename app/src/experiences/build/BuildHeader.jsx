@@ -5,6 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import logo from '../../assets/mindpros-logo.svg'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
+import { DEVICE_STOPS } from '../devices/stops'
 import { LINKS } from '../phase00/deskLinks'
 import { jumpTo, startOf } from '../phase00/jump'
 import { CHAPTERS, topicOf } from '../phase00/pcScenes.config'
@@ -13,9 +14,15 @@ import { arriveAt, SCENES } from './story'
 import styles from './header.module.css'
 
 // The last scene has no topic of its own: the one before it stays marked.
-const STOPS = SCENES.map((scene) => ({ ...CHAPTERS.find((chapter) => chapter.scene === scene.id), arrive: arriveAt(scene) })).filter(({ scene }) => scene)
-const TOPICS = [...new Set(STOPS.map(({ part }) => part))].map((part) => ({ part, stops: STOPS.filter((stop) => stop.part === part) }))
-const HERE = new Set(['/', '/about']) // the parts of the site on this page
+const PC_STOPS = SCENES.map((scene) => ({ ...CHAPTERS.find((chapter) => chapter.scene === scene.id), arrive: arriveAt(scene) })).filter(({ scene }) => scene)
+const STOPS = [...PC_STOPS, ...DEVICE_STOPS]
+const TOPICS = [...new Set(STOPS.map(({ part }) => part))].map((part) => {
+  const stops = STOPS.filter((stop) => stop.part === part)
+  const [{ group, label }] = stops
+  return { part, stops, group, name: group ? label : topicOf(part) }
+})
+// The parts of the site on this page. The bar shows the topics of the group the visitor is in.
+const HERE = { '/': STOPS[0], '/about': STOPS[1], '/capabilities': DEVICE_STOPS[0], '/insights': DEVICE_STOPS.find(({ group }) => group === 'LCG04') }
 
 const goTo = ({ scene, arrive }) => (
   scene === SCENES[0].id && window.scrollY < window.innerHeight ? scrollToY(0) : jumpTo(scene, scene === SCENES[0].id ? 0 : arrive)
@@ -26,8 +33,8 @@ function SiteLinks({ onGo }) {
     <ul className={styles.list}>
       {LINKS.map(({ label, path }) => (
         <li key={label}>
-          {HERE.has(path) ? (
-            <button type="button" className={styles.link} aria-current={path === '/' ? 'page' : undefined} onClick={() => onGo(path === '/' ? STOPS[0] : STOPS[1])}>{label}</button>
+          {HERE[path] ? (
+            <button type="button" className={styles.link} aria-current={path === '/' ? 'page' : undefined} onClick={() => onGo(HERE[path])}>{label}</button>
           ) : (
             <a className={styles.link} aria-disabled="true" title="Not on this test page">{label}</a>
           )}
@@ -38,10 +45,10 @@ function SiteLinks({ onGo }) {
 }
 
 function TopicLinks({ now, open, onOpen, onGo }) {
-  const current = STOPS.find(({ scene }) => scene === now)?.part
+  const { part: current, group: here } = STOPS.find(({ scene }) => scene === now) ?? {}
   return (
     <ul className={styles.list}>
-      {TOPICS.map(({ part, stops }) => {
+      {TOPICS.filter(({ group }) => group === here).map(({ part, stops, name }) => {
         const several = stops.length > 1
         return (
           <li key={part} className={styles.topic}>
@@ -53,7 +60,7 @@ function TopicLinks({ now, open, onOpen, onGo }) {
               aria-controls={several ? 'build-who' : undefined}
               onClick={() => (several ? onOpen(!open) : onGo(stops[0]))}
             >
-              {topicOf(part)}
+              {name}
               {several && <span className={styles.arrow} aria-hidden="true" />}
             </button>
             {several && (
