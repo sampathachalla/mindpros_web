@@ -14,7 +14,7 @@ import { StillContext } from './ui/still'
 import { visit } from './ui/travel'
 import styles from './stage.module.css'
 
-const POSTER = `${import.meta.env.BASE_URL}cinematic/phase00/pc-exit/v001/`
+const POSTER = `${import.meta.env.BASE_URL}cinematic/phase00/pc-exit/`
 
 function Track({ id }) {
   const ref = useRef(null)
@@ -110,7 +110,7 @@ export default function InteriorStage({ groups }) {
           {(near || seen) && <Film phone={mobile} onReady={onReady} />}
         </div>
         <div ref={black} className={styles.black} />
-        <img ref={poster} className={styles.poster} data-phone={mobile} src={`${POSTER}${mobile ? 'mobile' : 'desktop'}/frames/frame_0154.webp`} alt="" loading="lazy" />
+        <img ref={poster} className={styles.poster} data-phone={mobile} src={`${POSTER}${mobile ? 'v001/mobile' : 'v002/desktop'}/frames/frame_0154.webp`} alt="" loading="lazy" />
         {scenes.map(({ id, name, Overlay }) => Overlay && <section key={id} className={styles.scene} data-story-text aria-label={name}><Overlay /></section>)}
         <Overview />
       </div>

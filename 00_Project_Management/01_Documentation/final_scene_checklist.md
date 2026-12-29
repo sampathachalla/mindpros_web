@@ -1,20 +1,52 @@
 # Final scene checklist
 
-Used to bring every scene to a photorealistic, cinematic finish **before** its final render.
-The method is for every scene of LCG01 to LCG09 and the desk. The first-check results further down cover the desk, LCG01 and LCG02 so far.
+The one checklist for every scene of the MindPROS website: the desk and LCG01 to LCG09. It brings a scene to a photorealistic, cinematic finish **before** its final render.
+It replaces the earlier scene checklist, the owner's list of 95 techniques and `cinematic-checklist.md` (combined on 2026-12-27, every check written once).
 
-## How to use it: the method for every scene
+**The goal:** pictures that look like professional product photography, with the MindPROS identity, the approved arrangement and the story unchanged.
+
+**Check → Fix → 10 test pictures → Look → 10 other test pictures → Watch it move → Owner approves → Final render**
+
+This file holds the list and the method. The marks of a scene stand in its own record, `Scene_Checks/<ID>.md` (the desk: `Scene_Checks/DESK.md`).
+
+### Marks
+
+| Mark | Meaning |
+|---|---|
+| `PASS` | Was already right, and was looked at |
+| `FIXED` | Was corrected, and the new picture was looked at |
+| `PENDING` | Still to do, or not checked yet; write the reason behind it |
+| `FAILED` | Was tried, but the picture is still wrong |
+| `N/A` | This scene does not need it |
+
+**Never mark anything as done without looking at a picture of it.** Only the owner approves.
+Six LCG07 records from 2026-12-26 still use the older list of 77 techniques: `Good` = `PASS`, `Fix` or `Not checked` = `PENDING`, `Not needed` = `N/A`.
+
+### What to avoid
+
+- Plastic-looking materials
+- Artificial neon glow
+- Floating objects
+- Perfectly uniform surfaces
+- Flat lighting
+- Artificial reflections
+- Excessive post-processing
+- Unnecessary redesign
+- Unmotivated lighting
+- Obvious CGI appearance
+
+## The method
 
 Written with the owner on 2026-12-26. One scene at a time; the next scene starts when this one is done.
 
-1. **Check.** Go through the 39 checks (the 8 steps) in order, then mark all 77 main techniques for the scene: `Good`, `Fix`, `Not needed` or `Not checked`. The 18 "only when required" items get one quick look.
-2. **Fix.** Collect everything marked `Fix` and correct it in Blender. Save a **new version** of the file; never overwrite an older one.
+1. **Check.** Go through the 82 checks in order and mark each one in the scene's record. Under 11, use only the devices that are in the picture.
+2. **Fix.** Collect everything that is wrong and correct it in Blender. Keep what is already right. Numbers in this file are starting values; adjust them to the scene. Save a **new version** of the file; never overwrite an older one.
 3. **Set A: 10 random pictures.** Take one random picture from each tenth of the scene, so they are spread from start to end. Always add the first and last picture and one picture of every fix. Write the picture numbers down. Small test quality.
 4. **Look.** Compare Set A with the list: is every fix done, and is anything new wrong?
 5. **If something is wrong:** fix it, save a new version and make **exactly the same pictures** again (same numbers, camera, size and quality). Repeat until Set A is clean.
 6. **When Set A is clean, Set B: 10 new random pictures**, chosen the same way, none of them from Set A. If Set B shows a mistake, fix it and make both Set B and Set A again, because a fix can break something else.
 7. **Movement.** Play the whole scene forwards and backwards, in Blender or on the website, on computer and phone size. Single pictures cannot show jumps, popping or bad timing.
-8. **Done** when Set A and Set B are clean, the movement is right, no technique is marked `Fix`, and the owner says yes. `Not checked` is only allowed for what needs full-quality pictures (gates 3 and 4). Then the next scene starts.
+8. **Done** when Set A and Set B are clean, the movement is right, nothing is `FAILED`, and the owner says yes. `PENDING` is only allowed for what needs full-quality pictures (gates 3 and 4). Then the next scene starts.
 
 **Rounds:** one round is one fix plus its new pictures. Plan 3 rounds, 5 at most. If it is still not right after round 5, stop and show the owner what is left and the choices; the scene is not passed by itself.
 
@@ -26,89 +58,157 @@ Written with the owner on 2026-12-26. One scene at a time; the next scene starts
 
 **Order that saves time:** fix shared parts first (motherboard, memory, fans, graphics card, pump), because one fix improves many scenes. Refine 3 or 4 scenes, then show them to the owner in one before and after PDF.
 
-## Working with several Claude chats
+### Working with several Claude chats
 
 1. **Take a scene.** One chat per scene, and one chat per LCG where possible. Start its record:
    `python F:\mindpros\09_Automation\01_Project\scene_check.py P01-C06_S01 "Engagement process" 240 "name of this chat"`
-   (scene ID, name, number of pictures in the scene, chat). It makes `Scene_Checks/<ID>.md` with the 77 techniques and the picture numbers for Set A and Set B.
+   (scene ID, name, number of pictures in the scene, chat). It makes `Scene_Checks/<ID>.md` with the 82 checks and the picture numbers for Set A and Set B.
 2. **If it says `TAKEN`,** another chat has that scene. Do not touch it; take another one. Only the owner can hand a scene over.
 3. **Write only in your own scene record.** Marks, rounds, versions and picture numbers go there. In this file, change only your scene's row in the gate table and add one log line; read the file again just before you write.
 4. **One render at a time on this PC.** Before rendering, look for a running `blender.exe` with ` -b ` in its command line. If there is one, wait. Never stop another chat's render.
 5. **Shared parts belong to nobody.** Before changing one, look in all records in `Scene_Checks` for the same part under "Shared parts changed". Save it as a new version, write it in your record with the scenes that use it, and tell the owner. Never overwrite a version.
-6. **The look is the same everywhere:** the rules in the 8 steps are shared; colours, parts and message stay those of each LCG. For LCG01 and LCG02 the test setup is `07_LCG_Production\LCG02_Operational_Engine\_Group\03_Assembly\Scripts\look_test_v002.py` (its first lines explain how to run it; it changes no files). The owner agreed to the look of v001; v002 adds six fixes and waits for the owner's answer.
+6. **The look is the same everywhere:** the checks are shared; colours, parts and message stay those of each LCG. For LCG01 and LCG02 the test setup is `07_LCG_Production\LCG02_Operational_Engine\_Group\03_Assembly\Scripts\look_test_v002.py` (its first lines explain how to run it; it changes no files). The owner agreed to the look of v001; v002 adds six fixes and waits for the owner's answer.
 7. **When you stop,** set the status in your record: `WORKING`, `WAITING FOR OWNER`, `READY FOR FINAL TESTS` or `PAUSED` with the next step, so another chat can continue.
 8. **Approval is only the owner's.** Never write "approved" because the pictures are clean.
 9. **This folder is the original:** `F:\mindpros\00_Project_Management\01_Documentation`. The copy in the repository follows; do not edit the copy by itself.
-**Marks in the first-check results table below:** `OK` good enough for the final render · `FIX` should be better · `WEAK` fix this first · `?` not checked yet
 
-## The 8 steps
+## The checklist: 82 checks
 
-### 1. Shape and surface
-- [ ] Sizes are real, from the maker or a standard (estimates are marked)
-- [ ] Every visible edge has a small bevel that catches light
-- [ ] Parts have thickness and a gap to their neighbour
-- [ ] Nothing floats or cuts through another part; plugs sit in their sockets
-- [ ] Clean mesh and UVs: no shading faults or stretched texture
-- [ ] Fine surface detail in close shots (noise, bump or normal map, very light scratches)
+### 1. Keep what is right
 
-### 2. Materials
-- [ ] Metal, plastic, glass, rubber and circuit board are easy to tell apart
-- [ ] Base colour is not pure black or pure white
-- [ ] Roughness varies slightly across each large surface
-- [ ] Metal parts are fully metallic, other parts are not
-- [ ] Glass has thickness, refraction and an edge
-- [ ] Lit parts have a housing, a diffuser and a brighter core, not one flat colour
+- [ ] 1. Approved composition, positions, camera path and timing are unchanged
+- [ ] 2. Branding is right: MindPROS name, letters and brand colours
+- [ ] 3. The dark, premium mood is kept and matches the neighbouring scenes
+- [ ] 4. Screen content and its animations still work
 
-### 3. Light
-- [ ] One clear main light, a weak fill and a rim light that separates the subject from the background
-- [ ] Large soft lights or an HDRI give metal and glass something to reflect
-- [ ] Contact shadows: every object sits on, or belongs to, something
-- [ ] Reflections do not hide text or displays
-- [ ] The important part is the brightest; dark areas still show some shape
+### 2. Shape and size
 
-### 4. Camera
-- [ ] One clear subject, and calm empty space for the text
-- [ ] Natural lens (about 50 to 100 mm for parts; wider only for the whole desk)
-- [ ] Shallow depth of field, with the focus on the subject
-- [ ] The subject is not cut off by accident
-- [ ] The subject is large enough on a phone
+- [ ] 5. **Real-world scale:** sizes come from the maker or a standard, estimates are marked, and all objects fit each other
+- [ ] 6. **Beveled edges and chamfers:** every visible edge has a small bevel that catches light; nothing is razor-sharp
+- [ ] 7. **Thickness and gaps:** parts have thickness and a real gap to their neighbour
+- [ ] 8. **Making details:** seams, screws, joints, ports and mounts where the real product has them
+- [ ] 9. **Clean mesh:** good topology, correct normals, smooth shading, no faults
+- [ ] 10. **UV unwrapping:** no stretched texture, and textures have their real scale
+- [ ] 11. **Cables:** real thickness, natural curves, plugged in at both ends
 
-### 5. Movement
-- [ ] Slow start and slow stop; one main move at a time
-- [ ] Parts move the way the real part would
-- [ ] Works backwards as well as forwards
-- [ ] First and last pictures match the neighbouring scenes
-- [ ] Loops (fans, lights) have no visible jump
+### 3. Materials
 
-### 6. Render
-- [ ] Cycles with OptiX, adaptive sampling and denoising
-- [ ] AgX colours, the same setting as the neighbouring scenes
-- [ ] No grain, no flicker, no smeared detail between pictures
-- [ ] Final size: computer 1920x1080; phone size is decided before the final phone render
+- [ ] 12. **Physically based materials:** metal, plastic, glass, rubber and circuit board are easy to tell apart
+- [ ] 13. **Base colour:** accurate, never pure black or pure white
+- [ ] 14. **Roughness:** varies slightly across each large surface
+- [ ] 15. **Metalness:** metal parts are fully metallic, other parts are not
+- [ ] 16. **Fresnel reflections:** surfaces reflect more at a flat angle
+- [ ] 17. **Glass:** thickness, refraction and a visible edge
+- [ ] 18. **Lit parts:** a housing, a diffuser and a brighter core, not one flat colour
+- [ ] 19. **Fine surface detail:** noise, bump or normal map in close shots
+- [ ] 20. **Micro-scratches and imperfections:** only just visible, never too much
 
-### 7. Finish
-- [ ] Slight glow on lit parts only
-- [ ] Bright areas keep their detail; dark areas are not crushed
-- [ ] Same colour mood as the neighbouring scenes
+### 4. Light
 
-### 8. Website
-- [ ] Smooth scrolling in both directions on computer and phone
-- [ ] Text is readable over every picture
-- [ ] Dots, chapter list and buttons go to the right place
-- [ ] First picture appears fast; the rest load in the background
-- [ ] Reduced-motion setting shows still pictures
+- [ ] 21. **Three-point lighting:** one clear soft main light, a weaker fill from the other side
+- [ ] 22. **Rim light:** separates the subject from the background
+- [ ] 23. **HDRI and large softboxes:** metal and glass have something to reflect
+- [ ] 24. **Global illumination:** bounced light fills the scene and falls off naturally
+- [ ] 25. **Believable sources:** every light has a reason, and warm and cool light differ slightly
+- [ ] 26. **Light between objects:** neighbours pick up each other's light, colour and reflections
+- [ ] 27. **The important part is the brightest;** dark areas still show some shape
+- [ ] 28. **Reflections** look real and do not hide text or displays
 
-### Only when the shot needs it
+### 5. Shadows and contact
+
+- [ ] 29. **Contact shadows:** every object sits on, or belongs to, something
+- [ ] 30. **Soft shadows** that all follow the light, with natural gradients
+- [ ] 31. Nothing floats or cuts through another part; plugs sit in their sockets
+
+### 6. Camera
+
+- [ ] 32. **Composition:** one clear subject, rule of thirds, calm empty space for the text
+- [ ] 33. **Focal length:** natural, about 50 to 100 mm for parts, wider only for the whole desk; no distortion
+- [ ] 34. **Depth of field:** shallow, focus on the subject; everything important or clickable stays sharp
+- [ ] 35. The subject is not cut off by accident
+- [ ] 36. The subject is large enough on a phone
+- [ ] 37. **Macro shots:** materials and shapes still look real from very close
+- [ ] 38. **Camera moves** used where the story needs them: dolly, orbit, tracking, fly-through, parallax, rack focus
+
+### 7. Movement
+
+- [ ] 39. **Slow start and slow stop;** one main move at a time
+- [ ] 40. **Mechanical movement:** parts move the way the real part would, small parts follow naturally
+- [ ] 41. **Story animation** where needed: exploded view, assembly, light or signal running, colour or material change, pixels, procedural (Geometry Nodes)
+- [ ] 42. **Joins:** first and last pictures match the neighbouring scenes, with no cut in the camera
+- [ ] 43. **Loops** (fans, lights) have no visible jump
+- [ ] 44. **Backwards** looks as good as forwards
+- [ ] 45. **Steady pictures:** light, shadows, reflections and textures do not flicker
+- [ ] 46. Nothing cuts through anything while it moves or in close shots
+
+### 8. Render
+
+- [ ] 47. **Cycles path tracing with OptiX** on the graphics card
+- [ ] 48. **Adaptive sampling and denoising,** without grain or smeared detail
+- [ ] 49. **Samples:** small tests 32 to 64, final 128 to 256 (128 is used so far)
+- [ ] 50. **Light bounces:** 12 in total, 4 diffuse, 6 glossy, 12 transmission
+- [ ] 51. **High dynamic range with AgX colours,** the same setting as the neighbouring scenes
+- [ ] 52. **Final size:** computer 1920 x 1080; phone size is decided before the final phone render
+- [ ] 53. **Fits the RTX 4050 (6 GB):** linked copies, sensible textures, subdivision and shaders; memory use is watched
+- [ ] 54. **Time per picture** is reasonable for the quality
+
+### 9. Finish
+
+- [ ] 55. **Bloom:** slight glow on lit parts only, no neon look
+- [ ] 56. **Bright areas keep their detail:** nothing is burnt out
+- [ ] 57. **Dark areas keep their detail:** nothing is crushed to black
+- [ ] 58. **Colour grading, exposure and contrast:** natural and controlled
+
+### 10. Website
+
+- [ ] 59. **Scroll animation:** picture and camera follow the scroll smoothly in both directions, on computer and phone
+- [ ] 60. **Text** is readable over every picture, and screens are readable
+- [ ] 61. **Navigation:** dots, chapter list, buttons and clickable objects go to the right place
+- [ ] 62. **Hover effects** are small and helpful
+- [ ] 63. **Loading:** the first picture appears fast, the rest load in the background, files are small
+- [ ] 64. **Reduced motion** shows still pictures
+- [ ] 65. Everything still works after the new pictures are in
+
+### 11. Devices and room: only those in the picture
+
+- [ ] 66. **Desk:** fine directional grain, varied roughness, beveled edge, faint reflections and scratches
+- [ ] 67. **Desk mat:** woven fabric, stitched edge, real thickness, clearly less shiny than the desk
+- [ ] 68. **PC glass:** real tempered glass (thickness, IOR about 1.50, slight roughness, Fresnel), reflects the room, faint fingerprints
+- [ ] 69. **PC body and inside:** hardware is easy to see; good metal, fan blades, vents and braided cables; touchscreen glass; shadow under the case
+- [ ] 70. **PC lights:** soft RGB that bounces inside the case and spills slightly onto the desk and devices, no neon
+- [ ] 71. **Monitors:** anti-glare glass with soft reflections, deep blacks, real frame and bezel, detailed arms with shadows
+- [ ] 72. **Monitors switched on:** content in correct perspective; its light and colour reach the keyboard, mat and nearby objects
+- [ ] 73. **Keyboard:** rounded keycaps with fine plastic grain, clear letters, even gaps with shadows, aluminium body, light from its neighbours
+- [ ] 74. **Mouse:** smooth curves, plastic grain, rubber grip, separate buttons, detailed wheel, seams, faint wear, contact shadow
+- [ ] 75. **Codex Micro:** detailed keys and switches, translucent body with soft light inside, fine texture, USB-C cable, light on the mat
+- [ ] 76. **DGX Spark:** brushed metal with a directional shine, detailed grille, fine machining marks, beveled edges, ports, contact shadow
+- [ ] 77. **Router:** matte white plastic with fine texture, thickness, seams, a real stand, curved cable, never flat or burnt out
+- [ ] 78. **Webcam:** layered lens with real reflections and coating colours, metal and plastic easy to tell apart, real mount, contact shadow
+- [ ] 79. **Wall:** textured panels with thickness, bevels, shadows between them, slight variation, natural light falloff, depth behind the desk
+- [ ] 80. **Wall logo:** solid letters with thickness, bevels and shadows, a gap to the wall, soft light on the wall, fully readable
+
+### 12. Final look
+
+- [ ] 81. An old and a new picture from the same camera were compared
+- [ ] 82. Every object in the picture was looked at on its own, close up
+
+### 13. Only when the shot needs it
+
+Give these one quick look. Leave out what the shot does not need.
+
 | Use | When |
 |---|---|
-| Anisotropy | Brushed or turned metal in close-up (processor lid, pump ring, fan hubs) |
+| Anisotropy | Brushed or turned metal in close-up (processor lid, pump ring, fan hubs, DGX Spark) |
 | Clearcoat | Painted or lacquered covers |
 | Subsurface scattering | Thick, soft, lit plastic (Codex Micro body) |
 | 2K to 4K textures, displacement | A surface fills most of the picture |
-| Dust, fingerprints | Very close shots, barely visible |
-| Fog or light beams | Only to show depth; never as decoration |
-| Vignette, sharpening | Very slight, at the very end |
-| Particles, physics | Only if the story needs them |
+| Ambient occlusion map | Small gaps still look flat with the normal light |
+| Dust, fingerprints, smudges | Very close shots, barely visible |
+| Volumetric light or fog | Only to show depth; never as decoration |
+| Bokeh, low-angle hero shot | One strong close-up or hero picture |
+| Speed ramping | The story needs one fast moment |
+| Particles, physics, moving refraction | Only if the story needs them |
+| Vignette, sharpening, film grain, lens faults | Very slight, at the very end, or not at all |
 | Motion blur | Normally **off**: the visitor can stop on any picture, and a blurred still looks like a fault |
 
 ## The 5 gates before the final render
@@ -146,159 +246,17 @@ Write the date when a gate is passed. Only the owner passes gates 1, 2 and 5.
 | 05 | Operating philosophy | 2026-12-26 | | | | |
 | 04 | Company introduction | | | | | |
 | 03 | Hero | | | | | |
-| 00 | Desk | | | | | |
+| 00 | Desk | 2026-12-27 (master v054) | | | | |
 | 01 | Into the PC | | | | | |
 | 02 | PC overview | | | | | |
 | 11 | PC exit | | | | | |
 | 12-13 | Across the desk, Codex Micro | | | | | |
 
-## Full technique list from the owner (95 items)
+## Results and fix list
 
-The 8 steps above are the short version for judging a scene. This is the complete list. For each scene, tick what it uses and what looks right.
-Not every scene needs every item: one scene needs an exploded view, another a camera orbit. Write "not needed" instead of forcing it in.
+### First check, 2026-12-26
 
-### Main techniques (77)
-
-**1. Modeling and surface (9)**
-
-- [ ] Accurate real-world scale
-- [ ] Beveled edges and chamfers
-- [ ] Clean topology
-- [ ] UV unwrapping
-- [ ] Procedural noise
-- [ ] Normal mapping
-- [ ] Bump mapping
-- [ ] Micro-scratches
-- [ ] Surface imperfections
-
-**2. Photorealistic materials (7)**
-
-- [ ] Physically based rendering (PBR)
-- [ ] Base color / albedo map
-- [ ] Roughness map
-- [ ] Metalness map
-- [ ] Fresnel reflections
-- [ ] Transmission and refraction
-- [ ] Emissive materials
-
-**3. Cinematic lighting (8)**
-
-- [ ] HDRI environment lighting
-- [ ] Three-point lighting
-- [ ] Large softbox area lights
-- [ ] Soft directional shadows
-- [ ] Contact shadows
-- [ ] Global illumination
-- [ ] Rim lighting
-- [ ] Ray-traced reflections
-
-**4. Cinematic camera (14)**
-
-- [ ] Cinematic composition
-- [ ] Realistic focal lengths
-- [ ] Shallow depth of field
-- [ ] Rack focus
-- [ ] Rule of thirds
-- [ ] Negative space
-- [ ] Macro detail shots
-- [ ] Dolly movement
-- [ ] Camera orbit
-- [ ] Camera tracking
-- [ ] Camera fly-through
-- [ ] Parallax
-- [ ] Smooth acceleration and deceleration
-- [ ] Continuous camera transitions
-
-**5. Animation (14)**
-
-- [ ] Mechanical animation
-- [ ] Exploded-view animation
-- [ ] Assembly animation
-- [ ] Procedural animation
-- [ ] Geometry Nodes
-- [ ] Secondary motion
-- [ ] Light propagation
-- [ ] Material animation
-- [ ] Electrical signal animation
-- [ ] Pixel transformation
-- [ ] Seamless transitions
-- [ ] Match transitions
-- [ ] Seamless ambient loops
-- [ ] Reversible scroll animation
-
-**6. Rendering (8)**
-
-- [ ] Path tracing
-- [ ] Ray tracing
-- [ ] Adaptive sampling
-- [ ] GPU OptiX rendering
-- [ ] Denoising
-- [ ] High dynamic range rendering
-- [ ] AgX tone mapping
-- [ ] Temporal consistency
-
-**7. Cinematic post-processing (5)**
-
-- [ ] Subtle emissive bloom
-- [ ] Cinematic color grading
-- [ ] Controlled contrast
-- [ ] Highlight preservation
-- [ ] Shadow detail preservation
-
-**8. Interactive website animation (12)**
-
-- [ ] Scroll-synchronized animation
-- [ ] Reversible playback
-- [ ] Scroll-driven camera movement
-- [ ] Smooth scrolling
-- [ ] Direct component navigation
-- [ ] Seamless camera continuity
-- [ ] Interactive object selection
-- [ ] Hover micro-interactions
-- [ ] Responsive composition
-- [ ] Progressive asset loading
-- [ ] Optimized video delivery
-- [ ] Reduced-motion support
-
-### Use only when required (18)
-
-**1. Modeling and surface (3)**
-
-- [ ] High-resolution textures (2K to 4K)
-- [ ] Displacement mapping
-- [ ] Fingerprints, dust and smudges
-
-**2. Photorealistic materials (4)**
-
-- [ ] Ambient occlusion map
-- [ ] Clearcoat
-- [ ] Anisotropy
-- [ ] Subsurface scattering
-
-**3. Cinematic lighting (2)**
-
-- [ ] Volumetric lighting
-- [ ] Volumetric fog
-
-**4. Cinematic camera (4)**
-
-- [ ] Bokeh
-- [ ] Low-angle hero shots
-- [ ] Motion blur
-- [ ] Speed ramping
-
-**5. Animation (3)**
-
-- [ ] Particle simulation
-- [ ] Physics-based animation
-- [ ] Optical refraction animation
-
-**7. Cinematic post-processing (2)**
-
-- [ ] Subtle vignette
-- [ ] Subtle sharpening
-
-## Results: first check, 2026-12-26
+**Marks in this table:** `OK` good enough for the final render · `FIX` should be better · `WEAK` fix this first · `?` not checked yet
 
 **How it was checked:** 2 to 4 pictures of each scene on the website (computer), one phone picture for each of the 8 chapters and for the exit, and the settings in the Blender files.
 **Not checked:** real sizes, mesh and UV quality, every picture in between, and scrolling on a real phone. Movement and website results come from the check on 2026-12-24.
@@ -321,7 +279,7 @@ Not every scene needs every item: one scene needs an exploded view, another a ca
 
 `FIX` under Render for scenes 02 and 08 to 13 means that both computer and phone pictures are still quick test quality.
 
-## Problems found in several scenes
+### Problems found in several scenes
 
 | Problem | Scenes | Fix |
 |---|---|---|
@@ -331,9 +289,9 @@ Not every scene needs every item: one scene needs an exploded view, another a ca
 | Large covers look like plain grey plastic | 06, 07, 08, 09, 10 | Slight roughness variation and a long soft reflection |
 | Subject is small on the phone, with much empty black | 06, 07, 08, 09 | Move the phone camera closer; keep only the space the text needs |
 
-## Fix list by scene
+### Fix list by scene
 
-**00 Desk:** the desk front and wall are evenly dark, so add a little more light shape around the keyboard and monitors. The desk camera has no depth of field; try a very slight one.
+**00 Desk** (first check; the desk was improved and its look approved on 2026-12-27, see `Scene_Checks/DESK.md`)**:** the desk front and wall are evenly dark, so add a little more light shape around the keyboard and monitors. The desk camera has no depth of field; try a very slight one.
 
 **01 and 02 Into the PC, overview:** memory light bars are flat white and the brightest thing in the picture. Lower them so the pump and markers lead.
 
@@ -357,7 +315,7 @@ Not every scene needs every item: one scene needs an exploded view, another a ca
 
 **12-13 Across the desk, Codex Micro:** good end picture. The light on the desk behind it is greyish; make it slightly darker so the green edge stands out.
 
-## Suggested order of work
+### Suggested order of work
 
 1. **08 Engagement process**
 2. **07 Engagement model**
@@ -383,3 +341,6 @@ Scenes 00, 01 and 03 to 07 already have full-quality computer pictures. Changing
 | 2026-12-26 | LCG07, 6 scenes | First check of the government film (Set A from film v001, 77 techniques per scene), results in Scene_Checks | Mistakes found in every scene, nothing fixed yet; waits for the owner |
 | 2026-12-26 | LCG07, 6 scenes | Mistakes corrected in film07_v002.py and Set A made again, before and after pictures in LCG07 Film/Test/set_a_v002 | 22 of 24 corrected; waits for the owner, then Set B |
 | 2026-12-26 | LCG07, 6 scenes | Set B made and checked with film07_v002.py | 2 new mistakes in P05-C03, both corrected; waits for the owner before the full film |
+| 2026-12-27 | 00 Desk | Checked against the 249 workstation checks, look improved up to master v054, all 128 desk pictures rendered at 128 samples | Owner approved the look; on the React page as v018. Open points: `PENDING` in `Scene_Checks/DESK.md` |
+| 2026-12-27 | 08 | All 240 computer pictures rendered at 1920 x 1080, 128 samples, on the owner's word; on the React page as v005 | The scene's look was not changed: its fixes in the fix list are still open, and making them means rendering again |
+| 2026-12-27 | All | `cinematic-checklist.md` combined into this file | One list of 82 checks; every old check has a place in it. The desk's 249 results moved to `Scene_Checks/DESK.md` |

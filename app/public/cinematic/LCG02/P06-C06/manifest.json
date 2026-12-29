@@ -5,16 +5,18 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v001",
- "previous_versions": [],
+ "asset_version": "v002",
+ "previous_versions": [
+  "v001"
+ ],
  "desktop": {
   "type": "frames",
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "count": 240,
   "start": 0,
-  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
-  "still": "v001/desktop/frames/frame_0239.webp"
+  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "still": "v002/desktop/frames/frame_0239.webp"
  },
  "mobile": {
   "type": "frames",
@@ -25,12 +27,12 @@
   "pattern": "v001/mobile/frames/frame_{index:04}.webp",
   "still": "v001/mobile/frames/frame_0239.webp"
  },
- "poster": "v001/desktop/frames/frame_0239.webp",
+ "poster": "v002/desktop/frames/frame_0239.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
   "distance": "850vh"
  },
  "alt": "The power plug goes into the graphics card, the cables reach the board and the whole computer comes back to life",
- "source": "LCG02_P06-C06_S01 relationship_s01.py, quick test pictures"
+ "source": "LCG02_P06-C06_S01 relationship_s01.py: full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures: quick test pictures"
 }

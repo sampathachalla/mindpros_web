@@ -5,16 +5,18 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v001",
- "previous_versions": [],
+ "asset_version": "v002",
+ "previous_versions": [
+  "v001"
+ ],
  "desktop": {
   "type": "frames",
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "count": 155,
   "start": 0,
-  "pattern": "v001/desktop/frames/frame_{index:04}.webp",
-  "still": "v001/desktop/frames/frame_0000.webp",
+  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
+  "still": "v002/desktop/frames/frame_0000.webp",
   "pace": [
    [
     0,
@@ -69,14 +71,14 @@
    ]
   ]
  },
- "poster": "v001/desktop/frames/frame_0000.webp",
+ "poster": "v002/desktop/frames/frame_0000.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
   "distance": "620vh"
  },
  "alt": "The camera leaves the computer through its window and crosses the desk to the Codex Micro keypad",
- "source": "3d website module/PHASE00/scripts/enter_pc.py and crossing_s01.py, quick test pictures",
+ "source": "3d website module/PHASE00/scripts/enter_pc.py and crossing_s01.py: full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures: quick test pictures",
  "screens": {
   "src": "../pc-screen/v001/exit.json",
   "mobile": "../pc-screen/v001/exit_phone.json"

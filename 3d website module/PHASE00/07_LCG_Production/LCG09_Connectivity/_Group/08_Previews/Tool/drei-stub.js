@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { shaderMaterial as sm } from 'F:/3Dassetgenerator/mindpros_web_lcg09/app/node_modules/@react-three/drei/core/shaderMaterial.js'
+import { shaderMaterial as sm } from 'F:/3Dassetgenerator/mindpros_web/app/node_modules/@react-three/drei/core/shaderMaterial.js'
 export const shaderMaterial = sm
 export const useGLTF = (url) => globalThis.PV.gltf[url.match(/(\w+)\.glb/)[1]]
 useGLTF.preload = () => {}

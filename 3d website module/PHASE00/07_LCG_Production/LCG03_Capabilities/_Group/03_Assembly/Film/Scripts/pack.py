@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 SRC = Path(__file__).resolve().parents[1] / "Frames24"
-DST = Path(r"F:\3Dassetgenerator\mindpros_web_lcg0304\app\public\cinematic\LCG03\_group\film_v002")
+DST = Path(r"F:\3Dassetgenerator\mindpros_web\app\public\cinematic\LCG03\_group\film_v002")
 DST.mkdir(parents=True, exist_ok=True)
 a, b = map(int, sys.argv[1:3]) if len(sys.argv) > 2 else (0, 10 ** 6)
 

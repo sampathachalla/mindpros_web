@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 SRC = Path(__file__).resolve().parents[1] / "Draft" / "v002"
-DST = Path(r"F:\3Dassetgenerator\mindpros_web_lcg08\app\public\cinematic\LCG08\_group\draft_v002")
+DST = Path(r"F:\3Dassetgenerator\mindpros_web\app\public\cinematic\LCG08\_group\draft_v002")
 DST.mkdir(parents=True, exist_ok=True)
 
 

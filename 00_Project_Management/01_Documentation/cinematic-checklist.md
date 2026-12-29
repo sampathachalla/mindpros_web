@@ -1,3 +1,5 @@
+> **Replaced on 2026-12-27.** This list is combined into `final_scene_checklist.md`; its results for the desk are in `Scene_Checks/DESK.md`. This copy is kept for reference.
+
 # MindPROS — Photorealistic Workstation Enhancement
 
 ## Objective

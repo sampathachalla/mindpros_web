@@ -5,19 +5,20 @@
  "render_status": "PREVIEW",
  "owner_approved": false,
  "renderer": "frames",
- "asset_version": "v002",
+ "asset_version": "v003",
  "previous_versions": [
   "draft_v001",
-  "v001"
+  "v001",
+  "v002"
  ],
  "desktop": {
   "type": "frames",
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "count": 240,
   "start": 0,
-  "pattern": "v002/desktop/frames/frame_{index:04}.webp",
-  "still": "v002/desktop/frames/frame_0222.webp"
+  "pattern": "v003/desktop/frames/frame_{index:04}.webp",
+  "still": "v003/desktop/frames/frame_0222.webp"
  },
  "mobile": {
   "type": "frames",
@@ -28,12 +29,12 @@
   "pattern": "v002/mobile/frames/frame_{index:04}.webp",
   "still": "v002/mobile/frames/frame_0222.webp"
  },
- "poster": "v002/desktop/frames/frame_0222.webp",
+ "poster": "v003/desktop/frames/frame_0222.webp",
  "fps": 30,
  "duration": null,
  "scroll": {
   "distance": "850vh"
  },
  "alt": "A graphics card put together from its parts: power stage, processor and memory, data lines, cooler and cover",
- "source": "LCG02_P06-C05_S01 client_s01.py, quick test pictures"
+ "source": "LCG02_P06-C05_S01 full-quality computer pictures (Cycles, 1920x1080, 128 samples); phone pictures quick test pictures"
 }
