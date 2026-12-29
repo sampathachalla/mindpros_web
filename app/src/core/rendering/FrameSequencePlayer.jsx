@@ -3,10 +3,13 @@
 // around the target (direction-aware), live in a bounded LRU cache, and the
 // nearest decoded frame is drawn while the exact one loads. Draws happen on the
 // shared gsap ticker and only when something changed.
+// A variant with "video" plays the same pictures from scroll video; a browser
+// that cannot play it gets the pictures, and so does ?media=pictures.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { subscribeFrame } from '../animation/AnimationManager'
 import FrameCache from '../loading/FrameCache'
 import FramePreloader from '../loading/PreloadManager'
+import VideoPreloader, { pickCodec } from '../loading/VideoPreloader'
 import { frameCacheBudgetBytes } from '../responsive/DeviceProfile'
 import { cappedDPR, fitRect } from '../responsive/ViewportManager'
 import { clamp01, getScrollState, onProgress } from '../scrolling/ScrollManager'
@@ -66,7 +69,13 @@ export default function FrameSequencePlayer({
 
     const frameBytes = variant.width * variant.height * 4
     const budget = frameCacheBudgetBytes()
-    const cache = new FrameCache({ label: sceneId, maxBytes: budget, maxFrames: Math.max(8, Math.floor(budget / frameBytes)) })
+    const video = new URLSearchParams(window.location.search).get('media') === 'pictures' ? null : variant.video
+    // Video needs room for two of its files; with little memory its pictures are kept smaller.
+    const least = video ? video.chunk * 2 : 8
+    const small = video ? Math.min(1, Math.sqrt(budget / (frameBytes * least))) : 1
+    const keptWidth = Math.floor(variant.width * small)
+    const keptHeight = Math.floor(variant.height * small)
+    const cache = new FrameCache({ label: sceneId, maxBytes: budget, maxFrames: Math.max(least, Math.floor(budget / (keptWidth * keptHeight * 4))) })
     const start = (variant.start ?? 0) + firstFrame
     let dirty = true
     let drawn = -1
@@ -76,15 +85,40 @@ export default function FrameSequencePlayer({
     let cssSize = { width: 0, height: 0 }
     let posterHidden = false
 
-    const preloader = new FramePreloader({
-      urlFor: (i) => `${variant.baseUrl}${frameName(variant.pattern, start + i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`,
-      cache,
-      total,
-      onLoaded: (i) => {
-        if (i === target || drawn !== target) dirty = true
-      },
-      onError: (i, error) => recordError(sceneId, `frame ${start + i}: ${error.message}`),
-    })
+    const urlFor = (pattern, i) => `${variant.baseUrl}${frameName(pattern, i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`
+    const onLoaded = (i) => {
+      if (i === target || drawn !== target) dirty = true
+    }
+    let preloader = null
+    let disposed = false
+    const playPictures = () => {
+      preloader = new FramePreloader({
+        urlFor: (i) => urlFor(variant.pattern, start + i),
+        cache,
+        total,
+        onLoaded,
+        onError: (i, error) => recordError(sceneId, `frame ${start + i}: ${error.message}`),
+      })
+      preloader.request(target, 1)
+    }
+    const playVideo = (codec) => {
+      preloader = new VideoPreloader({
+        codec,
+        chunk: video.chunk,
+        urlFor: (file) => urlFor(codec.pattern, file),
+        cache,
+        total,
+        first: firstFrame,
+        resize: small < 1 ? { resizeWidth: keptWidth, resizeHeight: keptHeight, resizeQuality: 'high' } : {},
+        onLoaded,
+        onFail: (error) => {
+          console.warn(`${sceneId}: the video failed, showing pictures.`, error)
+          recordError(sceneId, `video: ${error.message}`)
+          playPictures()
+        },
+      })
+      preloader.request(target, 1)
+    }
 
     const resize = () => {
       const box = canvas.parentElement.getBoundingClientRect()
@@ -111,10 +145,16 @@ export default function FrameSequencePlayer({
         target = next
         dirty = true
       }
-      preloader.request(target, direction)
+      preloader?.request(target, direction)
     }
     const offProgress = onProgress(progressSceneId, setTarget)
-    preloader.request(target, 1)
+    if (video) {
+      pickCodec(video, variant).then((codec) => {
+        if (disposed) return
+        if (codec) playVideo(codec)
+        else playPictures()
+      })
+    } else playPictures()
 
     const offFrame = subscribeFrame(() => {
       if (!dirty || !rect) return
@@ -146,11 +186,12 @@ export default function FrameSequencePlayer({
     })
 
     return () => {
+      disposed = true
       offFrame()
       offProgress()
       offRelease()
       ro.disconnect()
-      preloader.dispose()
+      preloader?.dispose()
       cache.dispose()
     }
   }, [sceneId, progressSceneId, variant, total, firstFrame, fit, fx, fy, maxCrop, arrive, maxDPR])
