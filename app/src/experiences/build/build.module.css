@@ -1,0 +1,503 @@
+/* BUILD · Films with short texts on black, and calm navy panels between them. */
+.scene {
+  position: relative;
+  pointer-events: none; /* its empty top lies over the scene before it; buttons switch it on again */
+}
+
+/* The scroll that moves the film; the stage stays on screen meanwhile. */
+.way {
+  height: calc(var(--screens) * 100svh);
+}
+
+/* Lies over the last screen of the film before it, and shows from its own start on. */
+.scene[data-over='true'] {
+  margin-top: -100svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: var(--text-strong);
+}
+
+.film,
+.dark,
+.layer,
+.shade,
+.shadeHero {
+  position: absolute;
+  inset: 0;
+}
+
+.dark {
+  background: #000;
+  pointer-events: none;
+}
+
+.layer {
+  pointer-events: none;
+}
+
+.shade {
+  background: linear-gradient(90deg, var(--shade-text));
+}
+
+.shadeHero {
+  background: radial-gradient(ellipse 44% 46% at 50% 50%, rgb(0 0 0 / 0.86) 40%, transparent);
+}
+
+.text {
+  position: absolute;
+  top: 50%;
+  left: var(--text-left);
+  width: min(33%, 36rem);
+  transform: translateY(-50%);
+}
+
+.heroText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(56%, 60rem);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.label {
+  margin: 0 0 1rem;
+  color: var(--text-accent);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero,
+.title,
+.captionTitle,
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero {
+  font-size: var(--type-hero);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.title {
+  font-size: var(--type-section);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.captionTitle {
+  font-size: var(--type-section-narrow);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  color: var(--text-body);
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.heroText .lead {
+  margin-inline: auto;
+}
+
+/* Two tones: the point in the bright words, the detail in the quiet ones. */
+.body,
+.statement {
+  margin: 1.5rem 0 0;
+  color: var(--text-quiet);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.statement {
+  margin: 0;
+  font-size: var(--type-block);
+  line-height: 1.4;
+}
+
+.body strong,
+.statement strong {
+  color: var(--text-strong);
+  font-weight: inherit;
+}
+
+.blue {
+  color: var(--text-accent);
+}
+
+.area {
+  color: var(--text-strong);
+  transition: color 0.4s;
+}
+
+.area[data-lit='true'] {
+  color: var(--text-accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  pointer-events: auto;
+}
+
+.primary {
+  composes: mp-btn mp-btn-primary from global;
+}
+
+.text .actions {
+  justify-content: flex-start;
+}
+
+.secondary {
+  composes: mp-btn mp-btn-secondary from global;
+}
+
+/* Full round ends, as the button in the header. */
+.actions :is(.primary, .secondary) {
+  padding-inline: 1.375rem;
+  border-radius: 999px;
+}
+
+.routes {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route {
+  position: relative;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgb(159 176 200 / 0.2);
+  color: var(--text-quiet);
+  font-size: var(--type-lead);
+  line-height: 1.4;
+  transition: color 0.4s;
+}
+
+.route::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--text-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.route[data-lit='true'] {
+  color: var(--text-strong);
+}
+
+.route[data-lit='true']::before {
+  transform: none;
+}
+
+.closing {
+  margin: 1.25rem 0 0;
+  color: var(--text-quiet);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  transition: color 0.6s;
+}
+
+.closing[data-lit='true'] {
+  color: var(--text-accent);
+}
+
+/* How far the computer is: one short line for each part. */
+.tracker {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 2.25rem);
+  color: var(--text-strong);
+  font-size: var(--type-small);
+  font-weight: 500;
+  text-align: right;
+}
+
+.tracker p {
+  margin: 0 0 0.625rem;
+  text-shadow: 0 0 0.75rem #000;
+}
+
+.tracker ol {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracker li {
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(159 176 200 / 0.35);
+}
+
+.tracker li[data-state='built'] {
+  background: rgb(125 211 252 / 0.6);
+}
+
+.tracker li[data-state='now'] {
+  background: var(--text-accent);
+}
+
+/* The calm part: rises over the last picture of the film before it. */
+.panel {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 4.5vw, 5rem) clamp(1.25rem, 6vw, 7rem);
+  pointer-events: auto;
+  border-radius: clamp(1.75rem, 3vw, 2.75rem);
+  background: var(--page-dark);
+  color: var(--text-strong);
+}
+
+.reading {
+  max-width: 62rem;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+  font-family: var(--font-display);
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: clamp(1.5rem, 2vw, 2rem);
+  border-radius: 1.75rem;
+  background: #0e1e3b;
+}
+
+.cardTitle {
+  color: var(--text-accent);
+  font-size: var(--type-block);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.cardBody {
+  margin: 0.75rem 0 0;
+  color: var(--text-quiet);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Computers only: the text stands in the empty part of the picture ('look' in story.js), a large
+   opening title against smaller step titles, and black only behind the text. */
+@media (min-width: 1025px), (min-width: 768px) and (orientation: landscape) {
+  .scene[data-look][data-still='false'] .stage {
+    --text-quiet: #b9c6d8;
+    --type-label: clamp(0.9375rem, 1vw, 1.125rem);
+    --type-lead: clamp(1.125rem, min(1.4vw, 2.5vh), 1.625rem);
+    --type-body: clamp(1.125rem, min(1.4vw, 2.5vh), 1.625rem);
+    --type-block: clamp(1.375rem, min(2vw, 3.6vh), 2.375rem);
+    --type-section: clamp(2.375rem, min(4.6vw, 8.2vh), 5.5rem);
+    --type-section-narrow: clamp(2rem, min(2.95vw, 5.3vh), 3.5rem);
+  }
+
+  .scene[data-look][data-still='false'] .shade {
+    background: radial-gradient(ellipse 54% 74% at 15% 50%, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.8) 40%, rgb(0 0 0 / 0.46) 65%, rgb(0 0 0 / 0.14) 85%, transparent);
+  }
+
+  .scene[data-look~='upper'][data-still='false'] .shade {
+    background: radial-gradient(ellipse 54% 74% at 15% 33%, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.8) 40%, rgb(0 0 0 / 0.46) 65%, rgb(0 0 0 / 0.14) 85%, transparent);
+  }
+
+  .scene[data-look][data-still='false'] .text {
+    width: min(40%, 48rem);
+  }
+
+  .scene[data-look~='upper'][data-still='false'] .text {
+    top: 14%;
+    transform: none;
+  }
+
+  .scene[data-look][data-still='false'] .text .body {
+    max-width: 35rem;
+  }
+
+  .scene[data-look][data-still='false'] .statement {
+    max-width: 42rem;
+  }
+
+  /* The object comes close to the text: a smaller title, a little higher. */
+  .scene[data-look~='tight'][data-still='false'] .stage {
+    --type-section: clamp(2.25rem, min(3.75vw, 6.7vh), 4.5rem);
+  }
+
+  .scene[data-look~='tight'][data-still='false'] .text {
+    top: 9%;
+  }
+
+  .scene[data-look~='tight'][data-still='false'] .text .body {
+    max-width: 37rem;
+  }
+
+  /* The object fills the picture: the film moves to the right, its left edge runs into black. */
+  .scene[data-look~='aside'][data-still='false'] .film {
+    transform: translateX(9%);
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+  }
+
+  .scene[data-look~='aside'][data-still='false'] .shade {
+    background: radial-gradient(ellipse 46% 95% at 10% 42%, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.86) 45%, rgb(0 0 0 / 0.5) 70%, rgb(0 0 0 / 0.14) 88%, transparent);
+  }
+
+  .scene[data-look~='aside'][data-still='false'] :is(.title, .routes) {
+    max-width: 29rem;
+  }
+
+  .scene[data-look~='aside'][data-still='false'] .closing {
+    font-size: min(var(--type-body), 1.5rem);
+    white-space: nowrap;
+  }
+}
+
+/* Phones and upright tablets: same rule as DeviceProfile.js. Hardware above, text below. */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .shade {
+    background: linear-gradient(0deg, var(--shade-text-phone));
+  }
+
+  .shadeHero {
+    background: radial-gradient(ellipse 120% 32% at 50% 50%, rgb(0 0 0 / 0.9) 55%, transparent);
+  }
+
+  .text {
+    top: auto;
+    right: 1.25rem;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    left: 1.25rem;
+    width: auto;
+    transform: none;
+  }
+
+  .heroText {
+    width: calc(100% - 2.5rem);
+  }
+
+  .label {
+    margin-bottom: 0.625rem;
+  }
+
+  .lead,
+  .body {
+    margin-top: 0.875rem;
+  }
+
+  .actions {
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+  }
+
+  .routes {
+    margin-top: 1rem;
+  }
+
+  .route {
+    padding: 0.5rem 0;
+  }
+
+  .closing {
+    margin-top: 0.75rem;
+  }
+
+  /* Under the header, away from the text. */
+  .tracker {
+    top: 4.5rem;
+    right: 1.25rem;
+    bottom: auto;
+  }
+
+  .tracker li {
+    width: 1rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion: the picture, then its texts, one under the other. */
+.scene[data-still='true'] {
+  margin-top: 0;
+}
+
+.scene[data-still='true'] .way {
+  display: none;
+}
+
+.scene[data-still='true'] .stage {
+  position: relative;
+  height: auto;
+  padding: 70svh clamp(1.25rem, 6vw, 7rem) 5rem;
+}
+
+.scene[data-still='true'] .film {
+  height: 70svh;
+  bottom: auto;
+}
+
+.scene[data-still='true'] :is(.dark, .shade, .shadeHero, .tracker) {
+  display: none;
+}
+
+.scene[data-still='true'] :is(.layer, .text, .heroText) {
+  position: static;
+  width: auto;
+  max-width: 44rem;
+  text-align: left;
+  transform: none;
+}
+
+.scene[data-still='true'] .layer {
+  margin-top: 3rem;
+  pointer-events: auto;
+}
+
+.scene[data-still='true'] .actions {
+  justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area,
+  .route,
+  .route::before,
+  .closing {
+    transition: none;
+  }
+}

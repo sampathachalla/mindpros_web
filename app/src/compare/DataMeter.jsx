@@ -6,7 +6,7 @@ import { useLenis } from '../core/scrolling/LenisProvider'
 
 const SECONDS = 120
 const VERSIONS = [
-  ['Video', ''],
+  ['Video', '?meter'],
   ['Video, H.264', '?codec=h264'],
   ['Pictures', '?media=pictures'],
 ]

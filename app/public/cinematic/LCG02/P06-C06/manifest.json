@@ -16,7 +16,22 @@
   "count": 240,
   "start": 0,
   "pattern": "v002/desktop/frames/frame_{index:04}.webp",
-  "still": "v002/desktop/frames/frame_0239.webp"
+  "still": "v002/desktop/frames/frame_0239.webp",
+  "video": {
+   "chunk": 12,
+   "codecs": [
+    {
+     "name": "av1",
+     "codec": "av01.0.08M.08",
+     "pattern": "ffmpeg_v001/desktop/av1/c_{index:03}.ivf"
+    },
+    {
+     "name": "h264",
+     "codec": "avc1.640032",
+     "pattern": "ffmpeg_v001/desktop/h264/c_{index:03}.ivf"
+    }
+   ]
+  }
  },
  "mobile": {
   "type": "frames",
@@ -25,7 +40,22 @@
   "count": 240,
   "start": 0,
   "pattern": "v001/mobile/frames/frame_{index:04}.webp",
-  "still": "v001/mobile/frames/frame_0239.webp"
+  "still": "v001/mobile/frames/frame_0239.webp",
+  "video": {
+   "chunk": 12,
+   "codecs": [
+    {
+     "name": "av1",
+     "codec": "av01.0.04M.08",
+     "pattern": "ffmpeg_v001/mobile/av1/c_{index:03}.ivf"
+    },
+    {
+     "name": "h264",
+     "codec": "avc1.64001e",
+     "pattern": "ffmpeg_v001/mobile/h264/c_{index:03}.ivf"
+    }
+   ]
+  }
  },
  "poster": "v002/desktop/frames/frame_0239.webp",
  "fps": 30,
