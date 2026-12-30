@@ -9,7 +9,6 @@ export const scene = introScene({
   heading: content.heading,
   lead: 'Short perspectives for leaders building teams, modernizing operations, introducing AI,',
   screens: 2.4,
-  move: 0.68,
   text: 0.52, // once the camera is inside
   look: 'upper tight',
 })

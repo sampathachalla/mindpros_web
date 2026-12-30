@@ -44,13 +44,18 @@ export function loadEarly(urls) {
 const wanted = () => new URLSearchParams(window.location.search).get('codec')
 
 // The first codec of the scene this browser can play, or null: then the pictures are used.
+// Computers decode the wide pictures on the processor: on the graphics chip a file at a time held up
+// the page for 0.1 to 0.3 seconds (measured 2026-12-29). Phones keep the browser's own choice.
 export async function pickCodec(video, { width, height }) {
   if (!video || typeof VideoDecoder === 'undefined' || typeof createImageBitmap === 'undefined') return null
   for (const entry of video.codecs) {
     if (wanted() && entry.name !== wanted()) continue
     const config = { codec: entry.codec, codedWidth: width, codedHeight: height }
-    const { supported } = await VideoDecoder.isConfigSupported(config).catch(() => ({ supported: false }))
-    if (supported) return { ...entry, config }
+    const ways = width > height ? [{ ...config, hardwareAcceleration: 'prefer-software' }, config] : [config]
+    for (const way of ways) {
+      const { supported } = await VideoDecoder.isConfigSupported(way).catch(() => ({ supported: false }))
+      if (supported) return { ...entry, config: way }
+    }
   }
   return null
 }

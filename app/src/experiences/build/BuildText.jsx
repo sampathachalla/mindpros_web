@@ -1,18 +1,15 @@
 // BUILD · The texts over the films. Each kind has the same order: label, title, one
 // paragraph. The first words of a paragraph are bright and the rest is quiet.
+import { useLayoutEffect, useRef } from 'react'
 import Arrow from '../../components/Arrow'
-import { jumpTo } from '../phase00/jump'
 import { CONTACT } from './contact'
-import { arriveAt, SCENES } from './story'
 import styles from './build.module.css'
-
-const CAPABILITIES = SCENES.find(({ id }) => id === 'P06-C05')
 
 const joined = (lines) => (Array.isArray(lines) ? lines.join(' ') : lines)
 
 function TwoTone({ text, lead = '', className }) {
   const split = text.startsWith(lead) ? lead.length : 0
-  return <p className={className}>{split > 0 && <strong>{text.slice(0, split)}</strong>}{text.slice(split)}</p>
+  return <p className={className}>{split > 0 && <strong>{text.slice(0, split)}</strong>}{split > 0 ? <span>{text.slice(split)}</span> : text}</p>
 }
 
 // 'blue' words of a title are in the accent colour.
@@ -29,15 +26,16 @@ export function Action({ label, arrow, primary, onClick, href }) {
     : <a className={look} href={href}>{label} <Arrow to={arrow} /></a>
 }
 
-function Hero({ eyebrow, headline, lead, actions, blue }) {
+// The label holds the company name and the tagline: the name stands over the title, the tagline over the text.
+function Hero({ eyebrow, headline, lead, blue }) {
+  const [company, tagline] = eyebrow.split(' — ')
   return (
     <>
-      <p className={styles.label}>{eyebrow}</p>
+      <p className={`${styles.label} ${styles.company}`}>{company}</p>
       <h1 className={styles.hero}><Title text={joined(headline)} blue={blue} /></h1>
-      <p className={styles.lead}>{lead}</p>
-      <div className={styles.actions}>
-        <Action {...actions[0]} onClick={() => jumpTo('P06-C05', arriveAt(CAPABILITIES))} />
-        <Action {...actions[1]} href={CONTACT} />
+      <div className={styles.heroSide}>
+        <p className={styles.label}>{tagline}</p>
+        <p className={styles.lead}>{lead}</p>
       </div>
     </>
   )
@@ -60,6 +58,47 @@ function Caption({ label, title, body, lead, blue }) {
       {label && <p className={styles.label}>{label}</p>}
       <h3 className={styles.captionTitle}><Title text={title} blue={blue} /></h3>
       <TwoTone className={styles.body} text={body} lead={lead} />
+    </>
+  )
+}
+
+// Captions that stay: each step adds one. The titles grow downwards on the left; on the right each
+// new text comes in at the bottom and moves the ones before it up. The newest is bright.
+function Growing({ items, from, step }) {
+  const texts = useRef(null)
+  const shown = Math.min(items.length, step - from + 1)
+
+  useLayoutEffect(() => {
+    const list = texts.current
+    if (!list) return undefined
+    // The texts have their final places; until all are there, the list stands lower.
+    const place = () => {
+      const last = list.children[Math.max(0, shown - 1)]
+      list.style.setProperty('--drop', `${list.offsetHeight - last.offsetTop - last.offsetHeight}px`)
+    }
+    place()
+    const watcher = new ResizeObserver(place)
+    watcher.observe(list)
+    return () => watcher.disconnect()
+  }, [shown])
+
+  if (step === Infinity) return items.map((item) => <Caption key={item.title} {...item} />) // reduced motion
+  const state = (i) => ({ 'data-on': i < shown, 'data-now': i === shown - 1 })
+  return (
+    <>
+      <ol className={styles.growingTitles} data-own-motion>
+        {items.map(({ label, title }, i) => (
+          <li key={title} {...state(i)}>
+            <p className={styles.label}>{label}</p>
+            <h3 className={styles.captionTitle}>{title}</h3>
+          </li>
+        ))}
+      </ol>
+      <ol ref={texts} className={styles.growingTexts} data-own-motion>
+        {items.map(({ title, body, lead }, i) => (
+          <li key={title} {...state(i)}><TwoTone className={styles.body} text={body} lead={lead} /></li>
+        ))}
+      </ol>
     </>
   )
 }
@@ -100,4 +139,4 @@ function Routes({ section, title, subtitle, routes, closing, step, blue }) {
   )
 }
 
-export const KINDS = { hero: Hero, opening: Opening, caption: Caption, paragraph: Paragraph, company: Company, routes: Routes }
+export const KINDS = { hero: Hero, opening: Opening, caption: Caption, growing: Growing, paragraph: Paragraph, company: Company, routes: Routes }

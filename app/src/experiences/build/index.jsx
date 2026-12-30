@@ -2,19 +2,22 @@
 import '../phase00/workstation.css' // [data-waiting] and the black cover of a jump
 import BuildHeader from './BuildHeader'
 import BuildPanel from './BuildPanel'
+import BuildRing from './BuildRing'
 import BuildScene from './BuildScene'
-import { PHILOSOPHY, RELATIONSHIP, SCENES } from './story'
+import { RELATIONSHIP, SCENES } from './story'
+import { useSwipes } from './swipe'
 
 // The panel after a film, by scene.
 const PANELS = {
-  'P02-C02': { label: 'Operating philosophy, in detail', ...PHILOSOPHY },
   TOGETHER: { label: 'Working relationship, in detail', ...RELATIONSHIP },
 }
 
 export default function Build() {
+  useSwipes()
   return (
     <>
       <BuildHeader />
+      <BuildRing />
       {SCENES.map((scene, i) => (
         <BuildScene key={scene.id} scene={scene} first={i === 0}>
           {PANELS[scene.id] && <BuildPanel {...PANELS[scene.id]} />}

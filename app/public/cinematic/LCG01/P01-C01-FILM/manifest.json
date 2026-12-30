@@ -1,0 +1,31 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "renderer": "frames",
+ "fps": 30,
+ "camera": "CAM_FILM",
+ "alt": "A computer is built in the dark, part by part: the case, the motherboard, the processor, the memory, the cooler, the graphics card and the cables; then it turns once and its lights come on",
+ "scene_id": "P01-C01-FILM",
+ "owner_approved": false,
+ "asset_version": "v001",
+ "source": "3d website module/LCG01/blend/LCG01_LCG02_one_film_v002.blend, every second frame (scripts/viewport_film.py, 1280x720, uncompressed pictures); phones use the same pictures",
+ "desktop": {
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 636,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.png",
+  "still": "v001/desktop/frames/frame_0635.png"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 1280,
+  "height": 720,
+  "count": 636,
+  "start": 0,
+  "pattern": "v001/desktop/frames/frame_{index:04}.png",
+  "still": "v001/desktop/frames/frame_0635.png"
+ }
+}

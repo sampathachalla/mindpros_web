@@ -1,0 +1,31 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "renderer": "frames",
+ "fps": 30,
+ "camera": "CAM_CIRCLE",
+ "alt": "The parts of a computer circle its case in the dark and fly in one after the other, until the computer is whole and its lights come on",
+ "scene_id": "P01-C01-BUILD",
+ "owner_approved": false,
+ "asset_version": "v003",
+ "source": "3d website module/LCG01/blend/LCG01_pc_build_v004.blend (EEVEE preview, 960x540, uncompressed pictures); phones use the same pictures",
+ "desktop": {
+  "type": "frames",
+  "width": 960,
+  "height": 540,
+  "count": 284,
+  "start": 0,
+  "pattern": "v003/desktop/frames/frame_{index:04}.png",
+  "still": "v003/desktop/frames/frame_0283.png"
+ },
+ "mobile": {
+  "type": "frames",
+  "width": 960,
+  "height": 540,
+  "count": 284,
+  "start": 0,
+  "pattern": "v003/desktop/frames/frame_{index:04}.png",
+  "still": "v003/desktop/frames/frame_0283.png"
+ }
+}

@@ -1,10 +1,11 @@
 // Canvas player for rendered frame sequences, scrubbed by scroll progress.
 // targetFrame = round(progress * (totalFrames - 1)), clamped. Frames stream in
 // around the target (direction-aware), live in a bounded LRU cache, and the
-// nearest decoded frame is drawn while the exact one loads. Draws happen on the
+// nearest decoded frame is drawn while the exact one loads. Between two frames both
+// are drawn, blended, so slow moves stay smooth; at rest one frame is sharp. Draws happen on the
 // shared gsap ticker and only when something changed.
-// A variant with "video" plays the same pictures from scroll video; a browser
-// that cannot play it gets the pictures, and so does ?media=pictures.
+// The pictures are shown. ?media=video or ?codec= plays the scroll video of a variant
+// that has one; a browser that cannot play it still gets the pictures.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { subscribeFrame } from '../animation/AnimationManager'
 import FrameCache from '../loading/FrameCache'
@@ -22,19 +23,29 @@ export function frameName(pattern, index) {
 }
 
 const fileUrl = (variant, pattern, i) => `${variant.baseUrl}${frameName(pattern, i)}${variant.version ? `?v=${encodeURIComponent(variant.version)}` : ''}`
-const videoOf = (variant) => (new URLSearchParams(window.location.search).get('media') === 'pictures' ? null : variant.video)
+const asked = new URLSearchParams(window.location.search)
+const videoOf = (variant) => (asked.get('media') === 'video' || asked.has('codec') ? variant.video : null)
 
 // Loads the start of a scene's video before the scene opens; nothing is decoded yet.
 export async function loadStart(variant, files = 2) {
   const video = videoOf(variant)
   const codec = video && await pickCodec(video, variant)
-  if (codec) loadEarly(Array.from({ length: files }, (_, i) => fileUrl(variant, codec.pattern, i)))
+  if (!codec) return
+  const first = Math.floor(targetFrameFor(0, variant.count, variant.pace) / video.chunk)
+  const length = Math.min(files, Math.ceil(variant.count / video.chunk) - first)
+  loadEarly(Array.from({ length }, (_, i) => fileUrl(variant, codec.pattern, first + i)))
 }
 
+const FOLLOW = 60 // ms in which the picture follows the scroll
+const LEAP = 8 // frames: a longer way is a jump
+const STILL = 90 // ms without scroll: the page rests
+
 // 'pace' (optional, in the manifest) lists [scroll progress, share of the pictures] pairs, so a move can slow down.
+const placeFor = (progress, totalFrames, pace) => Math.min(totalFrames - 1, Math.max(0, along(pace, clamp01(progress)) * (totalFrames - 1)))
+
 export function targetFrameFor(progress, totalFrames, pace) {
   if (!(totalFrames > 0)) return 0
-  return Math.min(totalFrames - 1, Math.max(0, Math.round(along(pace, clamp01(progress)) * (totalFrames - 1))))
+  return Math.round(placeFor(progress, totalFrames, pace))
 }
 
 function along(pace, x, from = 0, to = 1) {
@@ -89,7 +100,10 @@ export default function FrameSequencePlayer({
     const start = (variant.start ?? 0) + firstFrame
     let dirty = true
     let drawn = -1
-    let target = targetFrameFor(getScrollState(progressSceneId).progress, total, variant.pace)
+    let place = placeFor(getScrollState(progressSceneId).progress, total, variant.pace) // between two frames
+    let target = Math.round(place)
+    let shown = target // the place on the canvas: it follows 'place'
+    let moved = 0
     let rect = null
     let endRect = null
     let cssSize = { width: 0, height: 0 }
@@ -148,7 +162,10 @@ export default function FrameSequencePlayer({
     resize()
 
     const setTarget = (progress, direction) => {
-      const next = targetFrameFor(progress, total, variant.pace)
+      const to = placeFor(progress, total, variant.pace)
+      if (to !== place) moved = performance.now()
+      place = to
+      const next = Math.round(place)
       stats.progress = progress
       if (next !== target) {
         target = next
@@ -165,11 +182,21 @@ export default function FrameSequencePlayer({
       })
     } else playPictures()
 
-    const offFrame = subscribeFrame(() => {
-      if (!dirty || !rect) return
-      const index = cache.nearest(target)
-      if (index < 0) return
+    const offFrame = subscribeFrame((_, ms) => {
       const t0 = performance.now()
+      const goal = t0 - moved > STILL ? target : place
+      if (shown !== goal) {
+        const way = goal - shown
+        shown = Math.abs(way) > LEAP || Math.abs(way) < 0.01 ? goal : shown + way * (1 - Math.exp(-ms / FOLLOW))
+        dirty = true
+      }
+      if (!dirty || !rect) return
+      const low = Math.floor(shown)
+      const mix = shown - low
+      const both = mix > 0.01 && cache.has(low) && cache.has(low + 1)
+      const wanted = Math.round(shown)
+      const index = both ? low : cache.nearest(wanted)
+      if (index < 0) return
       const entry = cache.get(index)
       const dpr = canvas.width / Math.max(1, cssSize.width)
       ctx.fillStyle = '#000'
@@ -178,10 +205,15 @@ export default function FrameSequencePlayer({
       const slide = at * at * (3 - 2 * at)
       const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((k) => rect[k] + (slide ? (endRect[k] - rect[k]) * slide : 0))
       ctx.drawImage(entry.image, x * dpr, y * dpr, width * dpr, height * dpr)
-      drawn = index
-      dirty = index !== target
+      if (both) {
+        ctx.globalAlpha = mix
+        ctx.drawImage(cache.get(low + 1).image, x * dpr, y * dpr, width * dpr, height * dpr)
+        ctx.globalAlpha = 1
+      }
+      drawn = both ? wanted : index
+      dirty = drawn !== wanted
       recordDraw(sceneId, performance.now() - t0)
-      Object.assign(stats, { frame: start + index, place: { x, y, width, height }, loadedAssets: cache.stats().frames, decodedBytes: cache.stats().bytes })
+      Object.assign(stats, { frame: start + drawn, shown, place: { x, y, width, height }, loadedAssets: cache.stats().frames, decodedBytes: cache.stats().bytes })
       if (!posterHidden) {
         posterHidden = true
         setPosterVisible(false)

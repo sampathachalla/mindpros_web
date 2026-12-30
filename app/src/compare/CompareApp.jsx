@@ -1,9 +1,9 @@
 // Test page of the web_ffmpeg branch: LCG01 and LCG02, redesigned as the building
 // of a computer (experiences/build), then LCG03 and LCG04 (experiences/devices). main.jsx shows it in place of App.
-//   /                  scroll video (AV1, or H.264 where AV1 does not play)
+//   /                  the pictures
 //   /?meter            the same, with a meter for the data used
 //   /?codec=h264       scroll video, H.264 only, with the meter
-//   /?media=pictures   the pictures instead of video, with the meter
+//   /?media=video      scroll video (AV1, or H.264 where AV1 does not play), with the meter
 import { BrowserRouter } from 'react-router-dom'
 import LenisProvider from '../core/scrolling/LenisProvider'
 import Build from '../experiences/build'

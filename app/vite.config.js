@@ -19,7 +19,7 @@ const newPictures = {
       } catch {
         return next()
       }
-      if (req.method !== 'GET' || !file.startsWith(PICTURES + sep) || !file.endsWith('.webp')) return next()
+      if (req.method !== 'GET' || !file.startsWith(PICTURES + sep) || !/\.(webp|png|json)$/.test(file)) return next()
       const info = await stat(file).catch(() => null)
       if (!info?.isFile()) return next()
       const etag = `W/"${info.size}-${info.mtimeMs}"`
@@ -29,7 +29,7 @@ const newPictures = {
         res.statusCode = 304
         return res.end()
       }
-      res.setHeader('Content-Type', 'image/webp')
+      res.setHeader('Content-Type', { png: 'image/png', json: 'application/json' }[file.split('.').pop()] ?? 'image/webp')
       res.setHeader('Content-Length', info.size)
       createReadStream(file).on('error', () => res.destroy()).pipe(res)
     })

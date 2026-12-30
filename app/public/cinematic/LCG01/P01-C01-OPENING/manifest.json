@@ -1,0 +1,15 @@
+{
+ "schema": "mindpros.cinematic.manifest/1",
+ "status": "ACTIVE",
+ "render_status": "PREVIEW",
+ "renderer": "frames",
+ "fps": 30,
+ "camera": "CAM_PARTS",
+ "alt": "The parts of a computer hang loose in the dark; the bare chip of the processor comes forward, ready to be built",
+ "scene_id": "P01-C01-OPENING",
+ "owner_approved": false,
+ "asset_version": "v001",
+ "source": "3d website module/LCG01/scripts/centered.py, opening (Cycles, 1920x1080, 128 samples, uncompressed pictures); phones use the same pictures",
+ "desktop": { "type": "frames", "width": 1920, "height": 1080, "count": 110, "start": 0, "pattern": "v001/desktop/frames/frame_{index:04}.png", "still": "v001/desktop/frames/frame_0000.png" },
+ "mobile": { "type": "frames", "width": 1920, "height": 1080, "count": 110, "start": 0, "pattern": "v001/desktop/frames/frame_{index:04}.png", "still": "v001/desktop/frames/frame_0000.png" }
+}

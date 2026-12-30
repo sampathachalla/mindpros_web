@@ -6,9 +6,9 @@ import { useLenis } from '../core/scrolling/LenisProvider'
 
 const SECONDS = 120
 const VERSIONS = [
-  ['Video', '?meter'],
+  ['Video', '?media=video'],
   ['Video, H.264', '?codec=h264'],
-  ['Pictures', '?media=pictures'],
+  ['Pictures', '?meter'],
 ]
 
 const used = { video: 0, pictures: 0, other: 0, files: 0, codec: '' }
@@ -17,7 +17,7 @@ const used = { video: 0, pictures: 0, other: 0, files: 0, codec: '' }
 new PerformanceObserver((list) => {
   for (const { name, transferSize } of list.getEntries()) {
     const { pathname } = new URL(name)
-    const kind = pathname.endsWith('.ivf') ? 'video' : pathname.endsWith('.webp') ? 'pictures' : 'other'
+    const kind = pathname.endsWith('.ivf') ? 'video' : /\.(webp|png)$/.test(pathname) ? 'pictures' : 'other'
     if (kind === 'video') used.codec = pathname.includes('/av1/') ? 'AV1' : 'H.264'
     used[kind] += transferSize
     used.files += 1

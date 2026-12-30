@@ -1,0 +1,22 @@
+/* BUILD · The scroll ring (BuildRing.jsx): the desk version's ring, at the bottom right.
+   That one is hidden on phones and narrow windows, so the scrollbar goes only where it shows. */
+.ring {
+  composes: ring from '../phase00/scrollRing.module.css';
+}
+
+button.ring {
+  z-index: 34; /* under the header and its open menu */
+  top: auto;
+  right: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+@media (min-width: 1025px) {
+  :global(html):has(.ring) {
+    scrollbar-width: none;
+  }
+
+  :global(html):has(.ring)::-webkit-scrollbar {
+    display: none;
+  }
+}

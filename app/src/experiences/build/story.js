@@ -1,7 +1,6 @@
 // BUILD · LCG01 and LCG02 told as the building of a computer: it starts with the parts
 // apart and ends with the computer running. The words are the approved ones, from the
-// content.js of each component; the films are the ones the website already has, except
-// the first and the last (parts_apart.py and parts_together.py in 3d website module).
+// content.js of each component. All scenes play one film, one after the other (FILM).
 import { content as hero } from '../LCG01-Identity/components/P01-C01-Hero/content'
 import { content as company } from '../LCG01-Identity/components/P02-C01-CompanyIntroduction/content'
 import { content as philosophy } from '../LCG01-Identity/components/P02-C02-OperatingPhilosophy/content'
@@ -12,69 +11,84 @@ import { content as clients } from '../LCG02-Operations/components/P06-C05-Clien
 import { content as relationship } from '../LCG02-Operations/components/P06-C06-WorkingRelationship/content'
 
 // leads: the first words of each text, which are brighter, blue: the titles are blue
-const captions = (blocks, leads = [], blue = false) => blocks.map((block, i) => ({ kind: 'caption', step: i + 1, lead: leads[i], ...block, ...(blue && { blue: block.title }) }))
+const captions = (blocks, leads = [], blue = false) => blocks.map((block, i) => ({ kind: 'caption', step: i + 1, lead: leads[i], leaves: true, ...block, ...(blue && { blue: block.title }) }))
 
 // start   share of the film (0..1) on which the scene opens
-// steps   [screens of scroll, share of the film at its end, part of the step in which the film moves (else MOVE)]:
-//         the part moves into place, then the picture rests while the text is read
+// steps   [screens of scroll, share of the film at its end]: one swipe plays one step (swipe.js), then the page
+//         rests while the text is read. A step without a text is played together with the next one
+//         third, optional: screens before the end of the step at which its picture is reached (else REST or LAST)
 // blocks  the texts. step: the step it comes in, until: the last step it stays for, late: how far
 //         into its step it comes (else LATE), leaves: gone before the panel rises, lead: the first words, which are brighter
 //         blue: the words of the title that are blue
 // still   share shown with reduced motion
 // lights  shares of the film at which something in the text lights up
-// covered the panel after it rises over its last picture
+// covered what follows comes over its last picture: the next scene or the panel. It does not go to black
 // look    where the text stands on a computer: 'upper' left or 'middle' left, clear of the object
 //         'tight': with a smaller title, where the object comes close, 'aside': the film moves to the right
+//         'sides': the object in the middle, the title left of it, the text right of it (LCG01, films from centered.py)
+// middle  [where the object is in the picture (0..1 from the left), size]: computers move the film so the object is in
+//         the middle. slides: it moves there while the film plays
 // rises   it follows a panel, so it comes up the page instead of taking over the screen
+// continues   it starts on the preceding film's last frame, without fading in.
+// blends      with continues: the preceding film's last picture dissolves into its first one
+// pictures    numbered pictures, no video
+// stops       the page rests at the end of every step, also without a text
+
+// The film: LCG01/blend/LCG01_LCG02_one_film_v002.blend, every second frame (LCG01/scripts/viewport_film.py).
+// It only builds, and each scene opens on the picture on which the scene before it ends.
+const at = (frame) => frame / 1270 // share of the film at a frame of the Blender timeline
+const FILM = { dir: 'LCG01/P01-C01-FILM', look: 'sides', focal: 0.5, middle: [0.5, 0.9], continues: true, covered: true, pictures: true }
+
 export const SCENES = [
   {
     id: 'P01-C01',
-    dir: 'LCG01/P01-C01-PARTS',
+    ...FILM,
     name: 'Hero',
-    look: 'middle',
-    focal: 0.5,
-    start: 0,
-    still: 0,
-    steps: [[0.8, 0.26], [1.7, 1, 0.75]],
+    start: at(28), // the floor of the case stands, its walls come
+    still: at(74),
+    steps: [[1.8, at(88)]], // the case is whole, the motherboard comes
+    blocks: [{ kind: 'hero', step: 0, leaves: true, blue: 'earns its place.', ...hero }],
+  },
+  {
+    id: 'P01-C01-EXPANSION',
+    ...FILM,
+    name: 'Processor expansion',
+    start: at(88),
+    still: at(125),
+    steps: [[1.4, at(130)]], // the motherboard goes in: near, then from far
     blocks: [
-      { kind: 'hero', step: 0, blue: 'earns its place.', ...hero },
-      { kind: 'paragraph', step: 1, late: 0.5, text: hero.paragraph, lead: 'MindPROS brings talent, product engineering, AI, program delivery, and data-center operations together' },
+      { kind: 'paragraph', step: 0, leaves: true, late: 0.5, text: hero.paragraph, lead: 'MindPROS brings talent, product engineering, AI, program delivery, and data-center operations together' },
     ],
   },
   {
     id: 'P02-C01',
-    dir: 'LCG01/P02-C01',
+    ...FILM,
     name: 'Company introduction',
-    part: 'Processor',
-    look: 'upper',
-    start: 0.565,
-    still: 0.84,
-    steps: [[0.5, 0.58], [1.3, 0.83, 1], [0.7, 0.94, 0.7]],
-    lights: [0.6, 0.645, 0.69, 0.735, 0.78, 0.82], // the six areas of the chip
-    blocks: [{ kind: 'company', step: 0, until: 2, blue: 'across the work.', ...company }],
+    start: at(130),
+    still: at(200),
+    steps: [[1.6, at(182)], [1.6, at(232)]], // the processor comes, the socket opens while the six areas light up
+    lights: [188, 195, 202, 209, 216, 223].map(at), // the six areas
+    blocks: [{ kind: 'company', step: 0, until: 1, leaves: true, late: 0.45, blue: 'across the work.', ...company }],
   },
   {
     id: 'P02-C02',
-    dir: 'LCG01/P02-C02',
+    ...FILM,
     name: 'Operating philosophy',
-    part: 'Socket',
-    look: 'upper',
-    start: 0.215,
-    still: 0.74,
-    steps: [[0.7, 0.45], [1.1, 0.75, 0.7]],
-    covered: true,
-    blocks: [{ kind: 'opening', step: 0, until: 1, eyebrow: philosophy.eyebrow, headline: philosophy.headline, blue: 'people, system, and program.' }],
+    start: at(232),
+    still: at(332),
+    steps: [[1.2, at(262)], [1.2, at(300)], [1, at(332)], [1, at(358)]], // over the open socket, in, locked, from far
+    blocks: [
+      { kind: 'opening', step: 0, late: 0.35, eyebrow: philosophy.eyebrow, headline: philosophy.headline, blue: 'people, system, and program.', text: philosophy.intro, lead: 'Technology work often crosses organizational boundaries.' },
+      { kind: 'growing', step: 1, until: 3, leaves: true, from: 1, late: 0, items: captions(philosophy.blocks, ['Translate the request into a shared outcome,', 'Apply an individual specialist, an integrated team, or a managed program', 'Carry context from planning into implementation,']) },
+    ],
   },
   {
     id: 'P03-C03',
-    dir: 'LCG02/P03-C03',
+    ...FILM,
     name: 'Engagement model',
-    part: 'Memory',
-    look: 'upper',
-    start: 0.15,
-    still: 0.95,
-    rises: true,
-    steps: [[1.2, 0.19], [1, 0.37], [1, 0.645], [1, 0.95]],
+    start: at(358),
+    still: at(424),
+    steps: [[1.2, at(372)], [1, at(388)], [1, at(424)], [1, at(450)]], // the first memory, in, the second one, from far
     blocks: [
       { kind: 'opening', step: 0, eyebrow: engagement.eyebrow, headline: engagement.headline, blue: 'Connected in delivery.', text: engagement.intro, lead: 'Whether you need a single specialist, a focused engineering team, or coordination across multiple workstreams,' },
       ...captions(engagement.blocks, ['Understand what is blocked,', 'Choose the right expertise,', 'Keep progress, decisions, and handoffs visible'], true),
@@ -82,27 +96,23 @@ export const SCENES = [
   },
   {
     id: 'P01-C06',
-    dir: 'LCG02/P01-C06',
+    ...FILM,
     name: 'Engagement process',
-    part: 'Cooling',
-    look: 'upper',
-    start: 0.11,
-    still: 0.95,
-    steps: [[1.2, 0.13], [1, 0.302], [1, 0.545], [1, 0.735], [1, 0.95]],
+    start: at(450),
+    still: at(577),
+    steps: [[1.2, at(478)], [1, at(502)], [1, at(518)], [1, at(537)], [1.2, at(577)]], // the cooler, in, the radiator from far and near, the hoses
     blocks: [
       { kind: 'opening', step: 0, eyebrow: process.eyebrow, headline: process.headline, blue: 'measurable delivery.', text: process.intro, lead: 'Every engagement is shaped around a defined result, a clear owner,' },
-      ...captions(process.blocks, ['Align on the business outcome,', 'Select the people, technical approach,', 'Move through defined milestones', 'Measure the result, transfer knowledge,'], true),
+      { kind: 'growing', step: 1, until: 4, leaves: true, from: 1, late: 0, items: captions(process.blocks, ['Align on the business outcome,', 'Select the people, technical approach,', 'Move through defined milestones', 'Measure the result, transfer knowledge,']) },
     ],
   },
   {
     id: 'P06-C05',
-    dir: 'LCG02/P06-C05',
+    ...FILM,
     name: 'Client delivery capabilities',
-    part: 'Graphics card',
-    look: 'upper',
-    start: 0.145,
-    still: 0.95,
-    steps: [[1.2, 0.17], [1, 0.42], [1, 0.65], [1.1, 0.96, 0.7]],
+    start: at(577),
+    still: at(722),
+    steps: [[1.4, at(622)], [1.4, at(680)], [1.2, at(722)], [1, at(755)]], // the parts of the graphics card, whole, in, from far
     blocks: [
       { kind: 'opening', step: 0, eyebrow: clients.eyebrow, headline: clients.headline, blue: 'for complex work.', text: clients.intro, lead: 'Explore how MindPROS supports complex technology initiatives' },
       ...captions(clients.blocks, ['Infrastructure modernization, technical staffing, and program coordination', 'Cloud planning, legacy modernization, implementation,', 'Secure systems integration and data engineering'], true),
@@ -110,70 +120,60 @@ export const SCENES = [
   },
   {
     id: 'P01-C02',
-    dir: 'LCG02/P01-C02',
+    ...FILM,
     name: 'Connected delivery system',
-    part: 'Motherboard',
-    look: 'upper tight aside',
-    start: 0.125,
-    still: 0.98,
-    steps: [[0.8, 0.165], [0.6, 0.325], [0.6, 0.505], [0.6, 0.685], [0.6, 0.87], [0.7, 1]],
-    blocks: [{ kind: 'routes', step: 0, until: 5, blue: 'DELIVERY', ...delivery }],
+    start: at(755),
+    still: at(842),
+    steps: [[1, at(790)], [1.2, at(842)], [1.8, at(933)], [1, at(961)], [1, at(989)], [1, at(1006)]], // the cables; circling the case: power supply, fan, side, screen
+    blocks: [{ kind: 'routes', step: 0, until: 5, leaves: true, blue: 'DELIVERY', ...delivery }],
   },
   {
     id: 'P06-C06',
-    dir: 'LCG02/P06-C06',
+    ...FILM,
     name: 'Working relationship',
-    part: 'Power',
-    look: 'upper tight',
-    start: 0.26,
-    still: 0.62,
-    steps: [[1.2, 0.365], [1, 0.62, 0.7]], // stops before the computer is whole: that is the last scene
-    blocks: [{ kind: 'opening', step: 0, until: 1, eyebrow: relationship.eyebrow, headline: relationship.headline, blue: 'through operation.', text: relationship.intro, lead: 'Good delivery depends on more than technology.' }],
+    start: at(1006),
+    still: at(1048),
+    steps: [[1.6, at(1048)]], // the glass closes the case
+    blocks: [{ kind: 'opening', step: 0, leaves: true, eyebrow: relationship.eyebrow, headline: relationship.headline, blue: 'through operation.', text: relationship.intro, lead: 'Good delivery depends on more than technology.' }],
   },
   {
     id: 'TOGETHER',
-    dir: 'LCG02/PARTS-TOGETHER',
+    ...FILM,
     name: 'The computer, complete',
-    part: 'Computer',
-    look: 'middle',
-    focal: 0.5,
-    start: 0,
+    start: at(1048),
     still: 1,
-    covered: true,
-    steps: [[2.2, 0.86, 0.95], [1.5, 1, 0.45]], // every part flies to its place, then the light comes on
-    blocks: [{ kind: 'opening', step: 1, late: 0.3, leaves: true, headline: hero.headline, blue: 'earns its place.', text: hero.lead, lead: 'Build the team, system, or infrastructure your mission requires', actions: [hero.actions[1]] }],
+    stops: true,
+    steps: [[2.8, at(1165)], [1.8, at(1235)], [1.3, 1]], // one full turn while the lights come on, near: it runs, from far
+    blocks: [{ kind: 'opening', step: 2, late: 0.3, leaves: true, headline: hero.headline, blue: 'earns its place.', text: hero.lead, lead: 'Build the team, system, or infrastructure your mission requires', actions: [hero.actions[1]] }],
   },
 ]
 
-export const PARTS = SCENES.filter(({ part }) => part).map(({ part }) => part)
-
-// The calm panels that rise over a film.
-export const PHILOSOPHY = { statement: philosophy.intro, cards: philosophy.blocks }
+// The calm panel that rises over the last film.
 export const RELATIONSHIP = { cards: relationship.blocks }
 
-const MOVE = 0.5
+const REST = 0.25 // screens before the end of a step at which the page rests: its text is still whole
+const LAST = 0.35 // the same for the last step, before the film goes to black
 const LATE = 0.2
+const AFTER = 0.08 // share of the last step's move that is kept for the next swipe, so the film answers at once
 const lengthOf = (steps) => steps.reduce((sum, [screens]) => sum + screens, 0)
 
 export const screensOf = ({ steps }) => lengthOf(steps)
 
-// The film's 'pace' (FrameSequencePlayer.jsx): each move starts and stops softly.
-export function paceOf({ start, steps }) {
-  const total = lengthOf(steps)
-  const pace = [[0, start]]
-  let at = 0
-  let film = start
-  for (const [screens, end, move = MOVE] of steps) {
-    for (let k = 1; k <= 8; k += 1) {
-      const u = k / 8
-      pace.push([(at + screens * move * u) / total, film + (end - film) * u * u * (3 - 2 * u)])
-    }
-    at += screens
-    film = end
-    if (move < 1) pace.push([at / total, film])
-  }
-  pace.at(-1)[0] = 1
-  return pace
+// Share of the scene's scroll at which the page rests in a step.
+const restAt = (steps, i) => (lengthOf(steps.slice(0, i + 1)) - (steps[i][2] ?? (i === steps.length - 1 ? LAST : REST))) / lengthOf(steps)
+
+// The resting places of a scene: every step in which a text can be read. The page opens on the first one.
+export const restsOf = (scene) => (scene === SCENES[0] ? [0] : []).concat(scene.steps
+  .map((_, i) => i)
+  .filter((i) => scene.stops || scene.blocks.some(({ step, until = step }) => step <= i && i <= until))
+  .map((i) => restAt(scene.steps, i)))
+
+// The film's 'pace' (FrameSequencePlayer.jsx): even from one resting place to the next; the swipe
+// itself starts and stops softly.
+export const paceOf = ({ start, steps }) => {
+  const end = steps.at(-1)[1]
+  const rest = end - (end - (steps.at(-2)?.[1] ?? start)) * AFTER
+  return [[0, start], ...steps.map(([, share], i) => [restAt(steps, i), i === steps.length - 1 ? rest : share]), [1, end]]
 }
 
 // Where a text comes and goes, in screens of scroll from the start of its scene.
@@ -188,7 +188,4 @@ export function placeOf({ steps, covered, rises }, { step, until = step, late = 
 }
 
 // Share of its scroll at which a scene can be read: where the header leads to.
-export function arriveAt(scene) {
-  const { from } = placeOf(scene, scene.blocks[0])
-  return Math.min(0.9, (from + 0.25) / screensOf(scene))
-}
+export const arriveAt = (scene) => restsOf(scene)[0] ?? 0.5
