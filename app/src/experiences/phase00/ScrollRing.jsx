@@ -11,8 +11,6 @@ import styles from './scrollRing.module.css'
 // Where each item's section starts, in page order: its first scene, or the element
 // itself while that scene has no trigger (reduced motion, still loading).
 const STARTS = [
-  ['codex', 'P03-C01', 'section-2'],
-  ['spark', 'P07-C01', 'section-8'],
   ['monitor-main', 'P04-C01', 'P04-C01'],
   ['router', 'LCG06-ENTER', 'section-5'],
   ['monitor-left', 'TR_LCG06_to_LCG07', 'section-3'],

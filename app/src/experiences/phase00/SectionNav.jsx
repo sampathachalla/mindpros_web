@@ -4,7 +4,6 @@ import { useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CONTRACT_URL } from '../LCG07-Government/group.config'
 import { CONTRACT_LABEL } from '../LCG07-Government/ui/Controls'
-import * as interior from '../LCG03-Capabilities/story/clock'
 import * as clients from '../LCG06-Clients/story/clock'
 import * as government from '../LCG07-Government/story/clock'
 import * as people from '../LCG08-People/story/clock'
@@ -21,18 +20,6 @@ import styles from './pcNav.module.css'
 // until: the scene, and the share of it, with which the way out begins. link: [name, address] of a page elsewhere, after the topics.
 // way: how the scenes between two topics are played on the way from one to the other.
 const SECTIONS = [
-  {
-    name: 'Capabilities',
-    way: storyWay(interior),
-    topics: [['Capabilities', 'P03-C01', 0.13], ['Six capabilities', 'P03-C02', 0.036], ['Staffing', 'P10-C01', 0.13], ['Models', 'P10-C02', 0.104], ['Process', 'P10-C03', 0.091]],
-    until: ['TR_LCG03_to_LCG04', 0],
-  },
-  {
-    name: 'AI & Technology',
-    way: storyWay(interior),
-    topics: [['Insights', 'P07-C01', 0.13], ['Perspectives', 'P07-C02', 0.083], ['AI services', 'P11-C01', 0.13], ['Use cases', 'P11-C02', 0.104], ['Delivery', 'P11-C03', 0.091]],
-    until: ['TR_LCG04_to_LCG05', 0],
-  },
   {
     name: 'Products',
     way: pageWay,

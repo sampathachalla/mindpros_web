@@ -4,15 +4,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import logo from '../../assets/mindpros-logo.svg'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
-import { DEVICE_STOPS } from '../devices/stops'
 import { LINKS } from '../phase00/deskLinks'
 import { jumpTo, startOf } from '../phase00/jump'
 import { CHAPTERS, topicOf } from '../phase00/pcScenes.config'
-import { arriveAt, SCENES } from './story'
+import { arriveAt, OPENING, restsOf, RETURN, SCENES } from './story'
 import styles from './header.module.css'
 
 // The last scene has no topic of its own: the one before it stays marked.
-const PC_STOPS = SCENES.map((scene) => ({
+const STOPS = SCENES.map((scene) => ({
   ...(CHAPTERS.find((chapter) => chapter.scene === scene.id)
     ?? (scene !== SCENES.at(-1) && { scene: scene.id, label: scene.name, part: 'pump' })),
   arrive: arriveAt(scene),
@@ -20,18 +19,18 @@ const PC_STOPS = SCENES.map((scene) => ({
   .filter(({ scene }) => scene)
   // Engagement Model and Engagement Process share one button.
   .map((stop) => (['P03-C03', 'P01-C06'].includes(stop.scene) ? { ...stop, part: 'engagement' } : stop))
-const STOPS = [...PC_STOPS, ...DEVICE_STOPS]
 const TOPICS = [...new Set(STOPS.map(({ part }) => part))].map((part) => {
   const stops = STOPS.filter((stop) => stop.part === part)
-  const [{ group, label }] = stops
-  if (part === 'engagement') return { part, stops, group, name: 'Engagement' }
-  return { part, stops, group, name: group ? label : topicOf(part) }
+  return { part, stops, name: part === 'engagement' ? 'Engagement' : topicOf(part) }
 })
-// The parts of the site on this page. The bar shows the topics of the group the visitor is in.
-const HERE = { '/': STOPS[0], '/about': STOPS[1], '/capabilities': DEVICE_STOPS[0], '/insights': DEVICE_STOPS.find(({ group }) => group === 'LCG04') }
+// The parts of the site on this page.
+const HOME = { scene: OPENING.id, arrive: 0 }
+const DESK = { scene: OPENING.id, arrive: restsOf(OPENING).at(-1) } // the computer's parts float: the way back out of the container
+const PLACES = [HOME, ...STOPS, { scene: RETURN.id }]
+const HERE = { '/': HOME, '/about': STOPS[1] }
 
 const goTo = ({ scene, arrive }) => (
-  scene === SCENES[0].id && window.scrollY < window.innerHeight ? scrollToY(0) : jumpTo(scene, scene === SCENES[0].id ? 0 : arrive)
+  scene === OPENING.id && !arrive && window.scrollY < window.innerHeight ? scrollToY(0) : jumpTo(scene, arrive)
 )
 
 function SiteLinks({ onGo }) {
@@ -51,10 +50,10 @@ function SiteLinks({ onGo }) {
 }
 
 function TopicLinks({ now, open, onOpen, onGo }) {
-  const { part: current, group: here } = STOPS.find(({ scene }) => scene === now) ?? {}
+  const { part: current } = STOPS.find(({ scene }) => scene === now) ?? {}
   return (
     <ul className={styles.list}>
-      {TOPICS.filter(({ group }) => group === here).map(({ part, stops, name }) => {
+      {TOPICS.map(({ part, stops, name }) => {
         const several = stops.length > 1
         return (
           <li key={part} className={styles.topic}>
@@ -87,14 +86,14 @@ function TopicLinks({ now, open, onOpen, onGo }) {
 
 export default function BuildHeader() {
   const header = useRef(null)
-  const [now, setNow] = useState(SCENES[0].id)
+  const [now, setNow] = useState(OPENING.id)
   const [open, setOpen] = useState(null) // the part whose small list is open, or 'all' (narrow screens)
-  const inside = now !== SCENES[0].id
+  const inside = now !== OPENING.id && now !== RETURN.id
 
   useLayoutEffect(() => {
     const update = () => {
       const y = window.scrollY + 2
-      setNow(STOPS.findLast(({ scene }) => y >= startOf(scene))?.scene ?? SCENES[0].id)
+      setNow(PLACES.findLast(({ scene }) => y >= startOf(scene))?.scene ?? OPENING.id)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -126,9 +125,11 @@ export default function BuildHeader() {
     <header ref={header} className={styles.header} data-menu={open === 'all'}>
       <a href="#main-content" className={styles.skip}>Skip to content</a>
       <div className={styles.bar}>
-        <button type="button" className={styles.logo} aria-label="MindPROS home" onClick={() => go(STOPS[0])}>
-          <img src={logo} alt="" width="920" height="340" />
-        </button>
+        {inside && (
+          <button type="button" className={styles.back} aria-label="Back to the desk" onClick={() => go(DESK)}>
+            <span className={styles.arrow} aria-hidden="true" />Back
+          </button>
+        )}
         <nav className={styles.wide} aria-label={inside ? 'Inside MindPROS' : 'Main navigation'}>
           {inside
             ? <TopicLinks now={now} open={open} onOpen={setOpen} onGo={go} />
@@ -136,6 +137,9 @@ export default function BuildHeader() {
         </nav>
         <button type="button" className={styles.toggle} aria-expanded={open === 'all'} aria-controls="build-menu" onClick={() => setOpen(open === 'all' ? null : 'all')}>
           {open === 'all' ? 'Close' : 'Menu'}
+        </button>
+        <button type="button" className={styles.logo} aria-label="MindPROS home" onClick={() => go(HOME)}>
+          <img src={logo} alt="" width="920" height="340" />
         </button>
       </div>
       <nav id="build-menu" className={styles.sheet} data-open={open === 'all'} data-lenis-prevent aria-label="Menu">

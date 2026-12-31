@@ -1,0 +1,197 @@
+{
+ "fps": 30,
+ "frames": 2280,
+ "starts_from": {
+  "scene": "LCG00",
+  "frame": 575,
+  "marker": "LCG03_OPEN_END"
+ },
+ "shots": [
+  {
+   "id": "01",
+   "scene": "P03-C01",
+   "from": 1,
+   "to": 330,
+   "text_in": 130
+  },
+  {
+   "id": "02",
+   "scene": "P03-C02",
+   "from": 331,
+   "to": 540,
+   "text_in": 351
+  },
+  {
+   "id": "02A",
+   "scene": "P03-C02",
+   "from": 541,
+   "to": 660,
+   "key": "K_R1C2",
+   "name": "IT Staff Augmentation",
+   "name_in": 555,
+   "text_in": 585,
+   "locked": 623,
+   "hold_to": 653
+  },
+  {
+   "id": "02B",
+   "scene": "P03-C02",
+   "from": 661,
+   "to": 780,
+   "key": "K_R1C3",
+   "name": "Product Development",
+   "name_in": 675,
+   "text_in": 705,
+   "locked": 743,
+   "hold_to": 773
+  },
+  {
+   "id": "02C",
+   "scene": "P03-C02",
+   "from": 781,
+   "to": 900,
+   "key": "K_R2C1",
+   "name": "AI Bots and Enabled Systems",
+   "name_in": 795,
+   "text_in": 825,
+   "locked": 863,
+   "hold_to": 893
+  },
+  {
+   "id": "02D",
+   "scene": "P03-C02",
+   "from": 901,
+   "to": 1020,
+   "key": "K_R2C2",
+   "name": "Project and Program Management",
+   "name_in": 915,
+   "text_in": 945,
+   "locked": 983,
+   "hold_to": 1013
+  },
+  {
+   "id": "02E",
+   "scene": "P03-C02",
+   "from": 1021,
+   "to": 1140,
+   "key": "K_R2C3",
+   "name": "Data-Center Management",
+   "name_in": 1035,
+   "text_in": 1065,
+   "locked": 1103,
+   "hold_to": 1133
+  },
+  {
+   "id": "02F",
+   "scene": "P03-C02",
+   "from": 1141,
+   "to": 1260,
+   "key": "K_R2C4",
+   "name": "State and Federal Government Contracting",
+   "name_in": 1155,
+   "text_in": 1185,
+   "locked": 1223,
+   "hold_to": 1253
+  },
+  {
+   "id": "02_all",
+   "scene": "P03-C02",
+   "from": 1261,
+   "to": 1320
+  },
+  {
+   "id": "03",
+   "scene": "P10-C01",
+   "from": 1321,
+   "to": 1560,
+   "text_in": 1521
+  },
+  {
+   "id": "04A",
+   "scene": "P10-C02",
+   "from": 1561,
+   "to": 1680,
+   "keys": [
+    "K_R3C1"
+   ],
+   "text_in": 1591
+  },
+  {
+   "id": "04B",
+   "scene": "P10-C02",
+   "from": 1681,
+   "to": 1830,
+   "keys": [
+    "K_R3C2",
+    "K_R3C3",
+    "K_R3C4"
+   ],
+   "text_in": 1721
+  },
+  {
+   "id": "04C",
+   "scene": "P10-C02",
+   "from": 1831,
+   "to": 1980,
+   "keys": [
+    "K_R4C4",
+    "K_R4C23"
+   ],
+   "text_in": 1871
+  },
+  {
+   "id": "04_done",
+   "scene": "P10-C02",
+   "from": 1981,
+   "to": 2190
+  },
+  {
+   "id": "05_click",
+   "scene": "P10-C03",
+   "from": 2191,
+   "to": 2280,
+   "press": 2236
+  }
+ ],
+ "exit_state": {
+  "camera": [
+   -0.13962,
+   -0.68332,
+   1.41237
+  ],
+  "looks_at": [
+   -0.13962,
+   -0.57877,
+   1.28148
+  ],
+  "lens": 35.0,
+  "aperture": 14.0,
+  "item": [
+   [
+    0.92718,
+    -0.37461,
+    0.0,
+    -0.15
+   ],
+   [
+    0.34222,
+    0.84702,
+    -0.40674,
+    -0.54266
+   ],
+   [
+    0.15237,
+    0.37712,
+    0.91355,
+    1.26351
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "key_pressed": "K_R4C23"
+ }
+}

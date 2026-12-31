@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../../core/animation/GSAPController'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
 import { jumpTo } from '../phase00/jump'
 import styles from './ring.module.css'
-import { SCENES } from './story'
+import { OPENING } from './story'
 import { step } from './swipe'
 
 const goOn = () => (prefersReducedMotion() ? scrollToY(window.scrollY + window.innerHeight) : step(1))
@@ -34,7 +34,7 @@ export default function BuildRing() {
       type="button"
       className={styles.ring}
       aria-label={`${percent}% scrolled. ${done ? 'Back to the start' : 'Scroll on'}`}
-      onClick={() => (done ? jumpTo(SCENES[0].id, 0) : goOn())}
+      onClick={() => (done ? jumpTo(OPENING.id, 0) : goOn())}
     >
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="22" />

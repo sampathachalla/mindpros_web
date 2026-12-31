@@ -1,0 +1,31 @@
+{
+    "schema":  "mindpros.cinematic.manifest/1",
+    "status":  "ACTIVE",
+    "render_status":  "PREVIEW",
+    "renderer":  "frames",
+    "fps":  30,
+    "camera":  "LCG00 desk camera",
+    "alt":  "The parts of the devices float mixed above a desk, sort themselves in the air and are laid on the table; then the parts of the computer rise, come together and the computer is put on the table",
+    "scene_id":  "LCG00-DESK",
+    "owner_approved":  false,
+    "asset_version":  "v001",
+    "source":  "3d website module/LCG00/blend/LCG00_desk_parts_v003.blend, frames 2 to 950, every second one (preview/viewport_v003_low_shadows, 1280x720, uncompressed pictures); phones use the same pictures",
+    "desktop":  {
+                    "type":  "frames",
+                    "width":  1280,
+                    "height":  720,
+                    "count":  475,
+                    "start":  0,
+                    "pattern":  "v001/desktop/frames/frame_{index:04}.png",
+                    "still":  "v001/desktop/frames/frame_0253.png"
+                },
+    "mobile":  {
+                   "type":  "frames",
+                   "width":  1280,
+                   "height":  720,
+                   "count":  475,
+                   "start":  0,
+                   "pattern":  "v001/desktop/frames/frame_{index:04}.png",
+                   "still":  "v001/desktop/frames/frame_0253.png"
+               }
+}

@@ -17,7 +17,6 @@ import EngagementModel from './experiences/LCG02-Operations/components/P03-C03-E
 import EngagementProcess from './experiences/LCG02-Operations/components/P01-C06-EngagementProcess'
 import ClientDeliveryCapabilities from './experiences/LCG02-Operations/components/P06-C05-ClientDeliveryCapabilities'
 import WorkingRelationship from './experiences/LCG02-Operations/components/P06-C06-WorkingRelationship'
-import LCG03Capabilities from './experiences/LCG03-Capabilities'
 import LCG05Products from './experiences/LCG05-Products'
 import LCG06Clients from './experiences/LCG06-Clients'
 import LCG07Government from './experiences/LCG07-Government'
@@ -57,7 +56,7 @@ export default function App() {
         <Route element={<LenisProvider><SiteLayout /></LenisProvider>}>
           <Route index element={PAGE.map((section) => (
             section === 'section-1'
-              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><PcEntrance />{PC_SCENES.map(([id, Scene]) => <Follow key={id} sceneId={id}><Scene /></Follow>)}<Follow sceneId="P03-C01"><LCG03Capabilities /></Follow><LCG05Products /></div>
+              ? <div key={section} id={section} className="-mx-6 -mt-12 lg:-mx-12 2xl:-mx-20"><MasterWorkstation /><PcEntrance />{PC_SCENES.map(([id, Scene]) => <Follow key={id} sceneId={id}><Scene /></Follow>)}<LCG05Products /></div>
               : section === 'section-5'
                 ? <div key={section} id={section} className="-mx-6 lg:-mx-12 2xl:-mx-20"><LCG06Clients /></div>
               : section === 'section-3'

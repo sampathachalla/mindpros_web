@@ -13,13 +13,16 @@ import { clamp01, getScrollState, onProgress, setProgress } from '../../core/scr
 import { useDeviceProfile } from '../../hooks/cinematic/useCinematic'
 import { loadManifest } from '../../services/manifestService'
 import { KINDS } from './BuildText'
-import { paceOf, placeOf, SCENES, screensOf } from './story'
+import { OPENING, paceOf, placeOf, RETURN, SCENES, screensOf } from './story'
 import styles from './build.module.css'
 
 const TEMPO = 2 // text times (TextMotion.js) for each screen of scroll
 const FADE = 0.2 // screens of scroll in which a film goes to black, or comes out of it
+const OPEN = 0.8 // screens in which the container comes in
+const CLOSE = 0.4 // screens in which its film goes over into the desk's
 const BLEND = 0.6 // screens in which the film before it dissolves into a film
 const FINE = 10001 // steps in which the place in the film is read
+const ENTER = 0.15 // screens into a scene before its first step counts, so its first part is seen coming
 const NO_LIGHTS = []
 const FIRST = -1 // before the start: this text is there when the page opens
 
@@ -41,6 +44,20 @@ function useBefore(scene) {
     return () => { gone = true }
   }, [scene, before])
   return src && { src, middle: before.middle }
+}
+
+// The desk behind the container: the picture on which the opening stops, or the one on which the desk goes on.
+function useDesk(inside, closes) {
+  const [src, setSrc] = useState(null)
+  useEffect(() => {
+    if (!inside) return undefined
+    let gone = false
+    loadManifest(closes ? RETURN.dir : OPENING.dir)
+      .then((manifest) => { if (!gone) setSrc(pictureAt(pickVariant(manifest), closes ? RETURN.start : OPENING.steps.at(-1)[1])) })
+      .catch((error) => console.warn('No desk behind the container.', error))
+    return () => { gone = true }
+  }, [inside, closes])
+  return src
 }
 
 // The scene's own film: its range and pace, and its own still.
@@ -66,10 +83,11 @@ function useFilm(scene) {
 }
 
 export default function BuildScene({ scene, first = false, children }) {
-  const { id, name, blocks, lights = NO_LIGHTS, rises = false, covered = false, continues = false, middle, slides = false } = scene
+  const { id, name, blocks, lights = NO_LIGHTS, rises = false, covered = false, continues = false, middle, slides = false, inside = false, opens = false, closes = false } = scene
   const { mobile, reducedMotion } = useDeviceProfile()
   const film = useFilm(scene)
   const before = useBefore(scene)
+  const desk = useDesk(inside, closes)
   const under = useRef(null)
   const section = useRef(null)
   const stage = useRef(null)
@@ -122,11 +140,15 @@ export default function BuildScene({ scene, first = false, children }) {
       motions.forEach((motion) => motion?.update(at * TEMPO))
       const opening = first || rises || continues ? 1 : clamp01(at / FADE)
       const leaving = covered ? 1 : clamp01((screens - at) / FADE)
-      dark.current.style.opacity = 1 - Math.min(opening, leaving)
+      if (inside) {
+        const open = Math.min(opens ? clamp01(at / OPEN) : 1, closes ? clamp01((screens - at) / CLOSE) : 1)
+        stage.current.style.setProperty('--open', open * open * (3 - 2 * open))
+      }
+      dark.current.style.opacity = inside ? 0 : 1 - Math.min(opening, leaving)
       if (under.current) under.current.style.opacity = 1 - clamp01(at / BLEND)
       const share = targetFrameFor(p, FINE, pace) / (FINE - 1)
       if (slides) picture.current.style.setProperty('--moved', clamp01(share / 0.6) ** 2 * (3 - 2 * clamp01(share / 0.6)))
-      const step = Math.max(0, stops.findIndex((end) => at <= end + 0.001))
+      const step = !first && at < ENTER ? -1 : Math.max(0, stops.findIndex((end) => at <= end + 0.001))
       const lit = lights.filter((light) => share >= light).length
       setNow((old) => (old.step === step && old.lit === lit ? old : { step, lit }))
     }
@@ -155,7 +177,7 @@ export default function BuildScene({ scene, first = false, children }) {
       trigger.kill()
       motions.forEach((motion) => motion?.revert())
     }
-  }, [scene, id, blocks, lights, screens, first, rises, covered, continues, slides, reducedMotion, mobile])
+  }, [scene, id, blocks, lights, screens, first, rises, covered, continues, slides, inside, opens, closes, reducedMotion, mobile])
 
   return (
     <section
@@ -166,8 +188,12 @@ export default function BuildScene({ scene, first = false, children }) {
       data-still={reducedMotion}
       data-over={!first && !rises}
       data-look={scene.look}
+      data-inside={inside}
+      data-closes={closes}
     >
       <div ref={stage} className={styles.stage}>
+        {desk && !reducedMotion && <img src={desk} alt="" className={styles.desk} />}
+        {inside && !reducedMotion && <div className={styles.container} />}
         <div ref={picture} className={styles.film} data-middle={Boolean(middle)} style={middle && { '--at': middle[0], '--size': middle[1] }}>
           {near && film && (
             <CinematicRenderer
@@ -192,7 +218,7 @@ export default function BuildScene({ scene, first = false, children }) {
             <div key={i} className={styles.layer} data-story-text>
               <div className={block.kind === 'hero' ? styles.shadeHero : styles.shade} />
               <div ref={(el) => { texts.current[i] = el }} className={block.kind === 'hero' ? styles.heroText : styles.text}>
-                <Text {...block} step={reducedMotion ? Infinity : now.step} lit={reducedMotion ? Infinity : now.lit} />
+                <Text {...block} from={block.step} step={reducedMotion ? Infinity : now.step} lit={reducedMotion ? Infinity : now.lit} />
               </div>
             </div>
           )

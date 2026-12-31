@@ -1,8 +1,0 @@
-/* LCG03 + LCG04 · the overviews. */
-.overview {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}

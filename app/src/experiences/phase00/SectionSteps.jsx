@@ -10,8 +10,6 @@ import Arrow from '../../components/Arrow'
 // The products are an ordinary page: no end.
 const ENTRANCES = [
   ['About Us', { start: ['PHASE00', 0.03], end: ['PC-OVERVIEW', 0.42], seconds: 5 }],
-  ['Capabilities', { start: ['P03-C01', 0.002], end: ['P03-C01', 0.8], seconds: 8 }],
-  ['AI & Technology', { start: ['P07-C01', 0.002], end: ['P07-C01', 0.8], seconds: 8 }],
   ['Products', { start: ['P04-C01', null] }],
   ['Clients', { start: ['LCG06-ENTER', 0.002], end: ['LCG06-ENTER', 3.22], seconds: 11.6 }],
   ['Government', { start: ['TR_LCG06_to_LCG07', 0.002], end: ['TR_LCG06_to_LCG07', 1.4], seconds: 10.6 }],

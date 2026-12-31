@@ -1,4 +1,4 @@
-/* BUILD · Header (BuildHeader.jsx): a bar of dark glass, 7% of the screen high: the logo at the far left, the menu in the middle. */
+/* BUILD · Header (BuildHeader.jsx): a bar of dark glass, 7% of the screen high: the way back at the far left, the menu in the middle, the logo at the far right. */
 .header {
   --bar: max(7svh, 3rem);
 
@@ -50,6 +50,7 @@
   display: flex;
   align-items: center;
   min-height: 44px;
+  margin-left: auto;
   cursor: pointer;
 }
 
@@ -159,6 +160,30 @@
   background: rgb(125 211 252 / 0.1);
 }
 
+/* Out of the container, back to the desk. */
+.back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid rgb(159 176 200 / 0.35);
+  border-radius: 999px;
+  color: var(--text-strong);
+  font-size: var(--type-ui);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: rgb(125 211 252 / 0.1);
+}
+
+.back .arrow {
+  margin: 0;
+  transform: rotate(135deg);
+}
+
 .toggle {
   display: none;
   align-items: center;
@@ -181,10 +206,6 @@
 @media (max-width: 1179px) {
   .wide {
     display: none;
-  }
-
-  .logo {
-    margin-right: auto;
   }
 
   .logo img {

@@ -1,0 +1,31 @@
+{
+    "schema":  "mindpros.cinematic.manifest/1",
+    "status":  "ACTIVE",
+    "render_status":  "PREVIEW",
+    "renderer":  "frames",
+    "fps":  30,
+    "camera":  "CAM_PLACING",
+    "alt":  "The finished computer, lit, moves from the dark into the room and is put on the desk among the parts of the other devices",
+    "scene_id":  "LCG00-PLACING",
+    "owner_approved":  false,
+    "asset_version":  "v001",
+    "source":  "3d website module/LCG00/blend/LCG00_pc_placing_v002.blend, two pictures for each frame (preview/pc_placing_v002_low_shadows, 1280x720, uncompressed pictures); phones use the same pictures",
+    "desktop":  {
+                    "type":  "frames",
+                    "width":  1280,
+                    "height":  720,
+                    "count":  125,
+                    "start":  0,
+                    "pattern":  "v001/desktop/frames/frame_{index:04}.png",
+                    "still":  "v001/desktop/frames/frame_0124.png"
+                },
+    "mobile":  {
+                   "type":  "frames",
+                   "width":  1280,
+                   "height":  720,
+                   "count":  125,
+                   "start":  0,
+                   "pattern":  "v001/desktop/frames/frame_{index:04}.png",
+                   "still":  "v001/desktop/frames/frame_0124.png"
+               }
+}

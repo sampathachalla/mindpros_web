@@ -32,6 +32,52 @@
   inset: 0;
 }
 
+/* The container under the header ('inside' in story.js): it slides up over the frozen desk with its film, and the desk is
+   gone once it is there. --open: 0 below the screen, 1 there (BuildScene.jsx). */
+.desk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: calc((1 - var(--open, 1)) * 12);
+}
+
+.container {
+  position: absolute;
+  inset: var(--top) 0 0;
+  background: #000;
+}
+
+.container,
+.scene[data-inside='true'][data-still='false'] .film {
+  translate: 0 calc((1 - var(--open, 1)) * 100svh);
+}
+
+/* At the end it stays where it is and goes over into RETURN's first picture, which shows the same computer at the same place.
+   Added up, the two pictures keep the same brightness. */
+.scene[data-closes='true'][data-still='false'] .container {
+  opacity: var(--open, 1);
+  translate: none;
+}
+
+.scene[data-closes='true'][data-still='false'] .film {
+  --fit: 0.9; /* its size in that picture; computers: below */
+
+  opacity: var(--open, 1);
+  mix-blend-mode: plus-lighter;
+  translate: none;
+  scale: calc(1 - (1 - var(--open, 1)) * (1 - var(--fit)));
+}
+
+.scene[data-inside='true'][data-still='false'] .stage {
+  --top: max(7svh, 3rem); /* the header's bar, header.module.css */
+}
+
+.scene[data-inside='true'][data-still='false'] :is(.film, .shade, .shadeHero) {
+  clip-path: inset(var(--top) 0 0);
+}
+
 .before {
   width: 100%;
   height: 100%;
@@ -144,8 +190,7 @@
 }
 
 /* Two tones: the point in the bright words, the detail in the quiet ones. */
-.body,
-.statement {
+.body {
   margin: 1.5rem 0 0;
   color: var(--text-quiet);
   font-size: var(--type-body);
@@ -153,14 +198,7 @@
   text-wrap: pretty;
 }
 
-.statement {
-  margin: 0;
-  font-size: var(--type-block);
-  line-height: 1.4;
-}
-
-.body strong,
-.statement strong {
+.body strong {
   color: var(--text-strong);
   font-weight: inherit;
 }
@@ -220,6 +258,15 @@
   margin: 0;
 }
 
+/* The step after the last one: all of them are bright. */
+:is(.growingTitles, .growingTexts)[data-all='true'] li {
+  opacity: 1;
+}
+
+.growingTitles[data-all='true'] .captionTitle {
+  color: var(--text-accent);
+}
+
 .area {
   color: var(--text-strong);
   transition: color 0.4s;
@@ -256,51 +303,93 @@
   border-radius: 999px;
 }
 
-.routes {
-  margin: 2rem 0 0;
+/* A part of a text that comes in a later step than the text itself ('on' in story.js). */
+.part {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1.375rem);
+  transition: opacity 0.6s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.6s;
+}
+
+.part[data-on='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.line {
+  display: block;
+}
+
+.point {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--type-block);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heroSide .company {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+/* The four routes of the connected delivery (Around in BuildText.jsx). */
+.around ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.route {
-  position: relative;
-  padding: 0.75rem 0;
-  border-top: 1px solid rgb(159 176 200 / 0.2);
-  color: var(--text-quiet);
-  font-size: var(--type-lead);
-  line-height: 1.4;
-  transition: color 0.4s;
+.around .label {
+  margin: 0;
 }
 
-.route::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 1px;
-  background: var(--text-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s cubic-bezier(0, 0, 0.2, 1);
-}
-
-.route[data-lit='true'] {
+.routeName {
+  margin: 0;
   color: var(--text-strong);
-}
-
-.route[data-lit='true']::before {
-  transform: none;
-}
-
-.closing {
-  margin: 1.25rem 0 0;
-  color: var(--text-quiet);
-  font-size: var(--type-body);
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: var(--type-section-narrow);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   transition: color 0.6s;
 }
 
-.closing[data-lit='true'] {
+.route[data-now='true'] .routeName {
   color: var(--text-accent);
+}
+
+.routeWhat {
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: var(--type-lead);
+  line-height: 1.4;
+}
+
+.centre {
+  margin-top: 1.25rem;
+}
+
+.centre .company {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+/* One line below the object. */
+.below {
+  margin: 1rem 0 0;
+  color: var(--text-strong);
+  font-size: var(--type-lead);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 /* The calm part: rises over the last picture of the film before it. */
@@ -388,10 +477,6 @@
     max-width: 35rem;
   }
 
-  .scene[data-look][data-still='false'] .statement {
-    max-width: 42rem;
-  }
-
   /* The object comes close to the text: a smaller title, a little higher. */
   .scene[data-look~='tight'][data-still='false'] .stage {
     --type-section: clamp(2.25rem, min(3.75vw, 6.7vh), 4.5rem);
@@ -415,14 +500,10 @@
     background: radial-gradient(ellipse 46% 95% at 10% 42%, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.86) 45%, rgb(0 0 0 / 0.5) 70%, rgb(0 0 0 / 0.14) 88%, transparent);
   }
 
-  .scene[data-look~='aside'][data-still='false'] :is(.title, .routes) {
+  .scene[data-look~='aside'][data-still='false'] .title {
     max-width: 29rem;
   }
 
-  .scene[data-look~='aside'][data-still='false'] .closing {
-    font-size: min(var(--type-body), 1.5rem);
-    white-space: nowrap;
-  }
 }
 
 /* Computers: the object in the middle, the title upper left, the text lower right ('sides' in story.js). */
@@ -486,43 +567,88 @@
     margin-top: 1.5rem;
   }
 
+  .scene[data-look~='sides'][data-still='false'] .side {
+    grid-area: 1 / 3 / 3 / 4;
+    align-self: end;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .side .body {
+    margin: 0;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .point {
+    grid-area: 2 / 1;
+    align-self: start;
+  }
+
+  /* Around the object, each route on its own side; the ends of the picture stay free for them. */
+  .scene[data-look~='sides'][data-still='false'] .around {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around .route {
+    position: absolute;
+    width: 24%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around :is([data-side='top'], [data-side='bottom']) {
+    left: 38%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around [data-side='top'] {
+    top: -5%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around [data-side='bottom'] {
+    bottom: -1%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around :is([data-side='left'], [data-side='right']) {
+    top: 40%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around [data-side='left'] {
+    left: 4%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .around [data-side='right'] {
+    right: 4%;
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .centre {
+    position: absolute;
+    top: 40%;
+    left: 36%;
+    width: 28%;
+    margin: 0;
+    padding: 1.5rem 0;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.82) 35%, transparent);
+  }
+
+  .scene[data-look~='sides'][data-still='false'] .below {
+    position: absolute;
+    right: 0;
+    bottom: -14%;
+    left: 0;
+    margin: 0;
+    text-align: center;
+    text-shadow: 0 0 1rem #000;
+  }
+
   /* The film moves so its object is in the middle ('middle' in story.js); its edges run into black. */
   .scene[data-look~='sides'][data-still='false'] .film[data-middle='true'] {
     inset: calc((1 - var(--size)) * 50%) auto auto calc((1 - var(--size)) * var(--at) * 100%);
     width: calc(var(--size) * 100%); /* no scale(): the player measures this box */
     height: calc(var(--size) * 100%);
+    clip-path: none; /* its soft edges end inside the container */
+    --fit: 1;
     transform: translateX(calc((0.5 - var(--at)) / var(--size) * var(--moved, 1) * 100%));
     mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent), linear-gradient(transparent, #000 12%, #000 86%, transparent);
     mask-composite: intersect;
   }
 
-  /* Routes: the subtitle lower left, the list on the right. */
-  .scene[data-look~='sides'][data-still='false'] .lead:has(+ .routes) {
-    grid-area: 3 / 1;
-  }
-
-  .scene[data-look~='sides'][data-still='false'] .routes {
-    grid-area: 1 / 3 / 3 / 4;
-    align-self: end;
-    margin: 0;
-  }
-
-  .scene[data-look~='sides'][data-still='false'] .closing {
-    grid-area: 3 / 3;
-  }
-
-  /* One sentence: it starts on the left and ends on the right. */
-  .scene[data-look~='sides'][data-still='false'] .statement {
-    display: grid;
-    grid-area: 1 / 1 / 4 / 4;
-    grid-template-columns: subgrid;
-    max-width: none;
-  }
-
-  .scene[data-look~='sides'][data-still='false'] .statement span {
-    grid-column: 3;
-    align-self: end;
-  }
 }
 
 /* Phones and upright tablets: same rule as DeviceProfile.js. Hardware above, text below. */
@@ -562,14 +688,6 @@
     margin-top: 1.25rem;
   }
 
-  .routes {
-    margin-top: 1rem;
-  }
-
-  .route {
-    padding: 0.5rem 0;
-  }
-
   /* No room for every text: all titles, and the text of the newest one. */
   .growingTitles {
     --type-section-narrow: 1.25rem;
@@ -591,10 +709,6 @@
   .growingTitles li[data-on='false'],
   .growingTexts li[data-now='false'] {
     display: none;
-  }
-
-  .closing {
-    margin-top: 0.75rem;
   }
 
   .cards {
@@ -644,10 +758,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .area,
-  .route,
-  .route::before,
-  .closing {
+  .part,
+  .area {
     transition: none;
   }
 }

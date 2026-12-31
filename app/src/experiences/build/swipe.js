@@ -7,12 +7,11 @@ import { useEffect } from 'react'
 import { subscribeFrame } from '../../core/animation/AnimationManager'
 import { prefersReducedMotion } from '../../core/animation/GSAPController'
 import { scrollToY } from '../../core/scrolling/LenisProvider'
-import { GROUPS } from '../devices/stops'
 import { startOf } from '../phase00/jump'
-import { restsOf, SCENES } from './story'
+import { OPENING, restsOf, RETURN, SCENES } from './story'
 import { addSwipe, advance, heldLongEnough, swipeReader } from './swipeMotion'
 
-const ALL = [...SCENES, ...GROUPS.flatMap(({ sections }) => sections.flatMap(({ scenes }) => scenes))]
+const ALL = [OPENING, ...SCENES, RETURN]
 
 const TOUCH = 36 // px a finger moves before it is a swipe
 const NEAR = 8 // px: two places this close are one

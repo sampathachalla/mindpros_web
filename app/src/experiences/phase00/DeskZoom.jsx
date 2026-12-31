@@ -23,7 +23,6 @@ import { titleOf } from './deskLinks'
 import PcArrival from './PcArrival'
 import { productsPlace } from './productsPlace'
 import { filmIsDrawn, rollIn } from './rollIn'
-import { placeOf as capabilitiesPlace } from '../LCG03-Capabilities/story/film'
 import { placeOf as clientsPlace } from '../LCG06-Clients/story/film'
 import { upright as governmentUpright, wide as governmentWide } from '../LCG07-Government/story/film'
 import { Overlay as GovernmentTitle } from '../LCG07-Government/transitions/TR_LCG06_to_LCG07'
@@ -84,11 +83,6 @@ const BLENDS = ['monitor-left']
 // `lag`: seconds by which that section's clock follows the scroll, where it is not CLOCK_LAG.
 const INSIDE = {
   pc: { scene: 'PC-OVERVIEW', trigger: 'scene:PC-OVERVIEW', via: 'scene:PHASE00', rest: 0.42, seconds: 2.6, auto: 0, fly: 3.2, ease: settle, textAt: 1.4 },
-  // 6.6 s into the film of 24 pictures a second.
-  codex: { scene: 'section-2', trigger: 'scene:P03-C01', via: 'none', from: 0.66, rest: 0.8, seconds: 1.8, auto: 0, fly: 2, place: capabilitiesPlace, prepare: () => warm(import('../LCG03-Capabilities/story/film'), 158) },
-  // The DGX Spark (LCG04, 184 s into the shared film): the film moves towards the device from its
-  // first second on, and the camera goes over into that move (scripts/fly_to_section.py).
-  spark: { scene: 'section-8', trigger: 'scene:P07-C01', via: 'none', rest: 0.8, seconds: 8, fly: 2.6, runs: { lead: 1, join: 69 / 78 }, place: capabilitiesPlace, prepare: () => warm(import('../LCG03-Capabilities/story/film'), 184 * 24) },
   // The router opens (LCG06) while the camera is still on its way: 45 pictures of the click,
   // then 15 of the opening (scripts/router_open.py), 30 a second. Its section plays on up to the first text.
   router: { scene: 'section-5', trigger: 'scene:LCG06-ENTER', via: 'none', rest: 3.22, seconds: 11.6, fly: 2, runs: { lead: 1.5, join: 0.75, lag: 0.11 }, place: (box, phone, T = 0) => clientsPlace(box, phone, T), prepare: () => warm(import('../LCG06-Clients/story/film')) },
